@@ -32,11 +32,29 @@ jobs:
       - name: Stage the site (no README, generator or workflow files)
         run: |
           mkdir _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'video/' --exclude 'README.md' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'video/' --exclude 'README.md' --exclude '.htaccess' ./ _site/
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Merge .htaccess with the one on the server
+        env:
+          HOST: ${{ secrets.STRATO_SFTP_HOST }}
+          USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
+          SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
+        run: |
+          # Keep whatever rules the server already has; replace only our marked block.
+          mkdir -p _backup
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
+            set sftp:auto-confirm yes; set cmd:fail-exit no; set net:max-retries 2;
+            cd '${SITE_DIR:-/}'; get .htaccess -o _backup/.htaccess; bye" || true
+          if [ -f _backup/.htaccess ]; then echo "Server .htaccess found ($(wc -l < _backup/.htaccess) lines):"; cat _backup/.htaccess; else echo "No .htaccess on the server yet."; : > _backup/.htaccess; fi
+          sed '/^# BEGIN fizzl.eu deploy/,/^# END fizzl.eu deploy/d' _backup/.htaccess > _site/.htaccess
+          [ -s _site/.htaccess ] && echo >> _site/.htaccess
+          cat .htaccess >> _site/.htaccess
+          echo "--- .htaccess to upload:"; cat _site/.htaccess
 
       - name: Upload over SFTP (never deletes)
         env:
@@ -62,4 +80,31 @@ jobs:
             got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
             if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi
           done
+          # The https redirect: http and www must redirect, https must load without a redirect.
+          code_https=$(curl -s -o /dev/null -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA")
+          loc_http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA")
+          loc_www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA")
+          echo "https://fizzl.eu      -> $code_https"
+          echo "http://fizzl.eu       -> $loc_http"
+          echo "https://www.fizzl.eu  -> $loc_www"
+          if [ "$code_https" != "200" ]; then echo "::error::https://fizzl.eu does not load ($code_https)"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
+          case "$loc_http" in 301\ https://fizzl.eu/*) ;; *) echo "::warning::http://fizzl.eu does not redirect to https yet ($loc_http)";; esac
           exit $fail
+
+      - name: Put the old .htaccess back if the site broke
+        if: failure() && env.HTACCESS_BROKEN == '1'
+        env:
+          HOST: ${{ secrets.STRATO_SFTP_HOST }}
+          USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
+          SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
+        run: |
+          if [ -s _backup/.htaccess ]; then
+            lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; put _backup/.htaccess -o .htaccess; bye"
+            echo "Restored the previous .htaccess."
+          else
+            lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; rm .htaccess; bye"
+            echo "Removed the new .htaccess (there was none before)."
+          fi
+          sleep 3
+          echo "https://fizzl.eu now -> $(curl -s -o /dev/null -w '%{http_code}' https://fizzl.eu/)"

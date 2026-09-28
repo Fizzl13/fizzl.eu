@@ -1,0 +1,13 @@
+# BEGIN fizzl.eu deploy (managed by GitHub Fizzl13/fizzl.eu; merged into the server's .htaccess)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# www.fizzl.eu -> https://fizzl.eu
+RewriteCond %{HTTP_HOST} ^www\.fizzl\.eu$ [NC]
+RewriteRule ^ https://fizzl.eu%{REQUEST_URI} [R=301,L]
+# http://fizzl.eu -> https://fizzl.eu (also behind a TLS proxy)
+RewriteCond %{HTTP_HOST} ^fizzl\.eu$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://fizzl.eu%{REQUEST_URI} [R=301,L]
+</IfModule>
+# END fizzl.eu deploy
