@@ -119,7 +119,8 @@
     $('tl-plain-out').hidden = true;
   }
   chips($('tl-scenarios'), (c) => showScenario(Number(c.dataset.scenario)));
-  const PLAIN_TONE = { safe: 'good', low: 'good', caution: 'warn', medium: 'warn', risky: 'bad', high: 'bad', dangerous: 'bad' };
+  // PlainText answers e.g. SAFE, CAUTION, RISK or RISKY; unknown words stay neutral.
+  const PLAIN_TONE = { safe: 'good', low: 'good', ok: 'good', caution: 'warn', medium: 'warn', warning: 'warn', review: 'warn', risk: 'bad', risky: 'bad', high: 'bad', danger: 'bad', dangerous: 'bad', revoke: 'bad' };
   $('tl-explain').addEventListener('click', async () => {
     const btn = $('tl-explain');
     btn.disabled = true; btn.textContent = 'EXPLAINING…';
