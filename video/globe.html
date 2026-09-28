@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#020708}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Deterministic frame renderer: window.draw(t) with t in [0, 1) = position in the loop.
+const W = 1920, H = 1080, cx = W * 0.64, cy = H * 0.52, R = H * 0.37, TILT = 0.38;
+const MINT = [97, 245, 195];
+const ctx = document.getElementById('c').getContext('2d');
+// Seeded random for stable layouts.
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+// Fibonacci sphere of dots.
+const N = 1400, pts = [];
+for (let i = 0; i < N; i++) {
+  const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = Math.PI * (3 - Math.sqrt(5)) * i;
+  pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+}
+// Arcs between random surface points (unit vectors), each with its own pulse phase.
+const unit = () => { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u); return [s * Math.cos(a), u, s * Math.sin(a)]; };
+// Endpoints 25-80 degrees apart, like routes between regions.
+const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+const arcs = [];
+while (arcs.length < 16) {
+  const a = unit(), b = unit(), d = angle(a, b);
+  if (d > 0.45 && d < 1.4) arcs.push({ a, b, phase: rnd(), speed: 1 + (arcs.length % 3) });
+}
+const hubs = arcs.flatMap((k) => [k.a, k.b]);
+function rot([x, y, z], ang) {
+  const c = Math.cos(ang), s = Math.sin(ang);
+  let X = x * c + z * s, Z = -x * s + z * c, Y = y;
+  const ct = Math.cos(TILT), st = Math.sin(TILT);
+  return [X, Y * ct - Z * st, Y * st + Z * ct];
+}
+const proj = ([x, y, z]) => [cx + x * R, cy - y * R, z];
+function slerpLift(a, b, u) {
+  const d = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+  const s = Math.sin(d) || 1e-6, wa = Math.sin((1 - u) * d) / s, wb = Math.sin(u * d) / s;
+  const lift = 1 + 0.18 * Math.sin(Math.PI * u) * Math.min(1, d);
+  return [(a[0] * wa + b[0] * wb) * lift, (a[1] * wa + b[1] * wb) * lift, (a[2] * wa + b[2] * wb) * lift];
+}
+const col = (a) => `rgba(${MINT[0]},${MINT[1]},${MINT[2]},${a})`;
+window.draw = (t) => {
+  const ang = t * Math.PI * 2 * 0.5; // half a turn per loop; seamless because the dot field is symmetric under the draw below? no: use full turn
+  const A = t * Math.PI * 2;
+  ctx.fillStyle = '#020708'; ctx.fillRect(0, 0, W, H);
+  // Halo.
+  const g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.55);
+  g.addColorStop(0, col(0.10)); g.addColorStop(0.45, col(0.035)); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // Rim.
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.002, 0, Math.PI * 2); ctx.strokeStyle = col(0.18); ctx.lineWidth = 1.2; ctx.stroke();
+  // Dots, back to front.
+  const P = pts.map((p) => proj(rot(p, A))).sort((p, q) => p[2] - q[2]);
+  for (const [x, y, z] of P) {
+    const f = (z + 1) / 2; // 0 back .. 1 front
+    ctx.fillStyle = col(0.06 + 0.7 * f * f);
+    const r = 0.8 + 1.5 * f;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  // Arcs with travelling pulses.
+  for (const k of arcs) {
+    const a = rot(k.a, A), b = rot(k.b, A);
+    const seg = 60; let prev = null;
+    for (let i = 0; i <= seg; i++) {
+      const p = slerpLift(a, b, i / seg), [x, y, z] = proj(p);
+      if (prev) { ctx.strokeStyle = col(z > -0.1 ? 0.28 : 0.06); ctx.lineWidth = z > -0.1 ? 1.3 : 0.8; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(x, y); ctx.stroke(); }
+      prev = [x, y];
+    }
+    const u = (t * k.speed + k.phase) % 1;
+    const [px, py, pz] = proj(slerpLift(a, b, u));
+    const front = pz > -0.1, glow = front ? 1 : 0.25;
+    const pg = ctx.createRadialGradient(px, py, 0, px, py, 22);
+    pg.addColorStop(0, col(0.9 * glow)); pg.addColorStop(0.25, col(0.35 * glow)); pg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(235,255,248,${0.95 * glow})`; ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2); ctx.fill();
+  }
+  // Hubs: endpoints breathe.
+  hubs.forEach((h, i) => {
+    const [x, y, z] = proj(rot(h, A));
+    if (z < 0) return;
+    const b = 0.5 + 0.5 * Math.sin((t * 4 + i / hubs.length) * Math.PI * 2);
+    ctx.strokeStyle = col(0.25 + 0.35 * b); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(x, y, 5 + 5 * b, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = col(0.9); ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.fill();
+  });
+};
+window.frame = (t) => { draw(t); return document.getElementById('c').toDataURL('image/png'); };
+</script></body></html>

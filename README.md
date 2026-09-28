@@ -13,6 +13,6 @@ Plain static files, no build step:
 | `process-agent.js` | the AI Process Agent demo |
 | `tools.js` | the live demos of the four x402 services (Tools for AI agents) |
 
-The hero also uses `bg-video.mp4` and `globe-poster.jpg`, which are still only on the Strato hosting.
+The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.jpg`; both are rendered from `video/` (see its README).
 
 Hosted on Strato today (upload the changed files). Changes go through pull requests on this repository.
