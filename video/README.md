@@ -12,3 +12,7 @@ ffmpeg -i poster.png -q:v 4 ../globe-poster.jpg
 ```
 
 `render.mjs` needs `ffmpeg` on the PATH (or `FFMPEG=/path/to/ffmpeg`).
+
+## Link preview image
+
+`og-image.jpg` (1200×630) is the picture LinkedIn, X and WhatsApp show when fizzl.eu is shared. It comes from `og/og.html`: open it in a browser at 1200×630 and take a screenshot. It uses the site's fonts from jsDelivr and the globe poster as background.
