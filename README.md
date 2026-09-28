@@ -11,6 +11,7 @@ Plain static files, no build step:
 | `script.js` | the customer-service draft demo |
 | `digital-twin.js` | the Digital Twin chat (ai.fizzl.eu) |
 | `process-agent.js` | the AI Process Agent demo |
+| `tools.js` | the live demos of the four x402 services (Tools for AI agents) |
 
 The hero also uses `bg-video.mp4` and `globe-poster.jpg`, which are still only on the Strato hosting.
 

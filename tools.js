@@ -1,0 +1,144 @@
+// FIZZL Tools for AI agents: live free demos of the four x402 services.
+(function () {
+  const API = {
+    ichimoku: 'https://ichimoku-signal.fizzl.eu',
+    doctor: 'https://x402-doctor.fizzl.eu',
+    presign: 'https://presign-guard.fizzl.eu',
+    plaintext: 'https://plaintext.fizzl.eu',
+  };
+  const $ = (id) => document.getElementById(id);
+  if (!$('tools')) return;
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
+  const badge = (tone, text) => el('span', `tl-badge tl-${tone}`, text);
+  const muted = (text) => el('span', 'tl-muted', text);
+  async function getJson(url, init) {
+    const res = await fetch(url, init);
+    let body = null;
+    try { body = await res.json(); } catch { /* not JSON */ }
+    if (!res.ok) throw new Error((body && body.error) || `The service answered ${res.status}. Try again in a minute.`);
+    return body;
+  }
+  const post = (url, data) => getJson(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+
+  // Tabs; each demo loads the first time its tab opens.
+  const loaded = {};
+  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), plaintext: () => showScenario(0) };
+  function openTab(name) {
+    for (const t of document.querySelectorAll('.tl-tab')) { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); }
+    for (const p of document.querySelectorAll('.tl-panel')) p.hidden = p.id !== `tl-${name}`;
+    if (!loaded[name] && loaders[name]) { loaded[name] = true; loaders[name](); }
+  }
+  for (const t of document.querySelectorAll('.tl-tab')) t.addEventListener('click', () => openTab(t.dataset.tab));
+  const chips = (container, onPick) => {
+    for (const c of container.querySelectorAll('.dt-chip')) c.addEventListener('click', () => {
+      for (const o of container.querySelectorAll('.dt-chip')) o.classList.toggle('active', o === c);
+      onPick(c);
+    });
+  };
+
+  // Ichimoku: free daily trend + yesterday's #1 setup.
+  const WHY = { above_cloud: 'Price above the cloud: uptrend', below_cloud: 'Price below the cloud: downtrend', in_cloud: 'Price inside the cloud: no clear trend' };
+  const TONE = { bullish: 'good', bearish: 'bad', neutral: 'neutral' };
+  let trendReq = 0;
+  async function loadTrend(pair) {
+    const mine = ++trendReq;
+    $('tl-trend').replaceChildren(muted('Loading…'));
+    try {
+      const d = await getJson(`${API.ichimoku}/api/trend/${encodeURIComponent(pair)}`);
+      if (mine !== trendReq) return;
+      $('tl-trend').replaceChildren(badge(TONE[d.signal] || 'neutral', d.signal), muted(`${pair.replace('-USDT', '')} · daily chart · ${WHY[d.cloud_position] || d.cloud_position}`));
+    } catch (err) { if (mine === trendReq) $('tl-trend').replaceChildren(muted(err.message)); }
+  }
+  async function loadSetup() {
+    try {
+      const d = await getJson(`${API.ichimoku}/setups/preview`);
+      const s = d.setup;
+      if (!s) { $('tl-setup').textContent = 'No setup met the filters 24 hours ago.'; return; }
+      const r = d.since;
+      const since = !r ? '' : r.result === 'open' ? ` Since then: ${r.r >= 0 ? '+' : ''}${r.r} R, still open.` : ` Since then: ${r.result.replace(/_/g, ' ')}, ${r.r >= 0 ? '+' : ''}${r.r} R.`;
+      $('tl-setup').textContent = `${s.pair.replace('-USDT', '')} ${s.direction}: entry ${s.entry}, stop ${s.stop}, target ${s.target_1} (risk/reward ${s.risk_reward_1}).${since}`;
+    } catch (err) { $('tl-setup').textContent = err.message; }
+  }
+  chips($('tl-coins'), (c) => loadTrend(c.dataset.pair));
+
+  // x402 Doctor: free endpoint check.
+  const MARK = { pass: ['✓', 'good'], warn: ['!', 'warn'], fail: ['✕', 'bad'], info: ['·', 'neutral'] };
+  $('tl-diagnose').addEventListener('click', async () => {
+    const url = $('tl-url').value.trim();
+    const btn = $('tl-diagnose');
+    if (!url) return;
+    btn.disabled = true; btn.textContent = 'CHECKING…';
+    $('tl-doctor-out').hidden = false;
+    $('tl-doctor-overall').replaceChildren(muted('Calling the endpoint the way a paying agent would…'));
+    $('tl-doctor-checks').replaceChildren();
+    try {
+      const r = await post(`${API.doctor}/api/diagnose`, { url });
+      const [, tone] = MARK[r.overall] || MARK.info;
+      const counts = ['fail', 'warn', 'pass'].map((s) => `${r.checks.filter((c) => c.status === s).length} ${s}`).join(' · ');
+      $('tl-doctor-overall').replaceChildren(badge(tone, r.overall), muted(counts));
+      const order = { fail: 0, warn: 1, pass: 2, info: 3 };
+      $('tl-doctor-checks').replaceChildren(...[...r.checks].sort((a, b) => order[a.status] - order[b.status]).slice(0, 8).map((c) => {
+        const [mark, t] = MARK[c.status] || MARK.info;
+        const li = el('li');
+        li.append(el('b', `tl-${t}`, mark), el('span', '', c.message));
+        return li;
+      }));
+    } catch (err) {
+      $('tl-doctor-overall').replaceChildren(muted(err.message));
+    } finally { btn.disabled = false; btn.textContent = 'CHECK ENDPOINT →'; }
+  });
+
+  // presign-guard: free quick token verdict.
+  const VERDICT = { green: 'good', orange: 'warn', red: 'bad' };
+  async function checkToken(chain, address) {
+    $('tl-token-out').replaceChildren(muted('Checking…'));
+    try {
+      const d = await getJson(`${API.presign}/v1/token/quick?chain=${encodeURIComponent(chain)}&address=${encodeURIComponent(address)}`);
+      $('tl-token-out').replaceChildren(badge(VERDICT[d.verdict] || 'neutral', d.verdict), muted(`${d.grade || ''} · ${chain} · the reasons and market data are in the paid check ($0.01)`));
+    } catch (err) { $('tl-token-out').replaceChildren(muted(err.message)); }
+  }
+  chips($('tl-tokens'), (c) => { $('tl-token').value = ''; checkToken(c.dataset.chain, c.dataset.address); });
+  $('tl-token-go').addEventListener('click', () => {
+    const a = $('tl-token').value.trim();
+    if (!a) return;
+    for (const o of $('tl-tokens').querySelectorAll('.dt-chip')) o.classList.remove('active');
+    checkToken(a.startsWith('0x') ? 'base' : 'solana', a);
+  });
+  $('tl-token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tl-token-go').click(); });
+
+  // PlainText: the fixed sample approvals of the free demo.
+  const SCENARIOS = [
+    { function: 'approve', token: 'USDC', spender: '0x7a3f...92e1', spender_verified: false, approved_amount: 'unlimited', duration: 'until manually revoked', spender_age_days: 4 },
+    { function: 'setApprovalForAll', collection: 'BoredApeYachtClub', operator: '0x1e0049...marketplace', operator_verified: true, operator_label: 'OpenSea Seaport 1.6', approved: 'all tokens', duration: 'until manually revoked' },
+    { function: 'permit2', token: 'ETH (wrapped)', spender: 'Uniswap Universal Router', spender_verified: true, approved_amount: '0.5 ETH', duration: 'expires in 30 minutes' },
+  ];
+  let scenario = 0;
+  function showScenario(i) {
+    scenario = i;
+    $('tl-scenario-json').textContent = JSON.stringify(SCENARIOS[i], null, 2);
+    $('tl-plain-out').hidden = true;
+  }
+  chips($('tl-scenarios'), (c) => showScenario(Number(c.dataset.scenario)));
+  const PLAIN_TONE = { safe: 'good', low: 'good', caution: 'warn', medium: 'warn', risky: 'bad', high: 'bad', dangerous: 'bad' };
+  $('tl-explain').addEventListener('click', async () => {
+    const btn = $('tl-explain');
+    btn.disabled = true; btn.textContent = 'EXPLAINING…';
+    $('tl-plain-out').hidden = false;
+    $('tl-plain-verdict').replaceChildren(muted('The AI reads the approval…'));
+    $('tl-plain-text').textContent = '';
+    try {
+      const d = await post(`${API.plaintext}/api/demo-explain`, { data: SCENARIOS[scenario] });
+      const v = String(d.verdict || '');
+      $('tl-plain-verdict').replaceChildren(badge(PLAIN_TONE[v.toLowerCase().split(/\W/)[0]] || 'neutral', v || 'explained'));
+      $('tl-plain-text').textContent = d.explanation || '';
+    } catch (err) {
+      $('tl-plain-verdict').replaceChildren(muted(err.message));
+    } finally { btn.disabled = false; btn.textContent = 'EXPLAIN IT →'; }
+  });
+
+  // Start the first demo once the section is near the screen.
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); openTab('ichimoku'); }
+  }, { rootMargin: '300px' }) : null;
+  if (io) io.observe($('tools')); else openTab('ichimoku');
+})();

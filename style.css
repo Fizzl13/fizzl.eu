@@ -103,3 +103,39 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 /* Process Agent external links */
 .pa-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 @media(max-width:700px){.pa-links{width:100%}.pa-links .btn{width:100%;text-align:center}}
+
+
+/* ===== FIZZL Tools for AI agents (#tools) ===== */
+.tl-intro{max-width:760px;margin:-8px 0 30px;color:#b8c5c3;font-size:16px;line-height:1.7}
+.tl-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:rgba(3,14,15,.82);overflow:hidden;margin-bottom:26px}
+.tl-stats>div{padding:22px 26px;border-right:1px solid var(--line)}.tl-stats>div:last-child{border:0}
+.tl-stats strong{font-family:"Space Grotesk";font-size:26px;display:block;margin-bottom:4px;color:var(--mint)}.tl-stats small{color:var(--muted);letter-spacing:1px;font-size:12px}
+.tl-flow{display:flex;align-items:center;gap:0;margin-bottom:34px;overflow-x:auto;padding-bottom:4px}
+.tl-step{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;color:#c6d2d0;background:rgba(0,0,0,.18);white-space:nowrap}
+.tl-step span{color:var(--mint);font-weight:700;margin-right:8px;letter-spacing:1px}
+.tl-flow i{flex:1 0 28px;height:1px;min-width:28px;background:linear-gradient(90deg,transparent,var(--mint),transparent);background-size:200% 100%;animation:tl-pulse 2.4s linear infinite;opacity:.8}
+@keyframes tl-pulse{from{background-position:100% 0}to{background-position:-100% 0}}
+.tl-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tl-tab{border:1px solid var(--line);border-radius:999px;padding:12px 20px;color:#c6d2d0;font:600 12px/1 "DM Sans",Arial,sans-serif;letter-spacing:1px;background:rgba(0,0,0,.18);cursor:pointer;text-transform:uppercase;transition:border-color .15s,color .15s,background .15s}
+.tl-tab:hover{border-color:var(--mint);color:var(--mint)}
+.tl-tab.active{background:var(--mint);color:#02100c;border-color:var(--mint)}
+.tl-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);gap:28px;align-items:start;animation:tl-in .35s ease}
+.tl-panel[hidden]{display:none}
+@keyframes tl-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tl-copy{padding:18px 0}.tl-copy h3{font-family:"Space Grotesk";font-size:34px;line-height:1.05;margin:18px 0 14px}.tl-copy p{color:#b8c5c3;font-size:16px;line-height:1.7;max-width:560px}
+.dt-chip.active{border-color:var(--mint);color:var(--mint);background:rgba(97,245,195,.08)}
+.tl-verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:54px;margin:6px 0 4px}
+.tl-badge{font:700 18px/1 "Space Grotesk",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 18px;border-radius:999px;border:1px solid currentColor}
+.tl-good{color:var(--mint);background:rgba(97,245,195,.08)}.tl-warn{color:#fdba74;background:rgba(253,186,116,.08)}.tl-bad{color:#fca5a5;background:rgba(252,165,165,.08)}.tl-neutral{color:#d6dbe3;background:rgba(214,219,227,.06)}
+.tl-muted{color:var(--muted);font-size:13px;line-height:1.55}
+.tl-input{min-height:0!important;font-family:ui-monospace,"SF Mono",Consolas,monospace!important;font-size:12px!important}
+.tl-checks{list-style:none;margin-top:12px;display:grid;gap:7px;max-height:260px;overflow-y:auto}
+.tl-checks li{display:flex;gap:10px;font-size:12.5px;line-height:1.45;color:#c6d2d0}
+.tl-checks b{flex:none;width:20px;text-align:center}
+.tl-code{margin-top:4px;padding:12px;border-radius:10px;background:#030807;border:1px solid rgba(97,245,195,.12);color:#aebbb8;font-size:11.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.tl-cta{display:flex;align-items:center;justify-content:center}
+@media(max-width:1000px){.tl-panel{grid-template-columns:1fr}.tl-stats{grid-template-columns:1fr 1fr}.tl-stats>div:nth-child(2){border-right:0}.tl-stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:800px){.tl-copy{padding:0}.tl-copy h3{font-size:28px}.tl-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tl-tab{flex:0 0 auto}.tl-stats>div{padding:18px}.tl-stats strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.tl-flow i{animation:none}.tl-panel{animation:none}}
+/* Room for TOOLS in the phone menu: the logo already links home. */
+@media(max-width:800px){.navlinks a[href="https://fizzl.eu/"]{display:none}}
