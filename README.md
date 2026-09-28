@@ -1,6 +1,6 @@
 # fizzl.eu
 
-Source of [fizzl.eu](https://fizzl.eu): Frits Zwager's portfolio (Customer Success, Sales & AI) with the live AI demos, and the fizzl tools for AI agents.
+Source of [fizzl.eu](https://fizzl.eu): Frits' portfolio (Customer Success, Sales & AI) with the live AI demos, and the fizzl tools for AI agents.
 
 Plain static files, no build step:
 
