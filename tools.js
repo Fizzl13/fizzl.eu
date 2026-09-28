@@ -23,12 +23,34 @@
   // Tabs; each demo loads the first time its tab opens.
   const loaded = {};
   const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), plaintext: () => showScenario(0) };
+  let opened = false;
   function openTab(name) {
+    opened = true;
     for (const t of document.querySelectorAll('.tl-tab')) { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); }
     for (const p of document.querySelectorAll('.tl-panel')) p.hidden = p.id !== `tl-${name}`;
     if (!loaded[name] && loaders[name]) { loaded[name] = true; loaders[name](); }
   }
-  for (const t of document.querySelectorAll('.tl-tab')) t.addEventListener('click', () => openTab(t.dataset.tab));
+  // A tab click puts its name in the address bar, so the link opens that tool.
+  for (const t of document.querySelectorAll('.tl-tab')) t.addEventListener('click', () => {
+    openTab(t.dataset.tab);
+    try { history.replaceState(null, '', `#${t.dataset.tab}`); } catch { /* file:// or a sandbox */ }
+  });
+  // Direct links to one tool: fizzl.eu/#doctor (or #tl-doctor) opens that tab.
+  const TABS = ['ichimoku', 'doctor', 'presign', 'plaintext'];
+  function openFromHash() {
+    const name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^tl-/, '');
+    if (!TABS.includes(name)) return false;
+    openTab(name);
+    // Straight to the tabs, below the fixed menu bar.
+    const tabs = document.querySelector('.tl-tabs') || $('tools');
+    const nav = document.querySelector('nav');
+    window.scrollTo(0, tabs.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12);
+    // On a phone the tab row scrolls sideways: bring the opened tab into view.
+    const tab = document.querySelector(`.tl-tab[data-tab="${name}"]`);
+    if (tab && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - 20;
+    return true;
+  }
+  window.addEventListener('hashchange', openFromHash);
   const chips = (container, onPick) => {
     for (const c of container.querySelectorAll('.dt-chip')) c.addEventListener('click', () => {
       for (const o of container.querySelectorAll('.dt-chip')) o.classList.toggle('active', o === c);
@@ -137,9 +159,11 @@
     } finally { btn.disabled = false; btn.textContent = 'EXPLAIN IT →'; }
   });
 
-  // Start the first demo once the section is near the screen.
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); openTab('ichimoku'); }
-  }, { rootMargin: '300px' }) : null;
-  if (io) io.observe($('tools')); else openTab('ichimoku');
+  // A link to one tool opens it; otherwise start the first demo once the section is near the screen.
+  if (!openFromHash()) {
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!opened) openTab('ichimoku'); }
+    }, { rootMargin: '300px' }) : null;
+    if (io) io.observe($('tools')); else openTab('ichimoku');
+  }
 })();
