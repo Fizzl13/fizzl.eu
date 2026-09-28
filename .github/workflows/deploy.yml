@@ -1,0 +1,65 @@
+# Deploy fizzl.eu to the Strato web space (folder CV-website) on every push to main.
+#
+# Uploads the site files over SFTP and never deletes anything on the server.
+# The SFTP user should have CV-website as its start folder, so it can't reach the
+# other sites (AI-website, cv-site, lab-website, projects-website).
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   STRATO_SFTP_HOST      e.g. 5021387248.ssh.w2.strato.hosting
+#   STRATO_SFTP_USER      the deploy user (su...)
+#   STRATO_SFTP_PASSWORD  its password
+#   STRATO_SITE_DIR       target folder as the deploy user sees it, usually /
+name: Deploy to Strato
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Stage the site (no README, generator or workflow files)
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'video/' --exclude 'README.md' ./ _site/
+          echo "Files to upload:"; (cd _site && find . -type f | sort)
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload over SFTP (never deletes)
+        env:
+          HOST: ${{ secrets.STRATO_SFTP_HOST }}
+          USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
+          SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
+        run: |
+          test -n "$HOST" && test -n "$USER_NAME" && test -n "$LFTP_PASSWORD" || { echo "::error::Set the STRATO_SFTP_* repository secrets first."; exit 1; }
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 2;
+            set net:timeout 30;
+            mirror --reverse --verbose --parallel=3 _site '${SITE_DIR:-/}';
+            bye"
+
+      - name: Check that fizzl.eu serves the new files
+        run: |
+          sleep 5
+          fail=0
+          for f in index.html style.css tools.js; do
+            want=$(sha256sum "_site/$f" | cut -d' ' -f1)
+            got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
+            if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi
+          done
+          exit $fail
