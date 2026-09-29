@@ -10,8 +10,12 @@
   const speakBtn = document.getElementById("dt-speak");
   if (!form || !input || !mic || !speakBtn) return;
 
-  // Speech recognition needs the language up front: Dutch for Dutch browsers.
-  const listenLang = (navigator.language || "en").toLowerCase().startsWith("nl") ? "nl-NL" : "en-US";
+  // Speech recognition needs the language up front. The EN | NL switch sets
+  // it; by default Dutch for Dutch browsers, otherwise English.
+  const langBox = document.getElementById("dt-voice-lang");
+  let voiceLang = (navigator.language || "en").toLowerCase().startsWith("nl") ? "nl" : "en";
+  try { voiceLang = localStorage.getItem("fizzl-dt-voice-lang") || voiceLang; } catch (e) {}
+  const listenLang = () => (voiceLang === "nl" ? "nl-NL" : "en-US");
   const placeholder = input.placeholder;
   let rec = null;
   let listening = false;
@@ -46,13 +50,13 @@
     mic.setAttribute("aria-pressed", String(on));
     mic.setAttribute("aria-label", on ? "Stop listening" : "Ask by voice");
     mic.title = mic.getAttribute("aria-label");
-    input.placeholder = on ? (listenLang === "nl-NL" ? "Ik luister…" : "Listening…") : placeholder;
+    input.placeholder = on ? (voiceLang === "nl" ? "Ik luister…" : "Listening…") : placeholder;
   }
 
   function listen() {
     if (synth) synth.cancel();
     rec = new Recognition();
-    rec.lang = listenLang;
+    rec.lang = listenLang();
     rec.interimResults = true;
     let heard = "";
     rec.onresult = (e) => {
@@ -79,8 +83,21 @@
     setListening(true);
   }
 
+  function showVoiceLang() {
+    langBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vl === voiceLang)));
+  }
+
   if (Recognition) {
     mic.hidden = false;
+    if (langBox) {
+      langBox.hidden = false;
+      showVoiceLang();
+      langBox.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        voiceLang = b.dataset.vl;
+        try { localStorage.setItem("fizzl-dt-voice-lang", voiceLang); } catch (e) {}
+        showVoiceLang();
+      }));
+    }
     mic.addEventListener("click", () => (listening ? rec.stop() : listen()));
   }
 
