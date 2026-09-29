@@ -14,7 +14,7 @@
   // it; by default Dutch for Dutch browsers, otherwise English.
   const langBox = document.getElementById("dt-voice-lang");
   let voiceLang = (navigator.language || "en").toLowerCase().startsWith("nl") ? "nl" : "en";
-  try { voiceLang = localStorage.getItem("fizzl-dt-voice-lang") || voiceLang; } catch (e) {}
+  try { voiceLang = localStorage.getItem("fizzl-dt-voice-lang") || localStorage.getItem("fizzl-lang") || voiceLang; } catch (e) {}
   const listenLang = () => (voiceLang === "nl" ? "nl-NL" : "en-US");
   const placeholder = input.placeholder;
   let rec = null;

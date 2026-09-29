@@ -1,0 +1,214 @@
+// NL | EN for fizzl.eu. The page is written in English (the default); this
+// swaps each English text for its Dutch version and back, also for text the
+// tools and demos add later. A visitor's choice is remembered in this browser.
+// New English text needs a Dutch line below, or it simply stays English.
+(() => {
+  const NL = {
+    // Menu and hero
+    "PROJECTS": "PROJECTEN",
+    "TECH × PEOPLE × IMPACT": "TECH × MENSEN × IMPACT",
+    "I combine experience in customer-focused work and sales with a growing focus on AI, automation and digital solutions.": "Ik combineer ervaring in klantgericht werk en sales met een groeiende focus op AI, automatisering en digitale oplossingen.",
+    "VIEW MY WORK →": "BEKIJK MIJN WERK →",
+    "Years Experience": "Jaar ervaring", "Focus Area": "Focusgebied", "Commercial Growth": "Commerciële groei", "Learning Mindset": "Leergierig",
+
+    // Tools
+    "LIVE · PAID PER CALL BY AI AGENTS": "LIVE · PER AANROEP BETAALD DOOR AI-AGENTS",
+    "Tools for": "Tools voor", "AI agents.": "AI-agents.", "ALL SOURCE CODE ↗": "ALLE BRONCODE ↗",
+    "Four small services I built and run. AI agents pay them per call, in USDC, with no account and no API key, using the x402 payment standard. Try each one live below: the demos are free.": "Vier kleine services die ik heb gebouwd en draai. AI-agents betalen ze per aanroep, in USDC, zonder account en zonder API-sleutel, via de x402-betaalstandaard. Probeer ze hieronder live: de demo's zijn gratis.",
+    "live services": "live services", "smallest call": "kleinste aanroep", "coins scanned": "coins gescand", "paid in USDC": "betaald in USDC",
+    "Agent asks": "Agent vraagt", "Service answers 402 + price": "Service antwoordt 402 + prijs", "Agent pays in USDC": "Agent betaalt in USDC", "Answer, in the same request": "Antwoord, in hetzelfde verzoek",
+    "TRADING SIGNALS · FROM $0.02": "TRADINGSIGNALEN · VANAF $0,02",
+    "Is a coin bullish or bearish right now?": "Staat een coin nu op stijgen of dalen?",
+    "Ichimoku Cloud signals, price levels and a ranked scan of 148 coins, for trading agents and for people. The daily trend is free; the full signal, levels and today's top 10 setups are paid per call.": "Ichimoku Cloud-signalen, prijsniveaus en een gerangschikte scan van 148 coins, voor tradingagents en voor mensen. De dagtrend is gratis; het volledige signaal, de niveaus en de top 10 setups van vandaag betaal je per aanroep.",
+    "OPEN ICHIMOKU SIGNAL ↗": "OPEN ICHIMOKU SIGNAL ↗", "DAILY TREND": "DAGTREND", "Loading…": "Laden…",
+    "YESTERDAY'S #1 TRADE SETUP": "DE #1 TRADESETUP VAN GISTEREN", "SEE TODAY'S TOP 10 →": "BEKIJK DE TOP 10 VAN VANDAAG →",
+    "Price above the cloud: uptrend": "Prijs boven de wolk: stijgende trend",
+    "Price below the cloud: downtrend": "Prijs onder de wolk: dalende trend",
+    "Price inside the cloud: no clear trend": "Prijs in de wolk: geen duidelijke trend",
+    "No setup met the filters 24 hours ago.": "24 uur geleden voldeed geen setup aan de filters.",
+    "DEVELOPER TOOL · FREE CHECK": "DEVELOPERTOOL · GRATIS CHECK",
+    "Why is my x402 endpoint broken?": "Waarom werkt mijn x402-endpoint niet?",
+    "Checks a paid API the way a paying agent would: the 402 challenge, networks, price, payout wallet and discovery, with a fix for every problem. Agents also pay $0.001 to ask \"is this safe to pay?\" before paying an unknown endpoint.": "Controleert een betaalde API zoals een betalende agent dat zou doen: de 402-challenge, netwerken, prijs, uitbetaalwallet en vindbaarheid, met een oplossing voor elk probleem. Agents betalen ook $0,001 om te vragen \"is dit veilig om te betalen?\" voordat ze een onbekend endpoint betalen.",
+    "OPEN X402 DOCTOR ↗": "OPEN X402 DOCTOR ↗", "ENDPOINT CHECK": "ENDPOINTCHECK", "X402 ENDPOINT URL": "X402-ENDPOINT-URL",
+    "CHECK ENDPOINT →": "CONTROLEER ENDPOINT →", "CHECKING…": "BEZIG…", "Checking…": "Bezig…",
+    "Calling the endpoint the way a paying agent would…": "Het endpoint wordt aangeroepen zoals een betalende agent dat zou doen…",
+    "WALLET SAFETY · FROM $0.01": "WALLETVEILIGHEID · VANAF $0,01",
+    "Check it before your agent signs.": "Controleer het voordat je agent tekent.",
+    "A green, orange or red verdict before an agent or wallet signs a transaction, a token approval or a signature, or buys a token. Paid answers come with the reasons and a signed receipt.": "Een groen, oranje of rood oordeel voordat een agent of wallet een transactie, tokentoestemming of handtekening ondertekent, of een token koopt. Betaalde antwoorden komen met de redenen en een ondertekend bewijs.",
+    "OPEN PRESIGN-GUARD ↗": "OPEN PRESIGN-GUARD ↗", "TOKEN CHECK": "TOKENCHECK", "OR PASTE A TOKEN ADDRESS": "OF PLAK EEN TOKENADRES",
+    "CHECK →": "CONTROLEER →", "Pick a token.": "Kies een token.",
+    "WALLET APPROVALS · PAID PER CHECK": "WALLETTOESTEMMINGEN · BETAALD PER CHECK",
+    "What did I actually approve?": "Waar heb ik eigenlijk toestemming voor gegeven?",
+    "Reads a wallet's token and NFT approvals and explains each one in plain language: who can move what, for how long, and whether to revoke it. Try one of the sample approvals.": "Leest de token- en NFT-toestemmingen van een wallet en legt elke toestemming in gewone taal uit: wie wat kan verplaatsen, hoe lang, en of je hem beter intrekt. Probeer een van de voorbeelden.",
+    "OPEN PLAINTEXT ↗": "OPEN PLAINTEXT ↗", "APPROVAL IN PLAIN LANGUAGE": "TOESTEMMING IN GEWONE TAAL",
+    "Unlimited USDC": "Onbeperkt USDC", "All my NFTs": "Al mijn NFT's", "Uniswap, 30 min": "Uniswap, 30 min",
+    "EXPLAIN IT →": "LEG HET UIT →", "EXPLAINING…": "BEZIG…", "The AI reads the approval…": "De AI leest de toestemming…",
+
+    // About, experience, skills
+    "ABOUT ME": "OVER MIJ", "More than just": "Meer dan alleen een", "CV.": "cv.",
+    "Customer Success & Sales specialist with a focus on AI, automation and digital innovation. I combine commercial experience with a genuine interest in technology and a genuine interest in helping people and businesses work smarter.": "Customer Success- en Sales-specialist met een focus op AI, automatisering en digitale innovatie. Ik combineer commerciële ervaring met oprechte interesse in technologie en in het helpen van mensen en bedrijven om slimmer te werken.",
+    "EXPERIENCE": "ERVARING", "Experience.": "Ervaring.",
+    "Customer Success, commercial growth, retention and process improvement within a B2C subscription environment.": "Customer Success, commerciële groei, klantbehoud en procesverbetering in een B2C-abonnementsomgeving.",
+    "Commercial Consultant — Startups & Web3": "Commercieel adviseur — Startups & Web3",
+    "Go-to-market strategy, product development and commercial guidance for early-stage companies.": "Go-to-marketstrategie, productontwikkeling en commerciële begeleiding voor jonge bedrijven.",
+    "Commercial and operational work in retail, with a focus on sales and customer service.": "Commercieel en operationeel werk in de retail, met focus op verkoop en klantenservice.",
+    "SKILLS": "VAARDIGHEDEN", "What I bring.": "Wat ik meebreng.",
+    "Consultative Selling": "Adviserend verkopen", "AI Tools": "AI-tools", "Automation": "Automatisering",
+    "Process Improvement": "Procesverbetering", "Communication": "Communicatie", "Problem Solving": "Probleemoplossing",
+
+    // Projects
+    "What I build.": "Wat ik bouw.", "ALL PROJECTS →": "ALLE PROJECTEN →",
+    "01 / AI CUSTOMER SERVICE AUTOMATION": "01 / AI-KLANTENSERVICE",
+    "An interactive demo based on my GitHub project: an AI workflow for customer service that turns an incoming customer message into a professional draft response.": "Een interactieve demo op basis van mijn GitHub-project: een AI-workflow voor klantenservice die een binnengekomen klantbericht omzet in een professioneel conceptantwoord.",
+    "SOURCE CODE ON GITHUB ↗": "BRONCODE OP GITHUB ↗", "AI SUPPORT ASSISTANT": "AI-SUPPORTASSISTENT", "● LIVE CONCEPT": "● LIVE CONCEPT",
+    "PUBLICATION": "TITEL", "CASE TYPE": "SOORT VRAAG", "INCOMING CUSTOMER MESSAGE": "BINNENGEKOMEN KLANTBERICHT",
+    "GENERATE DRAFT →": "MAAK CONCEPT →", "AI CONCEPT": "AI-CONCEPT",
+    "Click “GENERATE DRAFT” to generate an example response.": "Klik op “MAAK CONCEPT” voor een voorbeeldantwoord.",
+    "Ask about Frits' work, by typing or with your voice: an AI version of his CV that answers only from what he wrote himself.": "Vraag naar het werk van Frits, typend of met je stem: een AI-versie van zijn cv die alleen antwoordt vanuit wat hij zelf schreef.",
+    "TRY BELOW ↓": "PROBEER HIERONDER ↓",
+    "A collection of AI, automation and digital projects and experiments.": "Een verzameling AI-, automatiserings- en digitale projecten en experimenten.",
+    "VIEW PROJECT →": "BEKIJK PROJECT →",
+
+    // Digital Twin widget
+    "02 / LIVE AI DEMO": "02 / LIVE AI-DEMO", "Talk to the Digital Twin.": "Praat met de Digital Twin.", "FULL VERSION ↗": "VOLLEDIGE VERSIE ↗",
+    "Customer retention": "Klantbehoud", "Skills": "Vaardigheden",
+    "Hi. Ask me about Frits' work experience, skills or background.": "Hoi. Vraag me iets over de werkervaring, vaardigheden of achtergrond van Frits.",
+    "Ask →": "Vraag →", "Clear session": "Nieuw gesprek", "Read answers aloud": "Antwoorden voorlezen",
+    "AI-generated answers based on the FIZZL Knowledge Base": "Antwoorden door AI, op basis van de FIZZL-kennisbank",
+    "Thinking…": "Even denken…",
+    "The Digital Twin is starting up (the first question after a period of inactivity may take a moment)…": "De Digital Twin start op (de eerste vraag na een tijdje stilte kan even duren)…",
+    "The Digital Twin is temporarily unavailable. Please try again shortly.": "De Digital Twin is even niet bereikbaar. Probeer het zo nog eens.",
+    "Ask the Digital Twin something…": "Vraag de Digital Twin iets…",
+    "What experience does Frits have with customer retention?": "Welke ervaring heeft Frits met klantbehoud?",
+    "What does Frits do at Mediahuis?": "Wat doet Frits bij Mediahuis?",
+    "What are Frits’ key skills?": "Wat zijn de belangrijkste vaardigheden van Frits?",
+    "What experience does Frits have with startups?": "Welke ervaring heeft Frits met startups?",
+
+    // Process Agent widget
+    "03 / LIVE AI DEMO": "03 / LIVE AI-DEMO", "AI Process Agent.": "AI Process Agent.", "OPEN FULL AGENT ↗": "OPEN VOLLEDIGE AGENT ↗", "SOURCE CODE ↗": "BRONCODE ↗",
+    "An AI workflow that analyzes a customer request, checks relevant information and determines which action can safely be prepared — with human oversight for critical decisions.": "Een AI-workflow die een klantvraag analyseert, de relevante informatie controleert en bepaalt welke actie veilig kan worden klaargezet — met menselijk toezicht bij belangrijke beslissingen.",
+    "● LIVE DEMO": "● LIVE DEMO", "CUSTOMER REQUEST": "KLANTVRAAG", "ANALYZE PROCESS →": "ANALYSEER PROCES →",
+    "The AI is analysing the case…": "De AI analyseert de zaak…",
+    "RISK": "RISICO", "CONFIDENCE": "ZEKERHEID", "HUMAN OVERSIGHT": "MENSELIJK TOEZICHT", "Technical details": "Technische details",
+    "REQUIRED": "NODIG", "NOT REQUIRED": "NIET NODIG", "HIGH": "HOOG", "MEDIUM": "GEMIDDELD", "LOW": "LAAG",
+    "Analyze customer request": "Klantvraag analyseren", "Retrieve relevant information": "Relevante informatie ophalen", "Check policies": "Beleid toetsen",
+    "Prepare response": "Antwoord klaarzetten", "Human review": "Menselijke controle", "Execute action": "Actie uitvoeren", "Process step": "Processtap",
+    "Completed": "Klaar", "Human required": "Mens nodig", "Blocked": "Geblokkeerd", "Pending": "Wacht", "Ready": "Klaar voor uitvoering",
+    "This case will not be executed automatically. A human must approve the critical decision first.": "Deze zaak wordt niet automatisch uitgevoerd. Een mens moet de belangrijke beslissing eerst goedkeuren.",
+    "This case can be prepared without human approval according to the safety rules.": "Volgens de veiligheidsregels kan deze zaak zonder menselijke goedkeuring worden klaargezet.",
+    "The Process Agent is temporarily unavailable. Check whether the Render service is active.": "De Process Agent is even niet bereikbaar. Probeer het zo nog eens.",
+
+    // Contact and footer
+    "LET'S CONNECT": "CONTACT", "Build something": "Samen iets", "together?": "bouwen?",
+    "I am open to new opportunities, interesting collaborations or simply a good conversation.": "Ik sta open voor nieuwe kansen, interessante samenwerkingen of gewoon een goed gesprek.",
+    "GET IN TOUCH →": "NEEM CONTACT OP →",
+
+    // Title and description
+    "Frits | Customer Success, Sales & AI": "Frits | Customer Success, Sales & AI",
+    "Frits — Customer Success & Sales specialist with a focus on AI, automation and digital solutions. Try the live AI demos and four pay-per-call tools for AI agents.": "Frits — Customer Success- en Sales-specialist met focus op AI, automatisering en digitale oplossingen. Probeer de live AI-demo's en vier pay-per-call-tools voor AI-agents.",
+  };
+
+  const KEY = "fizzl-lang";
+  const ATTRS = ["placeholder", "data-dt-question"];
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  const texts = new WeakMap();
+  const attrs = new WeakMap();
+  let lang = "en";
+  try { if (localStorage.getItem(KEY) === "nl") lang = "nl"; } catch (e) {}
+
+  // Texts with a number in them.
+  const PATTERNS = [
+    [/^The service answered (\d+)\. Try again in a minute\.$/, (m) => `De service antwoordde ${m[1]}. Probeer het over een minuut nog eens.`],
+  ];
+  const lookup = (key) => {
+    if (NL[key]) return NL[key];
+    for (const [re, fn] of PATTERNS) { const m = key.match(re); if (m) return fn(m); }
+    return null;
+  };
+
+  // Keep the whitespace around a text, swap only the words.
+  function swap(original) {
+    const nl = lang === "nl" && lookup(norm(original));
+    if (!nl) return original;
+    return original.match(/^\s*/)[0] + nl + original.match(/\s*$/)[0];
+  }
+
+  function translateText(node) {
+    if (!node.parentElement || node.parentElement.closest("script,style,.lang-switch")) return;
+    if (!texts.has(node)) {
+      if (!lookup(norm(node.nodeValue))) return;
+      texts.set(node, node.nodeValue);
+    }
+    const value = swap(texts.get(node));
+    if (node.nodeValue !== value) node.nodeValue = value;
+  }
+
+  function translateAttrs(el) {
+    for (const name of ATTRS) {
+      if (!el.hasAttribute(name)) continue;
+      const store = attrs.get(el) || {};
+      if (!(name in store)) {
+        if (!NL[el.getAttribute(name)]) continue;
+        store[name] = el.getAttribute(name);
+        attrs.set(el, store);
+      }
+      el.setAttribute(name, swap(store[name]));
+    }
+  }
+
+  function translate(root) {
+    if (root.nodeType === Node.TEXT_NODE) return translateText(root);
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    translateAttrs(root);
+    root.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")).forEach(translateAttrs);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) translateText(walker.currentNode);
+  }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    translate(document.body);
+    if (!texts.has(document)) texts.set(document, document.title);
+    document.title = swap(texts.get(document));
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      if (!attrs.has(meta)) attrs.set(meta, { content: meta.content });
+      meta.content = swap(attrs.get(meta).content);
+    }
+    document.querySelectorAll(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  }
+
+  function mount() {
+    if (document.querySelector(".lang-switch")) return;
+    const box = document.createElement("div");
+    box.className = "lang-switch";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Language / Taal");
+    for (const code of ["nl", "en"]) {
+      const b = Object.assign(document.createElement("button"), { type: "button", textContent: code.toUpperCase() });
+      b.dataset.lang = code;
+      b.addEventListener("click", () => {
+        lang = code;
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        apply();
+      });
+      box.append(b);
+    }
+    // Desktop: in the menu bar. Phones: in the bottom corner, outside the menu
+    // bar (its blur effect would keep a fixed element inside the bar).
+    const nav = document.querySelector(".page > nav") || document.querySelector("nav");
+    const phone = window.matchMedia("(max-width: 800px)");
+    const place = () => (phone.matches || !nav ? document.body.append(box) : nav.insertBefore(box, nav.querySelector(".cv")));
+    place();
+    phone.addEventListener("change", place);
+    apply();
+    // The tools and demos write text as they run: translate that as it appears.
+    new MutationObserver((changes) => {
+      if (lang !== "nl") return;
+      for (const c of changes) c.addedNodes.forEach(translate);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
