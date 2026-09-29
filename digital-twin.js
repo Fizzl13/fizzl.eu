@@ -87,6 +87,7 @@ function initDigitalTwin() {
       }
 
       addMessage(messages, "twin", data.answer, data.confidence ? `CONFIDENCE: ${data.confidence}` : null);
+      document.dispatchEvent(new CustomEvent("twin-answer", { detail: data }));
     } catch (err) {
       thinking.remove();
       const reason = err.name === "AbortError" ? "TIMEOUT" : "OFFLINE";

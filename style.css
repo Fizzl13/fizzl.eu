@@ -140,3 +140,12 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 @media(prefers-reduced-motion:reduce){.tl-flow i{animation:none}.tl-panel{animation:none}}
 /* Room for TOOLS in the phone menu: the logo already links home. */
 @media(max-width:800px){.navlinks a[href="https://fizzl.eu/"]{display:none}}
+
+/* Digital Twin voice (twin-voice.js) */
+.dt-mic{flex-shrink:0;width:46px;padding:0!important;display:grid;place-items:center;background:transparent!important;color:var(--mint)!important;border:1px solid rgba(97,245,195,.35)!important}.dt-mic svg{width:18px;height:18px}
+.dt-mic[aria-pressed="true"]{background:#ff9d8a!important;color:#1a0602!important;border-color:#ff9d8a!important;animation:dtPulse 1.2s ease-in-out infinite}
+@keyframes dtPulse{50%{box-shadow:0 0 0 6px rgba(255,157,138,.25)}}
+@media(prefers-reduced-motion:reduce){.dt-mic[aria-pressed="true"]{animation:none}}
+.dt-footer-actions{display:flex;gap:16px;flex-wrap:wrap}.dt-speak[aria-pressed="true"]{color:var(--mint)}
+.dt-input-row input{min-width:0}
+@media(max-width:500px){.dt-input-row{gap:8px}.dt-input-row button[type="submit"]{padding:0 16px}}

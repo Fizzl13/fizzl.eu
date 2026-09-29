@@ -157,7 +157,7 @@
       <div class="kicker">02 / LIVE AI DEMO</div>
       <h2>Talk to the Digital Twin.</h2>
     </div>
-    <a class="btn secondary projects-cta" href="https://ai.fizzl.eu" target="_blank" rel="noopener">FULL VERSION ↗</a>
+    <a class="btn secondary projects-cta" href="https://digital-twin-ztpp.onrender.com/" target="_blank" rel="noopener">FULL VERSION ↗</a>
   </div>
 
   <div class="demo-window">
@@ -181,11 +181,12 @@
 
     <form id="dt-form" class="dt-input-row">
       <input id="dt-input" type="text" maxlength="1000" placeholder="Ask the Digital Twin something…" autocomplete="off" />
+      <button type="button" id="dt-mic" class="dt-mic" aria-pressed="false" aria-label="Ask by voice" title="Ask by voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button type="submit">Ask →</button>
     </form>
 
     <div class="dt-footer-row">
-      <button type="button" id="dt-clear" class="dt-clear">Clear session</button>
+      <span class="dt-footer-actions"><button type="button" id="dt-clear" class="dt-clear">Clear session</button><button type="button" id="dt-speak" class="dt-clear dt-speak" aria-pressed="false" hidden>Read answers aloud</button></span>
       <span class="dt-disclaimer">AI-generated answers based on the FIZZL Knowledge Base</span>
     </div>
   </div>
@@ -216,6 +217,7 @@
 </div>
 <script src="script.js"></script>
 <script src="digital-twin.js"></script>
+<script src="twin-voice.js"></script>
 <script src="process-agent.js"></script>
 <script src="tools.js"></script>
 </body>
