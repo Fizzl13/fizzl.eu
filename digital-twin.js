@@ -2,7 +2,7 @@
 // Praat met de echte backend op Render (server/api.js), i.p.v. het oude
 // statische demo-antwoord uit script.js.
 
-const API_BASE = "https://fizzl-digital-twin.onrender.com";
+const API_BASE = "https://digital-twin-ztpp.onrender.com";
 const STORAGE_KEY = "fizzl-dt-conversation-id";
 
 function getConversationId() {
