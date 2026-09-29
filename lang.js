@@ -194,13 +194,10 @@
       });
       box.append(b);
     }
-    // Desktop: in the menu bar. Phones: in the bottom corner, outside the menu
-    // bar (its blur effect would keep a fixed element inside the bar).
-    const nav = document.querySelector(".page > nav") || document.querySelector("nav");
-    const phone = window.matchMedia("(max-width: 800px)");
-    const place = () => (phone.matches || !nav ? document.body.append(box) : nav.insertBefore(box, nav.querySelector(".cv")));
-    place();
-    phone.addEventListener("change", place);
+    // Right next to the FIZZL.EU logo in the menu bar.
+    const logo = document.querySelector("nav .logo");
+    if (logo) logo.after(box);
+    else document.body.append(box);
     apply();
     // The tools and demos write text as they run: translate that as it appears.
     new MutationObserver((changes) => {

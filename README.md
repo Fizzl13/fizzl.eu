@@ -21,4 +21,4 @@ Hosted on Strato (web space folder `CV-website`). Every merge to `main` deploys 
 
 ## NL | EN
 
-`lang.js` adds the NL | EN switch (in the menu bar; bottom-right on phones). The page is written in English, the default; the switch swaps each English text for its Dutch version from the list at the top of `lang.js`, also for text the tools and demos add while they run. A new or changed English text needs a Dutch line there too, or it simply stays English.
+`lang.js` adds the NL | EN switch next to the FIZZL.EU logo. The page is written in English, the default; the switch swaps each English text for its Dutch version from the list at the top of `lang.js`, also for text the tools and demos add while they run. A new or changed English text needs a Dutch line there too, or it simply stays English.
