@@ -63,46 +63,29 @@
   </div>
 
   <div class="tl-tabs" role="tablist">
-    <button type="button" role="tab" class="tl-tab active" data-tab="ichimoku" aria-selected="true">Ichimoku Signal</button>
-    <button type="button" role="tab" class="tl-tab" data-tab="doctor" aria-selected="false">x402 Doctor</button>
+    <button type="button" role="tab" class="tl-tab active" data-tab="plaintext" aria-selected="true">PlainText</button>
     <button type="button" role="tab" class="tl-tab" data-tab="presign" aria-selected="false">presign-guard</button>
-    <button type="button" role="tab" class="tl-tab" data-tab="plaintext" aria-selected="false">PlainText</button>
+    <button type="button" role="tab" class="tl-tab" data-tab="doctor" aria-selected="false">x402 Doctor</button>
+    <button type="button" role="tab" class="tl-tab" data-tab="ichimoku" aria-selected="false">Ichimoku Signal</button>
   </div>
 
-  <div class="tl-panel active" id="tl-ichimoku" role="tabpanel">
+  <div class="tl-panel active" id="tl-plaintext" role="tabpanel">
     <div class="tl-copy">
-      <div class="project-number">TRADING SIGNALS · FROM $0.02</div>
-      <h3>Is a coin bullish or bearish right now?</h3>
-      <p>Ichimoku Cloud signals, price levels and a ranked scan of 148 coins, for trading agents and for people. The daily trend is free; the full signal, levels and today's top 10 setups are paid per call.</p>
-      <a class="project-link" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">OPEN ICHIMOKU SIGNAL ↗</a>
+      <div class="project-number">WALLET APPROVALS · PAID PER CHECK</div>
+      <h3>What did I actually approve?</h3>
+      <p>Reads a wallet's token and NFT approvals and explains each one in plain language: who can move what, for how long, and whether to revoke it. Try one of the sample approvals.</p>
+      <a class="project-link" href="https://plaintext.fizzl.eu" target="_blank" rel="noopener">OPEN PLAINTEXT ↗</a>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>DAILY TREND</span><span class="live-dot">● LIVE</span></div>
-      <div class="dt-chips" id="tl-coins">
-        <button type="button" class="dt-chip active" data-pair="BTC-USDT">BTC</button>
-        <button type="button" class="dt-chip" data-pair="ETH-USDT">ETH</button>
-        <button type="button" class="dt-chip" data-pair="SOL-USDT">SOL</button>
-        <button type="button" class="dt-chip" data-pair="XRP-USDT">XRP</button>
+      <div class="demo-top"><span>APPROVAL IN PLAIN LANGUAGE</span><span class="live-dot">● LIVE AI</span></div>
+      <div class="dt-chips" id="tl-scenarios">
+        <button type="button" class="dt-chip active" data-scenario="0">Unlimited USDC</button>
+        <button type="button" class="dt-chip" data-scenario="1">All my NFTs</button>
+        <button type="button" class="dt-chip" data-scenario="2">Uniswap, 30 min</button>
       </div>
-      <div class="tl-verdict" id="tl-trend"><span class="tl-muted">Loading…</span></div>
-      <div class="demo-result"><div class="result-label">YESTERDAY'S #1 TRADE SETUP</div><p id="tl-setup">Loading…</p></div>
-      <a class="demo-button tl-cta" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">SEE TODAY'S TOP 10 →</a>
-    </div>
-  </div>
-
-  <div class="tl-panel" id="tl-doctor" role="tabpanel" hidden>
-    <div class="tl-copy">
-      <div class="project-number">DEVELOPER TOOL · FREE CHECK</div>
-      <h3>Why is my x402 endpoint broken?</h3>
-      <p>Checks a paid API the way a paying agent would: the 402 challenge, networks, price, payout wallet and discovery, with a fix for every problem. Agents also pay $0.001 to ask "is this safe to pay?" before paying an unknown endpoint.</p>
-      <a class="project-link" href="https://x402-doctor.fizzl.eu" target="_blank" rel="noopener">OPEN X402 DOCTOR ↗</a>
-    </div>
-    <div class="demo-window">
-      <div class="demo-top"><span>ENDPOINT CHECK</span><span class="live-dot">● LIVE</span></div>
-      <label for="tl-url">X402 ENDPOINT URL</label>
-      <textarea id="tl-url" class="tl-input" rows="2">https://ichimoku-signal.fizzl.eu/signal/BTC-USDT</textarea>
-      <button type="button" class="demo-button" id="tl-diagnose">CHECK ENDPOINT →</button>
-      <div class="demo-result" id="tl-doctor-out" hidden><div class="tl-verdict" id="tl-doctor-overall"></div><ul class="tl-checks" id="tl-doctor-checks"></ul></div>
+      <pre class="tl-code" id="tl-scenario-json"></pre>
+      <button type="button" class="demo-button" id="tl-explain">EXPLAIN IT →</button>
+      <div class="demo-result" id="tl-plain-out" hidden><div class="tl-verdict" id="tl-plain-verdict"></div><p id="tl-plain-text"></p></div>
     </div>
   </div>
 
@@ -126,23 +109,40 @@
     </div>
   </div>
 
-  <div class="tl-panel" id="tl-plaintext" role="tabpanel" hidden>
+  <div class="tl-panel" id="tl-doctor" role="tabpanel" hidden>
     <div class="tl-copy">
-      <div class="project-number">WALLET APPROVALS · PAID PER CHECK</div>
-      <h3>What did I actually approve?</h3>
-      <p>Reads a wallet's token and NFT approvals and explains each one in plain language: who can move what, for how long, and whether to revoke it. Try one of the sample approvals.</p>
-      <a class="project-link" href="https://plaintext.fizzl.eu" target="_blank" rel="noopener">OPEN PLAINTEXT ↗</a>
+      <div class="project-number">DEVELOPER TOOL · FREE CHECK</div>
+      <h3>Why is my x402 endpoint broken?</h3>
+      <p>Checks a paid API the way a paying agent would: the 402 challenge, networks, price, payout wallet and discovery, with a fix for every problem. Agents also pay $0.001 to ask "is this safe to pay?" before paying an unknown endpoint.</p>
+      <a class="project-link" href="https://x402-doctor.fizzl.eu" target="_blank" rel="noopener">OPEN X402 DOCTOR ↗</a>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>APPROVAL IN PLAIN LANGUAGE</span><span class="live-dot">● LIVE AI</span></div>
-      <div class="dt-chips" id="tl-scenarios">
-        <button type="button" class="dt-chip active" data-scenario="0">Unlimited USDC</button>
-        <button type="button" class="dt-chip" data-scenario="1">All my NFTs</button>
-        <button type="button" class="dt-chip" data-scenario="2">Uniswap, 30 min</button>
+      <div class="demo-top"><span>ENDPOINT CHECK</span><span class="live-dot">● LIVE</span></div>
+      <label for="tl-url">X402 ENDPOINT URL</label>
+      <textarea id="tl-url" class="tl-input" rows="2">https://ichimoku-signal.fizzl.eu/signal/BTC-USDT</textarea>
+      <button type="button" class="demo-button" id="tl-diagnose">CHECK ENDPOINT →</button>
+      <div class="demo-result" id="tl-doctor-out" hidden><div class="tl-verdict" id="tl-doctor-overall"></div><ul class="tl-checks" id="tl-doctor-checks"></ul></div>
+    </div>
+  </div>
+
+  <div class="tl-panel" id="tl-ichimoku" role="tabpanel" hidden>
+    <div class="tl-copy">
+      <div class="project-number">TRADING SIGNALS · FROM $0.02</div>
+      <h3>Is a coin bullish or bearish right now?</h3>
+      <p>Ichimoku Cloud signals, price levels and a ranked scan of 148 coins, for trading agents and for people. The daily trend is free; the full signal, levels and today's top 10 setups are paid per call.</p>
+      <a class="project-link" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">OPEN ICHIMOKU SIGNAL ↗</a>
+    </div>
+    <div class="demo-window">
+      <div class="demo-top"><span>DAILY TREND</span><span class="live-dot">● LIVE</span></div>
+      <div class="dt-chips" id="tl-coins">
+        <button type="button" class="dt-chip active" data-pair="BTC-USDT">BTC</button>
+        <button type="button" class="dt-chip" data-pair="ETH-USDT">ETH</button>
+        <button type="button" class="dt-chip" data-pair="SOL-USDT">SOL</button>
+        <button type="button" class="dt-chip" data-pair="XRP-USDT">XRP</button>
       </div>
-      <pre class="tl-code" id="tl-scenario-json"></pre>
-      <button type="button" class="demo-button" id="tl-explain">EXPLAIN IT →</button>
-      <div class="demo-result" id="tl-plain-out" hidden><div class="tl-verdict" id="tl-plain-verdict"></div><p id="tl-plain-text"></p></div>
+      <div class="tl-verdict" id="tl-trend"><span class="tl-muted">Loading…</span></div>
+      <div class="demo-result"><div class="result-label">YESTERDAY'S #1 TRADE SETUP</div><p id="tl-setup">Loading…</p></div>
+      <a class="demo-button tl-cta" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">SEE TODAY'S TOP 10 →</a>
     </div>
   </div>
 </section>
