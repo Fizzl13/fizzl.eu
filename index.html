@@ -63,33 +63,13 @@
   </div>
 
   <div class="tl-tabs" role="tablist">
-    <button type="button" role="tab" class="tl-tab active" data-tab="plaintext" aria-selected="true">PlainText</button>
-    <button type="button" role="tab" class="tl-tab" data-tab="presign" aria-selected="false">presign-guard</button>
+    <button type="button" role="tab" class="tl-tab active" data-tab="presign" aria-selected="true">presign-guard</button>
     <button type="button" role="tab" class="tl-tab" data-tab="doctor" aria-selected="false">x402 Doctor</button>
     <button type="button" role="tab" class="tl-tab" data-tab="ichimoku" aria-selected="false">Ichimoku Signal</button>
+    <button type="button" role="tab" class="tl-tab" data-tab="plaintext" aria-selected="false">PlainText</button>
   </div>
 
-  <div class="tl-panel active" id="tl-plaintext" role="tabpanel">
-    <div class="tl-copy">
-      <div class="project-number">WALLET APPROVALS · PAID PER CHECK</div>
-      <h3>What did I actually approve?</h3>
-      <p>Reads a wallet's token and NFT approvals and explains each one in plain language: who can move what, for how long, and whether to revoke it. Try one of the sample approvals.</p>
-      <a class="project-link" href="https://plaintext.fizzl.eu" target="_blank" rel="noopener">OPEN PLAINTEXT ↗</a>
-    </div>
-    <div class="demo-window">
-      <div class="demo-top"><span>APPROVAL IN PLAIN LANGUAGE</span><span class="live-dot">● LIVE AI</span></div>
-      <div class="dt-chips" id="tl-scenarios">
-        <button type="button" class="dt-chip active" data-scenario="0">Unlimited USDC</button>
-        <button type="button" class="dt-chip" data-scenario="1">All my NFTs</button>
-        <button type="button" class="dt-chip" data-scenario="2">Uniswap, 30 min</button>
-      </div>
-      <pre class="tl-code" id="tl-scenario-json"></pre>
-      <button type="button" class="demo-button" id="tl-explain">EXPLAIN IT →</button>
-      <div class="demo-result" id="tl-plain-out" hidden><div class="tl-verdict" id="tl-plain-verdict"></div><p id="tl-plain-text"></p></div>
-    </div>
-  </div>
-
-  <div class="tl-panel" id="tl-presign" role="tabpanel" hidden>
+  <div class="tl-panel active" id="tl-presign" role="tabpanel">
     <div class="tl-copy">
       <div class="project-number">WALLET SAFETY · FROM $0.01</div>
       <h3>Check it before your agent signs.</h3>
@@ -143,6 +123,26 @@
       <div class="tl-verdict" id="tl-trend"><span class="tl-muted">Loading…</span></div>
       <div class="demo-result"><div class="result-label">YESTERDAY'S #1 TRADE SETUP</div><p id="tl-setup">Loading…</p></div>
       <a class="demo-button tl-cta" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">SEE TODAY'S TOP 10 →</a>
+    </div>
+  </div>
+
+  <div class="tl-panel" id="tl-plaintext" role="tabpanel" hidden>
+    <div class="tl-copy">
+      <div class="project-number">WALLET APPROVALS · PAID PER CHECK</div>
+      <h3>What did I actually approve?</h3>
+      <p>Reads a wallet's token and NFT approvals and explains each one in plain language: who can move what, for how long, and whether to revoke it. Try one of the sample approvals.</p>
+      <a class="project-link" href="https://plaintext.fizzl.eu" target="_blank" rel="noopener">OPEN PLAINTEXT ↗</a>
+    </div>
+    <div class="demo-window">
+      <div class="demo-top"><span>APPROVAL IN PLAIN LANGUAGE</span><span class="live-dot">● LIVE AI</span></div>
+      <div class="dt-chips" id="tl-scenarios">
+        <button type="button" class="dt-chip active" data-scenario="0">Unlimited USDC</button>
+        <button type="button" class="dt-chip" data-scenario="1">All my NFTs</button>
+        <button type="button" class="dt-chip" data-scenario="2">Uniswap, 30 min</button>
+      </div>
+      <pre class="tl-code" id="tl-scenario-json"></pre>
+      <button type="button" class="demo-button" id="tl-explain">EXPLAIN IT →</button>
+      <div class="demo-result" id="tl-plain-out" hidden><div class="tl-verdict" id="tl-plain-verdict"></div><p id="tl-plain-text"></p></div>
     </div>
   </div>
 </section>
