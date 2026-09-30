@@ -36,7 +36,7 @@
     try { history.replaceState(null, '', `#${t.dataset.tab}`); } catch { /* file:// or a sandbox */ }
   });
   // Direct links to one tool: fizzl.eu/#doctor (or #tl-doctor) opens that tab.
-  const TABS = ['ichimoku', 'doctor', 'presign', 'plaintext'];
+  const TABS = ['presign', 'doctor', 'ichimoku', 'plaintext'];
   function openFromHash() {
     const name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^tl-/, '');
     if (!TABS.includes(name)) return false;
@@ -162,8 +162,8 @@
   // A link to one tool opens it; otherwise start the first demo once the section is near the screen.
   if (!openFromHash()) {
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!opened) openTab('ichimoku'); }
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!opened) openTab('presign'); }
     }, { rootMargin: '300px' }) : null;
-    if (io) io.observe($('tools')); else openTab('ichimoku');
+    if (io) io.observe($('tools')); else openTab('presign');
   }
 })();
