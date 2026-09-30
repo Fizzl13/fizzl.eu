@@ -28,6 +28,7 @@
 .fx-dock{position:fixed;left:16px;bottom:16px;z-index:9990;display:flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
 .fx-live,.fx-cmd-btn{display:flex;align-items:center;gap:8px;height:34px;padding:0 13px;border:1px solid color-mix(in srgb,${mint} 38%,transparent);border-radius:999px;background:rgba(2,9,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dfe9e6;text-decoration:none;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .fx-cmd-btn{padding:0 12px;color:${mint};font:inherit}
+.fx-live[hidden]{display:none}
 .fx-live:hover,.fx-cmd-btn:hover{border-color:${mint}}
 .fx-live i{width:7px;height:7px;border-radius:50%;background:${mint};box-shadow:0 0 0 0 ${mint};animation:fxPulse 2s infinite}
 .fx-live b{color:#fff;font-weight:700}.fx-live .fx-sep{opacity:.35}
