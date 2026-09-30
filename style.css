@@ -155,3 +155,5 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 /* NL | EN switch (lang.js) */
 .lang-switch{display:inline-flex;align-items:center;height:28px;padding:2px;border:1px solid rgba(97,245,195,.35);border-radius:999px;background:rgba(2,7,8,.55);flex-shrink:0;margin-left:16px;margin-right:auto}.lang-switch button{all:unset;cursor:pointer;height:22px;padding:0 8px;border-radius:999px;font:700 10px/22px "Space Grotesk",Arial,sans-serif;letter-spacing:1px;color:#9aa7a4}.lang-switch button[aria-pressed="true"]{background:#61f5c3;color:#02100c}.lang-switch button:focus-visible{outline:2px solid #61f5c3;outline-offset:2px}
 @media(max-width:800px){.lang-switch{margin-left:10px;margin-right:10px}nav .navlinks{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}nav .navlinks>:first-child{margin-left:auto}nav .navlinks::-webkit-scrollbar{display:none}}
+
+.demo-result .demo-subject{color:#eaf1ef;font-weight:700}.demo-result .demo-text{white-space:pre-wrap}.demo-checks-label{margin-top:16px}.demo-checks{margin:8px 0 0 18px;color:#c6d2d0;font-size:13px;line-height:1.6}
