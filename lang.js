@@ -77,7 +77,7 @@
     "GENERATE DRAFT →": "MAAK CONCEPT →", "AI CONCEPT": "AI-CONCEPT",
     "Click “GENERATE DRAFT” to generate an example response.": "Klik op “MAAK CONCEPT” voor een voorbeeldantwoord.",
     "Ask about Frits' work, by typing or with your voice: an AI version of his CV that answers only from what he wrote himself.": "Vraag naar het werk van Frits, typend of met je stem: een AI-versie van zijn cv die alleen antwoordt vanuit wat hij zelf schreef.",
-    "TRY BELOW ↓": "PROBEER HIERONDER ↓",
+    "TRY BELOW ↓": "PROBEER HIERONDER ↓", "TRY ABOVE ↑": "PROBEER HIERBOVEN ↑",
     "A collection of AI, automation and digital projects and experiments.": "Een verzameling AI-, automatiserings- en digitale projecten en experimenten.",
     "VIEW PROJECT →": "BEKIJK PROJECT →",
 
