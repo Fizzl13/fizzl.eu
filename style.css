@@ -158,3 +158,7 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 
 .demo-result .demo-subject{color:#eaf1ef;font-weight:700}.demo-result .demo-text{white-space:pre-wrap}.demo-checks-label{margin-top:16px}.demo-checks{margin:8px 0 0 18px;color:#c6d2d0;font-size:13px;line-height:1.6}
 footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
+
+/* Digital Twin as the first project, under the "What I build." heading */
+.twin-block{margin-top:64px}
+@media(max-width:760px){.twin-block{margin-top:44px}}
