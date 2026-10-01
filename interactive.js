@@ -209,7 +209,7 @@
     { k: "github code source", en: "GitHub", nl: "GitHub", hint: "↗", run: go("https://github.com/Fizzl13") },
     { k: "linkedin", en: "LinkedIn", nl: "LinkedIn", hint: "↗", run: go("https://www.linkedin.com/in/fritszwager") },
     { k: "x twitter", en: "X / Twitter", nl: "X / Twitter", hint: "↗", run: go("https://x.com/x402fizzl") },
-    { k: "contact email mail", en: "Email Frits", nl: "Mail Frits", run: go("mailto:Fizzl13@protonmail.com") },
+    { k: "contact email mail", en: "Email Frits", nl: "Mail Frits", run: go("mailto:frits.zwager@gmail.com") },
     { k: "nl nederlands dutch taal language", en: "Nederlands", nl: "Nederlands", hint: "NL", run: click('.lang-switch [data-lang="nl"]') },
     { k: "en english engels taal language", en: "English", nl: "English", hint: "EN", run: click('.lang-switch [data-lang="en"]') },
   ];
