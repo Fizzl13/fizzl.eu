@@ -7,9 +7,8 @@
     // Menu and hero
     "PROJECTS": "PROJECTEN",
     "TECH × PEOPLE × IMPACT": "TECH × MENSEN × IMPACT",
-    "I combine experience in customer-focused work and sales with a growing focus on AI, automation and digital solutions.": "Ik combineer ervaring in klantgericht werk en sales met een groeiende focus op AI, automatisering en digitale oplossingen.",
     "VIEW MY WORK →": "BEKIJK MIJN WERK →",
-    "Years Experience": "Jaar ervaring", "Focus Area": "Focusgebied", "Commercial Growth": "Commerciële groei", "Learning Mindset": "Leergierig",
+    "Years Experience": "Jaar ervaring", "Focus Area": "Focusgebied", "Learning Mindset": "Leergierig",
 
     // Tools
     "LIVE · PAID PER CALL BY AI AGENTS": "LIVE · PER AANROEP BETAALD DOOR AI-AGENTS",
@@ -45,15 +44,10 @@
     "EXPLAIN IT →": "LEG HET UIT →", "EXPLAINING…": "BEZIG…", "The AI reads the approval…": "De AI leest de toestemming…",
 
     // About, experience, skills
-    "ABOUT ME": "OVER MIJ", "More than just": "Meer dan alleen een", "CV.": "cv.",
-    "Customer Success & Sales specialist with a focus on AI, automation and digital innovation. I combine commercial experience with a genuine interest in technology and a genuine interest in helping people and businesses work smarter.": "Customer Success- en Sales-specialist met een focus op AI, automatisering en digitale innovatie. Ik combineer commerciële ervaring met oprechte interesse in technologie en in het helpen van mensen en bedrijven om slimmer te werken.",
+    "ABOUT ME": "OVER MIJ", "More than just a": "Meer dan alleen een", "CV.": "cv.",
     "EXPERIENCE": "ERVARING", "Experience.": "Ervaring.",
-    "Customer Success, commercial growth, retention and process improvement within a B2C subscription environment.": "Customer Success, commerciële groei, klantbehoud en procesverbetering in een B2C-abonnementsomgeving.",
     "Commercial Consultant — Startups & Web3": "Commercieel adviseur — Startups & Web3",
-    "Go-to-market strategy, product development and commercial guidance for early-stage companies.": "Go-to-marketstrategie, productontwikkeling en commerciële begeleiding voor jonge bedrijven.",
-    "Commercial and operational work in retail, with a focus on sales and customer service.": "Commercieel en operationeel werk in de retail, met focus op verkoop en klantenservice.",
-    "SKILLS": "VAARDIGHEDEN", "What I bring.": "Wat ik meebreng.",
-    "Consultative Selling": "Adviserend verkopen", "AI Tools": "AI-tools", "Automation": "Automatisering",
+    "SKILLS": "VAARDIGHEDEN", "What I bring.": "Wat ik meebreng.", "AI Tools": "AI-tools", "Automation": "Automatisering",
     "Process Improvement": "Procesverbetering", "Communication": "Communicatie", "Problem Solving": "Probleemoplossing",
 
     // Projects
@@ -116,8 +110,21 @@
     "GET IN TOUCH →": "NEEM CONTACT OP →",
 
     // Title and description
-    "Frits | Customer Success, Sales & AI": "Frits | Customer Success, Sales & AI",
-    "Frits — Customer Success & Sales specialist with a focus on AI, automation and digital solutions. Try the live AI demos and four pay-per-call tools for AI agents.": "Frits — Customer Success- en Sales-specialist met focus op AI, automatisering en digitale oplossingen. Probeer de live AI-demo's en vier pay-per-call-tools voor AI-agents.",
+
+    // Home (2026-10, matches the new CV)
+    "Frits | AI Builder & Customer Success": "Frits | AI-bouwer & Customer Success",
+    "Frits — I build tools for AI agents and help customers get what they actually need. Try the live AI demos and four pay-per-call tools for AI agents.": "Frits — ik bouw tools voor AI-agents en help klanten aan wat ze echt nodig hebben. Probeer de live AI-demo's en vier pay-per-call-tools voor AI-agents.",
+    "I build tools for AI agents, and I've spent years helping customers get what they actually need. I like making complicated things simple.": "Ik bouw tools voor AI-agents, en ik help al jaren klanten aan wat ze echt nodig hebben. Ik maak ingewikkelde dingen graag eenvoudig.",
+    "I like making complicated things simple. In customer success that means listening first and fixing the real problem. With AI it means building tools that do one thing well and can explain what they do.": "Ik maak ingewikkelde dingen graag eenvoudig. In customer success betekent dat eerst luisteren en het echte probleem oplossen. Met AI betekent het tools bouwen die één ding goed doen en kunnen uitleggen wat ze doen.",
+    "FIZZL — AI Builder": "FIZZL — AI-bouwer",
+    "Small tools for AI agents, built with Claude and Claude Code. Agents find them on their own and pay per use. The model explains, but never decides on its own.": "Kleine tools voor AI-agents, gebouwd met Claude en Claude Code. Agents vinden ze zelf en betalen per gebruik. Het model legt uit, maar beslist nooit zelf.",
+    "I help subscribers of a news and media publisher who are thinking of leaving: I find out what they really need and look for a solution that fits. When something goes wrong, I work with other teams to fix it, and I make sure the customer understands what is happening.": "Ik help abonnees van een nieuws- en mediabedrijf die overwegen op te zeggen: ik zoek uit wat ze echt nodig hebben en kijk naar een oplossing die past. Gaat er iets mis, dan los ik het op samen met andere teams, en zorg ik dat de klant begrijpt wat er gebeurt.",
+    "I helped early-stage startups, several of them in Web3, work out who their product is for, how to explain it and how to pitch it.": "Ik hielp startups in een vroege fase, een aantal in Web3, uitzoeken voor wie hun product is, hoe ze het uitleggen en hoe ze het pitchen.",
+    "PEOPLE": "MENSEN",
+    "AI Agents": "AI-agents",
+    "Claude & Claude Code": "Claude & Claude Code",
+    "Commercial": "Commercieel",
+    "AI Builder · Customer Success": "AI-bouwer · Customer Success",
   };
 
   const KEY = "fizzl-lang";
