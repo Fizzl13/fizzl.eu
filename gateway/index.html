@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizzl Gateway | Get paid by every AI agent</title>
+<meta name="description" content="Put Fizzl Gateway in front of your API and accept x402 (Base, Solana) and MPP (Base, Tempo) at once. Payments go straight to your own wallet. Pilot for the first sellers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/gateway/">
+<meta property="og:site_name" content="FIZZL.EU">
+<meta property="og:title" content="Fizzl Gateway | Get paid by every AI agent">
+<meta property="og:description" content="x402 and MPP in front of your API, payouts straight to your wallet.">
+<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/gateway/">
+<link rel="stylesheet" href="../style.css">
+<style>
+.gw-hero{padding:150px 5% 70px;position:relative;z-index:2}
+.gw-hero h1{font-size:clamp(48px,6.5vw,92px);letter-spacing:-4px;line-height:.92;text-transform:none;max-width:900px}
+.gw-hero h1 span{color:var(--mint);-webkit-text-stroke:0}
+.gw-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase}
+.gw-rails{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;max-width:900px}
+.gw-rail{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(3,14,15,.7)}
+.gw-rail strong{display:block;font-family:"Space Grotesk",Arial,sans-serif;font-size:18px}
+.gw-rail small{color:var(--muted);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(145deg,rgba(8,25,25,.72),rgba(2,7,8,.72))}
+.step:before{counter-increment:s;content:"0" counter(s);display:block;color:var(--mint);font-family:"Space Grotesk",Arial,sans-serif;font-size:26px;margin-bottom:26px}
+.step h3{font-size:18px;margin-bottom:8px}.step p{color:var(--muted);font-size:14px;line-height:1.6}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.why div{border-left:2px solid var(--mint);padding:6px 0 6px 18px}.why strong{display:block;margin-bottom:4px}.why p{color:var(--muted);font-size:14px}
+.honest{border:1px solid var(--line);border-radius:18px;padding:28px;background:rgba(3,14,15,.7);max-width:900px}
+.honest p{color:#c6d2d0;font-size:15px;line-height:1.7}.honest p+p{margin-top:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
+@media(max-width:900px){.gw-rails{grid-template-columns:repeat(2,1fr)}.steps,.why{grid-template-columns:1fr}}
+@media(max-width:520px){.gw-hero{padding:120px 16px 50px}section{padding-left:16px;padding-right:16px}.gw-hero h1{letter-spacing:-2px}.navlinks a:not(:first-child){display:none}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VR5FFHGPF9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VR5FFHGPF9');
+</script>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://fizzl.eu/gateway/">GATEWAY</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="#interest">EARLY ACCESS</a></div></nav>
+
+<header class="gw-hero">
+  <div class="gw-pill">Pilot · first sellers</div>
+  <h1>Get paid by <span>every</span> AI agent.</h1>
+  <p class="lead">Put Fizzl Gateway in front of your API. Agents that pay with x402 and agents that pay with MPP can then all buy from you, and every payment goes straight to your own wallet.</p>
+  <div class="actions">
+    <a class="btn primary js-interest" href="#interest">GET EARLY ACCESS →</a>
+    <a class="btn secondary" href="https://x402-doctor.fizzl.eu/" target="_blank" rel="noopener">CHECK YOUR ENDPOINT FREE →</a>
+  </div>
+  <div class="gw-rails">
+    <div class="gw-rail"><strong>x402 · Base</strong><small>USDC, Coinbase CDP</small></div>
+    <div class="gw-rail"><strong>x402 · Solana</strong><small>USDC</small></div>
+    <div class="gw-rail"><strong>MPP · Tempo</strong><small>USDC.e, the MPP default</small></div>
+    <div class="gw-rail"><strong>MPP · Base</strong><small>USDC, method evm</small></div>
+  </div>
+</header>
+
+<section>
+  <div class="kicker">The problem</div>
+  <h2 style="margin-bottom:22px">Two payment protocols.<br>Most APIs speak one, often with a bug.</h2>
+  <p class="lead" style="max-width:820px">x402 agents (Coinbase AgentKit and most others) can't pay an MPP-only API, and MPP agents, nearly all paying on Tempo, can't pay an x402-only one. And many paid endpoints have a broken challenge, a wrong resource URL or a network no wallet can settle, so agents walk away without paying.</p>
+</section>
+
+<section>
+  <div class="kicker">How it works</div>
+  <h2 style="margin-bottom:30px">Three steps.</h2>
+  <div class="steps">
+    <div class="step"><h3>Point a route at the gateway</h3><p>You get a gateway address for your API (or your own subdomain). Your server stays where it is.</p></div>
+    <div class="step"><h3>Set your prices and wallets</h3><p>A price per route, and your own receiving addresses on Base, Solana and Tempo.</p></div>
+    <div class="step"><h3>Agents pay, you answer</h3><p>The gateway asks for payment in every protocol, checks it, and forwards the paid request to your server with a secret header, so only paid calls reach you.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Why Fizzl</div>
+  <h2 style="margin-bottom:30px">Built by the people who check everyone else's.</h2>
+  <div class="why">
+    <div><strong>Your money, your wallet</strong><p>Payments go from the agent straight to your addresses. The gateway never holds your funds.</p></div>
+    <div><strong>Checked before you launch</strong><p>Every route passes <a href="https://x402-doctor.fizzl.eu/" style="color:var(--mint)">x402 Doctor</a>, the checker agents use before they pay.</p></div>
+    <div><strong>Found by agents</strong><p>Listed where agents look: the Coinbase x402 Bazaar, MPPScan and the MPP directory, with the discovery files they read.</p></div>
+    <div><strong>Charged only for answers</strong><p>On Base, the payment settles only after your server answers successfully. A failed call costs the agent nothing.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Where it stands</div>
+  <div class="honest">
+    <p>The payment layer behind the gateway already runs on Fizzl's own four services (x402 Doctor, Presign Guard, PlainText and Ichimoku Signal): they accept x402 on Base and Solana and MPP on Base and Tempo, and are listed in the Bazaar, MPPScan and the MPP directory. The gateway puts that same layer in front of your API.</p>
+    <p>We're now looking for a few sellers for the pilot. During the pilot it costs you nothing; afterwards it becomes a simple monthly plan, and pilot sellers keep a discount.</p>
+  </div>
+</section>
+
+<section id="interest">
+  <div class="kicker">Early access</div>
+  <h2 style="margin-bottom:18px">Want x402 and MPP on your API?</h2>
+  <p class="lead" style="max-width:760px">Send the URL of your paid endpoint (or the API you'd like to charge for). We'll run a free Doctor check and tell you what it takes.</p>
+  <div class="actions">
+    <a class="btn primary js-interest" id="mailInterest" href="mailto:frits.zwager@gmail.com?subject=Fizzl%20Gateway%20early%20access">EMAIL US →</a>
+    <a class="btn secondary js-interest" href="https://x.com/x402fizzl" target="_blank" rel="noopener">DM ON X →</a>
+  </div>
+</section>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Gateway pilot</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script>
+// ?ref=<name> (from an outreach message) goes into the email subject and the analytics events.
+(function () {
+  var ref = '';
+  try { ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^\w.-]/g, '').slice(0, 40); } catch (e) {}
+  var mail = document.getElementById('mailInterest');
+  var subject = 'Fizzl Gateway early access' + (ref ? ' (' + ref + ')' : '');
+  var body = 'My API / paid endpoint: \n\nProtocols I accept today (x402, MPP, none): \n';
+  mail.href = 'mailto:frits.zwager@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  Array.prototype.forEach.call(document.querySelectorAll('.js-interest'), function (a) {
+    a.addEventListener('click', function () {
+      if (window.gtag) gtag('event', 'gateway_interest', { ref: ref || 'direct', target: a.textContent.trim() });
+    });
+  });
+})();
+</script>
+</body>
+</html>
