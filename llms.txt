@@ -1,0 +1,46 @@
+# Fizzl
+
+> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base or Solana), need no account or API key, and never pay or sign anything themselves.
+
+Use Fizzl when an agent is about to: sign a transaction, approval or typed-data signature (presign-guard); buy, hold or accept a token (presign-guard); pay an x402 endpoint it has not used before (x402 Doctor); or let its owner set spending rules and approve payments (Fizzl Agent Wallet).
+
+## Before signing: presign-guard
+
+Checks a transaction or signature before an agent signs it. Answers green / orange / red with reason codes. Flags signatures that borrow the names of Permit2, Seaport, CoW, UniswapX or 1inch.
+
+- `POST https://presign-guard.fizzl.eu/v1/check` ($0.01): verdict, reason codes and the decoded transaction or signature
+- `POST https://presign-guard.fizzl.eu/v1/check/explain` ($0.03): the same plus a plain-language explanation (English or Dutch)
+- `GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=…` ($0.01): is this token safe to buy, or a honeypot or rug pull? Solana and EVM chains
+- `GET https://presign-guard.fizzl.eu/v1/approvals?chain=…&address=…` ($0.02): every open token approval of a wallet and which ones to revoke
+- `GET https://presign-guard.fizzl.eu/v1/credits` (free): prepaid packs, 100 checks for $0.80 or 1000 for $7.00
+- MCP server: `https://presign-guard.fizzl.eu/mcp` (Streamable HTTP), in the official MCP registry as `io.github.Fizzl13/presign-guard`
+- Docs: [presign-guard on GitHub](https://github.com/Fizzl13/presign-guard)
+
+## Before paying an endpoint: x402 Doctor
+
+Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "why is my endpoint broken?". Checks over 35,000 paid endpoints every day.
+
+- `GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…&max_usd=…` ($0.001): go / caution / no_go before paying, with the cheapest option that will settle
+- `GET https://x402-doctor.fizzl.eu/api/v1/preflight/batch?url=a&url=b` ($0.005): the same for up to 10 endpoints
+- `GET https://x402-doctor.fizzl.eu/api/v1/preflight/deep?url=…` ($0.01): the preflight plus full diagnosis, 30-day history and the seller's track record, before an expensive call
+- `GET https://x402-doctor.fizzl.eu/api/v1/diagnose?url=…` ($0.01): every check of an x402 endpoint with a fix hint
+- `GET https://x402-doctor.fizzl.eu/api/v1/fix?url=…` ($0.05): the code change per problem for your stack
+- Free web check: [x402-doctor.fizzl.eu](https://x402-doctor.fizzl.eu/)
+- Docs: [x402 Doctor on GitHub](https://github.com/Fizzl13/x402-doctor)
+
+## For agent owners: Fizzl Agent Wallet
+
+Spending rules in plain words, one-tap approvals in Telegram for payments above them, a pre-sign check on every payment, and a check on every paid answer (did the agent get what it paid for, does the answer contain instructions aimed at the agent). It never holds keys.
+
+- [wallet.fizzl.eu](https://wallet.fizzl.eu/) and the [demo](https://wallet.fizzl.eu/demo)
+- npm: [presign-guard-wallet](https://www.npmjs.com/package/presign-guard-wallet) (wraps a viem wallet), [presign-guard-wallet-mcp](https://www.npmjs.com/package/presign-guard-wallet-mcp) (MCP server for Claude, Cursor and other agents), [presign-guard-agentkit](https://www.npmjs.com/package/presign-guard-agentkit) (Coinbase AgentKit plugin), [x402-safe-fetch](https://www.npmjs.com/package/x402-safe-fetch) (fetch that checks before it pays)
+- Overview: [fizzl.eu/agents](https://fizzl.eu/agents/)
+
+## Other paid APIs
+
+- PlainText: `POST https://plaintext.fizzl.eu/api/check-wallet` ($0.04) and `POST https://plaintext.fizzl.eu/api/explain` ($0.03): wallet approvals and signature requests explained in plain language for people
+- Ichimoku signal: `GET https://ichimoku-signal.fizzl.eu/signal/{pair}` ($0.02) trend signal for top-200 coins; `/signals/{pair}` ($0.15) six-indicator confluence; `/levels/{pair}` ($0.05) support, resistance and a trade plan; `/scan` ($0.10) all 148 coins; `/setups` ($0.50) ranked setups. Not trade advice
+
+## Discovery
+
+Each service publishes `/.well-known/x402` and `/openapi.json`. All four are registered as ERC-8004 agents on Base: #97519 (x402 Doctor), #97520 (presign-guard), #97522 (Ichimoku signal), #97523 (PlainText). Paid answers carry a signed receipt that can be verified for free.
