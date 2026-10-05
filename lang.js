@@ -8,6 +8,7 @@
     "PROJECTS": "PROJECTEN",
     "TECH × PEOPLE × IMPACT": "TECH × MENSEN × IMPACT",
     "VIEW MY WORK →": "BEKIJK MIJN WERK →",
+    "LIKE": "VIND IK LEUK", "LIKED": "GELIKET",
     "Years Experience": "Jaar ervaring", "Focus Area": "Focusgebied", "Learning Mindset": "Leergierig",
 
     // Tools

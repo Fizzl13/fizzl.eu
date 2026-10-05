@@ -38,7 +38,7 @@
 <header class="hero"><video class="globe-video" autoplay muted loop playsinline preload="auto" poster="globe-poster.jpg" aria-hidden="true"><source src="bg-video.mp4" type="video/mp4"></video><div class="hero-content">
 <div class="eyebrow"><span class="dot"></span>TECH × PEOPLE × IMPACT</div><h1>FRITS</h1>
 <p class="lead">I build tools for AI agents, and I've spent years helping customers get what they actually need. I like making complicated things simple.</p>
-<div class="actions"><a class="btn primary" href="#tools">VIEW MY WORK →</a><a class="btn secondary" href="https://github.com/Fizzl13">GITHUB →</a><a class="btn secondary" href="https://www.linkedin.com/in/fritszwager" target="_blank" rel="noopener">LINKEDIN →</a><a class="btn secondary" href="mailto:frits@fizzl.eu">CONTACT →</a></div>
+<div class="actions"><a class="btn primary" href="#tools">VIEW MY WORK →</a><a class="btn secondary" href="https://github.com/Fizzl13">GITHUB →</a><a class="btn secondary" href="https://www.linkedin.com/in/fritszwager" target="_blank" rel="noopener">LINKEDIN →</a><a class="btn secondary" href="mailto:frits@fizzl.eu">CONTACT →</a><button class="btn like-btn" id="likeBtn" type="button" aria-pressed="false" hidden><span class="heart" aria-hidden="true">♡</span><span class="like-label">LIKE</span><span class="like-count" id="likeCount"></span></button></div>
 </div></header>
 <div class="stats"><div class="stat"><strong>4+</strong><small>Years Experience</small></div><div class="stat"><strong>AI</strong><small>Focus Area</small></div><div class="stat"><strong>PEOPLE</strong><small>Customer Success</small></div><div class="stat"><strong>∞</strong><small>Learning Mindset</small></div></div>
 <section id="tools">
@@ -231,5 +231,33 @@
 <script src="interactive.js"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
+<!-- Like button: one count for fizzl.eu, kept by the wallet server. No cookies; this browser remembers its own like (https://wallet.fizzl.eu/privacy#website) -->
+<script>
+(function () {
+  var END = "https://wallet.fizzl.eu/api/public/likes", KEY = "fizzl-liked", SHOW_FROM = 10;
+  var btn = document.getElementById("likeBtn"), countEl = document.getElementById("likeCount");
+  if (!btn || !window.fetch) return;
+  var liked = false;
+  try { liked = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  var paint = function (count) {
+    btn.setAttribute("aria-pressed", liked ? "true" : "false");
+    btn.classList.toggle("liked", liked);
+    btn.querySelector(".heart").textContent = liked ? "♥" : "♡";
+    btn.querySelector(".like-label").textContent = liked ? "LIKED" : "LIKE";
+    if (typeof count === "number") countEl.textContent = count >= SHOW_FROM ? " · " + count : "";
+  };
+  paint();
+  btn.hidden = false;
+  fetch(END + "?site=" + location.hostname).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) paint(j.count); }).catch(function () {});
+  btn.addEventListener("click", function () {
+    liked = !liked;
+    try { liked ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); } catch (e) {}
+    paint();
+    if (liked && window.gtag) gtag("event", "like", { site: location.hostname });
+    fetch(END, { method: "POST", mode: "cors", headers: { "content-type": "text/plain" }, body: JSON.stringify({ action: liked ? "like" : "unlike" }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) paint(j.count); }).catch(function () {});
+  });
+})();
+</script>
 </body>
 </html>
