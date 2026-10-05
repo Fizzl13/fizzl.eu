@@ -105,7 +105,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
   <h2 style="margin-bottom:18px">Want x402 and MPP on your API?</h2>
   <p class="lead" style="max-width:760px">Send the URL of your paid endpoint (or the API you'd like to charge for). We'll run a free Doctor check and tell you what it takes.</p>
   <div class="actions">
-    <a class="btn primary js-interest" id="mailInterest" href="mailto:frits.zwager@gmail.com?subject=Fizzl%20Gateway%20early%20access">EMAIL US →</a>
+    <a class="btn primary js-interest" id="mailInterest" href="mailto:frits@fizzl.eu?subject=Fizzl%20Gateway%20early%20access">EMAIL US →</a>
     <a class="btn secondary js-interest" href="https://x.com/x402fizzl" target="_blank" rel="noopener">DM ON X →</a>
   </div>
 </section>
@@ -120,7 +120,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
   var mail = document.getElementById('mailInterest');
   var subject = 'Fizzl Gateway early access' + (ref ? ' (' + ref + ')' : '');
   var body = 'My API / paid endpoint: \n\nProtocols I accept today (x402, MPP, none): \n';
-  mail.href = 'mailto:frits.zwager@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  mail.href = 'mailto:frits@fizzl.eu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   Array.prototype.forEach.call(document.querySelectorAll('.js-interest'), function (a) {
     a.addEventListener('click', function () {
       if (window.gtag) gtag('event', 'gateway_interest', { ref: ref || 'direct', target: a.textContent.trim() });
