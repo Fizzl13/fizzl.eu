@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizzl tools for the Vercel AI SDK</title>
+<meta name="description" content="presign-guard-ai-sdk: four safety tools for AI SDK agents that pay. Check a transaction or signature before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/agents/ai-sdk/">
+<meta property="og:title" content="Fizzl tools for the Vercel AI SDK">
+<meta property="og:description" content="Safety checks for AI SDK agents that pay. Try them without a wallet.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/agents/ai-sdk/">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Vercel AI SDK</div>
+  <h1>Safety checks for <span>AI SDK agents</span> that pay</h1>
+  <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent four tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7.</p>
+
+  <h2>Install</h2>
+<pre><code>npm install presign-guard-ai-sdk ai zod</code></pre>
+
+  <h2>Try it without a wallet</h2>
+  <p>With no payment set up, the token, signing and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>free: true</code>.</p>
+<pre><code>import { generateText, isStepCount } from 'ai';
+import { fizzlTools } from 'presign-guard-ai-sdk';
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  tools: fizzlTools(),
+  prompt:
+    'Is USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) on Base safe to buy, ' +
+    'and is https://ichimoku-signal.fizzl.eu/signal/BTC-USDT safe to pay?',
+  stopWhen: isStepCount(5),
+});
+
+console.log(text);</code></pre>
+
+  <h2>The tools</h2>
+  <div class="tbl"><table>
+    <tr><th>Tool</th><th>What it checks</th><th>Full check</th><th>Free quick check</th></tr>
+    <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2) before signing: drainers, unlimited approvals, look-alike dapps. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana and EVM chains.</td><td>$0.01</td><td>verdict and grade</td></tr>
+    <tr><td><code>check_wallet_approvals</code></td><td>Every open token approval of an EVM wallet, and which ones to revoke.</td><td>$0.02</td><td>none</td></tr>
+    <tr><td><code>check_endpoint_before_paying</code></td><td>An x402 or MPP paid API before paying it: go / caution / no_go, the cheapest option that settles, budget, track record, bait signs.</td><td>$0.001</td><td>go / caution / no_go with the problems found</td></tr>
+  </table></div>
+  <p>Pick some with <code>fizzlTools({ only: ['check_endpoint_before_paying'] })</code>. A failed check comes back as <code>{ error, message }</code>, so the model can tell its user; it is never thrown.</p>
+
+  <h2>The full checks: pay per call over x402</h2>
+  <p>Give the tools an x402-paying fetch. The agent pays each check in USDC on Base from its own wallet.</p>
+<pre><code>import { generateText, isStepCount } from 'ai';
+import { wrapFetchWithPayment, x402Client } from '@x402/fetch';
+import { ExactEvmScheme } from '@x402/evm/exact/client';
+import { privateKeyToAccount } from 'viem/accounts';
+import { fizzlTools } from 'presign-guard-ai-sdk';
+
+// A check never costs more than $0.02: cap every payment.
+const payer = new x402Client().setSpendControls({ maxAmountPerPayment: '$0.02' });
+payer.register('eip155:8453', new ExactEvmScheme(privateKeyToAccount(process.env.AGENT_KEY)));
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  tools: { ...fizzlTools({ fetch: wrapFetchWithPayment(fetch, payer) }), ...yourOtherTools },
+  system:
+    'Before you pay any API, call check_endpoint_before_paying. Before you sign anything, ' +
+    'call check_before_signing. Never continue on red or no_go.',
+  prompt: 'Buy the BTC funding rate from https://api.example.com/funding for at most $0.05',
+  stopWhen: isStepCount(8),
+});</code></pre>
+
+  <h2>Or prepaid credits</h2>
+  <p>Buy a pack once (<a href="https://presign-guard.fizzl.eu/v1/credits" target="_blank" rel="noopener">presign-guard</a>: 100 checks for $0.80; <a href="https://x402-doctor.fizzl.eu/api/v1/credits" target="_blank" rel="noopener">x402 Doctor</a>: 1000 preflights for $0.80), then pass the keys:</p>
+<pre><code>fizzlTools({ creditKeys: { presign: process.env.PRESIGN_CREDIT_KEY, doctor: process.env.DOCTOR_CREDIT_KEY } });</code></pre>
+
+  <h2>Options</h2>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>Default</th><th></th></tr>
+    <tr><td><code>fetch</code></td><td>global fetch</td><td>An x402-paying fetch, or plain fetch with credit keys</td></tr>
+    <tr><td><code>creditKeys</code></td><td>none</td><td><code>{ presign, doctor }</code>, sent as <code>x-credit-key</code></td></tr>
+    <tr><td><code>only</code></td><td>all four</td><td>Tool names to include</td></tr>
+    <tr><td><code>free</code></td><td><code>true</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
+    <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
+  </table></div>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://www.npmjs.com/package/presign-guard-ai-sdk" target="_blank" rel="noopener">npm: presign-guard-ai-sdk</a> · <a href="https://github.com/Fizzl13/x402-examples/tree/main/ai-sdk-guard" target="_blank" rel="noopener">source on GitHub</a></li>
+    <li>Python and LangChain: <a href="https://pypi.org/project/fizzl/" target="_blank" rel="noopener">pip install fizzl</a></li>
+    <li>Want the wallet to stop the agent itself, not just tell the model? <a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a></li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
