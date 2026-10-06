@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizzl for Python and LangChain</title>
-<meta name="description" content="fizzl: four safety checks for Python AI agents that pay, as LangChain tools. Check a transaction or signature before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet.">
+<meta name="description" content="fizzl: four safety checks for Python AI agents that pay, as LangChain and OpenAI Agents SDK tools. Check a transaction or signature before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/agents/python/">
 <meta property="og:title" content="Fizzl for Python and LangChain">
@@ -38,12 +38,13 @@
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
 
 <main class="doc">
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Python · LangChain</div>
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Python · LangChain · OpenAI Agents</div>
   <h1>Safety checks for <span>Python agents</span> that pay</h1>
-  <p><code>fizzl</code> gives a Python agent four checks to run before it signs or pays, as plain functions and as LangChain tools (<code>StructuredTool</code>, so LangGraph, CrewAI and other frameworks that take LangChain tools work too). The checks only check: they never sign, pay or move anything themselves.</p>
+  <p><code>fizzl</code> gives a Python agent four checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves.</p>
 
   <h2>Install</h2>
 <pre><code>pip install "fizzl[langchain]"         # LangChain tools
+pip install "fizzl[openai-agents]"     # OpenAI Agents SDK tools (Python 3.10+)
 pip install "fizzl[langchain,x402]"    # plus the x402 client, to pay for the full checks</code></pre>
 
   <h2>Try it without a wallet</h2>
@@ -65,6 +66,19 @@ print(result["messages"][-1].content)</code></pre>
 
 Fizzl().check_token("base", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913")
 # {'verdict': 'green', 'grade': 'SAFE', 'free': True, 'note': 'Free quick check: ...'}</code></pre>
+
+  <h2>OpenAI Agents SDK</h2>
+<pre><code>from agents import Agent, Runner
+from fizzl.openai_agents import fizzl_tools
+
+agent = Agent(
+    name="buyer",
+    tools=fizzl_tools(),   # free quick checks; pass session=... or credit_keys=... for the full ones
+    instructions="Before you pay any API, call check_endpoint_before_paying. "
+                 "Before you sign anything, call check_before_signing. Never continue on red or no_go.",
+)
+print(Runner.run_sync(agent, "Is https://ichimoku-signal.fizzl.eu/signal/BTC-USDT safe to pay?").final_output)</code></pre>
+  <p>The checks run in a worker thread, so the agent's event loop isn't blocked. Bad arguments from the model come back as <code>{"error": "bad_input"}</code> without calling, or paying for, the check.</p>
 
   <h2>The tools</h2>
   <div class="tbl"><table>
