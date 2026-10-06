@@ -20,11 +20,12 @@ Checks a transaction or signature before an agent signs it. Answers green / oran
 
 Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "why is my endpoint broken?". Checks over 35,000 paid endpoints every day.
 
-- `GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…&max_usd=…` ($0.001): go / caution / no_go before paying, with the cheapest option that will settle
+- `GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…&max_usd=…` ($0.001): go / caution / no_go before paying, with the cheapest option that will settle and a bait check (fake brands, airdrop lures, output that doesn't match)
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight/batch?url=a&url=b` ($0.005): the same for up to 10 endpoints
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight/deep?url=…` ($0.01): the preflight plus full diagnosis, 30-day history and the seller's track record, before an expensive call
 - `GET https://x402-doctor.fizzl.eu/api/v1/diagnose?url=…` ($0.01): every check of an x402 endpoint with a fix hint
 - `GET https://x402-doctor.fizzl.eu/api/v1/fix?url=…` ($0.05): the code change per problem for your stack
+- `GET https://x402-doctor.fizzl.eu/api/v1/credits` (free): prepaid packs, 1000 credits for $0.80 or 10,000 for $7.00
 - Free web check: [x402-doctor.fizzl.eu](https://x402-doctor.fizzl.eu/)
 - Docs: [x402 Doctor on GitHub](https://github.com/Fizzl13/x402-doctor)
 
@@ -33,7 +34,7 @@ Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "w
 Spending rules in plain words, one-tap approvals in Telegram for payments above them, a pre-sign check on every payment, and a check on every paid answer (did the agent get what it paid for, does the answer contain instructions aimed at the agent). It never holds keys.
 
 - [wallet.fizzl.eu](https://wallet.fizzl.eu/) and the [demo](https://wallet.fizzl.eu/demo)
-- npm: [presign-guard-wallet](https://www.npmjs.com/package/presign-guard-wallet) (wraps a viem wallet), [presign-guard-wallet-mcp](https://www.npmjs.com/package/presign-guard-wallet-mcp) (MCP server for Claude, Cursor and other agents), [presign-guard-agentkit](https://www.npmjs.com/package/presign-guard-agentkit) (Coinbase AgentKit plugin), [x402-safe-fetch](https://www.npmjs.com/package/x402-safe-fetch) (fetch that checks before it pays)
+- npm: [presign-guard-wallet](https://www.npmjs.com/package/presign-guard-wallet) (wraps a viem wallet), [presign-guard-wallet-mcp](https://www.npmjs.com/package/presign-guard-wallet-mcp) (MCP server for Claude, Cursor and other agents), [presign-guard-agentkit](https://www.npmjs.com/package/presign-guard-agentkit) (Coinbase AgentKit plugin), [presign-guard-ai-sdk](https://www.npmjs.com/package/presign-guard-ai-sdk) (Vercel AI SDK tools: check before signing, token check, approvals, endpoint preflight), [x402-safe-fetch](https://www.npmjs.com/package/x402-safe-fetch) (fetch that checks before it pays)
 - Overview: [fizzl.eu/agents](https://fizzl.eu/agents/)
 
 ## Other paid APIs
