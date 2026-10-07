@@ -1,16 +1,16 @@
 # Fizzl
 
-> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base or Solana), need no account or API key, and never pay or sign anything themselves.
+> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base or Solana, or RLUSD on the XRP Ledger), need no account or API key, and never pay or sign anything themselves.
 
 Use Fizzl when an agent is about to: sign a transaction, approval or typed-data signature (presign-guard); buy, hold or accept a token (presign-guard); pay an x402 endpoint it has not used before (x402 Doctor); or let its owner set spending rules and approve payments (Fizzl Agent Wallet).
 
 ## Before signing: presign-guard
 
-Checks a transaction or signature before an agent signs it. Answers green / orange / red with reason codes. Flags signatures that borrow the names of Permit2, Seaport, CoW, UniswapX or 1inch.
+Checks a transaction or signature before an agent signs it, on EVM chains and the XRP Ledger (send `{"type": "xrpl", "tx": …}`: account takeovers, fake RLUSD, partial payments, DEX offers far below market). Answers green / orange / red with reason codes. Flags signatures that borrow the names of Permit2, Seaport, CoW, UniswapX or 1inch.
 
 - `POST https://presign-guard.fizzl.eu/v1/check` ($0.01): verdict, reason codes and the decoded transaction or signature
 - `POST https://presign-guard.fizzl.eu/v1/check/explain` ($0.03): the same plus a plain-language explanation (English or Dutch)
-- `GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=…` ($0.01): is this token safe to buy, or a honeypot or rug pull? Solana and EVM chains
+- `GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=…` ($0.01): is this token safe to buy, or a honeypot or rug pull? Solana, EVM chains and XRPL tokens (`chain=xrpl&address=RLUSD.rMxCK…`)
 - `GET https://presign-guard.fizzl.eu/v1/approvals?chain=…&address=…` ($0.02): every open token approval of a wallet and which ones to revoke
 - `GET https://presign-guard.fizzl.eu/v1/credits` (free): prepaid packs, 100 checks for $0.80 or 1000 for $7.00
 - MCP server: `https://presign-guard.fizzl.eu/mcp` (Streamable HTTP), in the official MCP registry as `io.github.Fizzl13/presign-guard`
@@ -41,8 +41,8 @@ Spending rules in plain words, one-tap approvals in Telegram for payments above 
 ## Other paid APIs
 
 - PlainText: `POST https://plaintext.fizzl.eu/api/check-wallet` ($0.04) and `POST https://plaintext.fizzl.eu/api/explain` ($0.03): wallet approvals and signature requests explained in plain language for people
-- Ichimoku signal: `GET https://ichimoku-signal.fizzl.eu/signal/{pair}` ($0.02) trend signal for top-200 coins; `/signals/{pair}` ($0.15) six-indicator confluence; `/levels/{pair}` ($0.05) support, resistance and a trade plan; `/scan` ($0.10) all 148 coins; `/setups` ($0.50) ranked setups. Not trade advice
+- Ichimoku signal: `GET https://ichimoku-signal.fizzl.eu/signal/{pair}` ($0.02) trend signal for top-200 coins; `/signals/{pair}` ($0.15) six-indicator confluence; `/levels/{pair}` ($0.05) support, resistance and a trade plan; `/scan` ($0.10) all 148 coins; `/setups` ($0.50) ranked setups. XRP Ledger DEX pairs with the `xrpl:` prefix (`/signal/xrpl:XRP-RLUSD`). Not trade advice
 
 ## Discovery
 
-Each service publishes `/.well-known/x402` and `/openapi.json`. All four are registered as ERC-8004 agents on Base: #97519 (x402 Doctor), #97520 (presign-guard), #97522 (Ichimoku signal), #97523 (PlainText). Paid answers carry a signed receipt that can be verified for free.
+Each service publishes `/.well-known/x402` and `/openapi.json`, and is listed in the CDP Bazaar and the XRPL AI Hub. RLUSD payments use the x402 `exact` scheme for XRPL (`@x402/xrpl`, and payers built on t54's SDK). All four are registered as ERC-8004 agents on Base: #97519 (x402 Doctor), #97520 (presign-guard), #97522 (Ichimoku signal), #97523 (PlainText). Paid answers carry a signed receipt that can be verified for free.
