@@ -28,6 +28,7 @@ Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "w
 - `GET https://x402-doctor.fizzl.eu/api/v1/credits` (free): prepaid packs, 1000 credits for $0.80 or 10,000 for $7.00
 - Checks x402 on Base, Solana, Polygon, Arbitrum, Optimism, Avalanche, XRPL and Algorand, MPP (Stripe/Tempo) and L402 (Lightning); MCP servers too, including hidden instructions for the agent in tool descriptions (tool poisoning)
 - Free web check: [x402-doctor.fizzl.eu](https://x402-doctor.fizzl.eu/)
+- Free GitHub Action for sellers, checks your endpoints on every push: `uses: Fizzl13/x402-doctor-action@v1` ([Marketplace](https://github.com/marketplace/actions/x402-doctor-check))
 - Docs: [x402 Doctor on GitHub](https://github.com/Fizzl13/x402-doctor)
 
 ## For agent owners: Fizzl Agent Wallet
