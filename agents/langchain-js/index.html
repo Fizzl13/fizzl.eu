@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizzl for LangChain.js</title>
+<meta name="description" content="fizzl-langchain: five safety checks for JavaScript AI agents that pay, as LangChain.js and LangGraph.js tools. Check a transaction or signature before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/agents/langchain-js/">
+<meta property="og:title" content="Fizzl for LangChain.js">
+<meta property="og:description" content="Safety checks for LangChain.js and LangGraph.js agents that pay. Try them without a wallet.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/agents/langchain-js/">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">LangChain.js · LangGraph.js</div>
+  <h1>Safety checks for <span>LangChain.js agents</span> that pay</h1>
+  <p><code>fizzl-langchain</code> gives a LangChain or LangGraph agent in JavaScript five checks to run before it signs or pays, as LangChain tools. The checks only check: they never sign, pay or move anything themselves. The JavaScript twin of <a href="https://fizzl.eu/agents/python/">fizzl for Python</a>, an <a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">official LangChain integration ↗</a>.</p>
+
+  <h2>Install</h2>
+<pre><code>npm install fizzl-langchain @langchain/core zod
+npm install @x402/fetch @x402/evm viem   # to pay for the full checks over x402</code></pre>
+
+  <h2>Try it without a wallet</h2>
+  <p>With no payment set up, the token, signing and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>"free": true</code>.</p>
+<pre><code>import { createAgent } from "langchain";
+import { fizzlTools } from "fizzl-langchain";
+
+const agent = createAgent({
+  model: yourChatModel,   // any chat model with tool calling
+  tools: fizzlTools(),
+  systemPrompt: "Before you pay any API, call check_endpoint_before_paying. " +
+    "Before you sign anything, call check_before_signing. Never continue on red or no_go.",
+});
+const result = await agent.invoke({ messages: [{ role: "user", content:
+  "Is USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) on Base safe to buy?" }] });</code></pre>
+  <p>With LangGraph: <code>createReactAgent({ llm, tools: fizzlTools() })</code> from <code>@langchain/langgraph/prebuilt</code>. Or call a check directly:</p>
+<pre><code>const [checkToken] = fizzlTools({ only: ["check_token"] });
+await checkToken.invoke({ chain: "base", address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" });
+// '{"verdict":"green","grade":"SAFE","free":true,"note":"Free quick check: ..."}'</code></pre>
+
+  <h2>The tools</h2>
+  <div class="tbl"><table>
+    <tr><th>Tool</th><th>What it checks</th><th>Full check</th><th>Free quick check</th></tr>
+    <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2, Seaport) before signing: drainers, unlimited approvals, look-alike tokens. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict</td></tr>
+    <tr><td><code>check_xrpl_transaction</code></td><td>An XRP Ledger transaction before signing: account takeover, AccountDelete, fake RLUSD, partial payments, risky issuers.</td><td>$0.01</td><td>none</td></tr>
+    <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana, EVM chains and the XRP Ledger.</td><td>$0.01</td><td>verdict and grade</td></tr>
+    <tr><td><code>check_wallet_approvals</code></td><td>Every open token approval of an EVM wallet, and which ones to revoke.</td><td>$0.02</td><td>none</td></tr>
+    <tr><td><code>check_endpoint_before_paying</code></td><td>An x402 or MPP paid API before paying it: go / caution / no_go, the cheapest option that settles, budget, track record, bait signs.</td><td>$0.001</td><td>go / caution / no_go with the problems found</td></tr>
+  </table></div>
+  <p>Pick some with <code>fizzlTools({ only: ["check_endpoint_before_paying"] })</code>. Each tool answers a JSON string; a failed check comes back as <code>{"error": ..., "message": ...}</code> instead of throwing, so the model can tell its user. Bad arguments from the model are refused before anything is called or paid.</p>
+
+  <h2>The full checks: pay per call over x402</h2>
+  <p>Wrap <code>fetch</code> with the x402 client. The agent pays each check in USDC on Base from its own wallet.</p>
+<pre><code>import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+import { fizzlTools } from "fizzl-langchain";
+
+const payer = new x402Client().setSpendControls({ maxAmountPerPayment: "$0.02" });
+payer.register("eip155:8453", new ExactEvmScheme(privateKeyToAccount(process.env.AGENT_KEY)));
+const tools = fizzlTools({ fetch: wrapFetchWithPayment(fetch, payer) });</code></pre>
+
+  <h2>Or prepaid credits</h2>
+  <p>Buy a pack once (<a href="https://presign-guard.fizzl.eu/v1/credits" target="_blank" rel="noopener">presign-guard</a>: 100 checks for $0.80; <a href="https://x402-doctor.fizzl.eu/api/v1/credits" target="_blank" rel="noopener">x402 Doctor</a>: 1000 preflights for $0.80), then pass the keys:</p>
+<pre><code>const tools = fizzlTools({ creditKeys: { presign: process.env.PRESIGN_CREDIT_KEY, doctor: process.env.DOCTOR_CREDIT_KEY } });</code></pre>
+
+  <h2>Options</h2>
+  <div class="tbl"><table>
+    <tr><th>Option</th><th>Default</th><th></th></tr>
+    <tr><td><code>fetch</code></td><td>global <code>fetch</code></td><td>An x402-paying fetch, or plain fetch with credit keys</td></tr>
+    <tr><td><code>creditKeys</code></td><td>none</td><td><code>{ presign, doctor }</code>, sent as <code>x-credit-key</code></td></tr>
+    <tr><td><code>only</code></td><td>all five</td><td>Tool names to include</td></tr>
+    <tr><td><code>free</code></td><td><code>true</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
+    <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
+  </table></div>
+  <p>Works with <code>@langchain/core</code> 0.3.58+ and 1.x, and zod 3.25+ or 4.</p>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://www.npmjs.com/package/fizzl-langchain" target="_blank" rel="noopener">npm: fizzl-langchain</a> · <a href="https://github.com/Fizzl13/x402-examples/tree/main/fizzl-langchain" target="_blank" rel="noopener">source on GitHub</a></li>
+    <li>Python: <a href="https://fizzl.eu/agents/python/">fizzl</a> · the Vercel AI SDK: <a href="https://fizzl.eu/agents/ai-sdk/">presign-guard-ai-sdk</a></li>
+    <li>Want the wallet to stop the agent itself, not just tell the model? <a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a></li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>

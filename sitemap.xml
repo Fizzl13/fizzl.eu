@@ -15,4 +15,7 @@
   <url>
     <loc>https://fizzl.eu/agents/python/</loc>
   </url>
+  <url>
+    <loc>https://fizzl.eu/agents/langchain-js/</loc>
+  </url>
 </urlset>
