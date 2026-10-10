@@ -177,3 +177,5 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
 .like-btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 @keyframes likepop{50%{transform:scale(1.45)}}
 @media(prefers-reduced-motion:reduce){.like-btn .heart{transition:none;animation:none!important}}
+.news-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:26px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(2,7,8,.6);backdrop-filter:blur(10px);font-size:13px;color:var(--text);max-width:100%}.news-pill .dot{width:8px;height:8px;margin-right:2px}.news-pill a:first-of-type{color:var(--mint);font-weight:700}.news-pill a:hover{text-decoration:underline}.news-pill .sep{color:var(--muted)}
+@media(max-width:800px){.news-pill{justify-content:center;border-radius:18px;font-size:12px}.news-pill .sep{display:none}}
