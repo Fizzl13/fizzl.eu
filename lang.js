@@ -7,6 +7,8 @@
     // Menu and hero
     "PROJECTS": "PROJECTEN",
     "TECH × PEOPLE × IMPACT": "TECH × MENSEN × IMPACT",
+    "Listed in the LangChain docs ↗": "Opgenomen in de LangChain-docs ↗",
+    "Safety checks for agents that pay →": "Veiligheidschecks voor agents die betalen →",
     "VIEW MY WORK →": "BEKIJK MIJN WERK →",
     "LIKE": "VIND IK LEUK", "LIKED": "GELIKET",
     "Years Experience": "Jaar ervaring", "Focus Area": "Focusgebied", "Learning Mindset": "Leergierig",
