@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizzl for LangChain.js</title>
-<meta name="description" content="fizzl-langchain: eight safety checks for JavaScript AI agents that pay, as LangChain.js and LangGraph.js tools. Check an EVM, Solana, XRP Ledger or Algorand transaction, a signature or a message before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying it.">
+<meta name="description" content="fizzl-langchain: nine safety checks for JavaScript AI agents that pay, as LangChain.js and LangGraph.js tools. Check an EVM, Solana, XRP Ledger or Algorand transaction, a signature or a message before signing, a wallet against the OFAC sanctions list, a token before buying, a wallet's open approvals, and an x402 endpoint before paying it.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/agents/langchain-js/">
 <meta property="og:title" content="Fizzl for LangChain.js">
@@ -42,7 +42,7 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">LangChain.js · LangGraph.js</div>
   <h1>Safety checks for <span>LangChain.js agents</span> that pay</h1>
-  <p><code>fizzl-langchain</code> gives a LangChain or LangGraph agent in JavaScript eight checks to run before it signs or pays, as LangChain tools. The checks only check: they never sign, pay or move anything themselves. The JavaScript twin of <a href="https://fizzl.eu/agents/python/">fizzl for Python</a>, an <a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">official LangChain integration ↗</a>.</p>
+  <p><code>fizzl-langchain</code> gives a LangChain or LangGraph agent in JavaScript nine checks to run before it signs or pays, as LangChain tools. The checks only check: they never sign, pay or move anything themselves. The JavaScript twin of <a href="https://fizzl.eu/agents/python/">fizzl for Python</a>, an <a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">official LangChain integration ↗</a>.</p>
 
   <h2>Install</h2>
 <pre><code>npm install fizzl-langchain @langchain/core zod
@@ -76,6 +76,7 @@ await checkToken.invoke({ chain: "base", address: "0x833589fCD6eDb6E08f4c7C32D4f
     <tr><td><code>check_message</code></td><td>A plain message before personal_sign / eth_sign: eth_sign and a sign-in message for another site are red.</td><td>$0.01</td><td>verdict only</td></tr>
     <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana, EVM chains, the XRP Ledger and Algorand (asset id).</td><td>$0.01</td><td>verdict and grade</td></tr>
     <tr><td><code>check_wallet_approvals</code></td><td>Every open token approval of an EVM wallet, and which ones to revoke.</td><td>$0.02</td><td>none</td></tr>
+    <tr><td><code>screen_wallet</code></td><td>Is this wallet sanctioned? Any chain's address (EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand) against the OFAC SDN list, synced from the US Treasury, plus theft and phishing reports for EVM. Before paying someone, or accepting their money.</td><td>$0.01</td><td>none</td></tr>
     <tr><td><code>check_endpoint_before_paying</code></td><td>An x402 or MPP paid API before paying it: go / caution / no_go, the cheapest option that settles, budget, track record, bait signs.</td><td>$0.001</td><td>go / caution / no_go with the problems found</td></tr>
   </table></div>
   <p>Pick some with <code>fizzlTools({ only: ["check_endpoint_before_paying"] })</code>. Each tool answers a JSON string; a failed check comes back as <code>{"error": ..., "message": ...}</code> instead of throwing, so the model can tell its user. Bad arguments from the model are refused before anything is called or paid.</p>
@@ -100,7 +101,7 @@ const tools = fizzlTools({ fetch: wrapFetchWithPayment(fetch, payer) });</code><
     <tr><th>Option</th><th>Default</th><th></th></tr>
     <tr><td><code>fetch</code></td><td>global <code>fetch</code></td><td>An x402-paying fetch, or plain fetch with credit keys</td></tr>
     <tr><td><code>creditKeys</code></td><td>none</td><td><code>{ presign, doctor }</code>, sent as <code>x-credit-key</code></td></tr>
-    <tr><td><code>only</code></td><td>all eight</td><td>Tool names to include</td></tr>
+    <tr><td><code>only</code></td><td>all nine</td><td>Tool names to include</td></tr>
     <tr><td><code>free</code></td><td><code>true</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
   </table></div>
