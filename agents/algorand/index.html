@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>presign-guard for Algorand agents</title>
+<meta name="description" content="Check every Algorand transaction and asset before your agent signs or buys: rekeys, closes, clawbacks and fake USDC caught, groups simulated, ALGO and USDC kept to your limits. For your own code, MCP agents, the Vercel AI SDK, LangChain and Python. $0.01 per check, paid in USDC on Algorand.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/agents/algorand/">
+<meta property="og:title" content="presign-guard for Algorand agents">
+<meta property="og:description" content="Check every Algorand transaction before your agent signs it.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/agents/algorand/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.doc a code{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Algorand</div>
+  <h1>Algorand agents that <span>check before they sign</span></h1>
+  <p>On Algorand an account is lost in one field of an ordinary-looking transaction: a rekey hands its signing power to someone else, a close sends everything it holds. presign-guard reads every transaction in the group your agent is about to sign, simulates the group on a public node, and answers green, orange or red. Red is never signed, and what the agent sends counts toward limits you set.</p>
+
+  <h2>What gets caught</h2>
+  <ul>
+    <li><b>Red, never signed:</b> a rekey to another key, closing the account (all its ALGO to someone else), closing an asset holding to someone else while it still holds a balance, an asset called USDC or USDt that isn't Circle's <code>31566704</code> or Tether's <code>312769</code>.</li>
+    <li><b>Orange, ask a person:</b> a clawback transfer, opting in to an asset with a clawback address or frozen by default, an app being updated, deleted or cleared, an asset's control addresses handed over or cleared, giving up consensus participation for good, a fee far above normal, one transaction of a group sent without the rest, a group that would fail.</li>
+    <li><b>Simulated:</b> the group runs on a public node first (algod simulate), which also says how much a close would send.</li>
+    <li><b>Intent:</b> pass what the agent means to do (&ldquo;pay 5 ALGO to the shop&rdquo;), and a group that does something else is orange.</li>
+    <li><b>Your limits:</b> ALGO paid counts toward an ALGO limit, USDC toward a USDC limit, other assets go to you for approval (Telegram or the wallet dashboard).</li>
+  </ul>
+
+  <h2>Before buying an asset</h2>
+  <p><code>GET https://presign-guard.fizzl.eu/v1/token?chain=algorand&amp;address=&lt;asset id&gt;</code> ($0.01): fake USDC is red; a clawback, default-frozen holdings, an asset less than a day old, a few accounts holding most of the circulating supply and a thin market are orange. Circle's USDC comes back <i>SAFE: no red flags, Circle's USDC</i>.</p>
+
+  <h2>Pick your setup</h2>
+  <div class="tbl"><table>
+    <tr><th>Setup</th><th>Package</th><th>What it guards</th></tr>
+    <tr><td>Your own code</td><td><a href="https://www.npmjs.com/package/presign-guard-wallet" target="_blank" rel="noopener"><code>presign-guard-wallet</code></a></td><td><code>algorandSigner(signer, { any: true })</code> around an x402 AVM signer: ALGO payments, asset transfers, app calls and x402 payments in USDC</td></tr>
+    <tr><td>Claude and other MCP agents</td><td><a href="https://www.npmjs.com/package/presign-guard-wallet-mcp" target="_blank" rel="noopener"><code>presign-guard-wallet-mcp</code></a></td><td>Paying x402 APIs in USDC on Algorand (<code>ALGORAND_MNEMONIC</code>), kept to your limits</td></tr>
+    <tr><td>Vercel AI SDK, LangChain, Python</td><td><a href="https://fizzl.eu/agents/ai-sdk/">presign-guard-ai-sdk</a>, <a href="https://fizzl.eu/agents/langchain-js/">fizzl-langchain</a>, <a href="https://fizzl.eu/agents/python/">fizzl</a></td><td>A <code>check_algorand_transaction</code> tool the model calls before signing, and <code>check_token</code> with <code>chain: "algorand"</code></td></tr>
+    <tr><td>Any agent with HTTP or MCP</td><td><a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">presign-guard</a></td><td><code>POST /v1/check</code> with <code>{"type": "algorand", "transaction": "&lt;base64 msgpack&gt;"}</code>, or a whole group as <code>transactions</code>; the same in the MCP tools</td></tr>
+  </table></div>
+
+  <h2>Your own code in a few lines</h2>
+<pre><code>import { guardWallet } from 'presign-guard-wallet';
+import { toClientAvmSigner } from '@x402/avm';
+import { wrapFetchWithPayment, x402Client } from '@x402/fetch';
+import { ExactAvmScheme } from '@x402/avm/exact/client';
+
+const signer = toClientAvmSigner(process.env.AVM_PRIVATE_KEY);
+
+// The agent's own Algorand account pays the $0.01 checks, capped per payment.
+const checkPayer = new x402Client().setSpendControls({ maxAmountPerPayment: '$0.05' });
+checkPayer.register('algorand:*', new ExactAvmScheme(signer));
+
+const guarded = guardWallet(walletClient, {
+  pay: wrapFetchWithPayment(fetch, checkPayer),
+  limits: { tokens: { ALGO: { perTx: '10', perDay: '25' }, USDC: { perDay: '20' } } },
+});
+const algo = guarded.algorandSigner(signer, { any: true });
+
+// Sign through algo instead of the raw signer: red is refused, orange asks, the limits apply.
+const signed = await algo.signTransactions(groupBytes);</code></pre>
+  <p>An x402 payment in USDC still takes the quick local path, without a check. <code>guarded.pause()</code> stops everything at once.</p>
+
+  <h2>Cost</h2>
+  <p>$0.01 per check, paid over x402 in USDC on Algorand (or Base, Solana, the XRP Ledger). Or prepaid: <a href="https://presign-guard.fizzl.eu/v1/credits" target="_blank" rel="noopener">100 checks for $0.80</a>. The checks are free to try through the AI SDK, LangChain and Python tools: without a payer they answer with the free quick check, the verdict only.</p>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">presign-guard</a>: the API behind all of these, with every reason code</li>
+    <li><a href="https://x402-doctor.fizzl.eu/algorand" target="_blank" rel="noopener">x402 on Algorand</a>: every Algorand x402 endpoint the Trust Index scans, payable today or not</li>
+    <li><a href="https://github.com/Fizzl13/x402-examples" target="_blank" rel="noopener">Source on GitHub</a></li>
+    <li>Want limits and approvals managed for you? <a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a> (sign in with Pera or Defly)</li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
