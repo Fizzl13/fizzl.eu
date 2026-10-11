@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>presign-guard for Solana agents</title>
+<meta name="description" content="Check every Solana transaction before your agent signs it: instructions decoded and simulated, red never signed, SOL and USDC kept to your limits. For Solana Agent Kit, Coinbase AgentKit, ElizaOS, MCP agents and your own code. $0.01 per check, paid in USDC on Solana.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/agents/solana/">
+<meta property="og:title" content="presign-guard for Solana agents">
+<meta property="og:description" content="Check every Solana transaction before your agent signs it.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/agents/solana/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.doc a code{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Solana</div>
+  <h1>Solana agents that <span>check before they sign</span></h1>
+  <p>An agent with a Solana wallet signs whatever its tools hand it: a swap from a plugin, a token launch, a transfer a prompt talked it into. presign-guard reads every instruction of the transaction and simulates it before the wallet signs. Red is never signed, and what leaves the wallet counts toward limits you set.</p>
+
+  <h2>What gets caught</h2>
+  <ul>
+    <li><b>Red, never signed:</b> SetAuthority handing one of your token accounts to someone else, System Assign handing the wallet itself to a program, the same changes hidden inside another program (seen in the simulation).</li>
+    <li><b>Orange, ask a person:</b> an unlimited token delegate, a durable nonce (signable much later), closing a token account to someone else, an owner or delegate change the instructions don't show, a transaction that fails.</li>
+    <li><b>Intent:</b> pass what the agent means to do (&ldquo;swap 1 SOL for USDC&rdquo;), and a transaction that does something else is orange.</li>
+    <li><b>Your limits:</b> SOL beyond the network fee counts toward a SOL limit, USDC toward a USDC limit, other tokens and delegates go to you for approval (Telegram or the wallet dashboard).</li>
+  </ul>
+
+  <h2>Pick your framework</h2>
+  <div class="tbl"><table>
+    <tr><th>Framework</th><th>Package</th><th>What it guards</th></tr>
+    <tr><td>Solana Agent Kit (SendAI)</td><td><a href="https://www.npmjs.com/package/presign-guard-solana-agent-kit" target="_blank" rel="noopener"><code>presign-guard-solana-agent-kit</code></a></td><td>The wallet every plugin signs through: transfers, swaps, launches, staking</td></tr>
+    <tr><td>Coinbase AgentKit</td><td><a href="https://www.npmjs.com/package/presign-guard-agentkit" target="_blank" rel="noopener"><code>presign-guard-agentkit</code></a></td><td>Solana keypair and CDP wallets: SPL transfers, Jupiter swaps, native transfers, x402 payments</td></tr>
+    <tr><td>ElizaOS</td><td><a href="https://www.npmjs.com/package/plugin-fizzl" target="_blank" rel="noopener"><code>plugin-fizzl</code></a></td><td>An action that checks a pasted or given Solana transaction before the agent signs it</td></tr>
+    <tr><td>Claude and other MCP agents</td><td><a href="https://www.npmjs.com/package/presign-guard-wallet-mcp" target="_blank" rel="noopener"><code>presign-guard-wallet-mcp</code></a></td><td>Paying x402 APIs in USDC on Solana (<code>SOLANA_PRIVATE_KEY</code>), checked and kept to your limits</td></tr>
+    <tr><td>Vercel AI SDK, LangChain, Python</td><td><a href="https://fizzl.eu/agents/ai-sdk/">presign-guard-ai-sdk</a>, <a href="https://fizzl.eu/agents/langchain-js/">fizzl-langchain</a>, <a href="https://fizzl.eu/agents/python/">fizzl</a></td><td>A <code>check_solana_transaction</code> tool the model calls before signing</td></tr>
+    <tr><td>Your own code</td><td><a href="https://www.npmjs.com/package/presign-guard-wallet" target="_blank" rel="noopener"><code>presign-guard-wallet</code></a></td><td><code>solanaSigner(signer, { any: true })</code> around any <code>@solana/kit</code> signer</td></tr>
+  </table></div>
+
+  <h2>Solana Agent Kit in a few lines</h2>
+<pre><code>import { Keypair } from '@solana/web3.js';
+import { KeypairWallet, SolanaAgentKit } from 'solana-agent-kit';
+import TokenPlugin from '@solana-agent-kit/plugin-token';
+import { createKeyPairSignerFromBytes } from '@solana/kit';
+import { wrapFetchWithPayment, x402Client } from '@x402/fetch';
+import { ExactSvmScheme } from '@x402/svm/exact/client';
+import { guardSolanaWallet, GuardPlugin } from 'presign-guard-solana-agent-kit';
+
+const keypair = Keypair.fromSecretKey(secretKey);
+
+// The agent's own Solana account pays the $0.01 checks, capped per payment.
+const checkPayer = new x402Client().setSpendControls({ maxAmountPerPayment: '$0.05' });
+checkPayer.register('solana:*', new ExactSvmScheme(await createKeyPairSignerFromBytes(keypair.secretKey)));
+
+const wallet = guardSolanaWallet(new KeypairWallet(keypair, rpcUrl), {
+  pay: wrapFetchWithPayment(fetch, checkPayer),
+  limits: { tokens: { SOL: { perTx: '0.1', perDay: '0.5' }, USDC: { perDay: '20' } } },
+});
+
+const agent = new SolanaAgentKit(wallet, rpcUrl, {}).use(TokenPlugin).use(GuardPlugin);</code></pre>
+  <p><code>GuardPlugin</code> lets the agent see its own budget and pause itself when something looks wrong.</p>
+
+  <h2>Cost</h2>
+  <p>$0.01 per check, paid over x402 in USDC on Solana (or Base, the XRP Ledger, Algorand). Or prepaid: <a href="https://presign-guard.fizzl.eu/v1/credits" target="_blank" rel="noopener">100 checks for $0.80</a>. The checks are free to try through the AI SDK, LangChain and Python tools: without a payer they answer with the free quick check, the verdict only.</p>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">presign-guard</a>: the API behind all of these, with every reason code</li>
+    <li><a href="https://github.com/Fizzl13/x402-examples" target="_blank" rel="noopener">Source on GitHub</a></li>
+    <li>Want limits and approvals managed for you? <a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a></li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
