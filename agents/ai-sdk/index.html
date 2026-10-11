@@ -71,7 +71,7 @@ console.log(text);</code></pre>
     <tr><td><code>check_xrpl_transaction</code></td><td>An XRP Ledger transaction before signing: account takeover, AccountDelete, fake RLUSD, partial payments, risky issuers.</td><td>$0.01</td><td>none</td></tr>
     <tr><td><code>check_algorand_transaction</code></td><td>An Algorand transaction or atomic group before signing, simulated. A rekey to another key, closing the account or an asset holding to someone else, and fake USDC are red; clawbacks, app update/delete/clear-state and a partial group are orange.</td><td>$0.01</td><td>verdict only</td></tr>
     <tr><td><code>check_message</code></td><td>A plain message before personal_sign / eth_sign: eth_sign and a sign-in message for another site are red.</td><td>$0.01</td><td>verdict only</td></tr>
-    <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana, EVM chains and the XRP Ledger.</td><td>$0.01</td><td>verdict and grade</td></tr>
+    <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana, EVM chains, the XRP Ledger and Algorand (asset id).</td><td>$0.01</td><td>verdict and grade</td></tr>
     <tr><td><code>check_wallet_approvals</code></td><td>Every open token approval of an EVM wallet, and which ones to revoke.</td><td>$0.02</td><td>none</td></tr>
     <tr><td><code>check_endpoint_before_paying</code></td><td>An x402 or MPP paid API before paying it: go / caution / no_go, the cheapest option that settles, budget, track record, bait signs.</td><td>$0.001</td><td>go / caution / no_go with the problems found</td></tr>
   </table></div>
