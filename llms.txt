@@ -12,6 +12,7 @@ Checks a transaction or signature before an agent signs it, on EVM chains, Solan
 - `POST https://presign-guard.fizzl.eu/v1/check/explain` ($0.03): the same plus a plain-language explanation (English or Dutch)
 - `GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=…` ($0.01): is this token safe to buy, or a honeypot or rug pull? Solana, EVM chains, Algorand assets (`chain=algorand&address=31566704`) and XRPL tokens (`chain=xrpl&address=RLUSD.rMxCK…`)
 - `GET https://presign-guard.fizzl.eu/v1/approvals?chain=…&address=…` ($0.02): every open token approval of a wallet and which ones to revoke
+- `GET https://presign-guard.fizzl.eu/v1/screen?address=…` ($0.01): is this wallet sanctioned? Any chain's address (EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand) against the OFAC SDN list, plus theft and phishing reports for EVM
 - `GET https://presign-guard.fizzl.eu/v1/credits` (free): prepaid packs, 100 checks for $0.80 or 1000 for $7.00
 - MPP sessions (pay-as-you-go): the paid HTTP routes also offer MPP intent `session` on Tempo (USDC.e). An `mppx` client opens a payment channel once and pays each call with a signed voucher, no transaction per call; unspent deposit comes back when the channel closes
 - MCP server: `https://presign-guard.fizzl.eu/mcp` (Streamable HTTP), in the official MCP registry as `io.github.Fizzl13/presign-guard`
