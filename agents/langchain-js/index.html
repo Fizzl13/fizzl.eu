@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizzl for LangChain.js</title>
-<meta name="description" content="fizzl-langchain: five safety checks for JavaScript AI agents that pay, as LangChain.js and LangGraph.js tools. Check a transaction or signature before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying it.">
+<meta name="description" content="fizzl-langchain: eight safety checks for JavaScript AI agents that pay, as LangChain.js and LangGraph.js tools. Check an EVM, Solana, XRP Ledger or Algorand transaction, a signature or a message before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying it.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/agents/langchain-js/">
 <meta property="og:title" content="Fizzl for LangChain.js">
@@ -42,14 +42,14 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">LangChain.js · LangGraph.js</div>
   <h1>Safety checks for <span>LangChain.js agents</span> that pay</h1>
-  <p><code>fizzl-langchain</code> gives a LangChain or LangGraph agent in JavaScript five checks to run before it signs or pays, as LangChain tools. The checks only check: they never sign, pay or move anything themselves. The JavaScript twin of <a href="https://fizzl.eu/agents/python/">fizzl for Python</a>, an <a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">official LangChain integration ↗</a>.</p>
+  <p><code>fizzl-langchain</code> gives a LangChain or LangGraph agent in JavaScript eight checks to run before it signs or pays, as LangChain tools. The checks only check: they never sign, pay or move anything themselves. The JavaScript twin of <a href="https://fizzl.eu/agents/python/">fizzl for Python</a>, an <a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">official LangChain integration ↗</a>.</p>
 
   <h2>Install</h2>
 <pre><code>npm install fizzl-langchain @langchain/core zod
 npm install @x402/fetch @x402/evm viem   # to pay for the full checks over x402</code></pre>
 
   <h2>Try it without a wallet</h2>
-  <p>With no payment set up, the token, signing and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>"free": true</code>.</p>
+  <p>With no payment set up, the token, signing, Solana, Algorand, message and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>"free": true</code>.</p>
 <pre><code>import { createAgent } from "langchain";
 import { fizzlTools } from "fizzl-langchain";
 
@@ -69,8 +69,11 @@ await checkToken.invoke({ chain: "base", address: "0x833589fCD6eDb6E08f4c7C32D4f
   <h2>The tools</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>What it checks</th><th>Full check</th><th>Free quick check</th></tr>
-    <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2, Seaport) before signing: drainers, unlimited approvals, look-alike tokens. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict</td></tr>
+    <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2, Seaport) before signing: drainers, unlimited approvals, look-alike tokens. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_solana_transaction</code></td><td>A Solana transaction before signing: every instruction decoded and the transaction simulated. Token account takeovers and System Assign are red; unlimited delegates, durable nonces and hidden owner or delegate changes are orange.</td><td>$0.01</td><td>verdict only</td></tr>
     <tr><td><code>check_xrpl_transaction</code></td><td>An XRP Ledger transaction before signing: account takeover, AccountDelete, fake RLUSD, partial payments, risky issuers.</td><td>$0.01</td><td>none</td></tr>
+    <tr><td><code>check_algorand_transaction</code></td><td>An Algorand transaction or atomic group before signing, simulated. A rekey to another key, closing the account or an asset holding to someone else, and fake USDC are red; clawbacks, app update/delete/clear-state and a partial group are orange.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_message</code></td><td>A plain message before personal_sign / eth_sign: eth_sign and a sign-in message for another site are red.</td><td>$0.01</td><td>verdict only</td></tr>
     <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana, EVM chains and the XRP Ledger.</td><td>$0.01</td><td>verdict and grade</td></tr>
     <tr><td><code>check_wallet_approvals</code></td><td>Every open token approval of an EVM wallet, and which ones to revoke.</td><td>$0.02</td><td>none</td></tr>
     <tr><td><code>check_endpoint_before_paying</code></td><td>An x402 or MPP paid API before paying it: go / caution / no_go, the cheapest option that settles, budget, track record, bait signs.</td><td>$0.001</td><td>go / caution / no_go with the problems found</td></tr>
@@ -97,7 +100,7 @@ const tools = fizzlTools({ fetch: wrapFetchWithPayment(fetch, payer) });</code><
     <tr><th>Option</th><th>Default</th><th></th></tr>
     <tr><td><code>fetch</code></td><td>global <code>fetch</code></td><td>An x402-paying fetch, or plain fetch with credit keys</td></tr>
     <tr><td><code>creditKeys</code></td><td>none</td><td><code>{ presign, doctor }</code>, sent as <code>x-credit-key</code></td></tr>
-    <tr><td><code>only</code></td><td>all five</td><td>Tool names to include</td></tr>
+    <tr><td><code>only</code></td><td>all eight</td><td>Tool names to include</td></tr>
     <tr><td><code>free</code></td><td><code>true</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
   </table></div>

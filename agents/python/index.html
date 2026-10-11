@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizzl for Python and LangChain</title>
-<meta name="description" content="fizzl: four safety checks for Python AI agents that pay, as LangChain and OpenAI Agents SDK tools. Check a transaction or signature before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet.">
+<meta name="description" content="fizzl: eight safety checks for Python AI agents that pay, as LangChain and OpenAI Agents SDK tools. Check an EVM, Solana, XRP Ledger or Algorand transaction, a signature or a message before signing, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/agents/python/">
 <meta property="og:title" content="Fizzl for Python and LangChain">
@@ -42,7 +42,7 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Python · LangChain · OpenAI Agents</div>
   <h1>Safety checks for <span>Python agents</span> that pay</h1>
-  <p><code>fizzl</code> gives a Python agent four checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves.</p>
+  <p><code>fizzl</code> gives a Python agent eight checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves.</p>
   <p style="margin-top:10px"><a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">Listed in the LangChain docs ↗</a> — Fizzl is listed in the LangChain docs under tools.</p>
 
   <h2>Install</h2>
@@ -51,7 +51,7 @@ pip install "fizzl[openai-agents]"     # OpenAI Agents SDK tools (Python 3.10+)
 pip install "fizzl[langchain,x402]"    # plus the x402 client, to pay for the full checks</code></pre>
 
   <h2>Try it without a wallet</h2>
-  <p>With no payment set up, the token, signing and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>"free": True</code>.</p>
+  <p>With no payment set up, the token, signing, Solana, Algorand, message and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>"free": True</code>.</p>
 <pre><code>from langchain.agents import create_agent
 from fizzl.langchain import fizzl_tools
 
@@ -86,8 +86,12 @@ print(Runner.run_sync(agent, "Is https://ichimoku-signal.fizzl.eu/signal/BTC-USD
   <h2>The tools</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>What it checks</th><th>Full check</th><th>Free quick check</th></tr>
-    <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2, Seaport) before signing: drainers, unlimited approvals, look-alike dapps. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict only</td></tr>
-    <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana and EVM chains.</td><td>$0.01</td><td>verdict and grade</td></tr>
+    <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2, Seaport) before signing: drainers, unlimited approvals, look-alike tokens. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_solana_transaction</code></td><td>A Solana transaction before signing: every instruction decoded and the transaction simulated. Token account takeovers and System Assign are red; unlimited delegates, durable nonces and hidden owner or delegate changes are orange.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_xrpl_transaction</code></td><td>An XRP Ledger transaction before signing: account takeover, AccountDelete, fake RLUSD, partial payments, risky issuers.</td><td>$0.01</td><td>none</td></tr>
+    <tr><td><code>check_algorand_transaction</code></td><td>An Algorand transaction or atomic group before signing, simulated. A rekey to another key, closing the account or an asset holding to someone else, and fake USDC are red; clawbacks, app update/delete/clear-state and a partial group are orange.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_message</code></td><td>A plain message before personal_sign / eth_sign: eth_sign and a sign-in message for another site are red.</td><td>$0.01</td><td>verdict only</td></tr>
+    <tr><td><code>check_token</code></td><td>A token before buying, holding or accepting it: honeypots, rug-pull signs, look-alikes. Solana, EVM chains and the XRP Ledger.</td><td>$0.01</td><td>verdict and grade</td></tr>
     <tr><td><code>check_wallet_approvals</code></td><td>Every open token approval of an EVM wallet, and which ones to revoke.</td><td>$0.02</td><td>none</td></tr>
     <tr><td><code>check_endpoint_before_paying</code></td><td>An x402 or MPP paid API before paying it: go / caution / no_go, the cheapest option that settles, budget, track record, bait signs.</td><td>$0.001</td><td>go / caution / no_go with the problems found</td></tr>
   </table></div>
@@ -115,7 +119,7 @@ tools = fizzl_tools(session=session)</code></pre>
     <tr><th>Option</th><th>Default</th><th></th></tr>
     <tr><td><code>session</code></td><td>a plain <code>requests.Session</code></td><td>Anything with <code>request(method, url, **kw)</code>; wrap it with x402 to pay per check</td></tr>
     <tr><td><code>credit_keys</code></td><td>none</td><td><code>{"presign": ..., "doctor": ...}</code>, sent as <code>x-credit-key</code></td></tr>
-    <tr><td><code>only</code></td><td>all four</td><td>Tool names to include</td></tr>
+    <tr><td><code>only</code></td><td>all eight</td><td>Tool names to include</td></tr>
     <tr><td><code>free</code></td><td><code>True</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeout</code></td><td>30</td><td>Seconds per check</td></tr>
   </table></div>
