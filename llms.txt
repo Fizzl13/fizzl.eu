@@ -30,6 +30,7 @@ Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "w
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight/deep?url=…` ($0.01): the preflight plus full diagnosis, 30-day history and the seller's track record, before an expensive call
 - `GET https://x402-doctor.fizzl.eu/api/v1/diagnose?url=…` ($0.01): every check of an x402 endpoint with a fix hint
 - `GET https://x402-doctor.fizzl.eu/api/v1/fix?url=…` ($0.05): the code change per problem for your stack
+- `GET https://x402-doctor.fizzl.eu/api/v1/delivery-check?url=…` ($0.25): not a reading but a purchase. x402 Doctor buys the endpoint once (at most $0.10, USDC on Base) with the example input its listing declares and publishes whether it was paid and delivered, with the charge measured on chain; a job id at once, the result usually within minutes (`GET https://x402-doctor.fizzl.eu/api/v1/delivery-check/{id}`, free). Also on the web check: after a free check, "Order with MetaMask"
 - `GET https://x402-doctor.fizzl.eu/api/v1/credits` (free): prepaid packs, 1000 credits for $0.80 or 10,000 for $7.00
 - Checks x402 on Base, Solana, Polygon, Arbitrum, Optimism, Avalanche, XRPL and Algorand, MPP (Stripe/Tempo) and L402 (Lightning); MCP servers too, including hidden instructions for the agent in tool descriptions (tool poisoning)
 - Free web check: [x402-doctor.fizzl.eu](https://x402-doctor.fizzl.eu/)
