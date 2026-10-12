@@ -24,7 +24,7 @@ Checks a transaction or signature before an agent signs it, on EVM chains, Solan
 
 Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "why is my endpoint broken?". Checks over 35,000 paid endpoints every day.
 
-- `GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…&max_usd=…` ($0.001): go / caution / no_go before paying, with the cheapest option that will settle and a bait check (fake brands, airdrop lures, output that doesn't match)
+- `GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…&max_usd=…` ($0.001): go / caution / no_go before paying, with the cheapest option that will settle, a bait check (fake brands, airdrop lures, output that doesn't match) and an OFAC sanctions screen of the seller's payout address (listed = no_go)
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight/batch?url=a&url=b` ($0.005): the same for up to 10 endpoints
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight/deep?url=…` ($0.01): the preflight plus full diagnosis, 30-day history and the seller's track record, before an expensive call
 - `GET https://x402-doctor.fizzl.eu/api/v1/diagnose?url=…` ($0.01): every check of an x402 endpoint with a fix hint
