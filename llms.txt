@@ -15,6 +15,7 @@ Checks a transaction or signature before an agent signs it, on EVM chains, Solan
 - `GET https://presign-guard.fizzl.eu/v1/screen?address=…` ($0.01): is this wallet sanctioned? Any chain's address (EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand) against the OFAC SDN list, plus theft and phishing reports for EVM
 - `GET https://presign-guard.fizzl.eu/v1/sanctions` (free, open data): every crypto address on the OFAC SDN list with its entry (name, programs, currency), refreshed every 6 hours
 - For sellers: [presign-guard-payer-screen](https://www.npmjs.com/package/presign-guard-payer-screen) (npm, no dependencies) screens who pays your x402 API against that list before the payment settles. One Express middleware before the x402 payment middleware; a listed payer gets 451 and is never charged. EVM, Solana, Algorand and XRP Ledger payments
+- Guide: [OFAC sanctions screening for x402 payments](https://fizzl.eu/sanctions/): the seller middleware, the pre-payment checks, the $0.01 screen and the free list on one page
 - `GET https://presign-guard.fizzl.eu/v1/credits` (free): prepaid packs, 100 checks for $0.80 or 1000 for $7.00
 - MPP sessions (pay-as-you-go): the paid HTTP routes also offer MPP intent `session` on Tempo (USDC.e). An `mppx` client opens a payment channel once and pays each call with a signed voucher, no transaction per call; unspent deposit comes back when the channel closes
 - MCP server: `https://presign-guard.fizzl.eu/mcp` (Streamable HTTP), in the official MCP registry as `io.github.Fizzl13/presign-guard`
