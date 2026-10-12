@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFAC sanctions screening for x402 payments</title>
+<meta name="description" content="Screen who pays your x402 API, and who your agent pays, against the OFAC SDN list. A free open copy of the list, an Express middleware for sellers (presign-guard-payer-screen), a $0.01 wallet screen for any chain, and a pre-payment check that won't pay a sanctioned seller.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/sanctions/">
+<meta property="og:title" content="OFAC sanctions screening for x402 payments">
+<meta property="og:description" content="Don't take money from, or send it to, a sanctioned wallet. Free list, seller middleware, $0.01 screen on any chain.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/sanctions/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">OFAC SDN screening</div>
+  <h1>Don't take money from, or send it to, a <span>sanctioned wallet</span></h1>
+  <p>x402 payments arrive from wallets you know nothing about, and agents pay addresses they have never seen. The US Treasury publishes the crypto addresses of sanctioned people and organisations in the OFAC SDN list. Fizzl screens against it on both sides of an x402 payment, on every chain the list covers.</p>
+  <ul>
+    <li><b>Sellers:</b> refuse a payment from a listed wallet before it settles, with <a href="#sellers">one Express middleware</a>.</li>
+    <li><b>Agents that pay:</b> the <a href="#agents">pre-payment checks</a> answer "do not pay" when the seller's payout address is listed.</li>
+    <li><b>One address:</b> <a href="#screen"><code>GET /v1/screen</code></a>, $0.01 over x402, any chain.</li>
+    <li><b>The list itself:</b> <a href="#list">free open data</a>, refreshed every 6 hours.</li>
+  </ul>
+
+  <h2>Why not the free reputation APIs?</h2>
+  <p>The usual free source, GoPlus, answers <code>sanctioned: 0</code> for OFAC-listed addresses outside EVM. Three examples, all on the SDN list:</p>
+  <div class="tbl"><table>
+    <tr><th>Address</th><th>Chain</th><th>SDN entry</th><th>GoPlus</th></tr>
+    <tr><td><code>TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81</code></td><td>Tron</td><td>Bank Markazi (Central Bank of Iran)</td><td><code>sanctioned: 0</code></td></tr>
+    <tr><td><code>42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi</code></td><td>Solana</td><td>an SDN individual</td><td><code>sanctioned: 0</code></td></tr>
+    <tr><td><code>rnXyVQzgxZe7TR1EPzTkGj2jxH4LMJYh66</code></td><td>XRP Ledger</td><td>Chatex</td><td><code>sanctioned: 0</code></td></tr>
+  </table></div>
+  <p>Commercial screening costs $0.20 to $1 per check, too much for an API call that costs a cent. So presign-guard downloads the list from the Treasury itself (<code>SDN.XML</code>), keeps all of its digital currency addresses and matches them exactly.</p>
+
+  <h2 id="sellers">For sellers: screen the payer before you settle</h2>
+  <p><code>presign-guard-payer-screen</code> goes before your x402 payment middleware. It reads the payer from the payment header and looks it up in memory. A listed payer gets <b>451 Unavailable For Legal Reasons</b>, so the payment never settles and the money never reaches you. Everyone else goes straight on.</p>
+<pre><code>npm install presign-guard-payer-screen</code></pre>
+<pre><code>import express from "express";
+import { paymentMiddleware } from "@x402/express";
+import { screenPayers } from "presign-guard-payer-screen";
+
+const app = express();
+app.use(screenPayers({
+  onBlocked: (info) =&gt; console.warn("refused a payment from a sanctioned address", info),
+}));
+app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup</code></pre>
+  <ul>
+    <li><b>Every x402 payment kind:</b> EVM EIP-3009 and Permit2, Solana, Algorand and the XRP Ledger.</li>
+    <li><b>No calls, no cost per payment:</b> it downloads the free list once and refreshes it every 6 hours.</li>
+    <li><b>No dependencies.</b> Hono, Next.js or plain Node: <code>checkPayment(header, screen)</code> returns <code>{ blocked, payer, entries }</code> and you answer 451 yourself.</li>
+    <li><b>failClosed:</b> while no list can be loaded, answer 503 instead of letting payments through (the default lets them through, with one warning).</li>
+  </ul>
+  <p><a href="https://www.npmjs.com/package/presign-guard-payer-screen" target="_blank" rel="noopener">npm: presign-guard-payer-screen</a> · <a href="https://github.com/Fizzl13/x402-examples/tree/main/payer-screen" target="_blank" rel="noopener">source on GitHub</a></p>
+
+  <h2 id="agents">For agents that pay: never pay a sanctioned seller</h2>
+  <ul>
+    <li><b><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> preflight</b> ($0.001, also an MCP tool): before your agent pays an x402 or MPP endpoint, it screens the seller's payout address (<code>payTo</code>, or the MPP recipient). A listed address answers <code>no_go</code> with reason <code>payto_sanctioned</code> and the SDN entry. <a href="https://www.npmjs.com/package/x402-safe-fetch" target="_blank" rel="noopener">x402-safe-fetch</a> runs it before every payment and never pays a <code>no_go</code>.</li>
+    <li><b><a href="https://presign-guard.fizzl.eu/">presign-guard</a> <code>POST /v1/check</code></b> ($0.01): before signing, it screens everyone a transaction pays or hands control to, on EVM, Solana, the XRP Ledger and Algorand. A listed party is red <code>SANCTIONED_ADDRESS</code>.</li>
+    <li><b>Agent tools:</b> <code>screen_wallet</code> in <a href="https://fizzl.eu/agents/ai-sdk/">the AI SDK tools</a>, <a href="https://fizzl.eu/agents/langchain-js/">LangChain.js</a> and <a href="https://fizzl.eu/agents/python/">Python</a>, and in presign-guard's MCP server.</li>
+    <li><b>The daily Trust Index</b> applies the same screen to the ~34,000 x402 and MPP endpoints it checks: <a href="https://x402-doctor.fizzl.eu/trust">x402-doctor.fizzl.eu/trust</a>.</li>
+  </ul>
+
+  <h2 id="screen">One address: GET /v1/screen ($0.01)</h2>
+  <p>Any chain's address: EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand or another currency OFAC lists. Paid per call over x402 (USDC on Base, Solana or Algorand, RLUSD on the XRP Ledger) or MPP. EVM addresses also get theft, phishing and mixer reports. Every answer is signed, so your agent can show later which verdict it got.</p>
+<pre><code>GET https://presign-guard.fizzl.eu/v1/screen?address=TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81
+
+{
+  "verdict": "red",
+  "grade": "AVOID",
+  "one_liner": "AVOID: on the OFAC SDN list (BANK MARKAZI JOMHOURI ISLAMI IRAN)",
+  "sanctions": {
+    "list": "OFAC SDN", "listed": true, "published": "2026-10-09",
+    "matches": [{ "name": "BANK MARKAZI JOMHOURI ISLAMI IRAN", "programs": ["IRAN", "IFSR", "IRGC", "SDGT"], "currency": "TRX" }]
+  }
+}</code></pre>
+  <p>No list, no verdict: if the list can't be loaded, the answer is a 503 and nothing is charged.</p>
+
+  <h2 id="list">The list: GET /v1/sanctions (free)</h2>
+  <p>Every digital currency address on the SDN list with its entry, as JSON, open to anyone (CORS on, cached for an hour, refreshed from the Treasury every 6 hours). Screen locally with it, in any language.</p>
+<pre><code>GET https://presign-guard.fizzl.eu/v1/sanctions
+
+{
+  "list": "OFAC SDN",
+  "published": "2026-10-09",
+  "count": 1050,
+  "match": "exact; EVM and bech32 addresses lowercased, all others as published",
+  "addresses": [
+    { "address": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+      "entries": [{ "name": "LAZARUS GROUP", "type": "Entity", "programs": ["DPRK3"], "currency": "ETH" }] },
+    …
+  ]
+}</code></pre>
+
+  <h2>What it covers, and what it doesn't</h2>
+  <ul>
+    <li>An exact match against every digital currency address OFAC publishes in the SDN list.</li>
+    <li>Not covered: addresses of sanctioned persons that OFAC has not published, indirect exposure (money that passed through a listed wallet), and lists other than OFAC SDN.</li>
+    <li>This is a tool, not legal advice.</li>
+  </ul>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://presign-guard.fizzl.eu/">presign-guard</a>: safety checks for agents that pay and sign</li>
+    <li><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>: is this x402 API safe to pay, and why is my 402 broken</li>
+    <li><a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a>: spending limits your agent can't talk its way past</li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
