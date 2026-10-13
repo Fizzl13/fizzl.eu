@@ -12,12 +12,16 @@ Plain static files, no build step:
 | `digital-twin.js` | the Digital Twin chat (ai.fizzl.eu) |
 | `process-agent.js` | the AI Process Agent demo |
 | `tools.js` | the live demos of the four x402 services (Tools for AI agents) |
+| `menu.js` | the phone menu: below 800px the links (marked `data-menu`) fold into a menu button |
+| `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
+| `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
+| `fonts/` | DM Sans and Space Grotesk, served from fizzl.eu itself (no Google Fonts request), OFL |
 
 The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.jpg`; both are rendered from `video/` (see its README).
 
 Hosted on Strato (web space folder `CV-website`). Every merge to `main` deploys automatically: `.github/workflows/deploy.yml` uploads the site over SFTP (it never deletes files on the server) and then checks that fizzl.eu serves the new files. It needs the `STRATO_SFTP_*` repository secrets described at the top of that file.
 
-`.htaccess` redirects http and www to https://fizzl.eu. The deploy merges it into the server's own `.htaccess` (only the marked block is replaced), checks that https still loads and http redirects, and puts the previous `.htaccess` back if https breaks.
+`.htaccess` redirects http and www to https://fizzl.eu and sets HSTS and a few security headers. The deploy merges it into the server's own `.htaccess` (only the marked block is replaced), checks that https still loads and http redirects, and puts the previous `.htaccess` back if https breaks.
 
 ## NL | EN
 

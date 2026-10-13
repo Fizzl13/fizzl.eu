@@ -24,19 +24,14 @@
 <link rel="canonical" href="https://fizzl.eu/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://cv.fizzl.eu/", "https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
 <link rel="stylesheet" href="style.css">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VR5FFHGPF9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VR5FFHGPF9');
-</script>
+<!-- Google Analytics only after the visitor says yes (consent.js) -->
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://fizzl.eu/">HOME</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://lab.fizzl.eu/">LAB</a><a href="#tools">TOOLS</a><a href="https://ai.fizzl.eu/">AI</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div><a class="cv" href="https://cv.fizzl.eu">CV ↓</a></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://lab.fizzl.eu/">LAB</a><a href="#tools">TOOLS</a><a href="https://ai.fizzl.eu/">AI</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div><a class="cv" href="https://cv.fizzl.eu">CV ↓</a></nav>
 <header class="hero"><video class="globe-video" autoplay muted loop playsinline preload="auto" poster="globe-poster.jpg" aria-hidden="true"><source src="bg-video.mp4" type="video/mp4"></video><div class="hero-content">
 <div class="news-pill"><span class="dot"></span><a href="https://docs.langchain.com/oss/python/integrations/tools" target="_blank" rel="noopener">Listed in the LangChain docs ↗</a><span class="sep">·</span><a href="https://fizzl.eu/agents/python/">Safety checks for agents that pay →</a></div>
 <div class="eyebrow"><span class="dot"></span>TECH × PEOPLE × IMPACT</div><h1>FRITS</h1>
@@ -230,6 +225,8 @@
 <script src="digital-twin.js"></script>
 <script src="twin-voice.js"></script>
 <script src="lang.js"></script>
+<script src="menu.js"></script>
+<script src="wake.js"></script>
 <script src="process-agent.js"></script>
 <script src="tools.js"></script>
 <script src="interactive.js"></script>

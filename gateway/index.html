@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizzl Gateway | Get paid by every AI agent</title>
-<meta name="description" content="Put Fizzl Gateway in front of your API and accept x402 (Base, Solana) and MPP (Base, Tempo) at once. Payments go straight to your own wallet. Pilot for the first sellers.">
+<meta name="description" content="Put Fizzl Gateway in front of your API and accept x402 (Base, Solana, XRP Ledger, Algorand) and MPP (Base, Tempo) at once. Payments go straight to your own wallet. Pilot for the first sellers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fizzl.eu/gateway/">
 <meta property="og:site_name" content="FIZZL.EU">
@@ -22,7 +22,7 @@
 .gw-hero h1{font-size:clamp(48px,6.5vw,92px);letter-spacing:-4px;line-height:.92;text-transform:none;max-width:900px}
 .gw-hero h1 span{color:var(--mint);-webkit-text-stroke:0}
 .gw-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase}
-.gw-rails{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;max-width:900px}
+.gw-rails{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;max-width:900px}
 .gw-rail{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(3,14,15,.7)}
 .gw-rail strong{display:block;font-family:"Space Grotesk",Arial,sans-serif;font-size:18px}
 .gw-rail small{color:var(--muted);font-size:12px}
@@ -38,14 +38,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
 @media(max-width:900px){.gw-rails{grid-template-columns:repeat(2,1fr)}.steps,.why{grid-template-columns:1fr}}
 @media(max-width:520px){.gw-hero{padding:120px 16px 50px}section{padding-left:16px;padding-right:16px}.gw-hero h1{letter-spacing:-2px}.navlinks a:not(:first-child){display:none}}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VR5FFHGPF9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VR5FFHGPF9');
-</script>
+<!-- Google Analytics only after the visitor says yes (consent.js) -->
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <div class="grid"></div><div class="page">
@@ -62,6 +56,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
   <div class="gw-rails">
     <div class="gw-rail"><strong>x402 · Base</strong><small>USDC, Coinbase CDP</small></div>
     <div class="gw-rail"><strong>x402 · Solana</strong><small>USDC</small></div>
+    <div class="gw-rail"><strong>x402 · XRP Ledger</strong><small>RLUSD</small></div>
+    <div class="gw-rail"><strong>x402 · Algorand</strong><small>USDC</small></div>
     <div class="gw-rail"><strong>MPP · Tempo</strong><small>USDC.e, the MPP default</small></div>
     <div class="gw-rail"><strong>MPP · Base</strong><small>USDC, method evm</small></div>
   </div>
@@ -78,7 +74,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
   <h2 style="margin-bottom:30px">Three steps.</h2>
   <div class="steps">
     <div class="step"><h3>Point a route at the gateway</h3><p>You get a gateway address for your API (or your own subdomain). Your server stays where it is.</p></div>
-    <div class="step"><h3>Set your prices and wallets</h3><p>A price per route, and your own receiving addresses on Base, Solana and Tempo.</p></div>
+    <div class="step"><h3>Set your prices and wallets</h3><p>A price per route, and your own receiving addresses on Base, Solana, the XRP Ledger, Algorand and Tempo.</p></div>
     <div class="step"><h3>Agents pay, you answer</h3><p>The gateway asks for payment in every protocol, checks it, and forwards the paid request to your server with a secret header, so only paid calls reach you.</p></div>
   </div>
 </section>
@@ -97,7 +93,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
 <section>
   <div class="kicker">Where it stands</div>
   <div class="honest">
-    <p>The payment layer behind the gateway already runs on Fizzl's own four services (x402 Doctor, Presign Guard, PlainText and Ichimoku Signal): they accept x402 on Base, Solana and the XRP Ledger (RLUSD), three of them also on Algorand, and MPP on Base and Tempo (presign-guard also with pay-as-you-go MPP sessions), and are listed in the Bazaar, the XRPL AI Hub, MPPScan and the MPP directory. The gateway puts that same layer in front of your API.</p>
+    <p>The payment layer behind the gateway already runs on Fizzl's own four services (x402 Doctor, Presign Guard, PlainText and Ichimoku Signal): they accept x402 on Base, Solana, the XRP Ledger (RLUSD) and Algorand (USDC), and MPP on Base and Tempo (presign-guard also with pay-as-you-go MPP sessions), and are listed in the Bazaar, the XRPL AI Hub, MPPScan and the MPP directory. The gateway puts that same layer in front of your API.</p>
     <p>We're now looking for a few sellers for the pilot. During the pilot it costs you nothing; afterwards it becomes a simple monthly plan, and pilot sellers keep a discount.</p>
   </div>
 </section>
