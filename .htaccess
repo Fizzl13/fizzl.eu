@@ -18,5 +18,13 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 # The Digital Twin can be asked by voice, so the microphone stays allowed for this site itself.
 Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
+# Pages, scripts and styles: always ask the server first (a cheap 304 when unchanged), so an update shows
+# right away instead of a browser keeping an old script for days. Videos, images and fonts may be cached.
+<FilesMatch "\.(html?|js|css|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(mp4|webm|woff2|jpg|png|svg)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
 </IfModule>
 # END fizzl.eu deploy
