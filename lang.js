@@ -4,6 +4,24 @@
 // New English text needs a Dutch line below, or it simply stays English.
 (() => {
   const NL = {
+    // Product-first home page (13 Oct 2026)
+    "Fizzl | Safe payments and tools for AI agents": "Fizzl | Veilig betalen en tools voor AI-agents",
+    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and four live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vier live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
+    "SAFE PAYMENTS FOR AI AGENTS": "VEILIG BETALEN VOOR AI-AGENTS",
+    "AI agents now pay for things on their own. Fizzl checks every payment before your agent signs it and every paid answer after it, and runs four live services that agents find and pay per call.": "AI-agents betalen nu zelf voor dingen. Fizzl controleert elke betaling voordat je agent tekent en elk betaald antwoord daarna, en draait vier live services die agents zelf vinden en per call betalen.",
+    "START WITH THE WALLET →": "BEGIN MET DE WALLET →",
+    "TRY THE TOOLS →": "PROBEER DE TOOLS →",
+    "FOR SELLERS →": "VOOR VERKOPERS →",
+    "Live services, paid per call": "Live services, per call betaald",
+    "x402 endpoints checked daily": "x402-endpoints dagelijks gecontroleerd",
+    "Payment networks": "Betaalnetwerken",
+    "Accounts or API keys needed": "Accounts of API-keys nodig",
+    "WHO BUILDS IT": "WIE HET BOUWT",
+    "Built by": "Gebouwd door",
+    "I build Fizzl with Claude and Claude Code, after years in customer success: listen first, then fix the real problem. Every tool does one thing well and explains what it found; the model explains, but never decides on its own.": "Ik bouw Fizzl met Claude en Claude Code, na jaren in customer success: eerst luisteren, dan het echte probleem oplossen. Elke tool doet één ding goed en legt uit wat hij vond; het model legt uit, maar beslist nooit zelf.",
+    "READ MY CV →": "LEES MIJN CV →",
+    "A question about Fizzl, a pilot for your API, or something to build together? I read every message.": "Een vraag over Fizzl, een pilot voor je API, of iets om samen te bouwen? Ik lees elk bericht.",
+    "Safe payments and tools for AI agents": "Veilig betalen en tools voor AI-agents",
     // Menu and hero
     "PROJECTS": "PROJECTEN",
     "TECH × PEOPLE × IMPACT": "TECH × MENSEN × IMPACT",
