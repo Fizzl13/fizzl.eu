@@ -61,6 +61,8 @@
     "What did I actually approve?": "Waar heb ik eigenlijk toestemming voor gegeven?",
     "Checks a wallet's approvals, or an approval you paste, with presign-guard and explains the verdict in plain language: who can move what, for how long, and whether to revoke it. 3 free checks a day on the site, no wallet needed. Try one of the sample approvals.": "Controleert de toestemmingen van een wallet, of een toestemming die je plakt, met presign-guard en legt het oordeel in gewone taal uit: wie wat kan verplaatsen, hoe lang, en of je hem beter intrekt. 3 gratis checks per dag op de site, zonder wallet. Probeer een van de voorbeelden.",
     "OPEN PLAINTEXT ↗": "OPEN PLAINTEXT ↗", "APPROVAL IN PLAIN LANGUAGE": "TOESTEMMING IN GEWONE TAAL",
+    "Temporarily offline from 16 October until 1 November.": "Tijdelijk offline van 16 oktober tot 1 november.",
+    "PlainText is offline until 1 November.": "PlainText is offline tot 1 november.",
     "Unlimited USDC": "Onbeperkt USDC", "All my NFTs": "Al mijn NFT's", "Uniswap, 30 min": "Uniswap, 30 min",
     "EXPLAIN IT →": "LEG HET UIT →", "EXPLAINING…": "BEZIG…", "The AI reads the approval…": "De AI leest de toestemming…",
 
