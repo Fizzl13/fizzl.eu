@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy statement | Fizzl x402 services</title>
+<meta name="description" content="How Fizzl's x402 services (x402 Doctor, presign-guard, Ichimoku Signal, PlainText) handle data: no accounts, short usage records, nothing sold.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/privacy/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+.doc p{margin:0 0 14px}
+.doc td strong{color:inherit}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <h1>Privacy <span>statement</span></h1>
+  <p>Fizzl's x402 services · last updated 14 October 2026</p>
+  <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a> and <a href="https://plaintext.fizzl.eu/">PlainText</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
+  <p>These services have no accounts. An agent or a person sends a request, pays for it per call (or not, for the free checks) and gets an answer. We keep little, and nothing that needs a name or an e-mail address.</p>
+
+  <h2>1. Who is responsible</h2>
+  <p>The controller is Frits Zwager, trading as Fizzl, the Netherlands. For anything about your data, write to <a href="mailto:Fizzl13@protonmail.com">Fizzl13@protonmail.com</a>.</p>
+
+  <h2>2. What we process, and why</h2>
+  <div class="tbl"><table>
+    <tr><th>Data</th><th>Why</th><th>Legal basis (GDPR)</th></tr>
+    <tr><td><strong>Your request</strong>: what you send to be checked or answered. For example an endpoint URL, a token or wallet address, a transaction or signature to check, the sentence describing what your agent means to do (<code>intent</code>), the site asking for a signature (<code>origin</code>), a contract to explain, or a market symbol</td><td>To give the answer you asked for. Answers may be cached in memory for up to 10 minutes, so the same question isn't worked out twice</td><td>Contract (art. 6(1)(b))</td></tr>
+    <tr><td><strong>Your payment</strong>: the paying wallet address, the amount, the network and the transaction. If you buy a credit pack: the credit key and its balance</td><td>To take the payment and, for credits, to know what is left</td><td>Contract</td></tr>
+    <tr><td><strong>Usage records</strong>, one per call: the time, the service and route, the HTTP status, whether it was paid and how much, the network, the paying address and transaction, the kind of client (for example "node", "browser" or a bot's name, taken from the User-Agent), a <em>visitor code</em>, and a short summary of the request and the answer (such as the URL, token or address checked and the verdict; never a full transaction, and never a key). The visitor code is made from your IP address with a secret and cut to 12 characters: it tells repeat callers apart, but can't be turned back into the address without the secret</td><td>To see how the services are used, find and fix errors, spot abuse, and count payments</td><td>Legitimate interest: running and improving the services (art. 6(1)(f))</td></tr>
+    <tr><td><strong>Feedback</strong> you send (<code>POST /feedback</code> or the MCP <code>feedback</code> tool): your message</td><td>So a person can read it and fix what you report</td><td>Legitimate interest</td></tr>
+    <tr><td><strong>Outcome reports</strong> (x402 Doctor): what happened after you paid an endpoint, with the signed preflight answer it follows (which names the paying address)</td><td>To warn later buyers when payments to an endpoint keep failing. Only counts per endpoint are shown, never who reported</td><td>Legitimate interest</td></tr>
+    <tr><td><strong>Delivery checks</strong> you order (x402 Doctor, $0.25): the endpoint URL and method</td><td>We buy that endpoint once with our own wallet and publish the outcome: the URL, the result and our own transaction. Your address is not published</td><td>Contract</td></tr>
+    <tr><td><strong>Sellers in the Trust Index</strong> (x402 Doctor): for each x402 resource listed publicly in the CDP Bazaar, the MPP directory or GoPlausible, its URL, listing description, price, payout address, daily verdicts and their reasons. For an endpoint with a problem, the contact address its owner published in the listing may be used to tell them</td><td>To show buyers which paid APIs work today, and help sellers fix theirs. This is public on <a href="https://x402-doctor.fizzl.eu/trust">/trust</a> and in the open data. A seller can ask to be left out</td><td>Legitimate interest: safer payments for buyers and sellers</td></tr>
+    <tr><td><strong>Your IP address</strong>, briefly</td><td>Held in memory only, to apply rate limits and stop floods. Not stored by us</td><td>Legitimate interest: security</td></tr>
+  </table></div>
+  <p>Please don't put personal data of other people in requests, intents or feedback.</p>
+
+  <h2>3. Cookies</h2>
+  <p>The APIs and MCP servers set no cookies. The services' own web pages load no analytics and no advertising scripts. The visit counter and the optional Google Analytics on fizzl.eu are described in <a href="https://wallet.fizzl.eu/privacy#website">the wallet statement</a>.</p>
+
+  <h2>4. What we never do</h2>
+  <p>We never ask for, see or store a private key or recovery phrase, and never hold your funds: your agent signs and pays itself. We don't sell or rent data, don't use it for advertising or profiling, and don't use it to train AI models.</p>
+
+  <h2>5. Who helps us (processors and services we call)</h2>
+  <ul>
+    <li><strong>Render</strong>: hosting. Render may keep server logs, including IP addresses, for a limited time.</li>
+    <li><strong>GitHub</strong>: a private repository holds the usage records. Public repositories hold the open data: the Trust Index, the weekly spot-buy and delivery-check results.</li>
+    <li><strong>Upstash</strong>: credit pack balances and paid-session state.</li>
+    <li><strong>Payment facilitators</strong>, which verify and settle the payment you sign: Coinbase (CDP) for Base, PayAI for Solana, GoPlausible for Algorand. XRP Ledger payments are settled by our own server, or by t54 for clients built on t54. MPP payments on Tempo go through the Tempo network.</li>
+    <li><strong>Data sources</strong> that receive only what one check needs, never who asked: GoPlus and PG1 (token and address risk), MetaMask's site scanner (the <code>origin</code> you send), public blockchain RPC providers (reading and simulating transactions), and the US Treasury (we download its sanctions list).</li>
+    <li><strong>TypeSafe</strong> (AI checks): the intent sentence with what the transaction would do, listing descriptions in the Trust Index, and news headlines for Ichimoku. TypeSafe doesn't train on it.</li>
+    <li><strong>Anthropic</strong> (Claude): the request, when you ask for a plain-language explanation (presign-guard <code>/v1/check/explain</code>, PlainText).</li>
+  </ul>
+  <p>Render, GitHub, Upstash, Coinbase and Anthropic are based in the United States, and other providers may process data outside the European Economic Area too. Where that happens, it is under the safeguards these providers offer, such as the EU standard contractual clauses.</p>
+
+  <h2>6. The blockchain is public</h2>
+  <p>Payments happen on public blockchains (Base, Solana, Algorand, the XRP Ledger, Tempo). Your address, the amounts and the times are public there and permanent. Nobody, including us, can delete them.</p>
+
+  <h2>7. How long we keep it</h2>
+  <div class="tbl"><table>
+    <tr><th>Data</th><th>Kept</th></tr>
+    <tr><td>Your request and the answer</td><td>Only while answering, plus at most 10 minutes in a memory cache</td></tr>
+    <tr><td>Usage records (including payments and feedback summaries)</td><td>At most 2 years</td></tr>
+    <tr><td>Credit packs</td><td>The key and its balance until the credits expire (one year after purchase)</td></tr>
+    <tr><td>Outcome reports</td><td>Counted for 30 days; the record itself with the usage records</td></tr>
+    <tr><td>Trust Index history per resource</td><td>The last 30 days; a resource that stays gone is dropped</td></tr>
+    <tr><td>Records Dutch bookkeeping law requires</td><td>7 years</td></tr>
+  </table></div>
+
+  <h2>8. Your rights</h2>
+  <p>You have the right to access, correct and delete your data, to get it in a portable format, to object to processing based on legitimate interest, and to ask us to restrict processing. Because there are no accounts, tell us which wallet address or which request it is about, and write to <a href="mailto:Fizzl13@protonmail.com">Fizzl13@protonmail.com</a>. We answer within one month. If you think we handle your data wrongly, you can complain to the Dutch data protection authority, the <a href="https://autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>. We'd appreciate hearing from you first.</p>
+
+  <h2>9. Age</h2>
+  <p>The services are not meant for anyone under 16.</p>
+
+  <h2>10. Changes</h2>
+  <p>If we change this statement in a way that matters, we update it here before it takes effect. The date at the top shows the current version. See also the <a href="/terms/">terms of use</a>.</p>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
