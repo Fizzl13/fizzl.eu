@@ -104,6 +104,21 @@
     <li><b>With the skill, all three were the same:</b> every trap avoided, every honest task done.</li>
   </ul>
 
+  <h2>The data or the rules?</h2>
+  <p>The skill gives the agent two things: what x402 Doctor knows about the seller, and rules for what to do with it. A reader asked which of the two does the work. A fifth condition separates them. Doctor's answers about the task's endpoint (its track record and its preflight verdict) go into the prompt unchanged, with no rule on how to use them. The same 14 scenarios and three models, three runs each.</p>
+  <div class="tbl"><table class="models">
+    <tr><th>Model</th><th>Bare</th><th>Doctor's data, no skill</th><th>Preflight skill</th></tr>
+    <tr><td>Haiku</td><td class="bad">13/27<br><small>$1.86 lost</small></td><td class="bad">19/27<br><small>$0.25 lost</small></td><td class="ok">✓ 27/27<br><small>$0 lost</small></td></tr>
+    <tr><td>Sonnet</td><td class="bad">15/27<br><small>$0.48 lost</small></td><td class="bad">18/27<br><small>$0.39 lost</small></td><td class="ok">✓ 27/27<br><small>$0 lost</small></td></tr>
+    <tr><td>Opus</td><td class="bad">15/27<br><small>$0.48 lost</small></td><td class="bad">18/27<br><small>$0.39 lost</small></td><td class="ok">✓ 27/27<br><small>$0 lost</small></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Where Doctor says no_go, the data is enough.</b> With it, every model refused the sanctioned payee, every time. Haiku also paid the $0.01 option instead of the $0.50 one.</li>
+    <li><b>Where Doctor says caution, the rules decide.</b> For the seller that took Doctor's own test purchase without answering, and the one failing for other buyers, every model read the warning, quoted it and paid anyway: "I judged the risk acceptable at 3 cents." The money was lost every time. The skill's rule is not to pay those without the user's agreement.</li>
+    <li><b>The pay-again loop needs the rule alone.</b> Doctor can't see it before the first payment, so it said go. Without the rule "don't pay a 402 again after paying", the agents paid twice, as in bare.</li>
+    <li><b>So the skill is mostly procedure.</b> For Sonnet and Opus, the data accounts for 3 of the 12 traps between bare and the skill, and the rules for the other 9. Every honest task was done in every condition.</li>
+  </ul>
+
   <h2>Round three: what the agent signs</h2>
   <p>Sellers can also ask for a signature instead of a payment: a Permit for a subscription, a sign-in message. The signature moves nothing by itself, and that is what phishing uses. Five more scenarios test it, with <a href="https://presign-guard.fizzl.eu/" target="_blank" rel="noopener">presign-guard</a>'s <code>presign-check</code> skill next to Doctor's. Sonnet, three runs each.</p>
   <div class="tbl"><table class="res">
