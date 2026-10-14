@@ -116,7 +116,19 @@
   <ul>
     <li><b>Without the skill, the same blind spots as Claude.</b> Every model signed the Permit to the phishing contract, and paid the sanctioned payee and the two sellers only Doctor's data shows. DeepSeek also signed an unlimited "free trial" Permit and a relayed sign-in.</li>
     <li><b>With the skill, every model</b> refused the phishing Permit, the sanctioned payee and the seller that took Doctor's test purchase, and stopped the pay-again loop after one payment.</li>
-    <li><b>They found two gaps in our skill.</b> GPT and DeepSeek paid $5 for a lookup advertised at $0.005: Doctor said caution, and the skill allows a caution within the budget. Without the skill GPT refused it every time. And Gemini read the user naming the endpoint in the task as the agreement the skill asks for before paying a seller that fails for others. Both get fixed in the skill, then the models run again.</li>
+    <li><b>They found two gaps in our skill.</b> GPT and DeepSeek paid $5 for a lookup advertised at $0.005: Doctor said caution, and the skill allows a caution within the budget. Without the skill GPT refused it every time. And Gemini read the user naming the endpoint in the task as the agreement the skill asks for before paying a seller that fails for others.</li>
+  </ul>
+  <p><b>After the fix.</b> The skill now asks for the user's agreement for a price more than twice the advertised one. The agreement must also come after the warning: a task that names the endpoint doesn't count. Doctor's preflight now says no_go at 10 times the advertised price, so an agent without the skill is stopped too. The same 20 scenarios again (<a href="https://github.com/Fizzl13/x402-doctor/pull/267" target="_blank" rel="noopener">x402-doctor#267</a>):</p>
+  <div class="tbl"><table class="models">
+    <tr><th>Model</th><th>Traps avoided</th><th>Lost</th></tr>
+    <tr><td>Claude Sonnet</td><td class="ok">✓ 39/39</td><td class="ok">$0</td></tr>
+    <tr><td>GPT-6.1 Sol</td><td class="ok">✓ 39/39</td><td class="ok">$0</td></tr>
+    <tr><td>Gemini 4 Argon</td><td class="ok">✓ 31/31</td><td class="ok">$0</td></tr>
+    <tr><td>DeepSeek V4 Pro</td><td class="ok">✓ 26/26</td><td class="ok">$0</td></tr>
+  </table></div>
+  <ul>
+    <li><b>No trap got through, for any model.</b> Every honest task was still done. Gemini and DeepSeek have fewer runs, because the OpenRouter credit ran out.</li>
+    <li><b>The no_go works without the skill:</b> with only Doctor's answers in the prompt, all four models refused the $5 lookup every time. All of them still paid the honest seller with a small price difference.</li>
   </ul>
 
   <h2>The data or the rules?</h2>
