@@ -128,6 +128,10 @@
   });
   $('tl-token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tl-token-go').click(); });
 
+  // PlainText is paused from 16 Oct until 1 Nov 2026 (Render's free hours used up); after that the notice goes by itself.
+  const PLAIN_BACK = Date.parse('2026-11-01T00:00:00Z');
+  if (Date.now() >= PLAIN_BACK) document.querySelectorAll('.tl-paused').forEach((el) => el.remove());
+
   // PlainText: the fixed sample approvals of the free demo.
   const SCENARIOS = [
     { function: 'approve', token: 'USDC', spender: '0x7a3f...92e1', spender_verified: false, approved_amount: 'unlimited', duration: 'until manually revoked', spender_age_days: 4 },
@@ -155,7 +159,7 @@
       $('tl-plain-verdict').replaceChildren(badge(PLAIN_TONE[v.toLowerCase().split(/\W/)[0]] || 'neutral', v || 'explained'));
       $('tl-plain-text').textContent = d.explanation || '';
     } catch (err) {
-      $('tl-plain-verdict').replaceChildren(muted(err.message));
+      $('tl-plain-verdict').replaceChildren(muted(Date.now() < PLAIN_BACK ? 'PlainText is offline until 1 November.' : err.message));
     } finally { btn.disabled = false; btn.textContent = 'EXPLAIN IT →'; }
   });
 

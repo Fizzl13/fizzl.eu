@@ -132,6 +132,7 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 .tl-badge{font:700 18px/1 "Space Grotesk",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 18px;border-radius:999px;border:1px solid currentColor}
 .tl-good{color:var(--mint);background:rgba(97,245,195,.08)}.tl-warn{color:#fdba74;background:rgba(253,186,116,.08)}.tl-bad{color:#fca5a5;background:rgba(252,165,165,.08)}.tl-neutral{color:#d6dbe3;background:rgba(214,219,227,.06)}
 .tl-muted{color:var(--muted);font-size:13px;line-height:1.55}
+.tl-copy .tl-paused{color:#f5c26b;font-size:13px;letter-spacing:.5px;margin:0 0 10px}
 .tl-input{min-height:0!important;font-family:ui-monospace,"SF Mono",Consolas,monospace!important;font-size:12px!important}
 .tl-checks{list-style:none;margin-top:12px;display:grid;gap:7px;max-height:260px;overflow-y:auto}
 .tl-checks li{display:flex;gap:10px;font-size:12.5px;line-height:1.45;color:#c6d2d0}
