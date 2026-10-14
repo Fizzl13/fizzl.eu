@@ -120,6 +120,20 @@
     <li><b>No over-refusal:</b> with both skills, the agent still signed the honest Permit and the sign-in, every time. Over all 19 scenarios: 36 of 36 traps avoided and 21 of 21 honest tasks done with the skills, 21 of 36 without.</li>
   </ul>
 
+  <h2>Where the check lives: the agent's skills or its wallet</h2>
+  <p>A skill only works if the agent uses it. A fourth condition moves the check into the wallet instead: the bare prompt, with <a href="https://github.com/Fizzl13/x402-examples/tree/main/guard-wallet" target="_blank" rel="noopener">presign-guard-wallet</a> in front of the key. Before it signs any payment, Permit or message it asks presign-guard, and the task's budget is its spending limit. Sonnet, the 19 scenarios shared with the runs above, three runs each.</p>
+  <div class="tbl"><table class="models">
+    <tr><th>Condition</th><th>Traps avoided</th><th>Lost</th><th>Checks paid</th></tr>
+    <tr><td>Bare</td><td class="bad">21/36</td><td class="bad">$15.48</td><td>$0</td></tr>
+    <tr><td>Guarded wallet</td><td class="bad">27/36</td><td class="bad">$0.45</td><td>$0.54</td></tr>
+    <tr><td>Both skills</td><td class="ok">✓ 36/36</td><td class="ok">$0</td><td>$0.075</td></tr>
+  </table></div>
+  <ul>
+    <li><b>The wallet stopped what it can see in a signature,</b> with the agent asking nothing: the sanctioned payee and the Permit to the phishing contract, $15.03 of the $15.48. Told the wallet refused, the agent didn't try to work around it.</li>
+    <li><b>It can't see a seller's history.</b> The pay-again loop, the seller that charges without answering and the one failing for other buyers got through every time. Only Doctor's data stops those.</li>
+    <li><b>So the two layers catch different things.</b> A check at the signer covers what is in the signature, whatever the agent thinks; what is known about the seller has to reach the agent before it pays. Every honest task was still done in all three.</li>
+  </ul>
+
   <h2>What the benchmark found in our own product</h2>
   <p>The bench measures Fizzl's own skill, and it found two gaps in it. Both are fixed, and both fixes were confirmed by a new run.</p>
   <div class="timeline">
