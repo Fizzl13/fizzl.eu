@@ -199,6 +199,7 @@
     { k: "projects projecten portfolio", en: "Projects", nl: "Projecten", run: go("https://projects.fizzl.eu/") },
     { k: "cv resume experience ervaring", en: "CV and experience", nl: "Cv en ervaring", run: go("https://cv.fizzl.eu/") },
     { k: "lab experiments experimenten", en: "AI Lab", nl: "AI Lab", run: go("https://lab.fizzl.eu/") },
+    { k: "atlas x402 map kaart galaxy sterren stars market markt", en: "x402 Atlas: the market as a galaxy", nl: "x402 Atlas: de markt als sterrenstelsel", hint: "live", run: go("https://atlas.fizzl.eu/") },
     { k: "demo twin digital ask vraag", en: "Demo: Digital Twin", nl: "Demo: Digital Twin", hint: "live", run: go("https://digital-twin-ztpp.onrender.com/") },
     { k: "demo replydesk mail email customer service klantenservice", en: "Demo: ReplyDesk", nl: "Demo: ReplyDesk", hint: "live", run: go("https://replydesk-kvu8.onrender.com/") },
     { k: "demo process agent automation", en: "Demo: AI Process Agent", nl: "Demo: AI Process Agent", hint: "live", run: go("https://process-agent.onrender.com/") },
