@@ -18,7 +18,7 @@ nav{height:86px;padding:0 5%;display:flex;align-items:center;justify-content:spa
 .navlinks a{position:relative;padding:8px 0;white-space:nowrap}.navlinks a:hover,.navlinks a:first-child{color:var(--mint)}
 .navlinks a:first-child:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--mint);box-shadow:0 0 12px rgba(97,245,195,.55)}
 /* A small "new" tag, tilted across the end of a nav link (Atlas). */
-.new-tag{display:inline-block;margin:0 -12px 0 -4px;transform:translateY(-8px) rotate(-22deg);font-size:8px;line-height:1;letter-spacing:1px;text-transform:lowercase;font-weight:700;color:var(--mint);text-shadow:0 0 8px rgba(97,245,195,.6);pointer-events:none}
+.new-tag{display:inline-block;margin:0 -12px 0 -4px;transform:translateY(-6px) rotate(22deg);font-size:8px;line-height:1;letter-spacing:1px;text-transform:lowercase;font-weight:700;color:var(--mint);text-shadow:0 0 8px rgba(97,245,195,.6);pointer-events:none}
 .menu-open nav .navlinks[data-menu] .new-tag{font-size:10px;margin-right:-21px}
 .cv{display:none}
 
