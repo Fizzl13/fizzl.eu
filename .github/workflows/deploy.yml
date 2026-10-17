@@ -91,6 +91,16 @@ jobs:
           case "$loc_http" in 301\ https://fizzl.eu/*) ;; *) echo "::warning::http://fizzl.eu does not redirect to https yet ($loc_http)";; esac
           exit $fail
 
+      - name: Tell IndexNow (Bing, and so ChatGPT search and Copilot) about the pages
+        continue-on-error: true
+        run: |
+          # The key is public by design: the engines check it at https://fizzl.eu/<key>.txt (in this repository).
+          key=650907e6c0f02d595776fc4aa223d763
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g'; echo https://fizzl.eu/llms.txt)
+          body=$(printf '%s\n' $urls | jq -R . | jq -s --arg key "$key" '{host: "fizzl.eu", key: $key, keyLocation: ("https://fizzl.eu/" + $key + ".txt"), urlList: .}')
+          echo "$body"
+          curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' -d "$body"
+
       - name: Put the old .htaccess back if the site broke
         if: failure() && env.HTACCESS_BROKEN == '1'
         env:
