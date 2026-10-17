@@ -61,6 +61,10 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 
 - [We check 50,000 paid x402 endpoints every day (October 2026)](https://fizzl.eu/research/x402-health-october-2026/): how many x402 endpoints are payable, seller concentration, networks, prices, the most common seller mistakes with fixes, and what happened when we paid 29 random endpoints
 
+## Agent skills
+
+- [fizzl-skills](https://github.com/Fizzl13/fizzl-skills): SKILL.md files for agents (x402 preflight, x402 seller fix, pre-sign check, OFAC wallet screen, agent wallet with limits, crypto trend signals), installable as a Claude Code plugin: `/plugin install fizzl-agent-payments --marketplace Fizzl13/fizzl-skills`
+
 ## Discovery
 
 Each service publishes `/.well-known/x402` and `/openapi.json`, and is listed in the CDP Bazaar and the XRPL AI Hub. RLUSD payments use the x402 `exact` scheme for XRPL (`@x402/xrpl`, and payers built on t54's SDK); USDC on Algorand (ASA 31566704, on x402 Doctor, presign-guard and Ichimoku) uses `@x402/avm` and settles through GoPlausible's facilitator; USDC on Stellar (on the same three) uses `@x402/stellar` and settles through OpenZeppelin's Built on Stellar facilitator, which pays the fee. All four are registered as ERC-8004 agents on Base: #97519 (x402 Doctor), #97520 (presign-guard), #97522 (Ichimoku signal), #97523 (PlainText). Paid answers carry a signed receipt that can be verified for free.
