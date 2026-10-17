@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)</title>
+<meta name="description" content="Data from x402 Doctor's daily scan of 50,000 paid x402 and MPP endpoints: 93% are payable, one seller holds 41% of all endpoints, Base carries 97%, the median price is $0.01, and the most common seller mistakes with their fixes. Plus what happened when we paid 29 random endpoints.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-health-october-2026/">
+<meta property="og:title" content="We check 50,000 paid x402 endpoints every day: what works and what breaks">
+<meta property="og:description" content="93% payable, one seller with 41% of all endpoints, Base on 97%, a median price of $0.01, and the seller mistakes that break the rest.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-health-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)","datePublished":"2026-10-19","dateModified":"2026-10-19","author":{"@type":"Person","name":"Frits Zwager","url":"https://fizzl.eu/"},"publisher":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu/","logo":{"@type":"ImageObject","url":"https://fizzl.eu/logo-512.png"}},"mainEntityOfPage":"https://fizzl.eu/research/x402-health-october-2026/","about":["x402","HTTP 402 Payment Required","AI agent payments","MPP"],"isBasedOn":"https://x402-doctor.fizzl.eu/trust"}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 data · October 2026</div>
+  <h1>We check 50,000 paid x402 endpoints every day. <span>Here's what works and what breaks.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · data from the scan of 17 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live numbers</a></p>
+
+  <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins without an account or API key. Before an agent pays an endpoint it has never seen, it wants to know two things: will the payment go through, and will it get what it paid for? x402 Doctor checks that for every paid endpoint we can find, every day. This is what the October data shows.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>50,373</b><span>paid endpoints checked on 17 Oct (x402 and MPP)</span></div>
+    <div class="kpi"><b>93%</b><span>payable as advertised ("go")</span></div>
+    <div class="kpi"><b>41%</b><span>of all payable endpoints belong to one seller</span></div>
+    <div class="kpi"><b>$0.01</b><span>median price per call</span></div>
+  </div>
+
+  <h2>1. Most endpoints work</h2>
+  <p>Of the 50,373 endpoints that answered on 17 October, 46,906 (93.1%) were payable as listed. 2,392 (4.7%) got a <em>caution</em>, usually a detail that some clients refuse, and 1,074 (2.1%) a <em>no_go</em>: an agent should not pay them. 49,955 were x402 endpoints and 418 MPP (Machine Payments Protocol) endpoints.</p>
+  <p>The scan has grown fast: from 16,598 endpoints on 23 September to over 50,000 now, as new sellers list their APIs in the CDP Bazaar and in Circle's Agent Marketplace.</p>
+
+  <h2>2. One seller holds 41% of the market</h2>
+  <p>The index counts 61,860 payable endpoints. They come from 2,034 sellers, who sell 25,273 distinct services: many sellers publish the same service under thousands of URLs, one per ticker, city or query. The largest, datapackvibe.com, alone has 25,621 endpoints (41%) for 1,174 services. The ten largest sellers together hold 60% of all payable endpoints.</p>
+  <p>For an agent that means a catalog of "60,000 APIs" is closer to 25,000 services, and that one seller's uptime moves the whole market's numbers.</p>
+
+  <h2>3. Base carries almost everything</h2>
+  <div class="tbl"><table>
+    <tr><th>Network</th><th class="n">Share of payable endpoints</th></tr>
+    <tr><td>Base</td><td class="n">97%</td></tr>
+    <tr><td>Solana</td><td class="n">21%</td></tr>
+    <tr><td>Polygon</td><td class="n">11%</td></tr>
+    <tr><td>Arbitrum</td><td class="n">8%</td></tr>
+    <tr><td>Tempo</td><td class="n">6%</td></tr>
+    <tr><td>Algorand</td><td class="n">5%</td></tr>
+    <tr><td>XRP Ledger</td><td class="n">4%</td></tr>
+    <tr><td>Arc (Circle)</td><td class="n">4%</td></tr>
+  </table></div>
+  <p>30% of payable endpoints accept more than one network, so the shares add up to more than 100%. 4% also offer Base Sepolia, a testnet, next to mainnet.</p>
+  <p>On Stellar we find 631 endpoints from 6 sellers. 47 of them (7%), from 3 sellers, can't be paid by the official <code>@x402/stellar</code> client: they give the asset as <code>"USDC"</code> or <code>"USDC:G…"</code> instead of the USDC token contract (<a href="https://x402-doctor.fizzl.eu/stellar">every Stellar endpoint</a>).</p>
+
+  <h2>4. Prices: a cent is the norm</h2>
+  <p>The median price is $0.01 per call. 80% of payable endpoints charge $0.01 or less, and under 1% charge $1 or more.</p>
+
+  <h2>5. What breaks, and how to fix it</h2>
+  <p>The problems we see most on 17 October, with the fix (the free <a href="https://x402-doctor.fizzl.eu/">web check</a> gives the exact code per endpoint):</p>
+  <div class="tbl"><table>
+    <tr><th>Problem</th><th class="n">Endpoints</th><th>What it means, and the fix</th></tr>
+    <tr><td>Resource mismatch</td><td class="n">2,009</td><td>The 402 names another URL than the one called (a relative path, another host, http instead of https). Clients and indexes that check the resource refuse it. Put the full public https URL of the route in <code>resource</code>.</td></tr>
+    <tr><td>No 402</td><td class="n">1,042</td><td>The listed URL doesn't answer 402 at all (404, 401, a login page, or a 402 only on POST while the listing says GET). Answer 402 on the listed method, or fix the listing.</td></tr>
+    <tr><td>Testnet only</td><td class="n">206</td><td>Only a testnet is offered, so mainnet agents can't pay. Add a mainnet option.</td></tr>
+    <tr><td>MPP realm mismatch</td><td class="n">102</td><td>An MPP challenge names another host as its realm. Use the service's own host.</td></tr>
+    <tr><td>Price above advertised</td><td class="n">73</td><td>The 402 asks more than the listing says. Keep listing and 402 in sync.</td></tr>
+    <tr><td>Invalid challenge</td><td class="n">20</td><td>The 402 can't be parsed as x402 (missing fields, wrong types). Use the official SDK's middleware.</td></tr>
+  </table></div>
+
+  <h2>6. We paid 29 random endpoints</h2>
+  <p>A valid 402 doesn't prove the seller delivers. Every week x402 Doctor buys 30 random endpoints that look payable, with its own wallet and their declared example input (at most $0.05 each), and records what comes back. In the run of 12 October, 1 endpoint no longer asked for payment; of the 29 we bought:</p>
+  <ul>
+    <li>23 delivered a proper answer;</li>
+    <li>1 delivered, but not in the declared format;</li>
+    <li>1 refused our payment;</li>
+    <li>4 answered with an error and didn't charge;</li>
+    <li>0 took the money without answering.</li>
+  </ul>
+  <p>That is 82.8% paid and delivered, for $0.69 in all. Results of every run: <a href="https://x402-doctor.fizzl.eu/trust">the Trust Index</a>.</p>
+
+  <h2>7. Bait and sanctions</h2>
+  <p>An AI check reads every service's description for lures aimed at agents, such as promises no API can keep or impersonation of another brand. Of 7,890 services checked, 6 were flagged, for example "real-time guaranteed-profit racing arbitrage across all bookmakers".</p>
+  <p>Every payout address is screened against the OFAC SDN list (1,050 crypto addresses, published 15 October). None of the sellers' payout addresses is on it.</p>
+
+  <h2>How we measure</h2>
+  <ul>
+    <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible and other public x402 indexes, read every day.</li>
+    <li><b>The check:</b> each endpoint is called once without paying. Its 402 is parsed and checked the way a paying agent would: a valid challenge, the price against the listing, the network and token, whether the payout address can receive (USDC trustline on Stellar, opt-in on Algorand), the OFAC list, and testnet-only offers. Nothing is paid.</li>
+    <li><b>The purchases:</b> only the weekly spot-buy pays, 30 endpoints at most $0.05 each.</li>
+    <li><b>Open data:</b> every endpoint's 30-day record is free at <code>GET https://x402-doctor.fizzl.eu/api/trust?url=&lt;endpoint&gt;</code>.</li>
+  </ul>
+
+  <h2>Check an endpoint yourself</h2>
+  <ul>
+    <li><b>Sellers:</b> the <a href="https://x402-doctor.fizzl.eu/">free web check</a> diagnoses your 402 and gives the fix as code.</li>
+    <li><b>Agents:</b> before paying an unknown endpoint, <code>GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…</code> answers go, caution or no_go for $0.001, also as an MCP tool. Instructions for agents: <a href="https://x402-doctor.fizzl.eu/skill.md">skill.md</a>.</li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
