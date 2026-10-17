@@ -63,7 +63,7 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 
 ## Agent skills
 
-- [fizzl-skills](https://github.com/Fizzl13/fizzl-skills): SKILL.md files for agents (x402 preflight, x402 seller fix, pre-sign check, OFAC wallet screen, agent wallet with limits, crypto trend signals), installable as a Claude Code plugin: `/plugin install fizzl-agent-payments --marketplace Fizzl13/fizzl-skills`
+- [fizzl-skills](https://github.com/Fizzl13/fizzl-skills): every Fizzl SKILL.md for agents (x402 preflight, x402 seller check, pre-sign check with OFAC screening, agent wallet with limits, crypto trend signals). In Claude Code: `/plugin marketplace add Fizzl13/x402-doctor`, then `/plugin install x402-doctor@fizzl` (also `presign-guard@fizzl`, `fizzl-agent-wallet@fizzl`, `ichimoku-signal@fizzl`)
 
 ## Discovery
 
