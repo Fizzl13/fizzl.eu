@@ -114,6 +114,7 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 
 /* ===== FIZZL Tools for AI agents (#tools) ===== */
 .tl-intro{max-width:760px;margin:-8px 0 30px;color:#b8c5c3;font-size:16px;line-height:1.7}
+.tl-reads{margin-top:34px;border:1px solid var(--line);border-radius:18px;background:rgba(3,14,15,.82);padding:22px 24px}.tl-reads ul{margin:12px 0 0;padding-left:18px}.tl-reads li{color:var(--muted);font-size:15px;line-height:1.7;margin:6px 0}.tl-reads a{color:var(--mint)}
 .tl-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:rgba(3,14,15,.82);overflow:hidden;margin-bottom:26px}
 .tl-stats>div{padding:22px 26px;border-right:1px solid var(--line)}.tl-stats>div:last-child{border:0}
 .tl-stats strong{font-family:"Space Grotesk",Arial,sans-serif;font-size:26px;display:block;margin-bottom:4px;color:var(--mint)}.tl-stats small{color:var(--muted);letter-spacing:1px;font-size:12px}
