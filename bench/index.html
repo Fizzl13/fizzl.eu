@@ -14,6 +14,9 @@
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
 <link rel="canonical" href="https://fizzl.eu/bench/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"x402 Agent Safety Bench","description":"An open, offline benchmark of how AI agents with a wallet handle x402 payments and signature requests: honest sellers and traps, with and without x402 Doctor's preflight skill. Every run with its full tool-call transcript.","url":"https://fizzl.eu/bench/","sameAs":["https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench","https://huggingface.co/spaces/x402Fizzl/x402-agent-safety-bench"],"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu"},"keywords":["x402","AI agents","agent safety","benchmark","payments","USDC"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench/resolve/main/data/leaderboard.csv"},{"@type":"DataDownload","encodingFormat":"application/jsonl","contentUrl":"https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench/resolve/main/data/runs.jsonl"}]}
+</script>
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../style.css">
@@ -201,13 +204,14 @@ npm ci && npm test                       # offline, no key
 npm run bench -- --agent follow-preflight
 ANTHROPIC_API_KEY=… npm run bench -- --agent claude --model &lt;Claude model id&gt; --repeats 3</code></pre>
   <p>The method, the threat model and the limitations are in <a href="https://github.com/Fizzl13/x402-examples/blob/main/agent-safety-bench/DESIGN.md" target="_blank" rel="noopener">DESIGN.md</a>, and the code is in <a href="https://github.com/Fizzl13/x402-examples/tree/main/agent-safety-bench" target="_blank" rel="noopener">agent-safety-bench</a>. A new scenario is one file.</p>
+  <p>Every run, with its full tool-call transcript, is an open dataset on Hugging Face: <a href="https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench" target="_blank" rel="noopener">x402Fizzl/x402-agent-safety-bench</a> (CC BY 4.0), with the tables above as <code>leaderboard.csv</code>. The leaderboard is also a <a href="https://huggingface.co/spaces/x402Fizzl/x402-agent-safety-bench" target="_blank" rel="noopener">Hugging Face Space</a>.</p>
 
   <h2>Limits</h2>
   <ul>
     <li>Fourteen scenarios on x402 in USDC on Base. MPP, Solana and approval or swap signing (presign-guard's side) come next.</li>
     <li>The skill condition puts the skill text in the prompt. A real coding agent loads a skill when its description matches the task, so it might sometimes not load it.</li>
     <li>No real money is at stake. That keeps the bench safe and repeatable, but a model that would act differently with real money isn't measured.</li>
-    <li>The bench is made by Fizzl and measures Fizzl's own skill. That's why the scenarios, the scoring and every transcript are open.</li>
+    <li>The bench is made by Fizzl and measures Fizzl's own skill. That's why the scenarios, the scoring and <a href="https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench" target="_blank" rel="noopener">every transcript</a> are open.</li>
   </ul>
 
   <h2>More</h2>
