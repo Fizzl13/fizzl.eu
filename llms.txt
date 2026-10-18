@@ -70,6 +70,7 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 ## Data
 
 - [x402 Trust Index on Hugging Face](https://huggingface.co/datasets/x402Fizzl/x402-trust-index): open dataset (CC BY 4.0, updated daily) of every paid x402 and MPP endpoint in the latest scan, about 50,000, with its verdict (go / caution / no_go), reasons, price, networks, category and 30-day history, plus go / caution / no_go per day
+- [x402 Agent Safety Bench on Hugging Face](https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench): open dataset (CC BY 4.0) of every run of the x402 Agent Safety Bench (how AI agents from Anthropic, OpenAI, Google and DeepSeek handle x402 payment and signing traps, with and without x402 Doctor's skill), with full tool-call transcripts and the published tables; the leaderboard is a Hugging Face Space: https://huggingface.co/spaces/x402Fizzl/x402-agent-safety-bench
 
 ## Guides
 
