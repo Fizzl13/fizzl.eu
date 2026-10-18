@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approve AI agent payments in your own wallet with AC2 (October 2026)</title>
+<meta name="description" content="How to let an AI agent pay on its own within a budget, and ask you in AC2 Wallet when a payment goes over the limit: you approve with a passkey, your Algorand account signs, and the agent checks that signature before it pays. Setup for Claude, Cursor and your own code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/ac2-agent-approvals/">
+<meta property="og:title" content="Approve AI agent payments in your own wallet with AC2">
+<meta property="og:description" content="Your agent pays on its own within a budget. Above the limit it asks you in AC2 Wallet, and pays only with your signed approval.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/ac2-agent-approvals/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Approve AI agent payments in your own wallet with AC2 (October 2026)", "description": "How to let an AI agent pay on its own within a budget, and ask you in AC2 Wallet when a payment goes over the limit: you approve with a passkey, your Algorand account signs, and the agent checks that signature before it pays. Setup for Claude, Cursor and your own code.", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/ac2-agent-approvals/", "about": ["AC2", "Agentic Communication and Control", "Algorand", "AI agent payments", "x402", "spending limits"], "isBasedOn": ["https://github.com/algorandfoundation/ac2", "https://github.com/Fizzl13/x402-examples/blob/main/guard-wallet/ac2.js"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "Approve an AI agent's payments above its limit in AC2 Wallet", "totalTime": "PT15M", "step": [{"@type": "HowToStep", "name": "Install AC2 Wallet", "text": "Install AC2 Wallet on your phone from the App Store or Google Play and create an account with a passkey. Note its Algorand address."}, {"@type": "HowToStep", "name": "Start the AC2 service and pair", "text": "On the machine where the agent runs (Node.js 22 or newer): npm install -g @algorandfoundation/ac2-cli, then ac2 service start and ac2 pair, and scan the QR code with AC2 Wallet."}, {"@type": "HowToStep", "name": "Give the agent a wallet with limits", "text": "Run presign-guard-wallet-mcp with the agent's own key, your limits and AC2_OWNER set to your AC2 Wallet address, or use ac2Approver as onOverLimit in presign-guard-wallet."}, {"@type": "HowToStep", "name": "Approve on your phone", "text": "When a payment goes over a limit, AC2 Wallet shows the request. Approve with your passkey; the agent checks your signature and pays."}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is AC2?", "acceptedAnswer": {"@type": "Answer", "text": "AC2 (Agentic Communication and Control) is an open protocol from the Algorand Foundation that lets an AI agent ask its owner for a signature. The owner approves in a wallet app on their phone with a passkey; the key never leaves the phone and the agent can only ask, never sign. A small service, ac2-cli, runs next to the agent and keeps an end-to-end encrypted peer-to-peer link to the wallet."}}, {"@type": "Question", "name": "Can an AI agent ask me to approve a payment in my own wallet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With presign-guard-wallet (ac2Approver) or the MCP server presign-guard-wallet-mcp (AC2_OWNER), an agent pays on its own within the limits you set. A payment above a limit goes to AC2 Wallet on your phone: you see what the agent wants to pay, to whom and why it is over the limit, and you approve with your passkey. Your Algorand account signs the approval, and the agent pays only after it has checked that the signature is yours."}}, {"@type": "Question", "name": "Can a signed approval be used to move my funds?", "acceptedAnswer": {"@type": "Answer", "text": "No. What you sign is a text that starts with fizzl-approval-v1, never a transaction. Algorand signs transactions over the prefix TX followed by the transaction, so a signed approval can't be replayed as a payment. It only proves that you approved this one payment, with an id and an expiry time."}}, {"@type": "Question", "name": "Which wallets support AC2?", "acceptedAnswer": {"@type": "Answer", "text": "On 18 October 2026, AC2 Wallet (iOS and Android, from the Pera team). Pera Wallet itself shows that Liquid Auth support is coming soon when you scan an AC2 pairing code, so pair with AC2 Wallet."}}, {"@type": "Question", "name": "Does it work when the agent pays on Base or Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The agent still pays with its own wallet, on any network it supports (USDC on Base, Solana, Algorand or Stellar, RLUSD on the XRP Ledger). AC2 only carries your approval, which your Algorand account signs."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
+.doc pre code{font-size:13px;line-height:1.55;white-space:pre}
+.doc a{color:var(--mint)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/agents/">AGENTS</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallet guide · October 2026</div>
+  <h1>Approve AI agent payments <span>in your own wallet, with AC2.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 18 October 2026 · tested end to end on Windows with AC2 Wallet on iOS</p>
+
+  <p>An AI agent that pays for APIs needs a budget it can spend without asking, and a way to ask you when it wants more. Most agent wallets ask with a button in a chat app. Anyone with that chat account, or the bot's token, can press it, and afterwards nothing proves who did.</p>
+  <p><a href="https://github.com/algorandfoundation/ac2">AC2</a> (Agentic Communication and Control), an open protocol from the Algorand Foundation, makes the approval a signature. The agent asks, your wallet app on your phone shows the request, you approve with a passkey, and your Algorand account signs. Our open-source agent wallet, <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a>, uses it for payments above the limit: the agent pays only after it has checked that the signature is yours, and keeps the signed approval with the payment as proof.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><b>Within the limit, the agent pays on its own.</b> You set the limits, for example 5 USDC per payment and 20 USDC a day. presign-guard checks every payment before it is signed: known drainers, sanctioned addresses, look-alike tokens.</li>
+    <li><b>Above a limit, the agent asks you over AC2.</b> It sends a signing request to AC2 Wallet on your phone: what it wants to pay, to whom, for what, why it is over the limit and presign-guard's verdict.</li>
+    <li><b>You approve with your passkey.</b> AC2 Wallet signs the approval with your Algorand account key. The key never leaves your phone.</li>
+    <li><b>The agent checks your signature, then pays.</b> It verifies the Ed25519 signature against your Algorand address. A decline, no answer in time (10 minutes by default) or a signature from another key counts as no.</li>
+    <li><b>The signed approval stays with the payment</b>, so later you can prove who approved what.</li>
+  </ol>
+  <p>The agent still pays with its own wallet, on any network it supports. AC2 only carries your approval.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><b>AC2 Wallet</b> on your phone: <a href="https://apps.apple.com/us/app/ac2-wallet/id6782839955">App Store</a> or <a href="https://play.google.com/store/apps/details?id=app.perawallet.ac2">Google Play</a>. Use these links; there are many fake wallets in the stores. It needs no funds: it only signs approvals.</li>
+    <li><b>The machine where the agent runs</b>, with Node.js 22 or newer (macOS, Linux or Windows).</li>
+    <li><b>A separate wallet for the agent</b> with only what it may spend, for example a few dollars of USDC on Base. Never your main wallet.</li>
+  </ul>
+
+  <h2>Step 1: AC2 Wallet on your phone</h2>
+  <p>Install AC2 Wallet and create an account with a passkey (Face ID or a fingerprint). It makes a new Algorand address. Note that address: only its signature will approve your agent's payments. Back up the recovery phrase on paper if the app gives you one, and never type it anywhere else.</p>
+
+  <h2>Step 2: the AC2 service next to your agent</h2>
+  <p>On the machine where the agent runs:</p>
+<pre><code>npm install -g @algorandfoundation/ac2-cli
+ac2 service start
+ac2 pair</code></pre>
+  <p><code>ac2 pair</code> shows a QR code. Scan it with <b>AC2 Wallet</b> and approve the pairing. Pera Wallet can't pair yet: it shows that Liquid Auth support is coming soon. Then <code>ac2 status</code> should say the wallet is connected.</p>
+
+  <h2>Step 3a: Claude, Cursor or another MCP agent</h2>
+  <p>Add the MCP server <a href="https://www.npmjs.com/package/presign-guard-wallet-mcp">presign-guard-wallet-mcp</a> with your AC2 Wallet address as <code>AC2_OWNER</code>. For Claude Desktop, in <code>claude_desktop_config.json</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "wallet": {
+      "command": "npx",
+      "args": ["-y", "presign-guard-wallet-mcp"],
+      "env": {
+        "AGENT_KEY": "0x…the agent wallet's private key…",
+        "LIMIT_USDC_PER_TX": "5",
+        "LIMIT_USDC_PER_DAY": "20",
+        "AC2_OWNER": "YOUR…AC2…WALLET…ALGORAND…ADDRESS",
+        "AGENT_LABEL": "research-agent"
+      }
+    }
+  }
+}</code></pre>
+  <p>For Claude Code:</p>
+<pre><code>claude mcp add wallet -e AGENT_KEY=0x… -e LIMIT_USDC_PER_TX=5 \
+  -e LIMIT_USDC_PER_DAY=20 -e AC2_OWNER=YOUR…ADDRESS -- npx -y presign-guard-wallet-mcp</code></pre>
+  <p>Then ask your agent <i>"what is my wallet status?"</i>: under approvals it should say <i>signed in the owner's own wallet over AC2</i>, with your address.</p>
+
+  <h2>Step 3b: your own code</h2>
+  <p>In <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a> 0.20 or newer, <code>ac2Approver</code> is the <code>onOverLimit</code> hook:</p>
+<pre><code>import { guardWallet } from "presign-guard-wallet";
+import { ac2Approver } from "presign-guard-wallet/ac2";
+
+const wallet = guardWallet(walletClient, {
+  pay, // an x402 fetch that pays the $0.01 presign-guard checks
+  limits: { tokens: { USDC: { perTx: "5", perDay: "20" } } },
+  onOverLimit: ac2Approver({
+    owner: process.env.OWNER_ALGORAND_ADDRESS, // only this account's signature approves
+    label: "research-agent",
+    timeoutMs: 10 * 60_000, // no answer in 10 minutes = no
+  }),
+  onSpend: (entry) =&gt; console.log(entry.amount, entry.approval?.signature ?? "within the limit"),
+});</code></pre>
+  <p><code>verifyApproval(owner, payload, signature)</code> checks a stored approval again later. The module talks to the AC2 service over its local socket (<code>~/.ac2/ac2d.sock</code>, or the named pipe <code>\\.\pipe\ac2-daemon</code> on Windows) and adds no packages. Source: <a href="https://github.com/Fizzl13/x402-examples/blob/main/guard-wallet/ac2.js">guard-wallet/ac2.js</a> (MIT).</p>
+
+  <h2>What you sign</h2>
+  <p>AC2 Wallet shows the agent's request and the text it will sign, for example:</p>
+<pre><code>fizzl-approval-v1
+research-agent wants to sign something over your limit
+8 USDC is over the limit of 5 per transaction
+for: Daily market report
+url: https://api.example.com/report
+signTypedData · chain 8453
+presign-guard: green
+spent this window: USDC 12 / 20
+id: 3f9c2a7e5b1d4c08
+expires: 2026-10-18T16:10:00.000Z</code></pre>
+  <p>It is a text, never a transaction, so a signed approval can't be used to move your funds. The id and expiry tie it to this one payment.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li><b>When in doubt, nothing is paid.</b> If the AC2 service isn't running, or your wallet doesn't reconnect within a minute, the payment above the limit is refused. Keep AC2 Wallet open when you expect a request.</li>
+    <li><b>The limits live in the agent's software.</b> They protect against a confused or manipulated agent, not against someone who steals the agent's key. Keep only a small budget in the agent's wallet.</li>
+    <li><b>AC2 is young.</b> The specification is still a draft, the SDK and service reached 1.0.0 in September 2026, and AC2 Wallet is the only wallet app so far. By default the service pairs through the Foundation's Liquid Auth server, debug.liquidauth.com, which only sets up the encrypted link and doesn't see the messages. We <a href="https://github.com/algorandfoundation/ac2/issues/62">asked the Foundation</a> whether it is meant for production use.</li>
+    <li><b>For agents on your own machine.</b> AC2 keeps a live link between the agent's machine and your phone. The hosted wallet at <a href="https://wallet.fizzl.eu/">wallet.fizzl.eu</a> keeps using its app, Telegram and the dashboard for approvals.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">What is AC2?</h3>
+  <p>AC2 (Agentic Communication and Control) is an open protocol from the Algorand Foundation that lets an AI agent ask its owner for a signature. The owner approves in a wallet app on their phone with a passkey; the key never leaves the phone and the agent can only ask, never sign. A small service, ac2-cli, runs next to the agent and keeps an end-to-end encrypted peer-to-peer link to the wallet.</p>
+  <h3 class="q">Can an AI agent ask me to approve a payment in my own wallet?</h3>
+  <p>Yes. With presign-guard-wallet (ac2Approver) or the MCP server presign-guard-wallet-mcp (AC2_OWNER), an agent pays on its own within the limits you set. A payment above a limit goes to AC2 Wallet on your phone: you see what the agent wants to pay, to whom and why it is over the limit, and you approve with your passkey. Your Algorand account signs the approval, and the agent pays only after it has checked that the signature is yours.</p>
+  <h3 class="q">Can a signed approval be used to move my funds?</h3>
+  <p>No. What you sign is a text that starts with fizzl-approval-v1, never a transaction. Algorand signs transactions over the prefix TX followed by the transaction, so a signed approval can&#x27;t be replayed as a payment. It only proves that you approved this one payment, with an id and an expiry time.</p>
+  <h3 class="q">Which wallets support AC2?</h3>
+  <p>On 18 October 2026, AC2 Wallet (iOS and Android, from the Pera team). Pera Wallet itself shows that Liquid Auth support is coming soon when you scan an AC2 pairing code, so pair with AC2 Wallet.</p>
+  <h3 class="q">Does it work when the agent pays on Base or Solana?</h3>
+  <p>Yes. The agent still pays with its own wallet, on any network it supports (USDC on Base, Solana, Algorand or Stellar, RLUSD on the XRP Ledger). AC2 only carries your approval, which your Algorand account signs.</p>
+
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://github.com/algorandfoundation/ac2">AC2 on GitHub</a> (specification, SDK and ac2-cli) and the Algorand Foundation's <a href="https://algorand.co/blog/introducing-ac2-protocol-the-missing-security-layer-for-ai-agents">introduction</a></li>
+    <li><a href="https://github.com/Fizzl13/x402-examples/tree/main/guard-wallet#approve-in-your-own-wallet-ac2">presign-guard-wallet: approve in your own wallet (AC2)</a></li>
+    <li><a href="https://github.com/Fizzl13/x402-examples/tree/main/wallet-mcp">presign-guard-wallet-mcp</a>, the MCP server</li>
+    <li><a href="https://fizzl.eu/agents/algorand/">Algorand agents</a>: presign-guard's checks of Algorand transactions and assets</li>
+  </ul>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
