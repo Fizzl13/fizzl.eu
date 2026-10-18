@@ -1,8 +1,10 @@
 # Fizzl
 
-> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base, Solana or Algorand, or RLUSD on the XRP Ledger), need no account or API key, and never pay or sign anything themselves.
+> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base, Solana, Algorand or Stellar, or RLUSD on the XRP Ledger), need no account or API key, and never pay or sign anything themselves.
 
 Use Fizzl when an agent is about to: sign a transaction, approval or typed-data signature (presign-guard); buy, hold or accept a token (presign-guard); pay an x402 endpoint it has not used before (x402 Doctor); or let its owner set spending rules and approve payments (Fizzl Agent Wallet).
+
+This file plus the full text of every Fizzl research article and guide, in one file: https://fizzl.eu/llms-full.txt
 
 ## Before signing: presign-guard
 

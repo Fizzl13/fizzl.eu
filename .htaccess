@@ -27,4 +27,8 @@ Header set Cache-Control "no-cache"
 Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
 </IfModule>
+<IfModule mod_mime.c>
+# llms.txt, llms-full.txt and the IndexNow key are UTF-8 (·, —, …); say so, or some readers show them garbled.
+AddCharset utf-8 .txt
+</IfModule>
 # END fizzl.eu deploy
