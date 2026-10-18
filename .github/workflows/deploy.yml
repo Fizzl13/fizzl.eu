@@ -33,6 +33,9 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'video/' --exclude 'README.md' --exclude '.htaccess' ./ _site/
+          # llms-full.txt: llms.txt plus the full text of every research article and guide, built from the pages.
+          python3 .github/llms-full.py > _site/llms-full.txt
+          test -s _site/llms-full.txt
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
       - name: Install lftp
@@ -96,7 +99,7 @@ jobs:
         run: |
           # The key is public by design: the engines check it at https://fizzl.eu/<key>.txt (in this repository).
           key=650907e6c0f02d595776fc4aa223d763
-          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g'; echo https://fizzl.eu/llms.txt)
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g'; echo https://fizzl.eu/llms.txt; echo https://fizzl.eu/llms-full.txt)
           body=$(printf '%s\n' $urls | jq -R . | jq -s --arg key "$key" '{host: "fizzl.eu", key: $key, keyLocation: ("https://fizzl.eu/" + $key + ".txt"), urlList: .}')
           echo "$body"
           curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' -d "$body"
