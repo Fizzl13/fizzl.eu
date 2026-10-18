@@ -70,7 +70,7 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 
 ## Guides
 
-- [Tools to check an x402 endpoint before an AI agent pays, compared](https://fizzl.eu/guides/x402-endpoint-checkers/): Coinbase CDP validate, x402lint, x402station, Cortx and x402 Doctor, by the question each answers (well-formed, safe to pay, delivers), cost and interface
+- [Tools to check an x402 endpoint before an AI agent pays, compared](https://fizzl.eu/guides/x402-endpoint-checkers/): Coinbase CDP validate, x402lint, the x402 Seller Kit checker, x402station, Settled, Cortx and x402 Doctor, by the question each answers (well-formed, safe to pay, delivers), cost and interface
 
 ## Agent skills
 
