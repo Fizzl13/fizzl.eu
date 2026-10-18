@@ -62,6 +62,10 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 - [We check 50,000 paid x402 endpoints every day (October 2026)](https://fizzl.eu/research/x402-health-october-2026/): how many x402 endpoints are payable, seller concentration, networks, prices, the most common seller mistakes with fixes, and what happened when we paid 29 random endpoints
 - [x402 on Stellar (October 2026)](https://fizzl.eu/research/x402-stellar-october-2026/): 631 paid endpoints that take USDC on Stellar, one seller with 91% of them, prices, and the asset-field mistake that blocks 7%, with the fix
 
+## Guides
+
+- [Tools to check an x402 endpoint before an AI agent pays, compared](https://fizzl.eu/guides/x402-endpoint-checkers/): Coinbase CDP validate, x402lint, x402station, Cortx and x402 Doctor, by the question each answers (well-formed, safe to pay, delivers), cost and interface
+
 ## Agent skills
 
 - [fizzl-skills](https://github.com/Fizzl13/fizzl-skills): every Fizzl SKILL.md for agents (x402 preflight, x402 seller check, pre-sign check with OFAC screening, agent wallet with limits, crypto trend signals). In Claude Code: `/plugin marketplace add Fizzl13/x402-doctor`, then `/plugin install x402-doctor@fizzl` (also `presign-guard@fizzl`, `fizzl-agent-wallet@fizzl`, `ichimoku-signal@fizzl`)
