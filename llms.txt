@@ -63,7 +63,7 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 
 ## Research
 
-- [We check 50,000 paid x402 endpoints every day (October 2026)](https://fizzl.eu/research/x402-health-october-2026/): how many x402 endpoints are payable, seller concentration, networks, prices, the most common seller mistakes with fixes, and what happened when we paid 29 random endpoints
+- [We check 50,000 paid x402 endpoints every day (October 2026)](https://fizzl.eu/research/x402-health-october-2026/): how many x402 endpoints are payable, seller concentration, networks, prices, the most common seller mistakes with fixes, and what happened when we paid 27 random endpoints
 - [x402 on Stellar (October 2026)](https://fizzl.eu/research/x402-stellar-october-2026/): 631 paid endpoints that take USDC on Stellar, one seller with 91% of them, prices, and the asset-field mistake that blocks 7%, with the fix
 
 ## Data

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)</title>
-<meta name="description" content="Data from x402 Doctor's daily scan of 50,000 paid x402 and MPP endpoints: 93% are payable, one seller holds 41% of all endpoints, Base carries 97%, the median price is $0.01, and the most common seller mistakes with their fixes. Plus what happened when we paid 29 random endpoints.">
+<meta name="description" content="Data from x402 Doctor's daily scan of 50,000 paid x402 and MPP endpoints: 93% are payable, one seller holds 41% of all endpoints, Base carries 97%, the median price is $0.01, and the most common seller mistakes with their fixes. Plus what happened when we paid 27 random endpoints.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/research/x402-health-october-2026/">
 <meta property="og:title" content="We check 50,000 paid x402 endpoints every day: what works and what breaks">
@@ -98,16 +98,15 @@
     <tr><td>Invalid challenge</td><td class="n">20</td><td>The 402 can't be parsed as x402 (missing fields, wrong types). Use the official SDK's middleware.</td></tr>
   </table></div>
 
-  <h2>6. We paid 29 random endpoints</h2>
-  <p>A valid 402 doesn't prove the seller delivers. Every week x402 Doctor buys 30 random endpoints that look payable, with its own wallet and their declared example input (at most $0.05 each), and records what comes back. In the run of 12 October, 1 endpoint no longer asked for payment; of the 29 we bought:</p>
+  <h2>6. We paid 27 random endpoints</h2>
+  <p>A valid 402 doesn't prove the seller delivers. Every week x402 Doctor buys 30 random endpoints that look payable, one per host, with its own wallet and their declared example input (at most $0.05 each), and records what comes back. In the run of 18 October, 3 endpoints were no longer payable when we got to them, so we didn't pay them; of the 27 we bought:</p>
   <ul>
-    <li>23 delivered a proper answer;</li>
-    <li>1 delivered, but not in the declared format;</li>
-    <li>1 refused our payment;</li>
-    <li>4 answered with an error and didn't charge;</li>
+    <li>20 delivered a proper answer;</li>
+    <li>4 answered 402 again after our payment, and didn't charge;</li>
+    <li>3 answered with an error and didn't charge;</li>
     <li>0 took the money without answering.</li>
   </ul>
-  <p>That is 82.8% paid and delivered, for $0.69 in all. Results of every run: <a href="https://x402-doctor.fizzl.eu/trust">the Trust Index</a>.</p>
+  <p>That is 74.1% paid and delivered, for $0.38 in all. The week before, on 12 October, 24 of 29 delivered (82.8%), and nobody took the money without answering then either. Results of every run: <a href="https://x402-doctor.fizzl.eu/trust">the Trust Index</a>.</p>
 
   <h2>7. Bait and sanctions</h2>
   <p>An AI check reads every service's description for lures aimed at agents, such as promises no API can keep or impersonation of another brand. Of 7,890 services checked, 6 were flagged, for example "real-time guaranteed-profit racing arbitrage across all bookmakers".</p>
