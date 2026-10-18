@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "x402 on Stellar: 631 paid endpoints, one big seller, and one mistake that blocks 7% (October 2026)", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-stellar-october-2026/", "about": ["x402", "Stellar", "USDC on Stellar", "Soroban", "AI agent payments"], "isBasedOn": "https://x402-doctor.fizzl.eu/stellar"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402 on Stellar: 631 paid endpoints, one big seller, and one mistake that blocks 7% (October 2026)", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-stellar-october-2026/", "about": ["x402", "Stellar", "USDC on Stellar", "Soroban", "AI agent payments"], "isBasedOn": ["https://x402-doctor.fizzl.eu/stellar", "https://huggingface.co/datasets/x402Fizzl/x402-trust-index"]}
 </script>
 <style>
 .doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
@@ -125,6 +125,7 @@
     <li><b>The Stellar check:</b> each endpoint is called once without paying. For a Stellar offer x402 Doctor checks that the payout address is a valid Stellar address (with its checksum), that the asset is a token contract, that the amount fits the token's 7 decimals, whether fees are sponsored, and that the payout account holds a USDC trustline (read from Horizon). Nothing is paid.</li>
     <li><b>Counts:</b> the 631 endpoints are those that offered Stellar on any day of the last 25. Payable means the Stellar offer itself can be paid today; an endpoint can be payable on Base and still not on Stellar.</li>
     <li><b>Disclosure:</b> Fizzl's own services (x402 Doctor, presign-guard and Ichimoku Signal) started accepting USDC on Stellar on 17 October 2026. They are not in these numbers.</li>
+    <li><b>Open data:</b> every endpoint with its networks and 30-day history is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0, updated daily).</li>
   </ul>
 
   <h2>Check a Stellar endpoint yourself</h2>

@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)","datePublished":"2026-10-19","dateModified":"2026-10-19","author":{"@type":"Person","name":"Frits Zwager","url":"https://fizzl.eu/"},"publisher":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu/","logo":{"@type":"ImageObject","url":"https://fizzl.eu/logo-512.png"}},"mainEntityOfPage":"https://fizzl.eu/research/x402-health-october-2026/","about":["x402","HTTP 402 Payment Required","AI agent payments","MPP"],"isBasedOn":"https://x402-doctor.fizzl.eu/trust"}
+{"@context":"https://schema.org","@type":"Article","headline":"We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)","datePublished":"2026-10-19","dateModified":"2026-10-19","author":{"@type":"Person","name":"Frits Zwager","url":"https://fizzl.eu/"},"publisher":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu/","logo":{"@type":"ImageObject","url":"https://fizzl.eu/logo-512.png"}},"mainEntityOfPage":"https://fizzl.eu/research/x402-health-october-2026/","about":["x402","HTTP 402 Payment Required","AI agent payments","MPP"],"isBasedOn":["https://x402-doctor.fizzl.eu/trust","https://huggingface.co/datasets/x402Fizzl/x402-trust-index"]}
 </script>
 <style>
 .doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
@@ -118,7 +118,7 @@
     <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible and other public x402 indexes, read every day.</li>
     <li><b>The check:</b> each endpoint is called once without paying. Its 402 is parsed and checked the way a paying agent would: a valid challenge, the price against the listing, the network and token, whether the payout address can receive (USDC trustline on Stellar, opt-in on Algorand), the OFAC list, and testnet-only offers. Nothing is paid.</li>
     <li><b>The purchases:</b> only the weekly spot-buy pays, 30 endpoints at most $0.05 each.</li>
-    <li><b>Open data:</b> every endpoint's 30-day record is free at <code>GET https://x402-doctor.fizzl.eu/api/trust?url=&lt;endpoint&gt;</code>.</li>
+    <li><b>Open data:</b> every endpoint's 30-day record is free at <code>GET https://x402-doctor.fizzl.eu/api/trust?url=&lt;endpoint&gt;</code>, and the whole index is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0, updated daily).</li>
   </ul>
 
   <h2>Check an endpoint yourself</h2>

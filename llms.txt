@@ -62,6 +62,10 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 - [We check 50,000 paid x402 endpoints every day (October 2026)](https://fizzl.eu/research/x402-health-october-2026/): how many x402 endpoints are payable, seller concentration, networks, prices, the most common seller mistakes with fixes, and what happened when we paid 29 random endpoints
 - [x402 on Stellar (October 2026)](https://fizzl.eu/research/x402-stellar-october-2026/): 631 paid endpoints that take USDC on Stellar, one seller with 91% of them, prices, and the asset-field mistake that blocks 7%, with the fix
 
+## Data
+
+- [x402 Trust Index on Hugging Face](https://huggingface.co/datasets/x402Fizzl/x402-trust-index): open dataset (CC BY 4.0, updated daily) of every paid x402 and MPP endpoint in the latest scan, about 50,000, with its verdict (go / caution / no_go), reasons, price, networks, category and 30-day history, plus go / caution / no_go per day
+
 ## Guides
 
 - [Tools to check an x402 endpoint before an AI agent pays, compared](https://fizzl.eu/guides/x402-endpoint-checkers/): Coinbase CDP validate, x402lint, x402station, Cortx and x402 Doctor, by the question each answers (well-formed, safe to pay, delivers), cost and interface
