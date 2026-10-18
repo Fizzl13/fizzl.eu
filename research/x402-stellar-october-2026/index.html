@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x402 on Stellar: 631 paid endpoints, one big seller, and one mistake that blocks 7% (October 2026)</title>
+<meta name="description" content="Data from x402 Doctor's daily scan of every paid x402 endpoint on Stellar: 631 endpoints from 6 sellers, 91% from one seller, 93% payable, a median price of $0.003, and the one asset-field mistake that blocks the other 7%, with the fix.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-stellar-october-2026/">
+<meta property="og:title" content="x402 on Stellar: 631 paid endpoints, one big seller, and one mistake that blocks 7%">
+<meta property="og:description" content="91% of Stellar x402 endpoints come from one seller, every one also takes Base, and one asset-field mistake blocks 7%. With the fix.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-stellar-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402 on Stellar: 631 paid endpoints, one big seller, and one mistake that blocks 7% (October 2026)", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-stellar-october-2026/", "about": ["x402", "Stellar", "USDC on Stellar", "Soroban", "AI agent payments"], "isBasedOn": "https://x402-doctor.fizzl.eu/stellar"}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.doc pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#dff;background:rgba(3,14,15,.6);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 data · Stellar · October 2026</div>
+  <h1>x402 on Stellar: 631 paid endpoints, <span>one big seller, and one mistake that blocks 7%.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · data from the scan of 17 October 2026 · <a href="https://x402-doctor.fizzl.eu/stellar">every Stellar endpoint, live</a></p>
+
+  <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins. On Stellar the agent pays in USDC through a Soroban token transfer that it signs, and a facilitator such as OpenZeppelin's Built on Stellar settles it and pays the network fee. x402 Doctor checks every paid endpoint it can find, every day, the way a paying agent would. This is what it sees on Stellar.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>631</b><span>paid endpoints that offer USDC on Stellar</span></div>
+    <div class="kpi"><b>91%</b><span>of them from one seller</span></div>
+    <div class="kpi"><b>93%</b><span>can be paid on Stellar today</span></div>
+    <div class="kpi"><b>$0.003</b><span>median price per call</span></div>
+  </div>
+
+  <h2>1. One seller is almost the whole market</h2>
+  <p>The 631 endpoints come from 6 sellers and 599 distinct services. One seller, agent402.tools, has 577 of them (91%), for 545 different tools: developer utilities, crypto and finance data, on-chain lookups and more. The other five have 40, 7, 5, 1 and 1 endpoints.</p>
+  <div class="tbl"><table>
+    <tr><th>Seller</th><th class="n">Endpoints</th><th class="n">Payable on Stellar</th></tr>
+    <tr><td>agent402.tools</td><td class="n">577</td><td class="n">577</td></tr>
+    <tr><td>Seller B</td><td class="n">40</td><td class="n">1</td></tr>
+    <tr><td>Seller C</td><td class="n">7</td><td class="n">4</td></tr>
+    <tr><td>Seller D</td><td class="n">5</td><td class="n">0</td></tr>
+    <tr><td>Two sellers with one endpoint each</td><td class="n">2</td><td class="n">2</td></tr>
+  </table></div>
+  <p>For an agent that wants to pay on Stellar, that means one seller's uptime and pricing decide almost everything it can buy there today. The per-endpoint detail, with every seller, is public on <a href="https://x402-doctor.fizzl.eu/stellar">the Stellar page</a>.</p>
+
+  <h2>2. Stellar is always the second way to pay</h2>
+  <p>Every Stellar endpoint we checked also accepts USDC on Base. agent402.tools offers as many as 13. No seller offers Stellar alone.</p>
+  <p>Measured against the whole market, Stellar is small: of the 50,373 paid endpoints that answered on 17 October, 577 could be paid on Stellar that day, about 1%. Base was on 47,074, Solana on 10,127, Algorand on 2,372 and the XRP Ledger on 1,861.</p>
+  <p>And it hasn't grown with the market yet. On 23 September 596 Stellar endpoints were listed, on 17 October 624. In the same weeks the whole market grew from about 16,600 endpoints to over 50,000.</p>
+
+  <h2>3. One mistake blocks 7%</h2>
+  <p>47 of the 631 endpoints (7%), from 3 sellers, can't be paid on Stellar. All 47 fail for the same reason: the 402 names the asset as text, <code>"USDC"</code> or <code>"USDC:GA5Z…KZVN"</code> (the classic asset code with its issuer), instead of the address of the USDC token contract. The official <code>@x402/stellar</code> client refuses such an offer with "Invalid Stellar asset address", so an agent never gets to pay.</p>
+  <p>Because these endpoints also accept Base, the sellers may never notice: their Base customers pay fine. An agent that only holds USDC on Stellar can't buy from them.</p>
+  <p>The fix is one field. On Stellar mainnet, x402's <code>exact</code> scheme pays with the USDC Stellar Asset Contract, and amounts use its 7 decimals:</p>
+  <pre>{
+  "scheme": "exact",
+  "network": "stellar:pubnet",
+  "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+  "amount": "10000",
+  "payTo": "G… your account, with a USDC trustline",
+  "extra": { "areFeesSponsored": true }
+}</pre>
+  <p><code>"10000"</code> is $0.001. <code>areFeesSponsored</code> comes from the facilitator: with it, the agent doesn't need XLM for the fee. The payout account needs a USDC trustline, or the transfer fails. None of the 631 endpoints failed on the trustline or the payout address; the asset field was the only problem we found.</p>
+
+  <h2>4. Prices: cheaper than the rest of x402</h2>
+  <p>The median Stellar endpoint costs $0.003 per call, against $0.01 for x402 as a whole. 188 endpoints (30%) cost $0.001, and 486 (77%) cost $0.01 or less. 17 cost more than $0.10, the most expensive $19.99.</p>
+
+  <h2>5. What's for sale</h2>
+  <div class="tbl"><table>
+    <tr><th>Category</th><th class="n">Services</th></tr>
+    <tr><td>Developer tools</td><td class="n">150</td></tr>
+    <tr><td>Crypto prices and trading</td><td class="n">86</td></tr>
+    <tr><td>Wallets and on-chain data</td><td class="n">79</td></tr>
+    <tr><td>Stocks, macro and finance</td><td class="n">77</td></tr>
+    <tr><td>Other data and lookups</td><td class="n">51</td></tr>
+    <tr><td>Images, audio and video</td><td class="n">34</td></tr>
+    <tr><td>Search, web and news</td><td class="n">33</td></tr>
+    <tr><td>AI models and text generation</td><td class="n">28</td></tr>
+    <tr><td>Security and risk checks</td><td class="n">26</td></tr>
+    <tr><td>Weather, maps and places</td><td class="n">18</td></tr>
+    <tr><td>Social and people</td><td class="n">17</td></tr>
+  </table></div>
+  <p>Categories come from an AI read of each service's own description (TypeSafe Jev).</p>
+
+  <h2>What would help Stellar grow</h2>
+  <ul>
+    <li><b>Discovery.</b> Agents find x402 services through discovery lists. On 17 October no Stellar facilitator published a mainnet list yet, so most Stellar endpoints are found through lists built for Base, such as the CDP Bazaar.</li>
+    <li><b>The asset field.</b> The one mistake above is easy to fix and easy to test: a free check shows it before any agent tries to pay.</li>
+    <li><b>More sellers.</b> With one seller holding 91%, every new seller that adds Stellar next to Base widens what an agent can buy there.</li>
+  </ul>
+
+  <h2>How we measure</h2>
+  <ul>
+    <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible and other public x402 indexes, read every day.</li>
+    <li><b>The Stellar check:</b> each endpoint is called once without paying. For a Stellar offer x402 Doctor checks that the payout address is a valid Stellar address (with its checksum), that the asset is a token contract, that the amount fits the token's 7 decimals, whether fees are sponsored, and that the payout account holds a USDC trustline (read from Horizon). Nothing is paid.</li>
+    <li><b>Counts:</b> the 631 endpoints are those that offered Stellar on any day of the last 25. Payable means the Stellar offer itself can be paid today; an endpoint can be payable on Base and still not on Stellar.</li>
+    <li><b>Disclosure:</b> Fizzl's own services (x402 Doctor, presign-guard and Ichimoku Signal) started accepting USDC on Stellar on 17 October 2026. They are not in these numbers.</li>
+  </ul>
+
+  <h2>Check a Stellar endpoint yourself</h2>
+  <ul>
+    <li><b>Sellers:</b> the <a href="https://x402-doctor.fizzl.eu/">free web check</a> reads your 402 and shows the Stellar problems with the fix.</li>
+    <li><b>Agents:</b> before paying, <code>GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…</code> answers go, caution or no_go for $0.001, payable in USDC on Stellar too. Every Stellar endpoint and its status: <a href="https://x402-doctor.fizzl.eu/stellar">x402-doctor.fizzl.eu/stellar</a>, or as JSON: <code>GET https://x402-doctor.fizzl.eu/api/trust/network?network=stellar</code>.</li>
+    <li>The whole x402 market, not just Stellar: <a href="https://fizzl.eu/research/x402-health-october-2026/">We check 50,000 paid x402 endpoints every day</a>.</li>
+  </ul>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
