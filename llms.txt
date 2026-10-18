@@ -46,6 +46,8 @@ Spending rules in plain words, one-tap approvals in Telegram for payments above 
 
 On the XRP Ledger too: with `XRPL_SEED` (presign-guard-wallet-mcp 0.11+, or `xrplSigner` in presign-guard-wallet 0.10+) the agent pays x402 offers in RLUSD from its own XRPL account, including sellers on t54's facilitator (the XRPL AI Hub). Each Payment is checked by presign-guard first, only real RLUSD from Ripple's issuer is paid, and it counts toward the USDC limits. Owners can sign in to the dashboard with Xaman and pay Pro in RLUSD.
 
+Approvals signed in your own wallet: with `AC2_OWNER` (presign-guard-wallet-mcp 0.18+, or `ac2Approver` in presign-guard-wallet 0.20+) a payment above the limits is approved in AC2 Wallet on the owner's phone over AC2, the Algorand Foundation's protocol for agents to ask their owner, instead of a Telegram tap. The owner approves with a passkey, the agent checks that the signature comes from the owner's Algorand account before it pays, and the signed approval is kept with the payment as proof. It needs the AC2 service (`ac2-cli`) on the agent's machine; the hosted wallet at wallet.fizzl.eu keeps using its app, Telegram and the dashboard.
+
 MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12+, or `tempoSessionAccount` in presign-guard-wallet 0.11+ with mppx's session client) the agent pays services that offer MPP sessions, such as presign-guard, through one payment channel per service: a deposit in USDC.e once, then a signed voucher per call instead of a transaction. Every deposit counts toward the USDC limits; `close_sessions` closes the channels and the unspent deposit comes back.
 
 - [wallet.fizzl.eu](https://wallet.fizzl.eu/) and the [demo](https://wallet.fizzl.eu/demo)
