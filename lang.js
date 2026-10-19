@@ -35,8 +35,8 @@
     // Tools
     "LIVE · PAID PER CALL BY AI AGENTS": "LIVE · PER AANROEP BETAALD DOOR AI-AGENTS",
     "Tools for": "Tools voor", "AI agents.": "AI-agents.", "ALL SOURCE CODE ↗": "ALLE BRONCODE ↗",
-    "Four small services I built and run. AI agents pay them per use with digital dollars (USDC), without an account or API key, through x402: an open standard that lets software pay software. Try each one live below: the demos are free.": "Vier kleine services die ik heb gebouwd en draai. AI-agents betalen ze per gebruik met digitale dollars (USDC), zonder account of API-sleutel, via x402: een open standaard waarmee software software betaalt. Probeer ze hieronder live: de demo's zijn gratis.",
-    "live services": "live services", "smallest call": "kleinste aanroep", "coins scanned": "coins gescand", "paid in USDC": "betaald in USDC",
+    "Four small services I built and run. AI agents pay them per use with digital dollars (USDC, or RLUSD on the XRP Ledger), without an account or API key, through x402: an open standard that lets software pay software. Try each one live below: the demos are free.": "Vier kleine services die ik heb gebouwd en draai. AI-agents betalen ze per gebruik met digitale dollars (USDC, of RLUSD op de XRP Ledger), zonder account of API-sleutel, via x402: een open standaard waarmee software software betaalt. Probeer ze hieronder live: de demo's zijn gratis.",
+    "live services": "live services", "smallest call": "kleinste aanroep", "coins scanned": "coins gescand", "paid in USDC": "betaald in USDC", "5 networks": "5 netwerken", "paid in USDC or RLUSD": "betaald in USDC of RLUSD",
     "Agent asks": "Agent vraagt", "Service answers 402 + price": "Service antwoordt 402 + prijs", "Agent pays in USDC": "Agent betaalt in USDC", "Answer, in the same request": "Antwoord, in hetzelfde verzoek",
     "TRADING SIGNALS · FROM $0.01": "TRADINGSIGNALEN · VANAF $0,01",
     "Is a coin bullish or bearish right now?": "Staat een coin nu op stijgen of dalen?",
