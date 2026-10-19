@@ -25,7 +25,7 @@
     // Menu and hero
     "PROJECTS": "PROJECTEN",
     "TECH × PEOPLE × IMPACT": "TECH × MENSEN × IMPACT",
-    "Listed in the LangChain docs ↗": "Opgenomen in de LangChain-docs ↗",
+    "In LangChain's Security tools ↗": "In de beveiligingstools van LangChain ↗",
     "Safety checks for agents that pay →": "Veiligheidschecks voor agents die betalen →",
     "New: what 50,000 paid x402 endpoints show →": "Nieuw: wat 50.000 betaalde x402-endpoints laten zien →",
     "VIEW MY WORK →": "BEKIJK MIJN WERK →",
