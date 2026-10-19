@@ -114,6 +114,7 @@ const server = new x402ResourceServer([
     <li><b>Source:</b> Circle's public discovery API (<code>api.circle.com/v2/x402/discovery/resources</code>), the catalog behind the Agent Marketplace, read in full on 19 October 2026: 2,856 HTTP listings.</li>
     <li><b>Gateway:</b> an option counts as Circle Gateway when its <code>extra.name</code> is <code>GatewayWalletBatched</code>, the signing domain of Circle's Gateway Wallet. Every other option counts as standard x402 (<code>exact</code>, and a few <code>upto</code> and <code>batch-settlement</code>).</li>
     <li><b>Sellers</b> are counted by host name. Prices are the cheapest option per listing.</li>
+    <li><b>Listed, not live:</b> the catalog shows the payment options a seller registered with Circle, and a seller's own 402 can offer more. We checked the live 402 of all five Gateway-only sellers on 19 October: four offer only Gateway there too; one, with 15 listings, also offers standard options in its live 402.</li>
     <li><b>Freshness:</b> 2,342 listings were last updated in September, 503 in August and 11 in October.</li>
     <li><b>Disclosure:</b> Fizzl's own services are not in Circle's catalog. x402 Doctor reads the catalog daily as one source of its <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a>.</li>
   </ul>
