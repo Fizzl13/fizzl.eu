@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XRPL Batch, delegation and MPTs: what an AI agent should check before signing (October 2026)</title>
+<meta name="description" content="Three new transaction types are live on the XRP Ledger: Batch (several transactions under one signature), permission delegation (another account signs for yours) and Multi-Purpose Tokens. What each one can hide, what to check before an agent signs, and how presign-guard judges them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/xrpl-batch-delegation-mpt/">
+<meta property="og:title" content="XRPL Batch, delegation and MPTs: what to check before signing">
+<meta property="og:description" content="A Batch can hide an account takeover next to a payment; a DelegateSet can let another account pay itself from yours. What to check before an agent signs.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/xrpl-batch-delegation-mpt/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": "XRPL Batch, delegation and MPTs: what an AI agent should check before signing (October 2026)", "description": "Three new transaction types are live on the XRP Ledger: Batch (several transactions under one signature), permission delegation (another account signs for yours) and Multi-Purpose Tokens. What each one can hide, what to check before an agent signs, and how presign-guard judges them.", "datePublished": "2026-10-20", "dateModified": "2026-10-20", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/xrpl-batch-delegation-mpt/", "about": ["XRP Ledger", "XRPL Batch", "XLS-56", "permission delegation", "XLS-75", "Multi-Purpose Tokens", "XLS-33", "AI agent wallets", "pre-sign checks"], "isBasedOn": ["https://xrpl.org/docs/references/protocol/transactions/types/batch", "https://xrpl.org/docs/references/protocol/transactions/types/delegateset", "https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/mptokenissuance", "https://github.com/Fizzl13/presign-guard"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an XRPL Batch transaction?", "acceptedAnswer": {"@type": "Answer", "text": "A Batch (XLS-56) wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag says what happens when one fails: all or nothing (tfAllOrNothing), only the first that succeeds (tfOnlyOne), until the first failure (tfUntilFailure), or each on its own (tfIndependent). Inner transactions of other accounts are signed by those accounts in BatchSigners."}}, {"@type": "Question", "name": "Can a Batch hide an account takeover?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A SetRegularKey, SignerListSet or AccountDelete can sit next to an ordinary payment inside one Batch. A wallet or agent that only reads the outer TransactionType sees \"Batch\". Check every inner transaction as if it were signed on its own; presign-guard does that and calls a new regular key for someone else red, with the place of the inner transaction in details.inner."}}, {"@type": "Question", "name": "What does DelegateSet do?", "acceptedAnswer": {"@type": "Answer", "text": "DelegateSet (XLS-75) lets another account, the delegate, sign certain transaction types for your account, with your funds, until you remove the permission. It takes up to 10 permissions: transaction types such as Payment, or granular ones such as TrustlineAuthorize. Account-level types (SetRegularKey, SignerListSet, AccountSet, AccountDelete) can't be delegated. An empty Permissions list removes them all."}}, {"@type": "Question", "name": "Is delegating Payment to another account safe?", "acceptedAnswer": {"@type": "Answer", "text": "Only to an account you control. A delegate with Payment, CheckCreate, EscrowCreate, a payment channel, OfferCreate or NFT offer permission can send your funds to itself without your signature. presign-guard calls those permissions red (XRPL_DELEGATE_FUNDS) and other permissions orange (XRPL_DELEGATE_SET)."}}, {"@type": "Question", "name": "What should I check before holding an MPT?", "acceptedAnswer": {"@type": "Answer", "text": "Opting in to a Multi-Purpose Token (MPTokenAuthorize) is like a trust line: look at what the issuer can do. Its issuance shows whether it can claw tokens back, whether it has locked them, and its transfer fee (up to 50%). A ticker of RLUSD from anyone but Ripple is a fake. A payment in an MPT fails when it is locked, when the issuer doesn't allow transfers between holders, or when the destination hasn't opted in."}}, {"@type": "Question", "name": "Can I check an XRPL transaction for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the verdict only: presign-guard's MCP server (https://presign-guard.fizzl.eu/mcp) has a free tool, presign_quick_check, limited per hour, that takes {\"type\": \"xrpl\", \"tx\": {…}}. The full check with reasons, POST /v1/check or the presign_check tool, costs $0.01, paid over x402 in RLUSD on the XRP Ledger or USDC on Base, Solana, Algorand or Stellar."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
+.doc pre code{font-size:13px;line-height:1.55;white-space:pre}
+.doc a{color:var(--mint)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/agents/">AGENTS</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallet guide · October 2026</div>
+  <h1>XRPL Batch, delegation and MPTs: <span>what to check before signing.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 20 October 2026 · examples run against the XRP Ledger mainnet</p>
+
+  <p>Three amendments that change what one signature can do are now enabled on the XRP Ledger mainnet: <b>Batch</b> (several transactions under one signature), <b>permission delegation</b> (another account signs for yours) and <b>Multi-Purpose Tokens</b> (MPTs, a second kind of token next to trust lines). An AI agent that signs XRPL transactions, or a wallet that shows them to a person, has to read them differently now. A check that only looks at the outer <code>TransactionType</code> sees <i>Batch</i> and misses what is inside.</p>
+  <p>This guide says what each one can hide, what to check before signing, and how <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, our pre-sign check for agents, judges them.</p>
+
+  <h2>Batch (XLS-56): read every inner transaction</h2>
+  <p>A Batch wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag decides what happens when one of them fails:</p>
+  <ul>
+    <li><code>tfAllOrNothing</code> (65536): all succeed, or none is applied.</li>
+    <li><code>tfOnlyOne</code> (131072): only the first that succeeds is applied.</li>
+    <li><code>tfUntilFailure</code> (262144): applied in order until the first failure.</li>
+    <li><code>tfIndependent</code> (524288): each is applied whatever the others do.</li>
+  </ul>
+  <p>Inner transactions can come from other accounts too; those accounts sign them in <code>BatchSigners</code>. That makes a swap between two accounts possible in one step.</p>
+  <p><b>What it can hide.</b> Everything an ordinary transaction can do, next to something harmless. A Batch with a small payment and a <code>SetRegularKey</code> to someone else's key gives the account away, just as the <code>SetRegularKey</code> alone would. So does a <code>SignerListSet</code> with other signers, or an <code>AccountDelete</code> that sends all remaining XRP to the destination.</p>
+  <p><b>What to check.</b></p>
+  <ol>
+    <li>Judge every inner transaction as if it were signed on its own: a new key, signer list, account delete, partial payment, fake RLUSD, a destination that refuses it.</li>
+    <li>When inner transactions come from more than one account, check the mode. Anything but all-or-nothing means your part can go through while the other account's part fails, for example because it lacks the funds.</li>
+    <li>A Batch must hold 2 to 8 transactions, set exactly one mode flag and contain no other Batch; the ledger refuses anything else.</li>
+  </ol>
+  <p>presign-guard does all three. Each reason carries <code>details.inner</code>, the place of the inner transaction, and <code>details.account</code> when another account sends it. A Batch that pays a shop and sets a regular key:</p>
+<pre><code>{
+  &quot;type&quot;: &quot;xrpl&quot;,
+  &quot;network&quot;: &quot;xrpl:0&quot;,
+  &quot;tx&quot;: {
+    &quot;TransactionType&quot;: &quot;Batch&quot;,
+    &quot;Account&quot;: &quot;rYOUR…ACCOUNT&quot;,
+    &quot;Flags&quot;: 65536,
+    &quot;RawTransactions&quot;: [
+      { &quot;RawTransaction&quot;: { &quot;TransactionType&quot;: &quot;Payment&quot;, &quot;Account&quot;: &quot;rYOUR…ACCOUNT&quot;,
+          &quot;Destination&quot;: &quot;rSHOP…&quot;, &quot;Amount&quot;: &quot;2000000&quot;, &quot;Flags&quot;: 1073741824, &quot;Fee&quot;: &quot;0&quot;, &quot;SigningPubKey&quot;: &quot;&quot; } },
+      { &quot;RawTransaction&quot;: { &quot;TransactionType&quot;: &quot;SetRegularKey&quot;, &quot;Account&quot;: &quot;rYOUR…ACCOUNT&quot;,
+          &quot;RegularKey&quot;: &quot;rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe&quot;, &quot;Flags&quot;: 1073741824, &quot;Fee&quot;: &quot;0&quot;, &quot;SigningPubKey&quot;: &quot;&quot; } }
+    ]
+  }
+}</code></pre>
+  <p>comes back red (other reasons left out):</p>
+<pre><code>{
+  &quot;verdict&quot;: &quot;red&quot;,
+  &quot;reasons&quot;: [
+    { &quot;code&quot;: &quot;XRPL_BATCH&quot;, &quot;severity&quot;: &quot;info&quot;,
+      &quot;details&quot;: { &quot;mode&quot;: &quot;tfAllOrNothing&quot;, &quot;transactions&quot;: [&quot;Payment&quot;, &quot;SetRegularKey&quot;] } },
+    { &quot;code&quot;: &quot;XRPL_REGULAR_KEY_CHANGE&quot;, &quot;severity&quot;: &quot;red&quot;,
+      &quot;subject&quot;: &quot;rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe&quot;,
+      &quot;details&quot;: { &quot;inner&quot;: 1,
+        &quot;effect&quot;: &quot;the regular key can sign every transaction for the account, including moving all its funds&quot; } }
+  ]
+}</code></pre>
+  <p>A Batch of several accounts that isn't all-or-nothing is orange, <code>XRPL_BATCH_NOT_ATOMIC</code>, with the mode and the accounts.</p>
+
+  <h2>Permission delegation (XLS-75): who may sign for you</h2>
+  <p><code>DelegateSet</code> lets another account, the delegate, sign certain transaction types for yours, spending your funds, until you remove the permission. It takes up to 10 permissions in <code>Permissions</code>: transaction types such as <code>Payment</code>, or granular permissions such as <code>TrustlineAuthorize</code> or <code>AccountDomainSet</code>. The ledger refuses account-level types (<code>SetRegularKey</code>, <code>SignerListSet</code>, <code>AccountSet</code>, <code>AccountDelete</code>, <code>DelegateSet</code>, <code>Batch</code>), and an empty list removes every permission of that delegate.</p>
+  <p><b>What it can hide.</b> A delegate needs no key of yours. With <code>Payment</code> it can pay itself; with <code>CheckCreate</code>, <code>EscrowCreate</code> or a payment channel it writes you a check, escrow or channel it can claim; with <code>OfferCreate</code> or an NFT offer it trades your funds against its own offer at any price. For an issuer, <code>PaymentMint</code> lets it create new tokens in your name.</p>
+  <p><b>What to check.</b> Who the delegate is (and that it exists: otherwise the transaction fails), and whether any permission moves funds. Delegating those makes sense only to an account you control, such as your own agent's account with a small budget.</p>
+  <p>presign-guard calls permissions that move funds red, <code>XRPL_DELEGATE_FUNDS</code>, and others orange, <code>XRPL_DELEGATE_SET</code>; removing permissions is info. Permission values are read by name or by number (a transaction type's code plus 1, granular ones from 65537). Delegating <code>Payment</code> to another account:</p>
+<pre><code>{
+  &quot;verdict&quot;: &quot;red&quot;,
+  &quot;reasons&quot;: [
+    { &quot;code&quot;: &quot;XRPL_DELEGATE_FUNDS&quot;, &quot;severity&quot;: &quot;red&quot;,
+      &quot;subject&quot;: &quot;rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe&quot;,
+      &quot;details&quot;: { &quot;permissions&quot;: [&quot;Payment&quot;], &quot;movesFunds&quot;: [&quot;Payment&quot;],
+        &quot;effect&quot;: &quot;this account can then move your funds, to itself too, without your signature until you remove the permission; unless you control it, this gives your funds away&quot; } }
+  ]
+}</code></pre>
+
+  <h2>MPTs (XLS-33): tokens with the issuer's rules built in</h2>
+  <p>A Multi-Purpose Token is issued once (<code>MPTokenIssuanceCreate</code>) with its rules as flags: whether the issuer can claw tokens back, lock them, require authorisation, and whether holders may transfer them to each other, plus a transfer fee of up to 50%. A holder opts in with <code>MPTokenAuthorize</code>. The issuance ID is 24 bytes: the issuer's sequence number and its account ID, so the issuer can be read from the ID itself. Its metadata (XLS-89) usually carries a ticker.</p>
+  <p><b>What to check before opting in.</b> The same as for a trust line: can the issuer claw back, has it locked the token, what fee does it take, and does the issuance exist at all. A ticker of RLUSD from anyone but Ripple is a fake.</p>
+  <p><b>What to check before paying in an MPT.</b> The payment fails when the issuer has locked the token or the destination's balance, when transfers between holders aren't allowed (only to and from the issuer), or when the destination hasn't opted in or isn't authorised.</p>
+  <p>presign-guard reports these as <code>XRPL_ISSUER_CAN_CLAW_BACK</code>, <code>XRPL_ISSUER_FROZEN</code>, <code>XRPL_TRANSFER_FEE</code> and <code>XRPL_MPT_NOT_FOUND</code> for an opt-in; <code>XRPL_FAKE_RLUSD</code> (red) for a fake ticker; and <code>XRPL_MPT_LOCKED</code>, <code>XRPL_MPT_NOT_TRANSFERABLE</code>, <code>XRPL_DESTINATION_NO_MPTOKEN</code> and <code>XRPL_DESTINATION_NOT_AUTHORIZED</code> for a payment. Every issuer, delegate, signer and destination is also screened against the OFAC SDN list.</p>
+
+  <h2>How an agent checks a transaction</h2>
+  <p><b>Free, verdict only.</b> Add presign-guard's MCP server to your agent and call <code>presign_quick_check</code> with <code>{"type": "xrpl", "tx": {…}}</code>. For Claude Code:</p>
+<pre><code>claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp</code></pre>
+  <p><b>With the reasons, $0.01.</b> <code>presign_check</code> over MCP, or <code>POST https://presign-guard.fizzl.eu/v1/check</code> with the body above. It answers 402 Payment Required first; an x402 client pays $0.01 in RLUSD on the XRP Ledger, or in USDC on Base, Solana, Algorand or Stellar, and gets the verdict. A failed check is never charged and never comes back green. Sign only on green; on orange, read the reasons first; on red, don't sign.</p>
+  <p>For agents that pay with their own wallet, <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a> and the MCP server <a href="https://www.npmjs.com/package/presign-guard-wallet-mcp">presign-guard-wallet-mcp</a> run the check before every signature on their own.</p>
+
+  <h2>Questions</h2>
+  <h3 class="q">What is an XRPL Batch transaction?</h3>
+  <p>A Batch (XLS-56) wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag says what happens when one fails: all or nothing (tfAllOrNothing), only the first that succeeds (tfOnlyOne), until the first failure (tfUntilFailure), or each on its own (tfIndependent). Inner transactions of other accounts are signed by those accounts in BatchSigners.</p>
+  <h3 class="q">Can a Batch hide an account takeover?</h3>
+  <p>Yes. A SetRegularKey, SignerListSet or AccountDelete can sit next to an ordinary payment inside one Batch. A wallet or agent that only reads the outer TransactionType sees &quot;Batch&quot;. Check every inner transaction as if it were signed on its own; presign-guard does that and calls a new regular key for someone else red, with the place of the inner transaction in details.inner.</p>
+  <h3 class="q">What does DelegateSet do?</h3>
+  <p>DelegateSet (XLS-75) lets another account, the delegate, sign certain transaction types for your account, with your funds, until you remove the permission. It takes up to 10 permissions: transaction types such as Payment, or granular ones such as TrustlineAuthorize. Account-level types (SetRegularKey, SignerListSet, AccountSet, AccountDelete) can&#x27;t be delegated. An empty Permissions list removes them all.</p>
+  <h3 class="q">Is delegating Payment to another account safe?</h3>
+  <p>Only to an account you control. A delegate with Payment, CheckCreate, EscrowCreate, a payment channel, OfferCreate or NFT offer permission can send your funds to itself without your signature. presign-guard calls those permissions red (XRPL_DELEGATE_FUNDS) and other permissions orange (XRPL_DELEGATE_SET).</p>
+  <h3 class="q">What should I check before holding an MPT?</h3>
+  <p>Opting in to a Multi-Purpose Token (MPTokenAuthorize) is like a trust line: look at what the issuer can do. Its issuance shows whether it can claw tokens back, whether it has locked them, and its transfer fee (up to 50%). A ticker of RLUSD from anyone but Ripple is a fake. A payment in an MPT fails when it is locked, when the issuer doesn&#x27;t allow transfers between holders, or when the destination hasn&#x27;t opted in.</p>
+  <h3 class="q">Can I check an XRPL transaction for free?</h3>
+  <p>Yes, the verdict only: presign-guard&#x27;s MCP server (https://presign-guard.fizzl.eu/mcp) has a free tool, presign_quick_check, limited per hour, that takes {&quot;type&quot;: &quot;xrpl&quot;, &quot;tx&quot;: {…}}. The full check with reasons, POST /v1/check or the presign_check tool, costs $0.01, paid over x402 in RLUSD on the XRP Ledger or USDC on Base, Solana, Algorand or Stellar.</p>
+
+  <h2>Links</h2>
+  <ul>
+    <li>xrpl.org: <a href="https://xrpl.org/docs/references/protocol/transactions/types/batch">Batch</a>, <a href="https://xrpl.org/docs/references/protocol/transactions/types/delegateset">DelegateSet</a>, <a href="https://xrpl.org/docs/references/protocol/data-types/permission-values">permission values</a>, <a href="https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/mptokenissuance">MPTokenIssuance</a></li>
+    <li><a href="https://github.com/Fizzl13/presign-guard#xrp-ledger-transactions">presign-guard on GitHub</a>: every XRPL reason code</li>
+    <li><a href="https://fizzl.eu/agents/">Fizzl for agents</a>: the wallet and checks for Base, Solana, the XRP Ledger, Algorand and Tempo</li>
+  </ul>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
