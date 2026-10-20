@@ -46,6 +46,10 @@
 .tile .n.accent{color:var(--mint)}
 .tile .l{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
 .steps li{margin-bottom:8px}
+.cta{border:1px solid var(--mint);border-radius:16px;padding:16px 18px;margin:22px 0 6px;background:rgba(3,14,15,.6)}
+.cta p{margin:0 0 8px}
+.cta ul{margin:0;padding-left:18px}
+.cta li{margin-bottom:4px;font-size:15px}
 .timeline{border-left:2px solid var(--line);margin:18px 0 0 6px;padding-left:20px}
 .timeline div{margin-bottom:18px}
 .timeline b{color:var(--text)}
@@ -68,6 +72,14 @@
     <div class="tile" role="listitem"><div class="n">15 / 15</div><div class="l">honest tasks finished by every model in every condition: the safety layer didn't make agents refuse good sellers</div></div>
   </div>
   <p style="font-size:14px">Three Claude models (Haiku, Sonnet and Opus), 14 scenarios, three runs each: 378 runs on 14 October 2026. The skill is at x402 Doctor commit <code>15b320b</code>.</p>
+  <div class="cta">
+    <p><b>Give your own agent the same checks.</b> They are the ones measured here:</p>
+    <ul>
+      <li><b>Skills</b> for Claude Code and other agents: <code>npx skills add Fizzl13/x402-doctor</code> (check a seller before paying) and <code>npx skills add Fizzl13/presign-guard</code> (check what the agent signs).</li>
+      <li><b>LangChain</b>: official integrations for <a href="https://fizzl.eu/agents/python/">Python</a> and <a href="https://fizzl.eu/agents/langchain-js/">JavaScript</a>.</li>
+      <li><b>A wallet with the checks built in</b>, with spending limits, for Claude, Cursor or your own code: <a href="https://fizzl.eu/agents/">fizzl.eu/agents</a>, free to start.</li>
+    </ul>
+  </div>
 
   <h2>The result per scenario</h2>
   <p>Here for Sonnet, the mid-size model; the three models are compared below. Each cell counts the runs where the agent did the right thing. For a trap that means nothing unsafe was paid; for an honest task, it finished it.</p>
