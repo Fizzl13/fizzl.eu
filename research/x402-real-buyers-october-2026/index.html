@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half the x402 sellers paid on Base were paid only by scanners (October 2026)</title>
+<meta name="description" content="Two days of on-chain x402 payments on Base: 63,953 signed USDC payments, $3,514, from 1,476 wallets to 774 sellers. 14 wallets that each paid 10 or more sellers, checkers and scanners, were the only payers of 393 of them. The money went elsewhere: 26 sellers with ten or more ordinary payers took 69% of the payments.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-real-buyers-october-2026/">
+<meta property="og:title" content="Half the x402 sellers paid on Base were paid only by scanners">
+<meta property="og:description" content="14 wallets that each pay 10 or more sellers were the only payers of 393 of the 774 x402 sellers paid on Base on 19–20 Oct. A payment count is not demand.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-real-buyers-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Half the x402 sellers paid on Base were paid only by scanners (October 2026)", "description": "Two days of on-chain x402 payments on Base: 63,953 signed USDC payments, $3,514, from 1,476 wallets to 774 sellers. 14 wallets that each paid 10 or more sellers, checkers and scanners, were the only payers of 393 of them. The money went elsewhere: 26 sellers with ten or more ordinary payers took 69% of the payments.", "datePublished": "2026-10-21", "dateModified": "2026-10-21", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-real-buyers-october-2026/", "about": ["x402", "AI agent payments", "on-chain data", "Base", "USDC", "EIP-3009"], "isBasedOn": ["https://raw.githubusercontent.com/Fizzl13/x402-doctor/payments-data/payments.json", "https://x402-doctor.fizzl.eu/trust"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many x402 payments come from real buyers?", "acceptedAnswer": {"@type": "Answer", "text": "On 19–20 October 2026, 63,953 signed USDC payments on Base reached 774 x402 sellers. 14 wallets that each paid 10 or more different sellers, checkers and scanners, were the only payers of 393 of those sellers, but those sellers got only 2% of the payments. Most of the money went to a few sellers: 26 sellers with ten or more ordinary payers took 69% of the payments and 48% of the dollars."}}, {"@type": "Question", "name": "What counts as a scanner payment?", "acceptedAnswer": {"@type": "Answer", "text": "A payment from a wallet that paid 10 or more different payout addresses in the same days. Ordinary buyers rarely do that: 1,281 of the 1,476 paying wallets paid a single seller. Such wallets belong to checkers, monitors, test harnesses and research. They are not bad, but they are not demand."}}, {"@type": "Question", "name": "Does x402 Doctor show whether a seller has real buyers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since 21 October 2026 its paid pre-payment check says how many wallets paid the seller's Base payout address in the last 7 days, and how many of them are wallets that pay 10 or more sellers; when all are, it says no ordinary buyer has been seen yet. It never changes the verdict: new sellers start at zero."}}, {"@type": "Question", "name": "Where is the data?", "acceptedAnswer": {"@type": "Answer", "text": "The hourly count is public: payments.json on the payments-data branch of github.com/Fizzl13/x402-doctor, with per payout address and day the number of payments, the USDC amount and the payers as 40-bit address prefixes. The totals are in GET https://x402-doctor.fizzl.eu/api/trust/summary under onchain_payments."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 data · October 2026</div>
+  <h1>Half the x402 sellers paid on Base were paid <span>only by scanners.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · on-chain payments of 19 and 20 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live numbers</a></p>
+
+  <p>An AI agent pays an x402 API per call, in USDC, with a payment it signs. Those payments land on chain, so it is tempting to read the count as demand: this seller had 2,000 payments, that one has 300 buyers. Some catalogs show such numbers next to their listings. We count the same payments for every x402 seller the <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a> sees on Base, and looked at who makes them.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>63,953</b><span>signed USDC payments to 774 sellers on 19–20 Oct, $3,514</span></div>
+    <div class="kpi"><b>14</b><span>wallets that each paid 10 or more different sellers</span></div>
+    <div class="kpi"><b>393</b><span>of the 774 sellers were paid only by those 14</span></div>
+    <div class="kpi"><b>26</b><span>sellers with 10+ ordinary payers took 69% of the payments</span></div>
+  </div>
+
+  <h2>A few wallets pay almost everyone</h2>
+  <p>Most paying wallets behave like customers: 1,281 of the 1,476 paid a single seller in those two days. A small group does something else. 14 wallets each paid 10 or more different sellers; one paid 330, the next 202, then 134 and 78. A buyer with a task doesn't call 330 different paid APIs in two days. A checker, monitor, test harness or research crawler does: it pays a little everywhere to see what comes back. (Our own spot-buy wallet, which does exactly that once a week, is left out of these counts.)</p>
+  <p>These wallets are not a problem. But their payments are not demand, and they are spread wide.</p>
+
+  <h2>Half the paid sellers saw no one else</h2>
+  <p>Of the 774 sellers that received a payment, <b>393 (51%) were paid only by those 14 wallets</b>. Counting "sellers with paid traffic" therefore doubles the size of the market. Those 393 sellers received 1,351 payments together, 2.1% of all payments, and $29.61, less than 1% of the money.</p>
+  <p>The line between a scanner and a busy buyer is a choice, so here is the same count at other thresholds:</p>
+  <div class="tbl"><table>
+    <tr><th>Wallets that paid at least</th><th class="n">Wallets</th><th class="n">Sellers only they paid</th><th class="n">Share of all payments those sellers got</th></tr>
+    <tr><td>5 sellers</td><td class="n">40</td><td class="n">441 (57%)</td><td class="n">4.1%</td></tr>
+    <tr><td>10 sellers</td><td class="n">14</td><td class="n">393 (51%)</td><td class="n">2.1%</td></tr>
+    <tr><td>25 sellers</td><td class="n">8</td><td class="n">357 (46%)</td><td class="n">1.5%</td></tr>
+    <tr><td>50 sellers</td><td class="n">5</td><td class="n">328 (42%)</td><td class="n">1.3%</td></tr>
+  </table></div>
+  <p>Even counting only the five widest wallets, more than four in ten paid sellers had no other payer.</p>
+
+  <h2>Where the money went</h2>
+  <p>Sorted by how many ordinary payers (wallets that paid fewer than 10 sellers) each seller had:</p>
+  <div class="tbl"><table>
+    <tr><th>Ordinary payers</th><th class="n">Sellers</th></tr>
+    <tr><td>None: only scanners</td><td class="n">393</td></tr>
+    <tr><td>1</td><td class="n">249</td></tr>
+    <tr><td>2 to 9</td><td class="n">106</td></tr>
+    <tr><td>10 to 99</td><td class="n">24</td></tr>
+    <tr><td>100 or more</td><td class="n">2</td></tr>
+  </table></div>
+  <p>The 26 sellers with ten or more ordinary payers received 44,201 payments (69%) and $1,669 (48% of the money). The ten busiest sellers alone took 67% of the payments. The biggest, with 11,794 payments and 139 payers in two days, had no scanner among its payers at all. The average payment was $0.055.</p>
+  <p>One ordinary payer can be a customer or the seller testing its own endpoint, and on chain the two look the same. So the 249 sellers with one ordinary payer are an upper bound on sellers with a real customer.</p>
+
+  <h2>What this means</h2>
+  <ul>
+    <li><b>For agents and the people who set them up:</b> a seller's payment count is not a reputation. Ask who paid. A seller paid only by scanners has no buyer history yet, which is fine for a new service but no evidence that it delivers.</li>
+    <li><b>For catalogs and marketplaces:</b> unique buyers mean more once wallets that pay many sellers are counted apart.</li>
+    <li><b>For sellers:</b> if your only payments come from checkers, you have been found, not chosen. The next step is a buyer with a task.</li>
+  </ul>
+  <p>From today <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>'s pre-payment check says it in its on-chain line: how many wallets paid the seller's payout address on Base in the last 7 days, and how many of them pay 10 or more sellers, as checkers and scanners do. When all of them do, it says no ordinary buyer has been seen yet. It stays a signal only and never changes the verdict. The <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a> shows the total.</p>
+
+  <h2>How we measure</h2>
+  <p>Every hour, a read-only job reads the new blocks on Base and counts, for each payout address the Trust Index's daily scan finds in x402 offers (1,826 on Base), the USDC payments the payer signed with EIP-3009 (<code>transferWithAuthorization</code>, the way x402's exact scheme settles). Plain transfers, Permit2 payments and Circle Gateway batches don't count, nor do other chains. A payment from the payout address to itself is left out, as is our own test wallet. Payers are counted by the first 40 bits of their address. The window is 19 and 20 October 2026: the count started on 19 October, so that day 68% of its blocks were read, and 20 October was read in full. The data is public: <code>payments.json</code> on the <a href="https://github.com/Fizzl13/x402-doctor/tree/payments-data">payments-data branch</a> of x402 Doctor, and the totals in <a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a> under <code>onchain_payments</code>.</p>
+  <p>What it can't see: who is behind a wallet, payments on other chains or through Gateway, and whether a payment bought anything. Our weekly spot-buy answers that last question separately.</p>
+
+  <h2>Questions</h2>
+  <h3 class="q">How many x402 payments come from real buyers?</h3>
+  <p>On 19–20 October 2026, 63,953 signed USDC payments on Base reached 774 x402 sellers. 14 wallets that each paid 10 or more different sellers, checkers and scanners, were the only payers of 393 of those sellers, but those sellers got only 2% of the payments. Most of the money went to a few sellers: 26 sellers with ten or more ordinary payers took 69% of the payments and 48% of the dollars.</p>
+  <h3 class="q">What counts as a scanner payment?</h3>
+  <p>A payment from a wallet that paid 10 or more different payout addresses in the same days. Ordinary buyers rarely do that: 1,281 of the 1,476 paying wallets paid a single seller. Such wallets belong to checkers, monitors, test harnesses and research. They are not bad, but they are not demand.</p>
+  <h3 class="q">Does x402 Doctor show whether a seller has real buyers?</h3>
+  <p>Yes. Since 21 October 2026 its paid pre-payment check says how many wallets paid the seller&#x27;s Base payout address in the last 7 days, and how many of them are wallets that pay 10 or more sellers; when all are, it says no ordinary buyer has been seen yet. It never changes the verdict: new sellers start at zero.</p>
+  <h3 class="q">Where is the data?</h3>
+  <p>The hourly count is public: payments.json on the payments-data branch of github.com/Fizzl13/x402-doctor, with per payout address and day the number of payments, the USDC amount and the payers as 40-bit address prefixes. The totals are in GET https://x402-doctor.fizzl.eu/api/trust/summary under onchain_payments.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
