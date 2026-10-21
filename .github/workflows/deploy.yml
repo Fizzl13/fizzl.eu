@@ -99,7 +99,7 @@ jobs:
         run: |
           # The key is public by design: the engines check it at https://fizzl.eu/<key>.txt (in this repository).
           key=650907e6c0f02d595776fc4aa223d763
-          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g'; echo https://fizzl.eu/llms.txt; echo https://fizzl.eu/llms-full.txt)
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g'; echo https://fizzl.eu/llms.txt; echo https://fizzl.eu/llms-full.txt; echo https://fizzl.eu/skill.md)
           body=$(printf '%s\n' $urls | jq -R . | jq -s --arg key "$key" '{host: "fizzl.eu", key: $key, keyLocation: ("https://fizzl.eu/" + $key + ".txt"), urlList: .}')
           echo "$body"
           curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' -d "$body"

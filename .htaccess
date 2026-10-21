@@ -20,7 +20,7 @@ Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
 # Pages, scripts and styles: always ask the server first (a cheap 304 when unchanged), so an update shows
 # right away instead of a browser keeping an old script for days. Videos, images and fonts may be cached.
-<FilesMatch "\.(html?|js|css|txt|xml)$">
+<FilesMatch "\.(html?|js|css|txt|xml|md)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 <FilesMatch "\.(mp4|webm|woff2|jpg|png|svg)$">
@@ -30,5 +30,8 @@ Header set Cache-Control "public, max-age=604800"
 <IfModule mod_mime.c>
 # llms.txt, llms-full.txt and the IndexNow key are UTF-8 (·, —, …); say so, or some readers show them garbled.
 AddCharset utf-8 .txt
+# skill.md, the starting point for agents: Markdown, UTF-8.
+AddType text/markdown .md
+AddCharset utf-8 .md
 </IfModule>
 # END fizzl.eu deploy

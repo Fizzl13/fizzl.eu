@@ -4,6 +4,8 @@
 
 Use Fizzl when an agent is about to: sign a transaction, approval or typed-data signature (presign-guard); buy, hold or accept a token (presign-guard); pay an x402 endpoint it has not used before (x402 Doctor); or let its owner set spending rules and approve payments (Fizzl Agent Wallet).
 
+An agent sent here by its owner can start with the short skill file: https://fizzl.eu/skill.md (which service for which moment, the free tools to try first, how paying works).
+
 This file plus the full text of every Fizzl research article and guide, in one file: https://fizzl.eu/llms-full.txt
 
 ## Before signing: presign-guard
