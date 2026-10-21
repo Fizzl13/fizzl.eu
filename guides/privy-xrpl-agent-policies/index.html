@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privy XRPL wallets for AI agents: what the policy checks, and what it lets through (October 2026)</title>
+<meta name="description" content="Privy now signs XRP Ledger transactions for apps and agents, with a policy engine that reads four transaction types. Privy's own sanctions denylist example ends with an unconditional ALLOW, so a Check, Escrow, payment channel or Batch to the same address goes through, and so do SetRegularKey, SignerListSet, AccountDelete and DelegateSet. A tighter policy for x402 payments in RLUSD, and how to check the rest before signing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/privy-xrpl-agent-policies/">
+<meta property="og:title" content="Privy XRPL wallets for AI agents: what the policy checks, and what it lets through">
+<meta property="og:description" content="Privy's XRPL policies read Payment, OfferCreate, OfferCancel and TrustSet. With the denylist example's unconditional ALLOW, a Check to a sanctioned address or a new regular key goes through. A tighter policy, and a check before signing.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/privy-xrpl-agent-policies/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Privy XRPL wallets for AI agents: what the policy checks, and what it lets through (October 2026)", "description": "Privy now signs XRP Ledger transactions for apps and agents, with a policy engine that reads four transaction types. Privy's own sanctions denylist example ends with an unconditional ALLOW, so a Check, Escrow, payment channel or Batch to the same address goes through, and so do SetRegularKey, SignerListSet, AccountDelete and DelegateSet. A tighter policy for x402 payments in RLUSD, and how to check the rest before signing.", "datePublished": "2026-10-21", "dateModified": "2026-10-21", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/privy-xrpl-agent-policies/", "about": ["Privy", "XRP Ledger", "RLUSD", "policy engine", "OFAC sanctions", "x402", "AI agent wallets", "pre-sign checks"], "isBasedOn": ["https://docs.privy.io/wallets/using-wallets/xrpl/overview", "https://docs.privy.io/controls/policies/example-policies/xrpl", "https://github.com/Fizzl13/x402-examples/tree/main/privy-sanctions-sync", "https://github.com/Fizzl13/presign-guard"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which XRPL transaction types can a Privy policy read?", "acceptedAnswer": {"@type": "Answer", "text": "Payment, OfferCreate, OfferCancel and TrustSet, through the xrpl_transaction field source. Other types have no fields a rule can match: only a rule without transaction conditions (an empty list or a system condition such as the time) decides them. A request that no rule allows is refused."}}, {"@type": "Question", "name": "Does Privy's XRPL denylist example stop payments to a sanctioned address?", "acceptedAnswer": {"@type": "Answer", "text": "It stops a Payment whose Destination is in the condition set. Its second rule, \"Allow all other requests\", allows every other signing request, so a CheckCreate, EscrowCreate or PaymentChannelCreate to the same address, or a Batch with that Payment inside, goes through. So do SetRegularKey, SignerListSet, AccountDelete and DelegateSet, which can hand the account or its funds to someone else."}}, {"@type": "Question", "name": "What policy should an agent that pays x402 sellers in RLUSD use?", "acceptedAnswer": {"@type": "Answer", "text": "Allow only what it needs: a Payment in RLUSD from Ripple's issuer up to a cap, and a TrustSet to that issuer; deny Payments to a condition set of sanctioned addresses; let everything else fall to Privy's default refusal. Keep raw_sign refused. The privy-sanctions-sync example in Fizzl13/x402-examples keeps the condition set in step with the OFAC SDN list."}}, {"@type": "Question", "name": "How do I check an XRPL transaction that the policy can't read?", "acceptedAnswer": {"@type": "Answer", "text": "Send it to presign-guard before calling xrpl_signTransaction: POST https://presign-guard.fizzl.eu/v1/check with {\"type\": \"xrpl\", \"network\": \"xrpl:0\", \"tx\": {…}} ($0.01 over x402), or the free presign_quick_check tool on presign-guard's MCP server for the verdict only. It judges every type above, every inner transaction of a Batch, and screens every destination, new key, signer and delegate against the OFAC SDN list. Sign only on green."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
+.doc pre code{font-size:13px;line-height:1.55;white-space:pre}
+.doc a{color:var(--mint)}
+.doc .tbl{overflow-x:auto;margin:12px 0 18px}
+.doc table{border-collapse:collapse;width:100%;font-size:14px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:var(--text,#f4f8f7);font-weight:600}
+.doc td.ok{color:var(--mint)}
+.doc td.no{color:#ff9d8a}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/agents/">AGENTS</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallet guide · October 2026</div>
+  <h1>Privy XRPL wallets for AI agents: <span>what the policy checks, and what it lets through.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 21 October 2026 · Based on Privy's XRPL documentation of that day; verdicts from presign-guard against the XRP Ledger mainnet</p>
+
+  <p>On 13 October Privy and Ripple announced XRP Ledger wallets in Privy: an app or an agent creates an XRPL wallet, builds a transaction with xrpl.js, and Privy signs it with <code>xrpl_signTransaction</code>. Privy's policy engine decides what each wallet may sign. For an agent that pays x402 sellers in RLUSD, that policy is the guard between the agent and its funds.</p>
+  <p>This guide says what the policy can read, where Privy's own sanctions denylist example leaves a gap, a tighter policy for x402 payments, and how to check the transactions a policy can't read before they are signed.</p>
+
+  <h2>What a Privy XRPL policy reads</h2>
+  <p>Privy's documentation: <i>"The policy engine inspects fields on these transaction types: <code>Payment</code>, <code>OfferCreate</code>, <code>OfferCancel</code>, and <code>TrustSet</code>."</i> A rule can match their fields, such as <code>Payment.Destination</code> or <code>Payment.Amount.value</code>.</p>
+  <p>Every other type has no fields a rule can match. Only a rule without transaction conditions decides it: an empty condition list, or a system condition such as the time. A request that no rule allows is refused, which is the safe default. <code>raw_sign</code> requests have no decoded transaction at all, so their rules can only use system conditions.</p>
+
+  <h2>The gap in the denylist example</h2>
+  <p>Privy's example "Denylist Payment destinations" has two rules for <code>xrpl_signTransaction</code>: deny a <code>Payment</code> whose <code>Payment.Destination</code> is in a condition set of sanctioned addresses, then <b>"Allow all other requests"</b> with an empty condition list. Privy's note explains it: <i>"every other request falls through to the ALLOW rule."</i></p>
+  <p>So the denylist stops one transaction type. The same value can reach the same address in other ways, and the account itself can be handed over:</p>
+  <div class="tbl"><table>
+    <tr><th>Transaction</th><th>What it does</th><th>Denylist example</th><th>presign-guard</th></tr>
+    <tr><td><code>Payment</code> to a sanctioned address</td><td>Pays it</td><td class="ok">Refused</td><td class="no">red · SANCTIONED_ADDRESS</td></tr>
+    <tr><td><code>CheckCreate</code> to that address</td><td>A check it can cash</td><td class="no">Signed</td><td class="no">red · SANCTIONED_ADDRESS, XRPL_CHECK_TO_OTHER</td></tr>
+    <tr><td><code>EscrowCreate</code> to that address</td><td>Funds it receives later</td><td class="no">Signed</td><td class="no">red · SANCTIONED_ADDRESS, XRPL_ESCROW_TO_OTHER</td></tr>
+    <tr><td><code>PaymentChannelCreate</code> to that address</td><td>A channel it can claim from</td><td class="no">Signed</td><td class="no">red · SANCTIONED_ADDRESS, XRPL_CHANNEL_TO_OTHER</td></tr>
+    <tr><td><code>Batch</code> with that Payment inside</td><td>The outer type is Batch, so no <code>Payment.Destination</code> to match</td><td class="no">Signed</td><td class="no">red · SANCTIONED_ADDRESS (inner transaction)</td></tr>
+    <tr><td><code>AccountDelete</code></td><td>Sends all remaining XRP to the destination</td><td class="no">Signed</td><td class="no">red · XRPL_ACCOUNT_DELETE</td></tr>
+    <tr><td><code>SetRegularKey</code> to another key</td><td>That key can sign for the account</td><td class="no">Signed</td><td class="no">red · XRPL_REGULAR_KEY_CHANGE</td></tr>
+    <tr><td><code>SignerListSet</code> with other signers</td><td>They can sign for the account</td><td class="no">Signed</td><td class="no">red · XRPL_SIGNER_LIST_CHANGE</td></tr>
+    <tr><td><code>DelegateSet</code> with Payment</td><td>Another account can pay itself from yours</td><td class="no">Signed</td><td class="no">red · XRPL_DELEGATE_FUNDS</td></tr>
+  </table></div>
+  <p>The "Denylist example" column follows Privy's documented rule order; we did not send these through a Privy app. The presign-guard column is the real check, run on 21 October against the mainnet with an address from the OFAC SDN list.</p>
+  <p>An agent rarely asks for these on its own. It does when a prompt injection, a malicious tool result or a seller's instructions tell it to, which is exactly the case a policy is there for.</p>
+
+  <h2>A tighter policy for an agent that pays x402 sellers in RLUSD</h2>
+  <p>Allow only what the agent needs, deny sanctioned destinations, and let everything else fall to Privy's default refusal:</p>
+<pre><code>{
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;name&quot;: &quot;x402 on the XRP Ledger: RLUSD only, capped, never to a sanctioned address&quot;,
+  &quot;chain_type&quot;: &quot;xrpl&quot;,
+  &quot;rules&quot;: [
+    {
+      &quot;name&quot;: &quot;Never pay a sanctioned address&quot;,
+      &quot;method&quot;: &quot;xrpl_signTransaction&quot;,
+      &quot;conditions&quot;: [
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;Payment.Destination&quot;, &quot;operator&quot;: &quot;in_condition_set&quot;, &quot;value&quot;: &quot;&lt;PRIVY_XRPL_SET_ID&gt;&quot; }
+      ],
+      &quot;action&quot;: &quot;DENY&quot;
+    },
+    {
+      &quot;name&quot;: &quot;RLUSD from Ripple's issuer, at most 1 per payment&quot;,
+      &quot;method&quot;: &quot;xrpl_signTransaction&quot;,
+      &quot;conditions&quot;: [
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;TransactionType&quot;, &quot;operator&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;Payment&quot; },
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;Payment.Amount.currency&quot;, &quot;operator&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;524C555344000000000000000000000000000000&quot; },
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;Payment.Amount.issuer&quot;, &quot;operator&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De&quot; },
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;Payment.Amount.value&quot;, &quot;operator&quot;: &quot;lte&quot;, &quot;value&quot;: &quot;1&quot; }
+      ],
+      &quot;action&quot;: &quot;ALLOW&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Hold RLUSD: a trust line to Ripple's issuer only&quot;,
+      &quot;method&quot;: &quot;xrpl_signTransaction&quot;,
+      &quot;conditions&quot;: [
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;TransactionType&quot;, &quot;operator&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;TrustSet&quot; },
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;TrustSet.LimitAmount.currency&quot;, &quot;operator&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;524C555344000000000000000000000000000000&quot; },
+        { &quot;field_source&quot;: &quot;xrpl_transaction&quot;, &quot;field&quot;: &quot;TrustSet.LimitAmount.issuer&quot;, &quot;operator&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De&quot; }
+      ],
+      &quot;action&quot;: &quot;ALLOW&quot;
+    }
+  ]
+}</code></pre>
+  <ul>
+    <li><b>No rule without conditions.</b> Checks, escrows, channels, Batches, key changes, signer lists, deletes and delegations match no ALLOW rule, so Privy refuses them.</li>
+    <li><b>RLUSD's currency code</b> on the ledger is the hex <code>524C5553…</code>, not the letters "RLUSD". x402 offers for RLUSD on <code>xrpl:0</code> carry the same code as their <code>asset</code>.</li>
+    <li><b>The cap</b>: set <code>Payment.Amount.value</code> to what one call may cost.</li>
+    <li><b>Keep <code>raw_sign</code> refused</b>: no rule allows it here, so it is.</li>
+    <li><b>The condition set</b> holds classic r-addresses only and can't match destination tags. <a href="https://github.com/Fizzl13/x402-examples/tree/main/privy-sanctions-sync">privy-sanctions-sync</a> fills it from the OFAC SDN list and keeps it in step every day.</li>
+  </ul>
+
+  <h2>When the agent needs more: check before signing</h2>
+  <p>Some agents do need other types, for example a DEX order or an escrow. Then the policy can't judge them, and the check has to happen before <code>xrpl_signTransaction</code> is called. <a href="https://presign-guard.fizzl.eu/">presign-guard</a> reads every XRPL transaction type in the table above, every inner transaction of a Batch, and screens every destination, new key, signer and delegate against the OFAC SDN list. With Privy's Node SDK:</p>
+<pre><code>import { encodeForSigning } from &quot;xrpl&quot;;
+
+// prepared = await xrpl.autofill({ TransactionType: ..., Account: walletAddress, ... })
+// payFetch: any fetch that pays x402, e.g. createSafeFetch from x402-safe-fetch
+const res = await payFetch(&quot;https://presign-guard.fizzl.eu/v1/check&quot;, {
+  method: &quot;POST&quot;,
+  headers: { &quot;content-type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify({ type: &quot;xrpl&quot;, network: &quot;xrpl:0&quot;, tx: prepared }),
+});
+const { verdict, reasons } = await res.json();
+if (verdict !== &quot;green&quot;) {
+  // red: don't sign. orange: show the reasons to a person first.
+  throw new Error(`presign-guard ${verdict}: ${reasons.map((r) =&gt; r.code).join(&quot;, &quot;)}`);
+}
+
+const { data } = await privy.wallets().rpc(walletId, {
+  method: &quot;xrpl_signTransaction&quot;,
+  params: { transaction: encodeForSigning({ ...prepared, SigningPubKey: walletPublicKey }), encoding: &quot;hex&quot; },
+});</code></pre>
+  <p>The full check costs $0.01, paid over x402 in RLUSD on the XRP Ledger or USDC on Base, Solana, Algorand or Stellar. A failed check is never charged and never comes back green. For the verdict only, free and limited per hour, an agent can call <code>presign_quick_check</code> on presign-guard's MCP server (<code>https://presign-guard.fizzl.eu/mcp</code>) with the same <code>{"type": "xrpl", "tx": {…}}</code>.</p>
+  <p>Before paying a seller, <a href="https://x402-doctor.fizzl.eu/">x402 Doctor's preflight</a> also checks the seller's XRPL side: whether the payout account exists, has the RLUSD trust line, accepts the payment, and is not on the sanctions list.</p>
+
+  <h2>Questions</h2>
+  <h3 class="q">Which XRPL transaction types can a Privy policy read?</h3>
+  <p>Payment, OfferCreate, OfferCancel and TrustSet, through the xrpl_transaction field source. Other types have no fields a rule can match: only a rule without transaction conditions (an empty list or a system condition such as the time) decides them. A request that no rule allows is refused.</p>
+  <h3 class="q">Does Privy's XRPL denylist example stop payments to a sanctioned address?</h3>
+  <p>It stops a Payment whose Destination is in the condition set. Its second rule, &quot;Allow all other requests&quot;, allows every other signing request, so a CheckCreate, EscrowCreate or PaymentChannelCreate to the same address, or a Batch with that Payment inside, goes through. So do SetRegularKey, SignerListSet, AccountDelete and DelegateSet, which can hand the account or its funds to someone else.</p>
+  <h3 class="q">What policy should an agent that pays x402 sellers in RLUSD use?</h3>
+  <p>Allow only what it needs: a Payment in RLUSD from Ripple&#x27;s issuer up to a cap, and a TrustSet to that issuer; deny Payments to a condition set of sanctioned addresses; let everything else fall to Privy&#x27;s default refusal. Keep raw_sign refused. The privy-sanctions-sync example in Fizzl13/x402-examples keeps the condition set in step with the OFAC SDN list.</p>
+  <h3 class="q">How do I check an XRPL transaction that the policy can&#x27;t read?</h3>
+  <p>Send it to presign-guard before calling xrpl_signTransaction: POST https://presign-guard.fizzl.eu/v1/check with {&quot;type&quot;: &quot;xrpl&quot;, &quot;network&quot;: &quot;xrpl:0&quot;, &quot;tx&quot;: {…}} ($0.01 over x402), or the free presign_quick_check tool on presign-guard&#x27;s MCP server for the verdict only. It judges every type above, every inner transaction of a Batch, and screens every destination, new key, signer and delegate against the OFAC SDN list. Sign only on green.</p>
+
+  <h2>Links</h2>
+  <ul>
+    <li>Privy: <a href="https://docs.privy.io/wallets/using-wallets/xrpl/overview">XRPL wallets</a> and <a href="https://docs.privy.io/controls/policies/example-policies/xrpl">XRPL policy examples</a></li>
+    <li><a href="https://github.com/Fizzl13/x402-examples/tree/main/privy-sanctions-sync">privy-sanctions-sync</a>: Privy condition sets kept in step with the OFAC SDN list, for EVM, Solana and the XRP Ledger</li>
+    <li><a href="https://fizzl.eu/guides/xrpl-batch-delegation-mpt/">XRPL Batch, delegation, MPTs, vaults and loans</a>: what each of the newer types can hide</li>
+    <li><a href="https://github.com/Fizzl13/presign-guard#xrp-ledger-transactions">presign-guard on GitHub</a>: every XRPL reason code</li>
+  </ul>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
