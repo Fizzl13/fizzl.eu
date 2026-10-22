@@ -14,7 +14,7 @@ Checks a transaction or signature before an agent signs it, on EVM chains, Solan
 
 - `POST https://presign-guard.fizzl.eu/v1/check` ($0.01): verdict, reason codes and the decoded transaction or signature
 - `POST https://presign-guard.fizzl.eu/v1/check/explain` ($0.03): the same plus a plain-language explanation (English or Dutch)
-- `GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=…` ($0.01): is this token safe to buy, or a honeypot or rug pull? Solana, EVM chains, Algorand assets (`chain=algorand&address=31566704`) and XRPL tokens (`chain=xrpl&address=RLUSD.rMxCK…`)
+- `GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=…` ($0.01): any red flags on this token, like a honeypot or a rug pull? Solana, EVM chains, Algorand assets (`chain=algorand&address=31566704`) and XRPL tokens (`chain=xrpl&address=RLUSD.rMxCK…`)
 - `GET https://presign-guard.fizzl.eu/v1/approvals?chain=…&address=…` ($0.02): every open token approval of a wallet and which ones to revoke
 - `GET https://presign-guard.fizzl.eu/v1/screen?address=…` ($0.01): is this wallet sanctioned? Any chain's address (EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand) against the OFAC SDN list, plus theft and phishing reports for EVM
 - `GET https://presign-guard.fizzl.eu/v1/sanctions` (free, open data): every crypto address on the OFAC SDN list with its entry (name, programs, currency), refreshed every 6 hours
