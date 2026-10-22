@@ -1,6 +1,6 @@
 # fizzl.eu
 
-Source of [fizzl.eu](https://fizzl.eu): Fizzl, safe payments and tools for AI agents (the Agent Wallet, the four live x402 services, the gateway pilot), with Frits' live AI demos. The CV and experience live on [cv.fizzl.eu](https://cv.fizzl.eu).
+Source of [fizzl.eu](https://fizzl.eu): Fizzl, checked payments and tools for AI agents (the Agent Wallet, the four live x402 services, the gateway pilot), with Frits' live AI demos. The CV and experience live on [cv.fizzl.eu](https://cv.fizzl.eu).
 
 Plain static files, no build step:
 

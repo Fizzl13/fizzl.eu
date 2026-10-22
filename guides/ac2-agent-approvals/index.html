@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Approve AI agent payments in your own wallet with AC2 (October 2026)", "description": "How to let an AI agent pay on its own within a budget, and ask you in AC2 Wallet when a payment goes over the limit: you approve with a passkey, your Algorand account signs, and the agent checks that signature before it pays. Setup for Claude, Cursor and your own code.", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/ac2-agent-approvals/", "about": ["AC2", "Agentic Communication and Control", "Algorand", "AI agent payments", "x402", "spending limits"], "isBasedOn": ["https://github.com/algorandfoundation/ac2", "https://github.com/Fizzl13/x402-examples/blob/main/guard-wallet/ac2.js"]}
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Approve AI agent payments in your own wallet with AC2 (October 2026)", "description": "How to let an AI agent pay on its own within a budget, and ask you in AC2 Wallet when a payment goes over the limit: you approve with a passkey, your Algorand account signs, and the agent checks that signature before it pays. Setup for Claude, Cursor and your own code.", "datePublished": "2026-10-18", "dateModified": "2026-10-22", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/ac2-agent-approvals/", "about": ["AC2", "Agentic Communication and Control", "Algorand", "AI agent payments", "x402", "spending limits"], "isBasedOn": ["https://github.com/algorandfoundation/ac2", "https://github.com/Fizzl13/x402-examples/blob/main/guard-wallet/ac2.js"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "HowTo", "name": "Approve an AI agent's payments above its limit in AC2 Wallet", "totalTime": "PT15M", "step": [{"@type": "HowToStep", "name": "Install AC2 Wallet", "text": "Install AC2 Wallet on your phone from the App Store or Google Play and create an account with a passkey. Note its Algorand address."}, {"@type": "HowToStep", "name": "Start the AC2 service and pair", "text": "On the machine where the agent runs (Node.js 22 or newer): npm install -g @algorandfoundation/ac2-cli, then ac2 service start and ac2 pair, and scan the QR code with AC2 Wallet."}, {"@type": "HowToStep", "name": "Give the agent a wallet with limits", "text": "Run presign-guard-wallet-mcp with the agent's own key, your limits and AC2_OWNER set to your AC2 Wallet address, or use ac2Approver as onOverLimit in presign-guard-wallet."}, {"@type": "HowToStep", "name": "Approve on your phone", "text": "When a payment goes over a limit, AC2 Wallet shows the request. Approve with your passkey; the agent checks your signature and pays."}]}
@@ -87,7 +87,7 @@ ac2 pair</code></pre>
   "mcpServers": {
     "wallet": {
       "command": "npx",
-      "args": ["-y", "presign-guard-wallet-mcp"],
+      "args": ["-y", "presign-guard-wallet-mcp@0.20.0"],
       "env": {
         "AGENT_KEY": "0x…the agent wallet's private key…",
         "LIMIT_USDC_PER_TX": "5",
@@ -98,9 +98,11 @@ ac2 pair</code></pre>
     }
   }
 }</code></pre>
-  <p>For Claude Code:</p>
-<pre><code>claude mcp add wallet -e AGENT_KEY=0x… -e LIMIT_USDC_PER_TX=5 \
-  -e LIMIT_USDC_PER_DAY=20 -e AC2_OWNER=YOUR…ADDRESS -- npx -y presign-guard-wallet-mcp</code></pre>
+  <p>Rather keep the key out of that file? Put it in a file only you can read and use <code>"AGENT_KEY_FILE": "/full/path/to/that/file"</code> instead of <code>AGENT_KEY</code>. For Claude Code, the key goes into such a file at a prompt (not shown, and not kept in your shell history or Claude's config):</p>
+<pre><code>mkdir -p ~/.fizzl &amp;&amp; (umask 077; printf 'Agent wallet key: '; stty -echo; read -r k; stty echo; echo; printf '%s\n' "$k" &gt; ~/.fizzl/agent-key)
+claude mcp add wallet -e AGENT_KEY_FILE=$HOME/.fizzl/agent-key -e LIMIT_USDC_PER_TX=5 \
+  -e LIMIT_USDC_PER_DAY=20 -e AC2_OWNER=YOUR…ADDRESS -- npx -y presign-guard-wallet-mcp@0.20.0</code></pre>
+  <p>The version is pinned on purpose: without one, <code>npx</code> fetches the newest release on every start. Your limits are checked on your own computer, not on the blockchain, so give the agent its own wallet with only a few dollars.</p>
   <p>Then ask your agent <i>"what is my wallet status?"</i>: under approvals it should say <i>signed in the owner's own wallet over AC2</i>, with your address.</p>
 
   <h2>Step 3b: your own code</h2>
@@ -164,7 +166,7 @@ expires: 2026-10-18T16:10:00.000Z</code></pre>
 </main>
 
 
-<footer><div><strong>FIZZL.EU</strong> &nbsp; Safe payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 </body>

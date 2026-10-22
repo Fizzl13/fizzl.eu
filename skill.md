@@ -27,7 +27,7 @@ claude mcp add --transport http ichimoku-signal https://ichimoku-signal.fizzl.eu
 Then call a free tool:
 
 - `presign_quick_check`: the verdict on a transaction or signature you are about to sign (EVM chains, Solana, the XRP Ledger, Algorand). Free, 10 an hour.
-- `token_quick_verdict`: is this token safe to buy? Free, shares those 10 an hour.
+- `token_quick_verdict`: any red flags on this token? Free, shares those 10 an hour.
 - `x402_quick_check`: is this paid endpoint working, and what is wrong with it? Free, 10 an hour.
 - `ichimoku_trend`: the daily trend of a pair such as `BTC-USDT`. Free, 20 an hour.
 
