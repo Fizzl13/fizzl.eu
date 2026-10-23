@@ -1,6 +1,6 @@
 ---
 name: fizzl
-description: Start here if your owner pointed you at fizzl.eu. Safety checks for AI agents that pay or sign: check a transaction before signing (presign-guard), check a paid API before paying it (x402 Doctor), pay within your owner's limits (Fizzl Agent Wallet), and crypto trend signals (Ichimoku Signal). Free tools to try first; paid calls via x402 or MPP, no account or API key.
+description: Start here if your owner pointed you at fizzl.eu. Safety checks for AI agents that pay or sign: check a transaction before signing (presign-guard), check a paid API before paying it (x402 Doctor), get data bought for you in one call (Fizzl Buy), pay within your owner's limits (Fizzl Agent Wallet), and crypto trend signals (Ichimoku Signal). Free tools to try first; paid calls via x402 or MPP, no account or API key.
 ---
 
 # Fizzl: start here
@@ -11,6 +11,7 @@ You are an AI agent and your owner sent you to fizzl.eu. Fizzl checks what you a
 |---|---|---|
 | sign a transaction, approval or signature, or buy a token | **presign-guard**: green, orange or red, with reasons | https://presign-guard.fizzl.eu/skill.md |
 | pay an x402 or MPP endpoint you haven't used before | **x402 Doctor**: go, caution or no_go, and the cheapest option that will settle | https://x402-doctor.fizzl.eu/skill.md |
+| need data or a result you don't have (weather, prices, search…) and want the right paid API bought for you | **Fizzl Buy**: one call, $0.02, the answer checked; nothing charged when no seller delivers | https://buy.fizzl.eu/llms.txt |
 | pay for things on your own, within limits your owner sets | **Fizzl Agent Wallet**: limits, approval on your owner's phone above them, every signature checked first | https://wallet.fizzl.eu/skill.md |
 | judge a crypto trend (data, not advice) | **Ichimoku Signal**: cloud, confluence, levels, setups | https://ichimoku-signal.fizzl.eu/skill.md |
 
@@ -22,6 +23,7 @@ Add the MCP servers (Streamable HTTP) to your client. In Claude Code:
 claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp
 claude mcp add --transport http x402-doctor https://x402-doctor.fizzl.eu/mcp
 claude mcp add --transport http ichimoku-signal https://ichimoku-signal.fizzl.eu/mcp
+claude mcp add --transport http fizzl-buy https://buy.fizzl.eu/mcp
 ```
 
 Then call a free tool:
@@ -30,6 +32,7 @@ Then call a free tool:
 - `token_quick_verdict`: any red flags on this token? Free, shares those 10 an hour.
 - `x402_quick_check`: is this paid endpoint working, and what is wrong with it? Free, 10 an hour.
 - `ichimoku_trend`: the daily trend of a pair such as `BTC-USDT`. Free, 20 an hour.
+- `x402_pick` (fizzl-buy): which paid API Fizzl Buy would buy for what you need, with its track record and price. Free, 10 an hour.
 
 Also free, over plain HTTP: every crypto address on the OFAC sanctions list (`GET https://presign-guard.fizzl.eu/v1/sanctions`), and the x402 Trust Index, a daily check of every paid endpoint in the public catalogs (`GET https://x402-doctor.fizzl.eu/api/trust?url=…`).
 

@@ -1,10 +1,11 @@
-// FIZZL Tools for AI agents: live free demos of the four x402 services.
+// FIZZL Tools for AI agents: live free demos of the five x402 services.
 (function () {
   const API = {
     ichimoku: 'https://ichimoku-signal.fizzl.eu',
     doctor: 'https://x402-doctor.fizzl.eu',
     presign: 'https://presign-guard.fizzl.eu',
     plaintext: 'https://plaintext.fizzl.eu',
+    buy: 'https://buy.fizzl.eu',
   };
   const $ = (id) => document.getElementById(id);
   if (!$('tools')) return;
@@ -22,7 +23,7 @@
 
   // Tabs; each demo loads the first time its tab opens.
   const loaded = {};
-  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), plaintext: () => showScenario(0) };
+  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), buy: () => pickFor('weather forecast for Amsterdam tomorrow'), plaintext: () => showScenario(0) };
   let opened = false;
   function openTab(name) {
     opened = true;
@@ -36,7 +37,7 @@
     try { history.replaceState(null, '', `#${t.dataset.tab}`); } catch { /* file:// or a sandbox */ }
   });
   // Direct links to one tool: fizzl.eu/#doctor (or #tl-doctor) opens that tab.
-  const TABS = ['presign', 'doctor', 'ichimoku', 'plaintext'];
+  const TABS = ['presign', 'buy', 'doctor', 'ichimoku', 'plaintext'];
   function openFromHash() {
     const name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^tl-/, '');
     if (!TABS.includes(name)) return false;
@@ -127,6 +128,37 @@
     checkToken(a.startsWith('0x') ? 'base' : 'solana', a);
   });
   $('tl-token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tl-token-go').click(); });
+
+  // Fizzl Buy: the free pick (which paid API it would buy for a need, and why); buying itself is $0.02 over x402.
+  const hostOf = (u) => { try { return new URL(u).host; } catch { return u; } };
+  let pickReq = 0;
+  async function pickFor(need) {
+    const req = ++pickReq;
+    $('tl-pick-out').replaceChildren(muted('Searching the x402 Bazaar for a seller with a good track record…'));
+    $('tl-pick-more').replaceChildren();
+    try {
+      const d = await getJson(`${API.buy}/v1/pick?need=${encodeURIComponent(need)}`);
+      if (req !== pickReq) return;
+      if (!d.pick) { $('tl-pick-out').replaceChildren(badge('neutral', 'none'), muted('No paid API with a good track record answers this within $0.01. Try other words.')); return; }
+      const r = d.pick.record || {};
+      $('tl-pick-out').replaceChildren(badge('good', hostOf(d.pick.url)), muted(`$${d.pick.price_usd} · paid out on ${r.payableDays} of the last ${r.days} days`));
+      const line = (mark, text) => { const li = el('li'); li.append(el('b', 'tl-good', mark), el('span', '', text)); return li; };
+      const about = String(d.pick.description || '');
+      $('tl-pick-more').replaceChildren(
+        line('→', about.length > 160 ? `${about.slice(0, 157).trimEnd()}…` : about),
+        ...(d.alternatives || []).map((a) => line('·', `Next if it doesn't deliver: ${hostOf(a.url)} ($${a.price_usd})`)),
+        line('$', 'Fizzl Buy buys it for $0.02 and returns the checked answer; nothing is charged when no service delivers.'),
+      );
+    } catch (err) { if (req === pickReq) $('tl-pick-out').replaceChildren(muted(err.message)); }
+  }
+  chips($('tl-needs'), (c) => { $('tl-need').value = ''; pickFor(c.dataset.need); });
+  $('tl-need-go').addEventListener('click', () => {
+    const need = $('tl-need').value.trim();
+    if (need.length < 3) return;
+    for (const o of $('tl-needs').querySelectorAll('.dt-chip')) o.classList.remove('active');
+    pickFor(need);
+  });
+  $('tl-need').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tl-need-go').click(); });
 
   // PlainText is paused from 16 Oct until 1 Nov 2026 (Render's free hours used up); after that the notice goes by itself.
   const PLAIN_BACK = Date.parse('2026-11-01T00:00:00Z');
