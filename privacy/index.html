@@ -37,8 +37,8 @@
 
 <main class="doc">
   <h1>Privacy <span>statement</span></h1>
-  <p>Fizzl's x402 services · last updated 14 October 2026</p>
-  <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a> and <a href="https://plaintext.fizzl.eu/">PlainText</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
+  <p>Fizzl's x402 services · last updated 23 October 2026</p>
+  <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a>, <a href="https://buy.fizzl.eu/">Fizzl Buy</a> and <a href="https://plaintext.fizzl.eu/">PlainText</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
   <p>These services have no accounts. An agent or a person sends a request, pays for it per call (or not, for the free checks) and gets an answer. We keep little, and nothing that needs a name or an e-mail address.</p>
 
   <h2>1. Who is responsible</h2>
@@ -47,7 +47,7 @@
   <h2>2. What we process, and why</h2>
   <div class="tbl"><table>
     <tr><th>Data</th><th>Why</th><th>Legal basis (GDPR)</th></tr>
-    <tr><td><strong>Your request</strong>: what you send to be checked or answered. For example an endpoint URL, a token or wallet address, a transaction or signature to check, the sentence describing what your agent means to do (<code>intent</code>), the site asking for a signature (<code>origin</code>), a contract to explain, or a market symbol</td><td>To give the answer you asked for. Answers may be cached in memory for up to 10 minutes, so the same question isn't worked out twice</td><td>Contract (art. 6(1)(b))</td></tr>
+    <tr><td><strong>Your request</strong>: what you send to be checked or answered. For example an endpoint URL, a token or wallet address, a transaction or signature to check, the sentence describing what your agent means to do (<code>intent</code>), the site asking for a signature (<code>origin</code>), a contract to explain, a market symbol, or what your agent needs (Fizzl Buy)</td><td>To give the answer you asked for. Answers may be cached in memory for up to 10 minutes, so the same question isn't worked out twice</td><td>Contract (art. 6(1)(b))</td></tr>
     <tr><td><strong>Your payment</strong>: the paying wallet address, the amount, the network and the transaction. If you buy a credit pack: the credit key and its balance</td><td>To take the payment and, for credits, to know what is left</td><td>Contract</td></tr>
     <tr><td><strong>Usage records</strong>, one per call: the time, the service and route, the HTTP status, whether it was paid and how much, the network, the paying address and transaction, the kind of client (for example "node", "browser" or a bot's name, taken from the User-Agent), a <em>visitor code</em>, and a short summary of the request and the answer (such as the URL, token or address checked and the verdict; never a full transaction, and never a key). The visitor code is made from your IP address with a secret and cut to 12 characters: it tells repeat callers apart, but can't be turned back into the address without the secret</td><td>To see how the services are used, find and fix errors, spot abuse, and count payments</td><td>Legitimate interest: running and improving the services (art. 6(1)(f))</td></tr>
     <tr><td><strong>Feedback</strong> you send (<code>POST /feedback</code> or the MCP <code>feedback</code> tool): your message</td><td>So a person can read it and fix what you report</td><td>Legitimate interest</td></tr>
@@ -71,8 +71,9 @@
     <li><strong>Upstash</strong>: credit pack balances and paid-session state.</li>
     <li><strong>Payment facilitators</strong>, which verify and settle the payment you sign: Coinbase (CDP) for Base, PayAI for Solana, GoPlausible for Algorand. XRP Ledger payments are settled by our own server, or by t54 for clients built on t54. MPP payments on Tempo go through the Tempo network.</li>
     <li><strong>Data sources</strong> that receive only what one check needs, never who asked: GoPlus and PG1 (token and address risk), MetaMask's site scanner (the <code>origin</code> you send), public blockchain RPC providers (reading and simulating transactions), and the US Treasury (we download its sanctions list).</li>
-    <li><strong>TypeSafe</strong> (AI checks): the intent sentence with what the transaction would do, listing descriptions in the Trust Index, and news headlines for Ichimoku. TypeSafe doesn't train on it.</li>
-    <li><strong>Anthropic</strong> (Claude): the request, when you ask for a plain-language explanation (presign-guard <code>/v1/check/explain</code>, PlainText).</li>
+    <li><strong>TypeSafe</strong> (AI checks): the intent sentence with what the transaction would do, listing descriptions in the Trust Index, news headlines for Ichimoku, and for Fizzl Buy what your agent needs (to rank paid APIs by it) and the answer a seller gave (to check it). TypeSafe doesn't train on it.</li>
+    <li><strong>Anthropic</strong> (Claude): the request, when you ask for a plain-language explanation (presign-guard <code>/v1/check/explain</code>, PlainText), and for Fizzl Buy what your agent needs with the chosen seller's listing, to fill in that seller's input.</li>
+    <li><strong>The sellers Fizzl Buy buys from</strong>: the request we fill in from what your agent needs. They are paid by us and see our wallet, not yours. Which sellers they are is in the answer you get.</li>
   </ul>
   <p>Render, GitHub, Upstash, Coinbase and Anthropic are based in the United States, and other providers may process data outside the European Economic Area too. Where that happens, it is under the safeguards these providers offer, such as the EU standard contractual clauses.</p>
 
