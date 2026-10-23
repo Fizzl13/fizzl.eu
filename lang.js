@@ -6,9 +6,9 @@
   const NL = {
     // Product-first home page (13 Oct 2026)
     "Fizzl | Checked payments and tools for AI agents": "Fizzl | Gecontroleerd betalen en tools voor AI-agents",
-    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and four live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vier live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
+    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and five live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vijf live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
     "CHECKED PAYMENTS FOR AI AGENTS": "GECONTROLEERD BETALEN VOOR AI-AGENTS",
-    "AI agents now pay for things on their own. Fizzl checks every payment before your agent signs it and every paid answer after it, and runs four live services that agents find and pay per call.": "AI-agents betalen nu zelf voor dingen. Fizzl controleert elke betaling voordat je agent tekent en elk betaald antwoord daarna, en draait vier live services die agents zelf vinden en per call betalen.",
+    "AI agents now pay for things on their own. Fizzl checks every payment before your agent signs it and every paid answer after it, and runs five live services that agents find and pay per call.": "AI-agents betalen nu zelf voor dingen. Fizzl controleert elke betaling voordat je agent tekent en elk betaald antwoord daarna, en draait vijf live services die agents zelf vinden en per call betalen.",
     "START WITH THE WALLET →": "BEGIN MET DE WALLET →",
     "TRY THE TOOLS →": "PROBEER DE TOOLS →",
     "FOR SELLERS →": "VOOR VERKOPERS →",
@@ -35,7 +35,7 @@
     // Tools
     "LIVE · PAID PER CALL BY AI AGENTS": "LIVE · PER AANROEP BETAALD DOOR AI-AGENTS",
     "Tools for": "Tools voor", "AI agents.": "AI-agents.", "ALL SOURCE CODE ↗": "ALLE BRONCODE ↗",
-    "Four small services I built and run. AI agents pay them per use with digital dollars (USDC, or RLUSD on the XRP Ledger), without an account or API key, through x402: an open standard that lets software pay software. Try each one live below: the demos are free.": "Vier kleine services die ik heb gebouwd en draai. AI-agents betalen ze per gebruik met digitale dollars (USDC, of RLUSD op de XRP Ledger), zonder account of API-sleutel, via x402: een open standaard waarmee software software betaalt. Probeer ze hieronder live: de demo's zijn gratis.",
+    "Five small services I built and run. AI agents pay them per use with digital dollars (USDC, or RLUSD on the XRP Ledger), without an account or API key, through x402: an open standard that lets software pay software. Try each one live below: the demos are free.": "Vijf kleine services die ik heb gebouwd en draai. AI-agents betalen ze per gebruik met digitale dollars (USDC, of RLUSD op de XRP Ledger), zonder account of API-sleutel, via x402: een open standaard waarmee software software betaalt. Probeer ze hieronder live: de demo's zijn gratis.",
     "live services": "live services", "smallest call": "kleinste aanroep", "coins scanned": "coins gescand", "paid in USDC": "betaald in USDC", "5 networks": "5 netwerken", "paid in USDC or RLUSD": "betaald in USDC of RLUSD",
     "Agent asks": "Agent vraagt", "Service answers 402 + price": "Service antwoordt 402 + prijs", "Agent pays in USDC": "Agent betaalt in USDC", "Answer, in the same request": "Antwoord, in hetzelfde verzoek",
     "TRADING SIGNALS · FROM $0.01": "TRADINGSIGNALEN · VANAF $0,01",
@@ -58,6 +58,15 @@
     "A green, orange or red verdict before an agent or wallet signs a transaction, a token approval or a signature, or buys a token. Paid answers come with the reasons and a signed receipt.": "Een groen, oranje of rood oordeel voordat een agent of wallet een transactie, tokentoestemming of handtekening ondertekent, of een token koopt. Betaalde antwoorden komen met de redenen en een ondertekend bewijs.",
     "OPEN PRESIGN-GUARD ↗": "OPEN PRESIGN-GUARD ↗", "TOKEN CHECK": "TOKENCHECK", "OR PASTE A TOKEN ADDRESS": "OF PLAK EEN TOKENADRES",
     "CHECK →": "CONTROLEER →", "Pick a token.": "Kies een token.",
+    "BUYS FOR YOUR AGENT · $0.02 A PURCHASE": "KOOPT IN VOOR JE AGENT · $0,02 PER AANKOOP",
+    "Say what your agent needs. Fizzl buys it.": "Zeg wat je agent nodig heeft. Fizzl koopt het.",
+    "One call buys the right paid API for your agent: Fizzl picks the x402 service that x402 Doctor has seen paying out day after day at a fair price, fills in its input, pays it (up to $0.01) and returns the answer, checked by TypeSafe Jev. Nothing is charged when no service delivers. Try the free pick: which service would it buy?": "Eén aanroep koopt de juiste betaalde API voor je agent: Fizzl kiest de x402-service waarvan x402 Doctor dag na dag ziet dat hij levert voor een eerlijke prijs, vult de invoer in, betaalt hem (tot $0,01) en geeft het antwoord terug, gecontroleerd door TypeSafe Jev. Er wordt niets afgerekend als geen enkele service levert. Probeer de gratis keuze: welke service zou hij kopen?",
+    "OPEN FIZZL BUY ↗": "OPEN FIZZL BUY ↗", "FREE PICK": "GRATIS KEUZE", "OR SAY WHAT YOUR AGENT NEEDS": "OF ZEG WAT JE AGENT NODIG HEEFT",
+    "Weather in Amsterdam": "Weer in Amsterdam", "BTC price": "BTC-prijs", "EUR to USD": "EUR naar USD",
+    "e.g. latest crypto news": "bijv. laatste cryptonieuws", "PICK →": "KIES →", "Pick a need.": "Kies wat je agent nodig heeft.",
+    "Searching the x402 Bazaar for a seller with a good track record…": "De x402 Bazaar wordt doorzocht naar een verkoper met een goede staat van dienst…",
+    "No paid API with a good track record answers this within $0.01. Try other words.": "Geen betaalde API met een goede staat van dienst beantwoordt dit binnen $0,01. Probeer andere woorden.",
+    "Fizzl Buy buys it for $0.02 and returns the checked answer; nothing is charged when no service delivers.": "Fizzl Buy koopt het voor $0,02 en geeft het gecontroleerde antwoord terug; er wordt niets afgerekend als geen service levert.",
     "WALLET APPROVALS · 3 FREE CHECKS A DAY": "WALLETTOESTEMMINGEN · 3 GRATIS CHECKS PER DAG",
     "What did I actually approve?": "Waar heb ik eigenlijk toestemming voor gegeven?",
     "Checks a wallet's approvals, or an approval you paste, with presign-guard and explains the verdict in plain language: who can move what, for how long, and whether to revoke it. 3 free checks a day on the site, no wallet needed. Try one of the sample approvals.": "Controleert de toestemmingen van een wallet, of een toestemming die je plakt, met presign-guard en legt het oordeel in gewone taal uit: wie wat kan verplaatsen, hoe lang, en of je hem beter intrekt. 3 gratis checks per dag op de site, zonder wallet. Probeer een van de voorbeelden.",
@@ -162,6 +171,9 @@
   // Texts with a number in them.
   const PATTERNS = [
     [/^The service answered (\d+)\. Try again in a minute\.$/, (m) => `De service antwoordde ${m[1]}. Probeer het over een minuut nog eens.`],
+    [/^\$([\d.]+) · paid out on (\d+) of the last (\d+) days$/, (m) => `$${m[1]} · uitbetaald op ${m[2]} van de laatste ${m[3]} dagen`],
+    [/^Next if it doesn't deliver: (\S+) \(\$([\d.]+)\)$/, (m) => `Volgende als die niet levert: ${m[1]} ($${m[2]})`],
+    [/^Free limit reached \((\d+) an hour\)\./, (m) => `Gratis limiet bereikt (${m[1]} per uur). Probeer het later nog eens.`],
   ];
   const lookup = (key) => {
     if (NL[key]) return NL[key];
