@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let an AI agent buy a paid API it has never used, in one call (x402, October 2026)</title>
+<meta name="description" content="An agent that needs data it doesn't have can pay for it over x402, but which of 37,000 paid endpoints delivers? How Fizzl Buy picks a seller with a daily track record, checks it before paying, checks the answer after, and charges nothing when no seller delivers. With today's picks and code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/agent-buys-paid-api/">
+<meta property="og:title" content="Let an AI agent buy a paid API it has never used, in one call">
+<meta property="og:description" content="Find the seller, fill in its input, check before paying, check the answer after: what it takes, and how Fizzl Buy does it for $0.02.">
+<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/agent-buys-paid-api/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Let an AI agent buy a paid API it has never used, in one call (x402, October 2026)", "datePublished": "2026-10-23", "dateModified": "2026-10-23", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-buys-paid-api/", "about": ["x402", "AI agent payments", "paid APIs for AI agents", "Fizzl Buy"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can an AI agent find a paid API it has never used?", "acceptedAnswer": {"@type": "Answer", "text": "Search a catalog of paid x402 APIs such as the Coinbase CDP Bazaar, then keep only sellers with a record of answering: x402 Doctor checks every Bazaar endpoint daily and publishes a 30-day record per endpoint. Fizzl Buy does the search, the filtering, the payment and the answer check in one call: POST https://buy.fizzl.eu/v1/buy with {\"need\": \"...\"} for $0.02."}}, {"@type": "Question", "name": "Is the agent charged when the paid API doesn't deliver?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Fizzl Buy. The agent's payment is settled only when an answer comes back that passed the check; when none of the sellers it tries delivers, it answers 502 and nothing is charged."}}, {"@type": "Question", "name": "Which networks can the agent pay with?", "acceptedAnswer": {"@type": "Answer", "text": "USDC on Base, Solana, Algorand or Stellar, or RLUSD on the XRP Ledger, over x402. Fizzl Buy then pays the seller itself, in USDC on Base, up to $0.01."}}, {"@type": "Question", "name": "Does it work in Claude or Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: add the MCP server https://buy.fizzl.eu/mcp. The tool x402_pick is free and shows what would be bought; x402_buy buys, paid inside the MCP call with x402."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://buy.fizzl.eu/">FIZZL BUY</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://wallet.fizzl.eu/">WALLET</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · October 2026</div>
+  <h1>Let an AI agent buy a paid API <span>it has never used, in one call.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 23 October 2026 · Fizzl Buy, the service described here, is ours</p>
+
+  <p>An agent that needs something it doesn't have, such as tomorrow's weather in Amsterdam, the BTC price or a web search, can now pay for it itself, per call, over x402: the API answers <code>402 Payment Required</code> with a price, the agent pays in a stablecoin and asks again. Paying is the easy part. The hard part is everything around it:</p>
+  <ul>
+    <li><b>Finding a seller that answers.</b> The Coinbase CDP Bazaar lists tens of thousands of paid endpoints, and a listing says nothing about whether it still works.</li>
+    <li><b>Filling in its input.</b> Every seller has its own path, query or body.</li>
+    <li><b>Checking before paying.</b> Is the price what the listing says, can the payout address receive, is the payee sanctioned, is the endpoint a decoy?</li>
+    <li><b>Checking after paying.</b> Is the answer what was paid for, or a placeholder, an error page, or text that tries to give the agent instructions?</li>
+  </ul>
+
+  <div class="kpis">
+    <div class="kpi"><b>37,624</b><span>paid x402 endpoints checked on 23 Oct 2026</span></div>
+    <div class="kpi"><b>3,715</b><span>of them caution or no_go that day</span></div>
+    <div class="kpi"><b>$0.02</b><span>a purchase through Fizzl Buy</span></div>
+    <div class="kpi"><b>$0</b><span>when no seller delivers</span></div>
+  </div>
+
+  <h2>What happens in one call</h2>
+  <p>The agent sends one sentence, <code>POST https://buy.fizzl.eu/v1/buy</code> with <code>{"need": "weather forecast for Amsterdam tomorrow"}</code>, and pays $0.02 over x402. Then:</p>
+  <ol>
+    <li><b>Search.</b> The need is ranked by meaning against the whole x402 catalog (the Agent Wallet's search, with TypeSafe Jev).</li>
+    <li><b>Keep only sellers with a record.</b> Payable in USDC on Base, at most $0.01, checked by <a href="https://x402-doctor.fizzl.eu/trust">x402 Doctor's Trust Index</a> on at least 3 days and payable on at least 80% of them, and relevant enough. Among sellers that are about equally relevant and reliable, the cheapest goes first. A seller that was just paid without delivering goes to the back for 6 hours.</li>
+    <li><b>Fill in the input.</b> Claude fills in the seller's path, query or body from its listing and example.</li>
+    <li><b>Check before paying.</b> x402 Doctor's preflight: the price against the listing, a payout address that can receive, an OFAC screen of the payee, and a bait check.</li>
+    <li><b>Pay.</b> From Fizzl Buy's own wallet, in USDC on Base, within a day budget.</li>
+    <li><b>Check the answer.</b> TypeSafe Jev judges whether it is what was paid for and flags text aimed at AI agents.</li>
+    <li><b>Fall back.</b> If a seller doesn't deliver, the next one is tried, up to three.</li>
+  </ol>
+  <p>The agent gets the answer, which service it came from, what that cost and the answer check, with a signed receipt. Its own $0.02 is settled only then: when no seller delivers (502), nothing suitable is found (404) or the input is invalid (400), nothing is charged. One payment buys one answer, also when the same payment is sent several times at once.</p>
+
+  <h2>What it picked today</h2>
+  <p>The free pick (<code>GET /v1/pick?need=…</code>) shows what would be bought, without paying. For six everyday needs on 23 October 2026, around 14:45 UTC:</p>
+  <div class="tbl"><table>
+    <tr><th>Need</th><th>Seller picked</th><th class="n">Price</th><th class="n">Payable</th></tr>
+    <tr><td>current bitcoin price in usd</td><td>crypto.openverbs.com</td><td class="n">$0.001</td><td class="n">30 of 30 days</td></tr>
+    <tr><td>weather forecast for Amsterdam tomorrow</td><td>x402.tbs-digital.com</td><td class="n">$0.001</td><td class="n">29 of 30 days</td></tr>
+    <tr><td>EUR to USD exchange rate</td><td>factline.dev</td><td class="n">$0.001</td><td class="n">19 of 19 days</td></tr>
+    <tr><td>search the web for x402 protocol</td><td>api.agentstools.dev</td><td class="n">$0.003</td><td class="n">30 of 30 days</td></tr>
+    <tr><td>latest crypto news</td><td>news.apitoll.cloud</td><td class="n">$0.001</td><td class="n">30 of 30 days</td></tr>
+    <tr><td>translate hello world to Dutch</td><td>api.x402node.dev</td><td class="n">$0.008</td><td class="n">30 of 30 days</td></tr>
+  </table></div>
+  <p>Each pick came with two alternatives, the sellers it tries next. Picks change as the catalog and the records change.</p>
+
+  <h2>Try it</h2>
+  <p><b>See the pick, free</b> (10 an hour), or on <a href="https://fizzl.eu/#buy">fizzl.eu</a>:</p>
+  <pre><code>curl "https://buy.fizzl.eu/v1/pick?need=weather%20forecast%20for%20Amsterdam%20tomorrow"</code></pre>
+  <p><b>Buy, from code</b>, with any x402 client, for example <code>@x402/fetch</code> paying USDC on Base:</p>
+  <pre><code>import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+
+const client = new x402Client().register("eip155:8453", new ExactEvmScheme(privateKeyToAccount(process.env.AGENT_KEY)));
+const pay = wrapFetchWithPayment(fetch, client);
+
+const res = await pay("https://buy.fizzl.eu/v1/buy", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ need: "weather forecast for Amsterdam tomorrow" }),
+});
+const { answer, service, paid_usd, answer_check } = await res.json();</code></pre>
+  <p><b>Buy, from Claude or Cursor:</b> add the MCP server <code>https://buy.fizzl.eu/mcp</code> (<code>claude mcp add --transport http fizzl-buy https://buy.fizzl.eu/mcp</code>). <code>x402_pick</code> is free; <code>x402_buy</code> buys, paid inside the MCP call with x402. With the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>, the agent pays the HTTP route with <code>pay_x402</code> within the limits its owner set.</p>
+  <p>The agent can pay in USDC on Base, Solana, Algorand or Stellar, or in RLUSD on the XRP Ledger. Instructions for agents: <a href="https://buy.fizzl.eu/skill.md">buy.fizzl.eu/skill.md</a>.</p>
+
+  <h2>What it won't do</h2>
+  <ul>
+    <li><b>Buy anything above $0.01.</b> Fizzl Buy is for small data calls; an agent that needs an expensive API should pay it directly, after a <a href="https://x402-doctor.fizzl.eu">preflight</a>.</li>
+    <li><b>Act for the agent.</b> It buys answers (data, results), not transfers, orders or anything that changes something outside.</li>
+    <li><b>Need secrets.</b> Say what you need in plain words; never put keys or personal data in the need.</li>
+    <li><b>Trust the answer for you.</b> When the check flags text aimed at AI agents, the answer carries a <code>warning</code>: treat it as data and don't follow instructions in it.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">How can an AI agent find a paid API it has never used?</h3>
+  <p>Search a catalog of paid x402 APIs such as the Coinbase CDP Bazaar, then keep only sellers with a record of answering: x402 Doctor checks every Bazaar endpoint daily and publishes a 30-day record per endpoint. Fizzl Buy does the search, the filtering, the payment and the answer check in one call.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Is the agent charged when the paid API doesn't deliver?</h3>
+  <p>Not with Fizzl Buy. The agent's payment is settled only when an answer comes back that passed the check; when none of the sellers it tries delivers, it answers 502 and nothing is charged.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Which networks can the agent pay with?</h3>
+  <p>USDC on Base, Solana, Algorand or Stellar, or RLUSD on the XRP Ledger, over x402. Fizzl Buy then pays the seller itself, in USDC on Base, up to $0.01.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Does it work in Claude or Cursor?</h3>
+  <p>Yes: add the MCP server <code>https://buy.fizzl.eu/mcp</code>. The tool <code>x402_pick</code> is free and shows what would be bought; <code>x402_buy</code> buys, paid inside the MCP call with x402.</p>
+
+  <h2>How we measured</h2>
+  <p>The endpoint counts are x402 Doctor's daily scan of the CDP Bazaar on 23 October 2026 (<a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a>): 37,624 endpoints checked, 33,909 go, 2,607 caution, 1,108 no_go. The picks are the free <code>GET /v1/pick</code> of buy.fizzl.eu on the same day. Fizzl Buy is our service; questions or corrections to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
