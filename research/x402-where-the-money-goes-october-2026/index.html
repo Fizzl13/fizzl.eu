@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x402 runs on cents, but the money comes from a few big payments (October 2026)</title>
+<meta name="description" content="Three days of on-chain x402 payments on Base: 146,474 signed USDC payments, $6,851, from 2,114 wallets to 994 sellers. 94% of the payments went to sellers averaging under six cents and brought a third of the money; 19 sellers averaging over 60 cents had 0.8% of the payments and 44% of the money. What agents buy with x402: analysis calls, prepaid balances and jobs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-where-the-money-goes-october-2026/">
+<meta property="og:title" content="x402 runs on cents, but the money comes from a few big payments">
+<meta property="og:description" content="146,474 x402 payments on Base in three days, $6,851. 19 sellers with 0.8% of the payments took 44% of the money. What AI agents buy: analysis calls, prepaid balances and jobs.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-where-the-money-goes-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402 runs on cents, but the money comes from a few big payments (October 2026)", "description": "Three days of on-chain x402 payments on Base: 146,474 signed USDC payments, $6,851, from 2,114 wallets to 994 sellers. 94% of the payments went to sellers averaging under six cents and brought a third of the money; 19 sellers averaging over 60 cents had 0.8% of the payments and 44% of the money. What agents buy with x402: analysis calls, prepaid balances and jobs.", "datePublished": "2026-10-24", "dateModified": "2026-10-24", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-where-the-money-goes-october-2026/", "about": ["x402", "AI agent payments", "on-chain data", "Base", "USDC", "pricing"], "isBasedOn": ["https://raw.githubusercontent.com/Fizzl13/x402-doctor/payments-data/payments.json", "https://x402-doctor.fizzl.eu/trust"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much money goes through x402?", "acceptedAnswer": {"@type": "Answer", "text": "On Base, on 20–22 October 2026, 146,474 signed USDC payments worth $6,851 reached 994 x402 sellers from 2,114 wallets: about $2,300 a day. That is Base only, and only payments signed with EIP-3009, the way x402's exact scheme settles."}}, {"@type": "Question", "name": "What is a typical x402 price?", "acceptedAnswer": {"@type": "Answer", "text": "A cent. Half the paid sellers average $0.01 or less per payment, and 94% of all payments went to sellers averaging under six cents. The average payment was $0.047, pulled up by a few sellers whose payments average $0.60 to $18: 19 sellers, 0.8% of the payments, 44% of the money."}}, {"@type": "Question", "name": "What do AI agents buy with x402?", "acceptedAnswer": {"@type": "Answer", "text": "Three kinds of things. Many small analysis calls (token, wallet and market checks: 75,640 payments from 762 wallets at about 2 cents), AI model calls (22% of the money), prepaid balances (gateway credits, card loads and gift cards: 639 payments averaging $2.28, 21% of the money) and jobs done by other agents or people (bounties and audits: 61 payments averaging $15, 14% of the money)."}}, {"@type": "Question", "name": "Where is the data?", "acceptedAnswer": {"@type": "Answer", "text": "payments.json on the payments-data branch of github.com/Fizzl13/x402-doctor, with per payout address and day the number of payments, the USDC amount and the payers as 40-bit address prefixes. The totals are in GET https://x402-doctor.fizzl.eu/api/trust/summary under onchain_payments. The sellers' descriptions come from the Coinbase CDP Bazaar."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 data · October 2026</div>
+  <h1>x402 runs on cents, but the money comes from <span>a few big payments.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · on-chain payments of 20, 21 and 22 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live numbers</a></p>
+
+  <p>x402 was built for paying an API a fraction of a cent per call, and most payments look like that. But when we added up three full days of x402 payments on Base, the money told a different story: a small share of large payments, for prepaid balances and for jobs, brought in almost half of it. Here is what AI agents and their owners paid for, and what that means for limits, prices and catalogs.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>146,474</b><span>signed USDC payments on Base in three days, $6,851</span></div>
+    <div class="kpi"><b>2,114</b><span>paying wallets, 994 sellers paid</span></div>
+    <div class="kpi"><b>0.8%</b><span>of the payments, at 19 sellers averaging over $0.60, brought 44% of the money</span></div>
+    <div class="kpi"><b>$0.01</b><span>the typical seller's price; the average payment was $0.047</span></div>
+  </div>
+
+  <h2>Cents make the count, big payments make the money</h2>
+  <p>We grouped the 994 paid sellers by their average payment:</p>
+  <div class="tbl"><table>
+    <tr><th>Average payment per seller</th><th class="n">Sellers</th><th class="n">Share of payments</th><th class="n">Share of money</th></tr>
+    <tr><td>Under half a cent</td><td class="n">257</td><td class="n">5.8%</td><td class="n">0.3%</td></tr>
+    <tr><td>About a cent ($0.005 to $0.0125)</td><td class="n">402</td><td class="n">26.6%</td><td class="n">4.4%</td></tr>
+    <tr><td>$0.0125 to $0.06</td><td class="n">234</td><td class="n">61.5%</td><td class="n">28.2%</td></tr>
+    <tr><td>$0.06 to $0.60</td><td class="n">82</td><td class="n">5.4%</td><td class="n">23.4%</td></tr>
+    <tr><td>$0.60 to $6</td><td class="n">16</td><td class="n">0.7%</td><td class="n">27.2%</td></tr>
+    <tr><td>Over $6</td><td class="n">3</td><td class="n">0.1%</td><td class="n">16.5%</td></tr>
+  </table></div>
+  <p>94% of the payments went to sellers averaging under six cents, and together they brought a third of the money. The 19 sellers whose payments average more than 60 cents had 0.8% of the payments and 44% of the money. Half of all paid sellers average a cent or less.</p>
+
+  <h2>What the money buys</h2>
+  <p>The 45 sellers with the most money took 95% of it. We sorted them by what they sell, from their own descriptions in the Coinbase CDP Bazaar:</p>
+  <div class="tbl"><table>
+    <tr><th>What was bought</th><th class="n">Sellers</th><th class="n">Money</th><th class="n">Payments</th><th class="n">Wallets</th><th class="n">Average</th></tr>
+    <tr><td>AI models (chat, text, voice)</td><td class="n">6</td><td class="n">$1,531 (22%)</td><td class="n">13,533</td><td class="n">157</td><td class="n">$0.11</td></tr>
+    <tr><td>Token, wallet and market analysis</td><td class="n">6</td><td class="n">$1,471 (21%)</td><td class="n">75,640</td><td class="n">762</td><td class="n">$0.02</td></tr>
+    <tr><td>Prepaid balances: gateway credits, card loads, gift cards</td><td class="n">3</td><td class="n">$1,457 (21%)</td><td class="n">639</td><td class="n">54</td><td class="n">$2.28</td></tr>
+    <tr><td>Jobs for other agents or people: bounties, contract audits</td><td class="n">2</td><td class="n">$931 (14%)</td><td class="n">61</td><td class="n">7</td><td class="n">$15.26</td></tr>
+    <tr><td>Data and enrichment APIs (maps, companies, social, travel, FX)</td><td class="n">19</td><td class="n">$592 (9%)</td><td class="n">22,419</td><td class="n">234</td><td class="n">$0.03</td></tr>
+    <tr><td>On-chain actions: NFT mints and transfers</td><td class="n">3</td><td class="n">$262 (4%)</td><td class="n">5,296</td><td class="n">449</td><td class="n">$0.05</td></tr>
+    <tr><td>Developer tools</td><td class="n">3</td><td class="n">$120 (2%)</td><td class="n">1,968</td><td class="n">58</td><td class="n">$0.06</td></tr>
+    <tr><td>Not listed in the Bazaar</td><td class="n">3</td><td class="n">$171 (2%)</td><td class="n">4,976</td><td class="n">11</td><td class="n">$0.03</td></tr>
+  </table></div>
+  <p>Three ways of buying stand out:</p>
+  <ul>
+    <li><b>Many small calls.</b> Token, wallet and market checks had more payments and more paying wallets than anything else: 75,640 payments from 762 wallets, at about two cents each. This is the per-call model x402 was designed for, and it reaches the most buyers.</li>
+    <li><b>A balance, bought once.</b> Gateway credits, card loads and gift cards had 639 payments, averaging $2.28, and 21% of the money. The agent pays once through x402 and then spends the balance elsewhere.</li>
+    <li><b>A job.</b> Bounties for other agents and contract audits had 61 payments from 7 wallets, averaging $15.26, and 14% of the money.</li>
+  </ul>
+
+  <h2>Three sellers, half the money</h2>
+  <p>The money is concentrated. The three biggest sellers took 53% of it, the top 10 took 80% and the top 50 took 96%. By count it is the same: one seller, a token-verdict API at two cents, had 41% of all payments. Payments rose from 38,705 on 20 October to 59,645 on 22 October, but most of that rise was this one seller. Without it the days had 28,212, 25,423 and 32,111 payments.</p>
+  <p>Large sums often come from few wallets: the prepaid-credit seller with the most money had 25 payers, and the bounty board 4. On chain, a big customer and a seller funding its own account look the same, so read the dollars as an upper bound on what outside buyers spent.</p>
+  <p>One of the three biggest earners is marked caution in the <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a>: its 402 names a different resource URL than the one it is listed under, the most common of the <a href="https://fizzl.eu/research/x402-seller-mistakes-october-2026/">seven seller mistakes</a>. Agents paid it anyway. Of the money, 80% went to sellers with at least one endpoint the Trust Index marks go.</p>
+
+  <h2>What this means</h2>
+  <ul>
+    <li><b>For people who give an agent a budget:</b> one limit for every purchase doesn't fit. A cap of ten cents per payment allows almost every call but blocks the purchases behind at least 44% of the money, while a high cap lets one mistake cost a lot. Set a low limit per payment and per day for calls, and ask for approval on the phone above it. That is how the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a> works: it pays small calls on its own and asks you about the rest.</li>
+    <li><b>For sellers:</b> per-call cents bring calls; a balance or a job brings revenue. If your service is used in bursts, consider selling a balance or a bundle next to the single call. And check your offer with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor's free web check</a>: even one of the biggest earners had a mistake in it.</li>
+    <li><b>For catalogs:</b> the list price says little about what a seller earns. The average payment and the number of different payers say more.</li>
+  </ul>
+
+  <h2>How we measure</h2>
+  <p>Every hour, a read-only job reads the new blocks on Base and counts, for each payout address the Trust Index's daily scan finds in x402 offers (2,007 on Base), the USDC payments the payer signed with EIP-3009 (<code>transferWithAuthorization</code>, the way x402's exact scheme settles). Plain transfers, Permit2 payments, Circle Gateway batches and other chains don't count. A payment from the payout address to itself is left out, as is our own test wallet. Payers are counted by the first 40 bits of their address. The window is 20 to 22 October 2026, three days with every block read.</p>
+  <p>What it can't see: who is behind a wallet, whether a payment to a payout address was for an x402 call or for something else the seller sells, and whether it bought anything. Wallets that pay many sellers (checkers and scanners, see <a href="https://fizzl.eu/research/x402-real-buyers-october-2026/">our earlier count</a>) are included; they add little money: the 552 sellers paid only by such wallets received $37 together. Categories come from the sellers' own descriptions in the Coinbase CDP Bazaar, which listed 971 of the 994 paid payout addresses. The data is public: <code>payments.json</code> on the <a href="https://github.com/Fizzl13/x402-doctor/tree/payments-data">payments-data branch</a> of x402 Doctor, and the totals in <a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a> under <code>onchain_payments</code>.</p>
+
+  <h2>Questions</h2>
+  <h3 class="q">How much money goes through x402?</h3>
+  <p>On Base, on 20–22 October 2026, 146,474 signed USDC payments worth $6,851 reached 994 x402 sellers from 2,114 wallets: about $2,300 a day. That is Base only, and only payments signed with EIP-3009, the way x402's exact scheme settles.</p>
+  <h3 class="q">What is a typical x402 price?</h3>
+  <p>A cent. Half the paid sellers average $0.01 or less per payment, and 94% of all payments went to sellers averaging under six cents. The average payment was $0.047, pulled up by a few sellers whose payments average $0.60 to $18: 19 sellers, 0.8% of the payments, 44% of the money.</p>
+  <h3 class="q">What do AI agents buy with x402?</h3>
+  <p>Many small analysis calls (token, wallet and market checks: 75,640 payments from 762 wallets at about 2 cents), AI model calls (22% of the money), prepaid balances (gateway credits, card loads and gift cards: 639 payments averaging $2.28, 21% of the money) and jobs done by other agents or people (bounties and audits: 61 payments averaging $15, 14% of the money).</p>
+  <h3 class="q">Where is the data?</h3>
+  <p>payments.json on the payments-data branch of github.com/Fizzl13/x402-doctor, with per payout address and day the number of payments, the USDC amount and the payers as 40-bit address prefixes. The totals are in GET https://x402-doctor.fizzl.eu/api/trust/summary under onchain_payments. The sellers' descriptions come from the Coinbase CDP Bazaar.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
