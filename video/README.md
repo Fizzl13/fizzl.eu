@@ -15,4 +15,4 @@ ffmpeg -i poster.png -q:v 4 ../globe-poster.jpg
 
 ## Link preview image
 
-`og-image.jpg` (1200×630) is the picture LinkedIn, X and WhatsApp show when fizzl.eu is shared. It comes from `og/og.html`: open it in a browser at 1200×630 and take a screenshot. It uses the site's fonts from jsDelivr and the globe poster as background.
+`og-image.jpg` (1200×630) is the picture LinkedIn, X and WhatsApp show when fizzl.eu is shared. It comes from `og/og.html`: open it in a browser at 1200×630 and take a screenshot. It shows Fizzl, not a person (since 23 Oct 2026); after changing it, raise the `?v=` on every page that links it (fizzl.eu, gateway, and ai, lab and projects in fizzl-subsites), or X and LinkedIn keep the old one. It uses the site's fonts from jsDelivr and the globe poster as background.
