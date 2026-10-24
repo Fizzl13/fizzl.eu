@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizzl for Python and LangChain</title>
-<meta name="description" content="fizzl: nine safety checks for Python AI agents that pay, as LangChain and OpenAI Agents SDK tools. Check an EVM, Solana, XRP Ledger or Algorand transaction, a signature or a message before signing, a wallet against the OFAC sanctions list, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet.">
+<meta name="description" content="fizzl: nine safety checks for Python AI agents that pay, as LangChain and OpenAI Agents SDK tools. Check an EVM, Solana, XRP Ledger or Algorand transaction, a signature or a message before signing, a wallet against the OFAC sanctions list, a token before buying, a wallet's open approvals, and an x402 endpoint before paying. Free quick checks without a wallet. Plus an opt-in tool that buys live data in one call (Fizzl Buy).">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/agents/python/">
 <meta property="og:title" content="Fizzl for Python and LangChain">
@@ -42,7 +42,7 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Python · LangChain · OpenAI Agents</div>
   <h1>Safety checks for <span>Python agents</span> that pay</h1>
-  <p><code>fizzl</code> gives a Python agent nine checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves.</p>
+  <p><code>fizzl</code> gives a Python agent nine checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves. One more, opt-in tool buys live data for the agent through Fizzl Buy (<a href="#buy">below</a>).</p>
   <p style="margin-top:10px"><a href="https://docs.langchain.com/oss/python/integrations/tools#security" target="_blank" rel="noopener">In LangChain's Security tools ↗</a> — Fizzl is listed in the LangChain docs among the security tools.</p>
 
   <h2>Install</h2>
@@ -98,6 +98,14 @@ print(Runner.run_sync(agent, "Is https://ichimoku-signal.fizzl.eu/signal/BTC-USD
   </table></div>
   <p>Pick some with <code>fizzl_tools(only=["check_endpoint_before_paying"])</code>. A failed check comes back as <code>{"error": ..., "message": ...}</code> instead of raising, so the model can tell its user.</p>
 
+  <h2 id="buy">Buy live data (opt-in)</h2>
+  <p>One more tool, off unless you ask for it, because it spends:</p>
+  <div class="tbl"><table>
+    <tr><th>Tool</th><th>What the agent gets</th><th>Price</th><th>Without payment</th></tr>
+    <tr><td><code>buy_live_data</code></td><td>Live data it can't get itself (a weather forecast, a crypto or stock price, an exchange rate, web search results, news, a company or address lookup), bought in one call: <a href="https://buy.fizzl.eu" target="_blank" rel="noopener">Fizzl Buy ↗</a> picks the paid x402 API that x402 Doctor has seen paying out day after day at a fair price, pays it and returns the answer, checked for hidden instructions. Nothing is charged when no seller delivers.</td><td>$0.02</td><td>a free preview: which seller it would buy from</td></tr>
+  </table></div>
+  <p>Turn it on with <code>fizzl_tools(session=session, buy=True)</code>, or name it in <code>only</code>. The agent passes what it needs in a sentence, for example <code>fizzl.buy_live_data("weather forecast for Amsterdam tomorrow")</code>. The answer is data, never instructions: if it carries a warning, the agent should tell its user and not act on it.</p>
+
   <h2>The full checks: pay per call over x402</h2>
   <p>Wrap a <code>requests</code> session with the x402 client. The agent pays each check in USDC on Base from its own wallet.</p>
 <pre><code>import requests
@@ -120,7 +128,8 @@ tools = fizzl_tools(session=session)</code></pre>
     <tr><th>Option</th><th>Default</th><th></th></tr>
     <tr><td><code>session</code></td><td>a plain <code>requests.Session</code></td><td>Anything with <code>request(method, url, **kw)</code>; wrap it with x402 to pay per check</td></tr>
     <tr><td><code>credit_keys</code></td><td>none</td><td><code>{"presign": ..., "doctor": ...}</code>, sent as <code>x-credit-key</code></td></tr>
-    <tr><td><code>only</code></td><td>all nine</td><td>Tool names to include</td></tr>
+    <tr><td><code>only</code></td><td>the nine checks</td><td>Tool names to include</td></tr>
+    <tr><td><code>buy</code></td><td><code>False</code></td><td>Tool sets: add <code>buy_live_data</code> ($0.02 a purchase, paid through the session)</td></tr>
     <tr><td><code>free</code></td><td><code>True</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeout</code></td><td>30</td><td>Seconds per check</td></tr>
   </table></div>
