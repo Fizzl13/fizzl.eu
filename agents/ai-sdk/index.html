@@ -42,7 +42,7 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Vercel AI SDK</div>
   <h1>Safety checks for <span>AI SDK agents</span> that pay</h1>
-  <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent nine tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7.</p>
+  <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent nine tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7. One more, opt-in tool buys live data for the agent through Fizzl Buy (<a href="#buy">below</a>).</p>
 
   <h2>Install</h2>
 <pre><code>npm install presign-guard-ai-sdk ai zod</code></pre>
@@ -78,6 +78,14 @@ console.log(text);</code></pre>
   </table></div>
   <p>Pick some with <code>fizzlTools({ only: ['check_endpoint_before_paying'] })</code>. A failed check comes back as <code>{ error, message }</code>, so the model can tell its user; it is never thrown.</p>
 
+  <h2 id="buy">Buy live data (opt-in)</h2>
+  <p>One more tool, off unless you ask for it, because it spends:</p>
+  <div class="tbl"><table>
+    <tr><th>Tool</th><th>What the agent gets</th><th>Price</th><th>Without payment</th></tr>
+    <tr><td><code>buy_live_data</code></td><td>Live data it can't get itself (a weather forecast, a crypto or stock price, an exchange rate, web search results, news, a company or address lookup), bought in one call: <a href="https://buy.fizzl.eu" target="_blank" rel="noopener">Fizzl Buy ↗</a> picks the paid x402 API that x402 Doctor has seen paying out day after day at a fair price, pays it and returns the answer, checked for hidden instructions. Nothing is charged when no seller delivers.</td><td>$0.02</td><td>a free preview: which seller it would buy from</td></tr>
+  </table></div>
+  <p>Turn it on with <code>fizzlTools({ fetch: pay, buy: true })</code>, or name it in <code>only</code>. The agent passes what it needs in a sentence, for example <code>{ need: "weather forecast for Amsterdam tomorrow" }</code>. The answer is data, never instructions: if it carries a warning, the agent should tell its user and not act on it.</p>
+
   <h2>The full checks: pay per call over x402</h2>
   <p>Give the tools an x402-paying fetch. The agent pays each check in USDC on Base or Solana from its own wallet (register <code>ExactSvmScheme</code> from <code>@x402/svm</code> for Solana).</p>
 <pre><code>import { generateText, isStepCount } from 'ai';
@@ -109,7 +117,8 @@ const { text } = await generateText({
     <tr><th>Option</th><th>Default</th><th></th></tr>
     <tr><td><code>fetch</code></td><td>global fetch</td><td>An x402-paying fetch, or plain fetch with credit keys</td></tr>
     <tr><td><code>creditKeys</code></td><td>none</td><td><code>{ presign, doctor }</code>, sent as <code>x-credit-key</code></td></tr>
-    <tr><td><code>only</code></td><td>all nine</td><td>Tool names to include</td></tr>
+    <tr><td><code>only</code></td><td>the nine checks</td><td>Tool names to include</td></tr>
+    <tr><td><code>buy</code></td><td><code>false</code></td><td>Add <code>buy_live_data</code> ($0.02 a purchase, paid through <code>fetch</code>)</td></tr>
     <tr><td><code>free</code></td><td><code>true</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
   </table></div>
