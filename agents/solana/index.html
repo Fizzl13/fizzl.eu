@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>presign-guard for Solana agents</title>
-<meta name="description" content="Check every Solana transaction before your agent signs it: instructions decoded and simulated, red never signed, SOL and USDC kept to your limits. For Solana Agent Kit, Coinbase AgentKit, ElizaOS, MCP agents and your own code. $0.01 per check, paid in USDC on Solana.">
+<meta name="description" content="Check every Solana transaction before your agent signs it: instructions decoded and simulated, red never signed, SOL and USDC kept to your limits, Metaplex agent payments unwrapped. For Solana Agent Kit, Coinbase AgentKit, ElizaOS, Metaplex agents, MCP agents and your own code. $0.01 per check, paid in USDC on Solana.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/agents/solana/">
 <meta property="og:title" content="presign-guard for Solana agents">
@@ -49,6 +49,7 @@
   <ul>
     <li><b>Red, never signed:</b> SetAuthority handing one of your token accounts to someone else, System Assign handing the wallet itself to a program, the same changes hidden inside another program (seen in the simulation).</li>
     <li><b>Orange, ask a person:</b> an unlimited token delegate, a durable nonce (signable much later), closing a token account to someone else, an owner or delegate change the instructions don't show, a transaction that fails.</li>
+    <li><b>Metaplex agents:</b> an agent pays from its own wallet through Metaplex Core's <code>Execute</code>. presign-guard unwraps it and shows who gets how much. Handing over the agent's token account is red. Another program running as the agent, or a standing right for someone else to pay for it, is orange.</li>
     <li><b>Intent:</b> pass what the agent means to do (&ldquo;swap 1 SOL for USDC&rdquo;), and a transaction that does something else is orange.</li>
     <li><b>Your limits:</b> SOL beyond the network fee counts toward a SOL limit, USDC toward a USDC limit, other tokens and delegates go to you for approval (Telegram or the wallet dashboard).</li>
   </ul>
@@ -86,6 +87,26 @@ const wallet = guardSolanaWallet(new KeypairWallet(keypair, rpcUrl), {
 
 const agent = new SolanaAgentKit(wallet, rpcUrl, {}).use(TokenPlugin).use(GuardPlugin);</code></pre>
   <p><code>GuardPlugin</code> lets the agent see its own budget and pause itself when something looks wrong.</p>
+
+  <h2>Metaplex agents</h2>
+  <p>An agent in <a href="https://www.metaplex.com/docs/agents" target="_blank" rel="noopener">Metaplex's Agent Registry</a> is an MPL Core asset with a wallet of its own. When it pays an x402 API, the asset's owner signs a Core <code>Execute</code> around a USDC transfer from that wallet, and the facilitator pays the fee. Check that transaction before the owner signs it, with <code>from</code> set to the owner:</p>
+<pre><code>// base64: the transaction Metaplex's x402 client built for the agent
+const res = await pay('https://presign-guard.fizzl.eu/v1/check', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ type: 'solana', transaction: base64, from: owner }),
+});
+const { verdict, reasons } = await res.json();
+// green, with METAPLEX_AGENT_PAYMENT: amount, mint and the seller it pays</code></pre>
+  <p>What the agent's wallet would do is judged as if it signed itself: a payment is an info line (<code>METAPLEX_AGENT_PAYMENT</code>), a takeover of its token account is red, an unlimited approval or another program is orange. A <code>DelegateExecution</code>, which lets an executive such as Metaplex's Mech pay for the agent without asking each time, is orange until it is revoked. The simulation shows what leaves the agent's wallet too.</p>
+
+  <h2>Fizzl on Solana</h2>
+  <ul>
+    <li><b><a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">presign-guard</a>:</b> checks every Solana transaction before signing, as above, and takes its $0.01 in USDC on Solana.</li>
+    <li><b><a href="https://wallet.fizzl.eu/connector" target="_blank" rel="noopener">Fizzl Agent Wallet connector</a>:</b> ChatGPT, Claude or Grok find a paid API and ask for the payment. You sign it in Phantom, Solflare or Backpack, in USDC on Solana, with no SOL needed for fees.</li>
+    <li><b><a href="https://x402-doctor.fizzl.eu/trust" target="_blank" rel="noopener">x402 Doctor</a>:</b> the Trust Index counts the real USDC payments Solana sellers receive through a facilitator, as it does on Base, so an agent can see who actually gets paid before it pays.</li>
+    <li><b><a href="https://buy.fizzl.eu" target="_blank" rel="noopener">Fizzl Buy</a>:</b> one call buys the right paid API for your agent; pay its $0.02 in USDC on Solana or Base.</li>
+    <li><b>Metaplex Agent Registry:</b> <a href="https://www.metaplex.com/agents/CLgJCXbmpJeL4v8KeXb6UGLHcVG4AkNDXKBWQjm1dupj" target="_blank" rel="noopener">x402 Doctor</a>, <a href="https://www.metaplex.com/agents/9NN5M9jSUv2opiU47huXeRunHvJa1DdEAtapLtrJbnG4" target="_blank" rel="noopener">presign-guard</a> and <a href="https://www.metaplex.com/agents/zWMVHbd4xN1UEZ8ssGY7aCmqhyRzPtZhKtR1LeLc3WC" target="_blank" rel="noopener">Ichimoku Signal</a> are registered on Solana, linked both ways with their ERC-8004 entries on Base.</li>
+  </ul>
 
   <h2>Cost</h2>
   <p>$0.01 per check, paid over x402 in USDC on Solana (or Base, the XRP Ledger, Algorand, Stellar). Or prepaid: <a href="https://presign-guard.fizzl.eu/v1/credits" target="_blank" rel="noopener">100 checks for $0.80</a>. The checks are free to try through the AI SDK, LangChain and Python tools: without a payer they answer with the free quick check, the verdict only.</p>
