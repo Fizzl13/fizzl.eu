@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-sign checks for your wallet | presign-guard</title>
+<meta name="description" content="Add pre-sign checks to your wallet with one API call: Solana, EVM, XRP Ledger and Algorand transactions decoded and simulated, approvals and signatures read, OFAC screening, green/orange/red with reason codes and a plain-language explanation. From $0.007 a check.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/wallets/">
+<meta property="og:title" content="Pre-sign checks for your wallet">
+<meta property="og:description" content="One API call before your user signs: a verdict, reason codes and a plain-language explanation.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/wallets/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
+.doc pre code{font-size:13.5px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.doc a code{color:var(--mint)}
+.tbl{overflow-x:auto}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">For wallets</div>
+  <h1>Pre-sign checks <span>for your wallet</span></h1>
+  <p>Your users sign transactions they can't read: an approval hidden in a swap, a token account handed to someone else, a signature that lets a contract move everything. presign-guard reads the transaction before your user signs it and answers in one call: green, orange or red, with reason codes your app can act on and an explanation your user can read.</p>
+
+  <h2>What it checks</h2>
+  <ul>
+    <li><b>Solana:</b> every instruction decoded and the transaction simulated. A token account handed to someone else or the wallet assigned to a program is red; an unlimited delegate, a durable nonce or a change the instructions don't show is orange. Payments by Metaplex agents (Core <code>Execute</code>) are unwrapped too.</li>
+    <li><b>EVM</b> (Ethereum, Base and other chains): transactions, token approvals and EIP-712 signatures (Permit, Permit2, EIP-3009, Seaport orders, sign-in requests). Who gets access, unlimited allowances, plain-wallet or flagged spenders, unverified contracts, EIP-7702 delegations, look-alike tokens.</li>
+    <li><b>XRP Ledger and Algorand:</b> a new regular key or signer list, a disabled master key, a rekey, closing the account and fake stablecoins are red.</li>
+    <li><b>Every chain:</b> each party the transaction pays or hands control to is screened against the OFAC SDN list, synced from the US Treasury. Pass the site that asks for the signature and its phishing status and domain age are checked too.</li>
+    <li><b>Also:</b> a token verdict (is this token safe to buy or accept), an approvals audit of a wallet, and a wallet screen for any address.</li>
+  </ul>
+
+  <h2>One call before the confirm screen</h2>
+<pre><code>curl -X POST https://presign-guard.fizzl.eu/v1/check/explain \
+  -H 'x-credit-key: pgc_…' -H 'content-type: application/json' \
+  -d '{ "type": "solana", "transaction": "AQAAAAAA…", "origin": "https://claim-airdrop.example", "lang": "en" }'</code></pre>
+<pre><code>{
+  "verdict": "red",
+  "reasons": [{
+    "code": "SOLANA_TOKEN_ACCOUNT_TAKEOVER", "severity": "red", "subject": "9WzD…AWWM",
+    "details": { "tokenAccount": "2ocS…65aH", "authority": "AccountOwner",
+                 "note": "hands this token account (and everything in it) to someone else" }
+  }],
+  "simulation": { "ok": true, "changes": [ … ] },
+  "explanation": { "lang": "en", "text": "Don't sign this: it gives your USDC account to another wallet …" }
+}</code></pre>
+  <p>Block on red, warn on orange, show the explanation (English or Dutch) next to the confirm button, and use the simulated changes for a balance preview. <code>/v1/check</code> gives the verdict without the explanation.</p>
+
+  <h2>Pricing</h2>
+  <div class="tbl"><table>
+    <tr><th>Call</th><th>Per call</th><th>With a credit pack</th></tr>
+    <tr><td>Check (<code>/v1/check</code>), token verdict, wallet screen</td><td>$0.01</td><td>1 credit</td></tr>
+    <tr><td>Check with explanation (<code>/v1/check/explain</code>)</td><td>$0.03</td><td>3 credits</td></tr>
+    <tr><td>Approvals audit of a wallet</td><td>$0.02</td><td>2 credits</td></tr>
+  </table></div>
+  <p>A pack of 1,000 credits costs $7.00 (100 for $0.80), valid for a year: your backend sends one <code>x-credit-key</code> header, no payment per call. A failed call gives its credits back. Paying per call over x402 also works (USDC on Base, Solana, the XRP Ledger, Algorand or Stellar). For higher volumes, a monthly plan or a test allowance, email <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
+
+  <h2>Trust</h2>
+  <ul>
+    <li><b>No keys:</b> presign-guard only reads the transaction. It never holds a key and never signs anything.</li>
+    <li><b>Signed answers:</b> each verdict is signed, so your backend can prove what was checked and when.</li>
+    <li><b>Open source:</b> the code is on <a href="https://github.com/Fizzl13/presign-guard" target="_blank" rel="noopener">GitHub</a> (AGPL-3.0), with every reason code. You can run it yourself.</li>
+    <li><b>Sources:</b> GoPlus, RugCheck and DexScreener for tokens and contracts, the OFAC SDN list from the US Treasury, and simulation on the chain's own RPC.</li>
+  </ul>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">presign-guard</a>: the API, the OpenAPI document and a free quick check</li>
+    <li><a href="https://fizzl.eu/agents/solana/">Solana</a>: what gets caught on Solana, including Metaplex agents</li>
+    <li><a href="https://fizzl.eu/sanctions/">OFAC sanctions screening</a>: the open list and the wallet screen</li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
