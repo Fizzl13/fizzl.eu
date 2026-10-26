@@ -107,6 +107,7 @@
   <p>The hub numbers come from the XRPL AI Hub's public API on 25 October 2026 around 15:23 UTC: the all-time totals, the payment count per three hours over the last 30 days, the dollars settled per day since 13 July, and the top sellers over all time and over the last 24 hours. The dollar values are the hub's own (RLUSD at $1, XRP at the hub's rate).</p>
   <p>The ledger numbers come from reading each seller's transactions (<code>account_tx</code> on public XRP Ledger servers) for 18–24 October UTC. A payment counts when it arrives at the seller's address, succeeded, and carries t54's source tag 804681468: a Payment, or a CheckCash for a Check with that tag. Payers are counted by address. The same reader runs every hour in <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> for all hub sellers.</p>
   <p>What it can't see: who is behind a wallet, how many calls a Check paid for, payments that don't use t54's facilitator, and whether a payment bought anything.</p>
+  <p>Open data: every XRP Ledger endpoint with its price and 30-day record is in the <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">x402 Trust Index dataset on Hugging Face</a> (CC BY 4.0); who gets paid is live at <a href="https://x402-doctor.fizzl.eu/xrpl">x402-doctor.fizzl.eu/xrpl</a>.</p>
 
   <h2>Questions</h2>
   <h3 class="q">How many x402 payments are there on the XRP Ledger?</h3>
