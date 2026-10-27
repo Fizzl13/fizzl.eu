@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x402 on X Layer: 1,067 paid endpoints, and no payments yet (October 2026)</title>
+<meta name="description" content="Data from x402 Doctor's daily scan and four days of X Layer blocks: 1,067 x402 endpoints take payment on X Layer, 76% from one seller, mostly in USD₮0, at a median $0.10. From 23 to 26 October their payout addresses received no payment there at all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-xlayer-october-2026/">
+<meta property="og:title" content="x402 on X Layer: 1,067 paid endpoints, and no payments yet">
+<meta property="og:description" content="1,067 x402 endpoints take payment on X Layer. In four days of blocks, their payout addresses received nothing there. What is for sale, in which token, and why.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-xlayer-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402 on X Layer: 1,067 paid endpoints, and no payments yet (October 2026)", "datePublished": "2026-10-27", "dateModified": "2026-10-27", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-xlayer-october-2026/", "about": ["x402", "X Layer", "OKX", "USD₮0", "AI agent payments"], "isBasedOn": ["https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196", "https://huggingface.co/datasets/x402Fizzl/x402-trust-index"]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.doc pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#dff;background:rgba(3,14,15,.6);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 data · X Layer · October 2026</div>
+  <h1>x402 on X Layer: 1,067 paid endpoints, <span>and no payments yet.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · data from the scan of 27 October 2026 and X Layer blocks of 23–26 October · <a href="https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196">every X Layer endpoint, as JSON</a></p>
+
+  <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins. X Layer is OKX's chain (<code>eip155:196</code>). There an agent signs an EIP-3009 transfer, usually in USD₮0, and a facilitator such as PayAI submits it. x402 Doctor checks every paid endpoint it can find, every day, the way a paying agent would. For this article we also read four days of X Layer blocks to see what those endpoints were actually paid there.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>1,067</b><span>paid endpoints that take payment on X Layer</span></div>
+    <div class="kpi"><b>76%</b><span>of them from one seller</span></div>
+    <div class="kpi"><b>$0.10</b><span>median price per call</span></div>
+    <div class="kpi"><b>0</b><span>payments to their payout addresses on X Layer, 23–26 October</span></div>
+  </div>
+
+  <h2>1. One seller, and a jump on 16 October</h2>
+  <p>The 1,067 endpoints come from 19 sellers and 919 distinct services. One seller, theaslangroupllc.com, has 810 of them (76%): a family of "pulse" data services, one subdomain per topic. Next come quicknode.com (132), nansen.ai (51), loopholetape.com (22) and messari.io (13). The other 14 sellers have 39 endpoints between them.</p>
+  <div class="tbl"><table>
+    <tr><th>Seller</th><th class="n">Endpoints</th><th class="n">Services</th></tr>
+    <tr><td>theaslangroupllc.com</td><td class="n">810</td><td class="n">802</td></tr>
+    <tr><td>quicknode.com</td><td class="n">132</td><td class="n">18</td></tr>
+    <tr><td>nansen.ai</td><td class="n">51</td><td class="n">35</td></tr>
+    <tr><td>loopholetape.com</td><td class="n">22</td><td class="n">14</td></tr>
+    <tr><td>messari.io</td><td class="n">13</td><td class="n">12</td></tr>
+    <tr><td>14 other sellers</td><td class="n">39</td><td class="n">38</td></tr>
+  </table></div>
+  <p>Most of these endpoints are new. Of today's 1,067, only 105 to 141 were in the scan on any day from 28 September to 15 October. On 16 October the largest seller's services entered the catalogs in one go (from 54 endpoints to 800 in a day), and the count has stayed above 1,000 since.</p>
+
+  <h2>2. Always the second way to pay</h2>
+  <p>Every X Layer endpoint in the index also accepts Base, and 99% also accept Solana. Most (87%) offer ten or more networks. No seller offers X Layer alone. Measured against the whole market, X Layer is about 2% of the roughly 61,000 endpoints that could be paid on 27 October.</p>
+
+  <h2>3. Which token: mostly USD₮0</h2>
+  <p>On X Layer the 402 doesn't ask for one obvious dollar. We read the 402 of up to four endpoints per seller:</p>
+  <div class="tbl"><table>
+    <tr><th>Token asked for</th><th>Contract</th><th class="n">Endpoints</th></tr>
+    <tr><td>USD₮0</td><td><code>0x779d…3736</code></td><td class="n">909</td></tr>
+    <tr><td>Global Dollar (USDG)</td><td><code>0x4ae4…2dc8</code></td><td class="n">133</td></tr>
+    <tr><td>USDC ("USDC")</td><td><code>0xb6ce…3061</code></td><td class="n">9</td></tr>
+    <tr><td>USDC ("USD Coin")</td><td><code>0x74b7…6d22</code></td><td class="n">7</td></tr>
+  </table></div>
+  <p>Two different contracts on X Layer call themselves USDC, and sellers use both. An agent that holds one of them can't pay a seller that asks for the other, even though both read "USDC" in a wallet. Read the asset address in the 402, not the name. For EIP-3009 the agent also signs the token's own EIP-712 domain, which x402 carries in <code>extra</code>; for USD₮0 that is:</p>
+  <pre>{
+  "scheme": "exact",
+  "network": "eip155:196",
+  "asset": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+  "amount": "10000",
+  "payTo": "0x… your address",
+  "extra": { "name": "USD₮0", "version": "1" }
+}</pre>
+  <p><code>"10000"</code> is $0.01 (6 decimals). All 1,067 endpoints passed the check on 27 October: 1,056 as listed and 11 with a warning.</p>
+
+  <h2>4. Prices: ten times x402's median</h2>
+  <p>The median X Layer endpoint costs $0.10 per call, against $0.01 for x402 as a whole. The most common prices are $0.10 (252 endpoints), $0.15 (138), $0.08 (130) and $0.001 (139). 227 endpoints (21%) cost $0.01 or less, and the most expensive costs $12.</p>
+
+  <h2>5. What was paid on X Layer: nothing</h2>
+  <p>From the 402s we collected the X Layer payout addresses of 17 sellers: 15 addresses, which cover 1,058 of the 1,067 endpoints. We then read every block of 23, 24, 25 and 26 October (345,600 blocks) for transfers of the four tokens above to those addresses. There were none. No x402 payment, and no transfer of any other kind either. Their current balances in those tokens are between $0 and $4, so some money did arrive at some point, but none in those four days.</p>
+  <p>That doesn't mean nobody buys from these sellers. Every one of them also takes Base, and agents pay where they hold money. On Base, x402 Doctor counts tens of thousands of x402 payments a day (<a href="https://fizzl.eu/research/x402-real-buyers-october-2026/">who really pays on Base</a>). On X Layer, the offer is there and the buyers aren't yet.</p>
+  <p>X Layer itself is not quiet. In a sample hour on 27 October we counted about 1,500 EIP-3009 transfers in USD₮0 and USDC, the same kind of signed transfer x402 uses. Nearly all of them were $0.0001 or exactly $0.01, sent by many different submitters to addresses that appear in no x402 catalog we read. We can't tell from the chain what they are for, so we don't count them as x402.</p>
+
+  <h2>6. What's for sale</h2>
+  <div class="tbl"><table>
+    <tr><th>Category</th><th class="n">Services</th></tr>
+    <tr><td>Other data and lookups</td><td class="n">494</td></tr>
+    <tr><td>AI models and text generation</td><td class="n">110</td></tr>
+    <tr><td>Crypto prices and trading</td><td class="n">88</td></tr>
+    <tr><td>Stocks, macro and finance</td><td class="n">88</td></tr>
+    <tr><td>Security and risk checks</td><td class="n">49</td></tr>
+    <tr><td>Wallets and on-chain data</td><td class="n">33</td></tr>
+    <tr><td>Search, web and news</td><td class="n">29</td></tr>
+    <tr><td>Weather, maps and places</td><td class="n">17</td></tr>
+    <tr><td>Images, audio and video</td><td class="n">8</td></tr>
+    <tr><td>Developer tools</td><td class="n">3</td></tr>
+  </table></div>
+  <p>Categories come from an AI read of each service's own description (TypeSafe Jev).</p>
+
+  <h2>What would bring the first payments</h2>
+  <ul>
+    <li><b>Agents with money on X Layer.</b> An agent pays on the network where its wallet holds dollars. Until agent wallets fund X Layer, sellers there are paid on Base.</li>
+    <li><b>One clear dollar.</b> Four tokens and two different USDC contracts make it easy to hold the wrong one. A seller that offers USD₮0 reaches the most X Layer buyers.</li>
+    <li><b>Prices that fit agents.</b> At a median of $0.10, X Layer endpoints cost ten times the x402 median; most agent calls elsewhere are a cent or less.</li>
+  </ul>
+
+  <h2>How we measure</h2>
+  <ul>
+    <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible, nohumans.directory, PayAPI Market and other public x402 indexes, read every day. The X Layer endpoints are those whose 402 offered <code>eip155:196</code> in the scan of 27 October.</li>
+    <li><b>The 402s:</b> for the tokens and payout addresses we called up to four endpoints per seller once, without paying. Two sellers (9 endpoints) didn't answer with a 402 that day.</li>
+    <li><b>The blocks:</b> X Layer makes one block a second. For each UTC day we asked the public X Layer RPC, 100 blocks at a time, for Transfer events of USD₮0, USDG and both USDC contracts to the 15 payout addresses, and for the EIP-3009 <code>AuthorizationUsed</code> events of the same blocks. We checked the query against blocks with known transfers. Nothing was paid; the scripts only read.</li>
+    <li><b>Disclosure:</b> Fizzl's own services (x402 Doctor, presign-guard, Ichimoku Signal and Fizzl Buy) started accepting USD₮0 on X Layer on 27 October 2026. They are not in these numbers. Fizzl's list of X Layer endpoints is also stored on X Layer itself, at <a href="https://1-2-396.tapekit.org">1-2-396.tapekit.org</a> (TapeOut DeWEB).</li>
+    <li><b>Open data:</b> every endpoint with its networks and 30-day history is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0, updated daily).</li>
+  </ul>
+
+  <h2>Check an X Layer endpoint yourself</h2>
+  <ul>
+    <li><b>Sellers:</b> the <a href="https://x402-doctor.fizzl.eu/">free web check</a> reads your 402 and checks the token, its EIP-712 domain and the payout address.</li>
+    <li><b>Agents:</b> before paying, <code>GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…</code> answers go, caution or no_go for $0.001, payable in USD₮0 on X Layer too. Before signing an X Layer or TapeOut transaction, <a href="https://presign-guard.fizzl.eu/">presign-guard</a> decodes and simulates it.</li>
+    <li>Every X Layer endpoint as JSON: <code>GET https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196</code>.</li>
+    <li>Other networks: <a href="https://fizzl.eu/research/x402-stellar-october-2026/">x402 on Stellar</a> and <a href="https://fizzl.eu/research/x402-xrpl-october-2026/">x402 on the XRP Ledger</a>.</li>
+  </ul>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
