@@ -48,8 +48,9 @@
   <h2>What it checks</h2>
   <ul>
     <li><b>Solana:</b> every instruction decoded and the transaction simulated. A token account handed to someone else or the wallet assigned to a program is red; an unlimited delegate, a durable nonce or a change the instructions don't show is orange. Payments by Metaplex agents (Core <code>Execute</code>) are unwrapped too.</li>
-    <li><b>EVM</b> (Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain and Robinhood Chain): transactions, token approvals and EIP-712 signatures (Permit, Permit2, EIP-3009, Seaport orders, sign-in requests). Who gets access, unlimited allowances, plain-wallet or flagged spenders, unverified contracts, EIP-7702 delegations, look-alike tokens.</li>
+    <li><b>EVM</b> (Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Robinhood Chain and Avalanche): transactions, token approvals and EIP-712 signatures (Permit, Permit2, EIP-3009, Seaport orders, sign-in requests). Who gets access, unlimited allowances, plain-wallet or flagged spenders, unverified contracts, EIP-7702 delegations, look-alike tokens.</li>
     <li><b>XRP Ledger and Algorand:</b> a new regular key or signer list, a disabled master key, a rekey, closing the account and fake stablecoins are red.</li>
+    <li><b>Stellar:</b> classic operations and Soroban authorizations decoded. A new signer, a disabled master key, merging the account away, a fake USDC and a look-alike of an address the wallet paid before (address poisoning) are red.</li>
     <li><b>Every chain:</b> each party the transaction pays or hands control to is screened against the OFAC SDN list, synced from the US Treasury. Pass the site that asks for the signature and its phishing status and domain age are checked too.</li>
     <li><b>Also:</b> a token verdict (is this token safe to buy or accept), an approvals audit of a wallet, and a wallet screen for any address.</li>
   </ul>
