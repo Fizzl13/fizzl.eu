@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x402&#x27;s critical SDK flaws: what V12 found, and what a check outside the agent stops (October 2026)</title>
+<meta name="description" content="V12 reported 25 flaws in the x402 SDKs on 22 October 2026, three critical: no default spending limit, a Solana approval accepted as payment, and a cross-site Sign-In-With-X signature. All three were fixed on 18 August without an advisory, so npm audit stays silent. 548 payable endpoints in our Trust Index ask more than the new $1 default cap; one asks $1,000,000 a call.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/">
+<meta property="og:title" content="x402's critical SDK flaws, and what a check outside the agent stops">
+<meta property="og:description" content="What V12 found in the x402 SDKs, why npm audit stays silent, and how many endpoints ask more than the new $1 default cap.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402's critical SDK flaws: what V12 found, and what a check outside the agent stops (October 2026)", "description": "V12 reported 25 flaws in the x402 SDKs on 22 October 2026, three critical: no default spending limit, a Solana approval accepted as payment, and a cross-site Sign-In-With-X signature. All three were fixed on 18 August without an advisory, so npm audit stays silent. 548 payable endpoints in our Trust Index ask more than the new $1 default cap; one asks $1,000,000 a call.", "datePublished": "2026-10-29", "dateModified": "2026-10-29", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/", "about": ["x402", "AI agent payments", "V12", "spending limits", "Sign-In-With-X", "Solana", "agent wallet security"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my x402 agent affected?", "acceptedAnswer": {"@type": "Answer", "text": "If it pays with @x402/fetch or @x402/axios older than 2.23.0, signs automatically and sets no payment policy, a hostile API could ask it for its whole balance of a supported token. Upgrade to 2.23.0 or later (2.29.0 is current), or register a policy that drops any option above your budget. npm audit will not tell you: no advisory was published."}}, {"@type": "Question", "name": "Will the new $1 default cap break anything?", "acceptedAnswer": {"@type": "Answer", "text": "It refuses any payment above $1 unless your app sets its own spend controls. On 29 October 2026, 548 of 98,349 payable endpoints in the x402 Doctor Trust Index (196 sellers) asked more than $1 a call. An agent that buys from those needs an explicit budget; that is the point of the change."}}, {"@type": "Question", "name": "Does presign-guard catch these attacks?", "acceptedAnswer": {"@type": "Answer", "text": "It checks what the wallet is about to sign, outside the agent. A Sign-In with Ethereum message for another site than the one asking is red (SIGN_IN_DOMAIN_MISMATCH). An EIP-3009 x402 payment that pays more, someone else, another token or another chain than the 402 asked is red. It does not decide your budget: an honest-looking 402 that simply asks a lot passes, so set limits in the wallet as well."}}, {"@type": "Question", "name": "What should a seller or facilitator do?", "acceptedAnswer": {"@type": "Answer", "text": "Run @x402/svm 2.23.0 or later if you verify Solana payments, and @x402/core 2.27.0 or later. Check settlements against the tokens that actually arrived, not only the facilitator's answer."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 security · October 2026</div>
+  <h1>x402's critical SDK flaws, and what a check <span>outside the agent</span> stops</h1>
+  <p class="meta">Frits Zwager, Fizzl · 29 October 2026 · Trust Index numbers from the scan of 29 October 2026</p>
+
+  <p>On 22 October 2026 the security firm V12 published a review of the x402 SDKs: 25 flaws, three of them critical. The worst let a hostile API ask an agent that signs automatically for its whole balance of a supported token. All three were fixed on 18 August, but without a security advisory, so <code>npm audit</code> and Dependabot still show the old versions as clean. Here is what the flaws were, what we see in the x402 market, and what an independent check before signing does and doesn't stop.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>3</b><span>critical flaws, fixed on 18 Aug 2026, no advisory or CVE</span></div>
+    <div class="kpi"><b>$1</b><span>the new default cap per payment in @x402/fetch and @x402/axios 2.23.0</span></div>
+    <div class="kpi"><b>548</b><span>payable endpoints (196 sellers) that ask more than $1 a call</span></div>
+    <div class="kpi"><b>$1,000,000</b><span>the highest price one payable endpoint asks per call</span></div>
+  </div>
+
+  <h2>The three critical flaws</h2>
+  <ul>
+    <li><b>No default spending limit (buyers).</b> The default x402 client took the first payment option a server listed and signed it, with no cap. A hostile API could first take a small payment to learn the wallet address, read its balance, and then ask for all of it. This only hits agents that sign automatically without their own payment policy. Fixed in <code>@x402/fetch</code> and <code>@x402/axios</code> 2.23.0, which cap each payment at $1 and accept only recognised dollar stablecoins unless the app sets its own controls.</li>
+    <li><b>A token approval accepted as a payment (Solana sellers).</b> The TypeScript Solana facilitator checked that a transaction called the token program, but not which instruction: an approval, which moves no tokens, passed as a transfer. The two differ in one byte. Every <code>@x402/svm</code> release from 2.0.0 to 2.22.0 has this; 2.23.0 checks it. The Python and Go SDKs already did. V12 showed it in a local test, not on mainnet.</li>
+    <li><b>A Sign-In-With-X signature for another site (buyers).</b> The automated client filled in the domain of a login message from the server's 402 without checking it against the site it had contacted. A malicious server could relay another site's login message, have the agent sign it, and log in there as the agent's wallet. Fixed in <code>@x402/extensions</code> 2.23.0; the SIWx specification now requires the check.</li>
+  </ul>
+  <p>V12 reported 3 critical and 13 high findings to the x402 team on 12 August; the fixes followed six days later. A separate payment bypass was fixed in <code>@x402/core</code> 2.27.0 in September. Neither V12 nor the x402 Foundation has reported an attack using these flaws. The other 22 findings have not been described in public.</p>
+
+  <h2>Why your scanner says nothing</h2>
+  <p>The changelogs list the fixes without calling them security fixes, and no advisory or CVE was filed. On 23 October <code>npm audit</code> showed no advisory for the last vulnerable TypeScript releases, and PyPI listed none for the last vulnerable Python release. As the Cloud Security Alliance put it: "a clean SCA report is not evidence that x402 dependencies are safe." Compare version numbers yourself:</p>
+  <div class="tbl"><table>
+    <tr><th>Package</th><th>Vulnerable</th><th>Fixed</th></tr>
+    <tr><td>@x402/fetch, @x402/axios (buyers)</td><td>before 2.23.0</td><td>2.23.0</td></tr>
+    <tr><td>@x402/extensions (Sign-In-With-X)</td><td>before 2.23.0</td><td>2.23.0</td></tr>
+    <tr><td>@x402/svm (Solana facilitators)</td><td>2.0.0 – 2.22.0</td><td>2.23.0</td></tr>
+    <tr><td>@x402/core (separate payment bypass)</td><td>before 2.27.0</td><td>2.27.0</td></tr>
+    <tr><td>Python x402</td><td>before 18 Aug 2026</td><td>2.20.0</td></tr>
+  </table></div>
+  <p>The current release, 2.29.0, also moves the x402 packages to zod 4 (see <a href="https://fizzl.eu/research/x402-zod-advisory-october-2026/">our zod article</a>). Upgrading takes a few changes of its own; that article lists them.</p>
+
+  <h2>What the market asks: 548 endpoints above the new $1 cap</h2>
+  <p>We looked at what the 98,349 payable endpoints in the <a href="https://x402-doctor.fizzl.eu/trust">x402 Doctor Trust Index</a> asked per call on 29 October 2026:</p>
+  <div class="tbl"><table>
+    <tr><th>Price per call</th><th class="n">Endpoints</th><th class="n">Sellers</th></tr>
+    <tr><td>above $0.01</td><td class="n">15,518</td><td class="n">2,017</td></tr>
+    <tr><td>above $0.10</td><td class="n">3,232</td><td class="n">760</td></tr>
+    <tr><td>above $1</td><td class="n">548</td><td class="n">196</td></tr>
+    <tr><td>above $10</td><td class="n">95</td><td class="n">45</td></tr>
+    <tr><td>above $100</td><td class="n">14</td><td class="n">12</td></tr>
+  </table></div>
+  <p>So 99.4% of payable endpoints ask $1 or less, and the new default cap leaves them alone. The other 548 will be refused by a patched client until the buyer sets a budget, which is what you want: paying $5 or $200 for a call should be a decision, not a default. At the top, one endpoint asks $1,000,000 a call and several ask $1,000 or more. Whether those are mistakes or traps, an agent without a budget would have signed them.</p>
+  <p>Until today, x402 Doctor's own preflight also said "go" to such a price when it was asked without a <code>max_usd</code>. From now on a price above $100 a call without a budget is a caution (<code>price_very_high</code>), and the Trust Index marks those endpoints the same way from its next scan.</p>
+
+  <h2>What a check outside the agent stops</h2>
+  <p>The CSA's advice is to enforce limits outside the agent, "in a signing proxy, policy engine, or custodial wallet service", because settings inside the process can be influenced by a prompt-injected agent. That is what our tools do. Per flaw:</p>
+  <div class="tbl"><table>
+    <tr><th>Flaw</th><th>What stops it</th></tr>
+    <tr><td>Hostile 402 asks for the whole balance</td><td>A budget the agent can't change: <a href="https://github.com/Fizzl13/x402-examples/tree/main/safe-fetch">x402-safe-fetch</a> pays only an option within its budget ($0.05 a call by default, since its first release in September) after a Doctor preflight; the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a> and its MCP server keep per-payment and per-day limits in the wallet, and ask you on Telegram above them. x402 Doctor's preflight says no_go above your <code>max_usd</code>, and caution above $100 without one.</td></tr>
+    <tr><td>The signature pays more, or someone else, than the 402 asked</td><td><a href="https://presign-guard.fizzl.eu/">presign-guard</a> compares an EIP-3009 x402 payment with the payment requirements it is meant to pay: more than asked, another recipient, another token or another chain is red.</td></tr>
+    <tr><td>Sign-In-With-X message for another site</td><td>presign-guard reads a Sign-In with Ethereum message before it is signed: a message for another site than the one asking is red (<code>SIGN_IN_DOMAIN_MISMATCH</code>).</td></tr>
+    <tr><td>Solana approval accepted as payment</td><td>This one hits sellers, so the fix is on their side: <code>@x402/svm</code> 2.23.0 or later, and checking that the tokens arrived. On the buyer side presign-guard flags an approval in a Solana transaction (<code>SOLANA_TOKEN_DELEGATE</code>, orange when unlimited), so a wallet sees that it grants rights instead of paying.</td></tr>
+  </table></div>
+  <p>What none of this does: decide what a call is worth. A 402 that asks $200 honestly, for the right recipient and token, passes presign-guard; only a budget stops it. The CSA again: "the payer's policy decides what is paid, and the payee's request is only a proposal."</p>
+
+  <h2>What to do now</h2>
+  <ul>
+    <li><b>Buyers:</b> upgrade every <code>@x402/*</code> package together to 2.23.0 or later (2.29.0 is current), search your code for <code>spendControls: false</code> and custom selectors that skip the policy, and keep agent wallets at a working balance.</li>
+    <li><b>Set a budget in the call, not just a cap in the SDK:</b> pass <code>max_usd</code> to a preflight, or use a wallet that keeps limits outside the agent.</li>
+    <li><b>Sign-In-With-X:</b> if you call <code>createSIWxPayload</code> yourself, pass the URL of the 402 response after redirects; <code>@x402/fetch</code> and <code>@x402/axios</code> do this for you.</li>
+    <li><b>Sellers and facilitators:</b> <code>@x402/svm</code> 2.23.0 or later and <code>@x402/core</code> 2.27.0 or later, and reconcile settlements with the tokens that actually arrived.</li>
+  </ul>
+
+  <h2>How we checked</h2>
+  <ul>
+    <li>The flaws, timeline and versions from <a href="https://thehackernews.com/2026/10/critical-x402-sdk-flaw-could-let.html">The Hacker News</a> (23 Oct 2026) and the <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa/">Cloud Security Alliance research note</a> (25 Oct 2026), which both rely on V12's write-up. V12 sells a security product, which the CSA notes as a possible bias.</li>
+    <li>Prices: the cheapest payable option of every endpoint the Trust Index rated go or caution in its scan of 29 October 2026 (98,349 endpoints, 98,147 with a dollar price).</li>
+    <li>Our own services run @x402/* 2.29.0 since 29 October 2026.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">Is my x402 agent affected?</h3>
+  <p>If it pays with @x402/fetch or @x402/axios older than 2.23.0, signs automatically and sets no payment policy, a hostile API could ask it for its whole balance of a supported token. Upgrade to 2.23.0 or later (2.29.0 is current), or register a policy that drops any option above your budget. npm audit will not tell you: no advisory was published.</p>
+  <h3 class="q">Will the new $1 default cap break anything?</h3>
+  <p>It refuses any payment above $1 unless your app sets its own spend controls. On 29 October 2026, 548 of 98,349 payable endpoints in the x402 Doctor Trust Index (196 sellers) asked more than $1 a call. An agent that buys from those needs an explicit budget; that is the point of the change.</p>
+  <h3 class="q">Does presign-guard catch these attacks?</h3>
+  <p>It checks what the wallet is about to sign, outside the agent. A Sign-In with Ethereum message for another site than the one asking is red (SIGN_IN_DOMAIN_MISMATCH). An EIP-3009 x402 payment that pays more, someone else, another token or another chain than the 402 asked is red. It does not decide your budget: an honest-looking 402 that simply asks a lot passes, so set limits in the wallet as well.</p>
+  <h3 class="q">What should a seller or facilitator do?</h3>
+  <p>Run @x402/svm 2.23.0 or later if you verify Solana payments, and @x402/core 2.27.0 or later. Check settlements against the tokens that actually arrived, not only the facilitator&#x27;s answer.</p>
+  <p>Check an x402 endpoint before you pay it with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, and a payment or message before you sign it with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
