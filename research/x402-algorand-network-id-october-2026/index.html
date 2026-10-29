@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1,382 Algorand x402 routes the newest x402 client can&#x27;t pay (October 2026)</title>
+<meta name="description" content="@x402/avm 2.29.0 (28 October 2026) only accepts Algorand&#x27;s CAIP-2 network id. 2,407 paid routes from 130 sellers in the x402 Trust Index still name Algorand by the whole genesis hash, and 1,382 of them offer nothing else: a buyer on 2.29.0 gets &quot;Unsupported Algorand network&quot;. The fix is one line on either side.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-algorand-network-id-october-2026/">
+<meta property="og:title" content="1,382 Algorand x402 routes the newest x402 client can't pay">
+<meta property="og:description" content="@x402/avm 2.29.0 accepts only Algorand's CAIP-2 id; most Algorand sellers send the whole genesis hash. Who is affected, and the one-line fix.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-algorand-network-id-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "1,382 Algorand x402 routes the newest x402 client can't pay (October 2026)", "description": "@x402/avm 2.29.0 (28 October 2026) only accepts Algorand's CAIP-2 network id. 2,407 paid routes from 130 sellers in the x402 Trust Index still name Algorand by the whole genesis hash, and 1,382 of them offer nothing else: a buyer on 2.29.0 gets \"Unsupported Algorand network\". The fix is one line on either side.", "datePublished": "2026-10-29", "dateModified": "2026-10-29", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-algorand-network-id-october-2026/", "about": ["x402", "Algorand", "CAIP-2", "@x402/avm", "AI agent payments"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Algorand network id should an x402 seller use?", "acceptedAnswer": {"@type": "Answer", "text": "The CAIP-2 id: algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k for mainnet and algorand:SGO1GKSzyE7IEPItTxCByw9x8FmnrCDe for testnet, the first 32 characters of the genesis hash. That is the form the x402 docs give and the only one @x402/avm 2.29.0 accepts."}}, {"@type": "Question", "name": "My Algorand endpoint worked yesterday. What changed?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing on your side. @x402/avm 2.29.0, published on 28 October 2026, removed the mapping 2.28.0 had from the whole genesis hash to the CAIP-2 id. Buyers who upgrade now get \"Unsupported Algorand network\" on your option and can't pay it."}}, {"@type": "Question", "name": "Do I need a new facilitator?", "acceptedAnswer": {"@type": "Answer", "text": "Not with GoPlausible: its facilitator lists both ids in /supported. If you run your own facilitator on @x402/avm 2.29.0, it accepts only the CAIP-2 id, so switch the network in your 402 and the facilitator together."}}, {"@type": "Question", "name": "How can a buyer still pay these sellers?", "acceptedAnswer": {"@type": "Answer", "text": "Hand the Algorand scheme the CAIP-2 id while keeping the seller's own option in the payment, as x402-safe-fetch 0.8.1 does, or stay on @x402/avm 2.28.0 for now. x402 Doctor's preflight says when an option uses the whole hash."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 on Algorand · October 2026</div>
+  <h1>1,382 Algorand routes the newest x402 client <span>can't pay</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · checked on 29 October 2026 against @x402/avm 2.28.0 and 2.29.0 and the x402 Trust Index scan of that day</p>
+
+  <p>Algorand has two ways to write its network in an x402 payment option. One is the whole genesis hash, <code>algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8=</code>. The other is the CAIP-2 id, its first 32 characters: <code>algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k</code>. Both name the same chain. Until this week the official x402 client accepted both. Since <code>@x402/avm</code> 2.29.0, published on 28 October 2026, it accepts only the short one, and most Algorand sellers use the long one.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>2,407</b><span>paid routes (130 sellers) that name Algorand by the whole genesis hash</span></div>
+    <div class="kpi"><b>1,382</b><span>of them offer only that option: a 2.29.0 buyer can't pay them at all</span></div>
+    <div class="kpi"><b>851</b><span>routes (85 sellers) that already use the CAIP-2 id</span></div>
+    <div class="kpi"><b>1 line</b><span>the fix: the network string in the 402, or the id a buyer hands its scheme</span></div>
+  </div>
+
+  <h2>What changed in 2.29.0</h2>
+  <p>Both versions turn an option's network into the id they work with, in <code>normalizeAlgorandNetwork</code>. In 2.28.0 the whole genesis hash was mapped to the CAIP-2 id. In 2.29.0 those two lines are gone: anything but the CAIP-2 id throws <code>Unsupported Algorand network</code>. We reproduced it with the 2.29.0 client: the whole-hash option fails at once, the CAIP-2 option goes on to build the payment.</p>
+  <p>The short form is the one the x402 docs give (<a href="https://docs.x402.org/core-concepts/network-and-token-support">network and token support</a>): CAIP-2 caps a chain reference at 32 characters. So 2.29.0 follows the standard; it just stopped forgiving the form many sellers copied before.</p>
+
+  <h2>Who is affected</h2>
+  <p>The x402 Trust Index checks every paid x402 endpoint it can find each day. In the scan of 29 October 2026:</p>
+  <div class="tbl"><table>
+    <tr><th>Algorand network id in the 402</th><th class="n">Routes</th><th class="n">Sellers</th></tr>
+    <tr><td>Whole genesis hash only, no other network</td><td class="n">1,382</td><td class="n">96</td></tr>
+    <tr><td>Whole genesis hash, plus other networks (Base, Solana, Polygon, Tempo, …)</td><td class="n">988</td><td class="n">&nbsp;</td></tr>
+    <tr><td>Both forms side by side</td><td class="n">37</td><td class="n">&nbsp;</td></tr>
+    <tr><td>CAIP-2 id only</td><td class="n">814</td><td class="n">&nbsp;</td></tr>
+  </table></div>
+  <p>Together 2,407 routes from 130 sellers use the whole hash, against 851 routes from 85 sellers with the CAIP-2 id. The 988 routes that also take Base or Solana stay payable for most agents, which simply pick another option. The 1,382 Algorand-only routes are the ones a buyer on 2.29.0 can't pay at all; the Trust Index still rates 1,053 of them "go", because older clients pay them fine.</p>
+  <p>We also probed a sample of live Algorand sellers on 29 October: of the seven that answered with a 402, six sent the whole hash. GoPlausible's discovery list writes the whole hash for 2,633 of its 2,731 routes, also for sellers whose own 402 uses the CAIP-2 id (ours does), so a buyer should read the network from the live 402, not from the list.</p>
+
+  <h2>A second cost: Coinbase's Bazaar</h2>
+  <p>Coinbase's validator for the CDP Bazaar rejects the whole hash as not CAIP-2, and with it the whole endpoint. A seller that offers Base and Solana next to Algorand by the whole hash isn't indexed in the Bazaar, where Coinbase's agents look, even for the Base option. We found it on an endpoint with four networks this week.</p>
+
+  <h2>The fix for sellers</h2>
+  <ul>
+    <li><b>Use the CAIP-2 id</b> in your payment option: <code>"network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k"</code> (testnet <code>algorand:SGO1GKSzyE7IEPItTxCByw9x8FmnrCDe</code>).</li>
+    <li><b>Register the scheme under that id</b>: <code>resourceServer.register("algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k", new ExactAvmScheme())</code>. With 2.29.0 on the server the long id no longer works anyway.</li>
+    <li><b>Check your facilitator.</b> GoPlausible's lists both ids in its <code>/supported</code>, so nothing changes there. A facilitator of your own on 2.29.0 takes only the CAIP-2 id.</li>
+  </ul>
+  <p>x402 Doctor now warns about the whole hash in its report and gives these lines as a fix.</p>
+
+  <h2>The fix for buyers</h2>
+  <ul>
+    <li><b>Hand the scheme the CAIP-2 id</b> and keep the seller's own option as the payment's <code>accepted</code>, so the seller still recognises it. x402-safe-fetch 0.8.1 does this, and pays both forms with 2.29.0.</li>
+    <li><b>Match offers on both ids</b> when you filter by network, or you miss half the sellers either way.</li>
+    <li><b>Or stay on @x402/avm 2.28.0</b> until the sellers you pay have moved.</li>
+  </ul>
+  <p>x402 Doctor's preflight now tells an agent when an option names Algorand by the whole hash, and which id to use.</p>
+
+  <h2>How we checked</h2>
+  <ul>
+    <li><code>normalizeAlgorandNetwork</code> read in the published <code>@x402/avm</code> 2.28.0 and 2.29.0 packages (npm, 29 October 2026); the 2.29.0 client run on an option in each form.</li>
+    <li>Route counts from the x402 Trust Index scan of 29 October 2026: the networks in each route's latest 402.</li>
+    <li>GoPlausible's facilitator <code>/supported</code> and its discovery list (2,731 routes), read the same day; a sample of 25 hosts from that list probed live.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">Which Algorand network id should an x402 seller use?</h3>
+  <p>The CAIP-2 id: algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k for mainnet and algorand:SGO1GKSzyE7IEPItTxCByw9x8FmnrCDe for testnet, the first 32 characters of the genesis hash. That is the form the x402 docs give and the only one @x402/avm 2.29.0 accepts.</p>
+  <h3 class="q">My Algorand endpoint worked yesterday. What changed?</h3>
+  <p>Nothing on your side. @x402/avm 2.29.0, published on 28 October 2026, removed the mapping 2.28.0 had from the whole genesis hash to the CAIP-2 id. Buyers who upgrade now get &quot;Unsupported Algorand network&quot; on your option and can&#x27;t pay it.</p>
+  <h3 class="q">Do I need a new facilitator?</h3>
+  <p>Not with GoPlausible: its facilitator lists both ids in /supported. If you run your own facilitator on @x402/avm 2.29.0, it accepts only the CAIP-2 id, so switch the network in your 402 and the facilitator together.</p>
+  <h3 class="q">How can a buyer still pay these sellers?</h3>
+  <p>Hand the Algorand scheme the CAIP-2 id while keeping the seller&#x27;s own option in the payment, as x402-safe-fetch 0.8.1 does, or stay on @x402/avm 2.28.0 for now. x402 Doctor&#x27;s preflight says when an option uses the whole hash.</p>
+  <p>Check an x402 endpoint before you pay it with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, and a transaction before you sign it with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
