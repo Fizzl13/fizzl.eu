@@ -1,10 +1,9 @@
-// FIZZL Tools for AI agents: live free demos of the five x402 services.
+// FIZZL Tools for AI agents: live free demos of the four x402 services.
 (function () {
   const API = {
     ichimoku: 'https://ichimoku-signal.fizzl.eu',
     doctor: 'https://x402-doctor.fizzl.eu',
     presign: 'https://presign-guard.fizzl.eu',
-    plaintext: 'https://plaintext.fizzl.eu',
     buy: 'https://buy.fizzl.eu',
   };
   const $ = (id) => document.getElementById(id);
@@ -23,7 +22,7 @@
 
   // Tabs; each demo loads the first time its tab opens.
   const loaded = {};
-  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), buy: () => pickFor('weather forecast for Amsterdam tomorrow'), plaintext: () => showScenario(0) };
+  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), buy: () => pickFor('weather forecast for Amsterdam tomorrow') };
   let opened = false;
   function openTab(name) {
     opened = true;
@@ -37,7 +36,7 @@
     try { history.replaceState(null, '', `#${t.dataset.tab}`); } catch { /* file:// or a sandbox */ }
   });
   // Direct links to one tool: fizzl.eu/#doctor (or #tl-doctor) opens that tab.
-  const TABS = ['presign', 'buy', 'doctor', 'ichimoku', 'plaintext'];
+  const TABS = ['presign', 'buy', 'doctor', 'ichimoku'];
   function openFromHash() {
     const name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^tl-/, '');
     if (!TABS.includes(name)) return false;
@@ -159,41 +158,6 @@
     pickFor(need);
   });
   $('tl-need').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tl-need-go').click(); });
-
-  // PlainText is paused from 16 Oct until 1 Nov 2026 (Render's free hours used up); after that the notice goes by itself.
-  const PLAIN_BACK = Date.parse('2026-11-01T00:00:00Z');
-  if (Date.now() >= PLAIN_BACK) document.querySelectorAll('.tl-paused').forEach((el) => el.remove());
-
-  // PlainText: the fixed sample approvals of the free demo.
-  const SCENARIOS = [
-    { function: 'approve', token: 'USDC', spender: '0x7a3f...92e1', spender_verified: false, approved_amount: 'unlimited', duration: 'until manually revoked', spender_age_days: 4 },
-    { function: 'setApprovalForAll', collection: 'BoredApeYachtClub', operator: '0x1e0049...marketplace', operator_verified: true, operator_label: 'OpenSea Seaport 1.6', approved: 'all tokens', duration: 'until manually revoked' },
-    { function: 'permit2', token: 'ETH (wrapped)', spender: 'Uniswap Universal Router', spender_verified: true, approved_amount: '0.5 ETH', duration: 'expires in 30 minutes' },
-  ];
-  let scenario = 0;
-  function showScenario(i) {
-    scenario = i;
-    $('tl-scenario-json').textContent = JSON.stringify(SCENARIOS[i], null, 2);
-    $('tl-plain-out').hidden = true;
-  }
-  chips($('tl-scenarios'), (c) => showScenario(Number(c.dataset.scenario)));
-  // PlainText answers e.g. SAFE, CAUTION, RISK or RISKY; unknown words stay neutral.
-  const PLAIN_TONE = { safe: 'good', low: 'good', ok: 'good', caution: 'warn', medium: 'warn', warning: 'warn', review: 'warn', risk: 'bad', risky: 'bad', high: 'bad', danger: 'bad', dangerous: 'bad', revoke: 'bad' };
-  $('tl-explain').addEventListener('click', async () => {
-    const btn = $('tl-explain');
-    btn.disabled = true; btn.textContent = 'EXPLAINING…';
-    $('tl-plain-out').hidden = false;
-    $('tl-plain-verdict').replaceChildren(muted('The AI reads the approval…'));
-    $('tl-plain-text').textContent = '';
-    try {
-      const d = await post(`${API.plaintext}/api/demo-explain`, { data: SCENARIOS[scenario] });
-      const v = String(d.verdict || '');
-      $('tl-plain-verdict').replaceChildren(badge(PLAIN_TONE[v.toLowerCase().split(/\W/)[0]] || 'neutral', v || 'explained'));
-      $('tl-plain-text').textContent = d.explanation || '';
-    } catch (err) {
-      $('tl-plain-verdict').replaceChildren(muted(Date.now() < PLAIN_BACK ? 'PlainText is offline until 1 November.' : err.message));
-    } finally { btn.disabled = false; btn.textContent = 'EXPLAIN IT →'; }
-  });
 
   // A link to one tool opens it; otherwise start the first demo once the section is near the screen.
   if (!openFromHash()) {

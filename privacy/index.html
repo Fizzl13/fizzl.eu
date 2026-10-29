@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy statement | Fizzl x402 services</title>
-<meta name="description" content="How Fizzl's x402 services (x402 Doctor, presign-guard, Ichimoku Signal, PlainText) handle data: no accounts, short usage records, nothing sold.">
+<meta name="description" content="How Fizzl's x402 services (x402 Doctor, presign-guard, Ichimoku Signal, Fizzl Buy) handle data: no accounts, short usage records, nothing sold.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#020708">
 <link rel="canonical" href="https://fizzl.eu/privacy/">
@@ -38,7 +38,7 @@
 <main class="doc">
   <h1>Privacy <span>statement</span></h1>
   <p>Fizzl's x402 services · last updated 23 October 2026</p>
-  <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a>, <a href="https://buy.fizzl.eu/">Fizzl Buy</a> and <a href="https://plaintext.fizzl.eu/">PlainText</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
+  <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a> and <a href="https://buy.fizzl.eu/">Fizzl Buy</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
   <p>These services have no accounts. An agent or a person sends a request, pays for it per call (or not, for the free checks) and gets an answer. We keep little, and nothing that needs a name or an e-mail address.</p>
 
   <h2>1. Who is responsible</h2>
@@ -72,7 +72,7 @@
     <li><strong>Payment facilitators</strong>, which verify and settle the payment you sign: Coinbase (CDP) for Base, PayAI for Solana, GoPlausible for Algorand. XRP Ledger payments are settled by our own server, or by t54 for clients built on t54. MPP payments on Tempo go through the Tempo network.</li>
     <li><strong>Data sources</strong> that receive only what one check needs, never who asked: GoPlus and PG1 (token and address risk), MetaMask's site scanner (the <code>origin</code> you send), public blockchain RPC providers (reading and simulating transactions), and the US Treasury (we download its sanctions list).</li>
     <li><strong>TypeSafe</strong> (AI checks): the intent sentence with what the transaction would do, listing descriptions in the Trust Index, news headlines for Ichimoku, and for Fizzl Buy what your agent needs (to rank paid APIs by it) and the answer a seller gave (to check it). TypeSafe doesn't train on it.</li>
-    <li><strong>Anthropic</strong> (Claude): the request, when you ask for a plain-language explanation (presign-guard <code>/v1/check/explain</code>, PlainText), and for Fizzl Buy what your agent needs with the chosen seller's listing, to fill in that seller's input.</li>
+    <li><strong>Anthropic</strong> (Claude): the request, when you ask for a plain-language explanation (presign-guard <code>/v1/check/explain</code>), and for Fizzl Buy what your agent needs with the chosen seller's listing, to fill in that seller's input.</li>
     <li><strong>The sellers Fizzl Buy buys from</strong>: the request we fill in from what your agent needs. They are paid by us and see our wallet, not yours. Which sellers they are is in the answer you get.</li>
   </ul>
   <p>Render, GitHub, Upstash, Coinbase and Anthropic are based in the United States, and other providers may process data outside the European Economic Area too. Where that happens, it is under the safeguards these providers offer, such as the EU standard contractual clauses.</p>

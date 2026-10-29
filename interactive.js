@@ -206,7 +206,6 @@
     { k: "ichimoku signal trading btc crypto", en: "Ichimoku Signal", nl: "Ichimoku Signal", hint: "x402", run: go("https://ichimoku-signal.fizzl.eu/") },
     { k: "doctor x402 check endpoint", en: "x402 Doctor", nl: "x402 Doctor", hint: "x402", run: go("https://x402-doctor.fizzl.eu/") },
     { k: "presign guard wallet safety token", en: "presign-guard", nl: "presign-guard", hint: "x402", run: go("https://presign-guard.fizzl.eu/") },
-    { k: "plaintext approvals wallet", en: "PlainText", nl: "PlainText", hint: "x402", run: go("https://plaintext.fizzl.eu/") },
     { k: "github code source", en: "GitHub", nl: "GitHub", hint: "↗", run: go("https://github.com/Fizzl13") },
     { k: "linkedin", en: "LinkedIn", nl: "LinkedIn", hint: "↗", run: go("https://www.linkedin.com/in/fritszwager") },
     { k: "x twitter", en: "X / Twitter", nl: "X / Twitter", hint: "↗", run: go("https://x.com/x402fizzl") },
