@@ -70,7 +70,6 @@ MPP sessions on Tempo: with `MPP_SESSION_DEPOSIT` (presign-guard-wallet-mcp 0.12
 
 ## Other paid APIs
 
-- PlainText: `POST https://plaintext.fizzl.eu/api/check-wallet` ($0.04) and `POST https://plaintext.fizzl.eu/api/explain` ($0.03): wallet approvals and signature requests explained in plain language for people
 - Ichimoku signal: `GET https://ichimoku-signal.fizzl.eu/signal/{pair}` ($0.01) trend signal for top-200 coins; `/signals/{pair}` ($0.15) six-indicator confluence; `/levels/{pair}` ($0.05) support, resistance and a trade plan; `/scan` ($0.10) all 148 coins; `/setups` ($0.50) ranked setups. XRP Ledger DEX pairs with the `xrpl:` prefix (`/signal/xrpl:XRP-RLUSD`). Not trade advice
 
 ## Research
@@ -115,4 +114,4 @@ Free Gradio Spaces that are also MCP servers (add them under Hugging Face's MCP 
 
 ## Discovery
 
-Each service publishes `/.well-known/x402` and `/openapi.json`, and is listed in the CDP Bazaar and the XRPL AI Hub. RLUSD payments use the x402 `exact` scheme for XRPL (`@x402/xrpl`, and payers built on t54's SDK); USDC on Algorand (ASA 31566704, on x402 Doctor, presign-guard and Ichimoku) uses `@x402/avm` and settles through GoPlausible's facilitator; USDC on Stellar (on the same three) uses `@x402/stellar` and settles through OpenZeppelin's Built on Stellar facilitator, which pays the fee. All four are registered as ERC-8004 agents on Base: #97519 (x402 Doctor), #97520 (presign-guard), #97522 (Ichimoku signal), #97523 (PlainText). Paid answers carry a signed receipt that can be verified for free.
+Each service publishes `/.well-known/x402` and `/openapi.json`, and is listed in the CDP Bazaar and the XRPL AI Hub. RLUSD payments use the x402 `exact` scheme for XRPL (`@x402/xrpl`, and payers built on t54's SDK); USDC on Algorand (ASA 31566704, on x402 Doctor, presign-guard and Ichimoku) uses `@x402/avm` and settles through GoPlausible's facilitator; USDC on Stellar (on the same three) uses `@x402/stellar` and settles through OpenZeppelin's Built on Stellar facilitator, which pays the fee. All four are registered as ERC-8004 agents on Base: #97519 (x402 Doctor), #97520 (presign-guard) and #97522 (Ichimoku signal). Paid answers carry a signed receipt that can be verified for free.
