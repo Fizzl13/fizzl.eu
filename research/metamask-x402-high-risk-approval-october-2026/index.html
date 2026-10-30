@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetaMask calls almost every x402 payment a &quot;High-risk approval&quot;. Here is what you actually sign (October 2026)</title>
+<meta name="description" content="MetaMask shows &quot;High-risk approval: the spender is untrusted EOA&quot; for an x402 payment, an EIP-3009 TransferWithAuthorization. It is not an approval: it moves exactly the signed amount, once, within minutes. 289 of 300 sampled x402 payout addresses on Base are plain wallets, so almost every x402 payment from MetaMask gets the alert. What to check instead, and how.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/metamask-x402-high-risk-approval-october-2026/">
+<meta property="og:title" content="MetaMask calls almost every x402 payment a &quot;High-risk approval&quot;">
+<meta property="og:description" content="An x402 payment is an EIP-3009 transfer of the exact price, not an approval. Why MetaMask flags it, and what to check instead.">
+<meta property="og:image" content="https://fizzl.eu/research/metamask-x402-high-risk-approval-october-2026/metamask-alert.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/metamask-x402-high-risk-approval-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "MetaMask calls almost every x402 payment a \"High-risk approval\". Here is what you actually sign (October 2026)", "description": "MetaMask shows \"High-risk approval: the spender is untrusted EOA\" for an x402 payment, an EIP-3009 TransferWithAuthorization. It is not an approval: it moves exactly the signed amount, once, within minutes. 289 of 300 sampled x402 payout addresses on Base are plain wallets, so almost every x402 payment from MetaMask gets the alert. What to check instead, and how.", "datePublished": "2026-10-30", "dateModified": "2026-10-30", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/metamask-x402-high-risk-approval-october-2026/", "image": "https://fizzl.eu/research/metamask-x402-high-risk-approval-october-2026/metamask-alert.png", "about": ["x402", "MetaMask", "EIP-3009", "TransferWithAuthorization", "AI agent payments", "wallet security"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to sign an x402 payment when MetaMask says \"High-risk approval\"?", "acceptedAnswer": {"@type": "Answer", "text": "If the message is a TransferWithAuthorization (EIP-3009) and its to, value, token and validity match the 402 you are paying, it moves exactly that amount once and grants no allowance. Check those four fields in the wallet's message, or let a pre-sign check compare them with the 402 for you. Never sign a Permit, Permit2 or approve call because a payment page asks for it: those do grant an allowance."}}, {"@type": "Question", "name": "Why does MetaMask call the seller \"untrusted EOA\"?", "acceptedAnswer": {"@type": "Answer", "text": "It reads the payment like a token approval and treats the payee as the spender. x402 sellers are almost always paid to a plain wallet (an EOA) that is on no trusted list, so the warning fires. The address carries no security flag of its own."}}, {"@type": "Question", "name": "What should an agent or wallet check before signing an x402 payment?", "acceptedAnswer": {"@type": "Answer", "text": "That the amount, payee, token and chain in the signature equal the 402's accepted option, that the validity window is minutes rather than months, and that the payee is not on a sanctions list. presign-guard does this in one call and answers green, orange or red with reason codes."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 and wallets · October 2026</div>
+  <h1>MetaMask calls almost every x402 payment a <span>"High-risk approval"</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · two x402 payments signed in MetaMask Mobile on 30 October 2026, and 300 x402 payout addresses on Base checked the same day</p>
+
+  <p>We bought a bitcoin price for $0.001 through the Fizzl Agent Wallet, the way an AI agent does: the agent asks, the owner signs one x402 payment in their own wallet. MetaMask stopped the signature with a red alert. We tried a second, unrelated seller, and got the same alert. Neither seller's address had a security flag anywhere. The alert is about the kind of signature, not about the seller, and it fires on almost every x402 payment.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>2 of 2</b><span>x402 payments to unrelated sellers flagged as "High-risk approval"</span></div>
+    <div class="kpi"><b>289 of 300</b><span>sampled x402 payout addresses on Base are plain wallets (EOAs), the case MetaMask flags</span></div>
+    <div class="kpi"><b>$0.001</b><span>the most either signature could ever move: the price, once</span></div>
+    <div class="kpi"><b>0</b><span>security flags on either payee (GoPlus, OFAC sanctions list)</span></div>
+  </div>
+
+  <h2>What MetaMask showed</h2>
+  <p><img src="metamask-alert.png" alt="MetaMask Mobile: Signature request, High-risk approval: You're giving an address flagged by security partners permission to move your assets." width="1179" height="690" style="width:100%;max-width:520px;height:auto;border-radius:16px;border:1px solid var(--line)"></p>
+  <p>Under "See details" MetaMask gives one reason: <code>The spender 0x… is untrusted EOA</code>. An EOA is an ordinary wallet address, not a contract. "Untrusted" means it is on no list of known addresses, not that anyone reported it. The request type below the alert is <code>TransferWithAuthorization</code> on USDC, on Base.</p>
+
+  <h2>What the signature actually does</h2>
+  <p>An x402 payment on Base is an EIP-3009 <code>TransferWithAuthorization</code>, signed off-chain. The facilitator submits it, and USDC's own contract moves the money. These are all its fields:</p>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>Meaning</th><th>In our payment</th></tr>
+    <tr><td><code>from</code></td><td>the payer</td><td>the owner's wallet</td></tr>
+    <tr><td><code>to</code></td><td>the payee: the seller's <code>payTo</code> from the 402</td><td>the seller's wallet</td></tr>
+    <tr><td><code>value</code></td><td>the exact amount, in USDC's 6 decimals</td><td><code>1000</code> = $0.001</td></tr>
+    <tr><td><code>validAfter</code> / <code>validBefore</code></td><td>the window in which it can be used</td><td>a few minutes</td></tr>
+    <tr><td><code>nonce</code></td><td>random; USDC refuses the same nonce twice</td><td>one use only</td></tr>
+  </table></div>
+  <p>There is no allowance in it. The payee can't take more, can't take it twice and can't use it after <code>validBefore</code>. The worst a signature like this can do is pay that amount to that address. That is why x402 uses it: a buyer can pay a stranger without trusting them with more than the price.</p>
+
+  <h2>Why the alert is wrong here, and where it is right</h2>
+  <p>MetaMask appears to read the payment as an approval, with the payee as "spender". For approvals that rule makes sense. An <code>approve</code> call, an EIP-2612 <code>Permit</code> or a Permit2 signature hands an address an allowance it can draw on later, often for an unlimited amount. Signing one for an unknown wallet is how drainers empty accounts, and those deserve a red alert every time.</p>
+  <p>A <code>TransferWithAuthorization</code> is a payment, not an allowance. And x402 sellers are almost always paid to a plain wallet. Of 300 payout addresses picked at random from the 2,997 Base payout addresses in the x402 Trust Index, 289 have no contract code. Only 11 are contracts. So nearly every x402 payment signed in MetaMask meets the "untrusted EOA" rule and shows the same red alert as a drainer. An owner who has learned to stop at red stops here too. An owner who learns to click past it is worse off the day a real drainer asks for a <code>Permit</code>.</p>
+
+  <h2>What is worth checking instead</h2>
+  <p>The real risks of an x402 payment are not the payee's address type. They are these:</p>
+  <ul>
+    <li><b>More than the price:</b> the <code>value</code> is higher than the 402 asked.</li>
+    <li><b>Someone else:</b> the <code>to</code> is not the 402's <code>payTo</code>, for example a page that swapped it.</li>
+    <li><b>Another token or chain:</b> the domain names another contract, or another chain id.</li>
+    <li><b>Too long a window:</b> a <code>validBefore</code> months away leaves a signed payment lying around.</li>
+    <li><b>A sanctioned payee:</b> an address on the OFAC SDN list.</li>
+  </ul>
+  <p><a href="https://presign-guard.fizzl.eu/">presign-guard</a> checks exactly these when it is given the signature and the 402 option being paid. A match is <code>X402_REQUIREMENTS_MATCH</code>. A higher or lower amount, another payee, another token or another network is red (<code>X402_AMOUNT_ABOVE_REQUIRED</code>, <code>X402_RECIPIENT_MISMATCH</code>, <code>X402_ASSET_MISMATCH</code>, <code>X402_NETWORK_MISMATCH</code>). A long validity window is orange (<code>X402_VALIDITY_TOO_LONG</code>). The payee is screened against the sanctions list too.</p>
+  <p>We ran the second payment through its free quick check, with a two-minute window and the seller's 402 option: green. The same payment with a validity of several months came back orange. So the check flags what matters and passes the ordinary case.</p>
+
+  <h2>What we changed, and what wallets could change</h2>
+  <ul>
+    <li><b>The Fizzl Agent Wallet's approval page</b> now says, under the sign button for every Base payment: MetaMask may warn "untrusted EOA". This signature is not an approval: it sends exactly the price once to that address, for a few minutes. Check the address and amount in the wallet's message before you sign.</li>
+    <li><b>We reported it to MetaMask</b> as a false positive, with both payees.</li>
+    <li><b>For wallet makers:</b> show a <code>TransferWithAuthorization</code> as what it is: "pay $0.001 to 0x…, once, valid for 2 minutes". Keep the red alert for <code>Permit</code>, Permit2 and <code>approve</code>. Better still, compare the signature with the 402 being paid, as above.</li>
+    <li><b>For sellers:</b> there is nothing to fix on your side. A plain wallet as <code>payTo</code> is normal, and a contract only to avoid the alert would add risk.</li>
+  </ul>
+
+  <h2>How we checked</h2>
+  <ul>
+    <li>Two x402 payments of 0.001 USDC on Base were requested by an AI agent (Grok, through the Fizzl Agent Wallet's MCP connector) to two unrelated sellers. Both were opened in MetaMask Mobile on 30 October 2026. Both showed the alert; the second was signed and delivered.</li>
+    <li>Both payees checked with GoPlus's address security API (no flags) and against the OFAC SDN list (not listed). MetaMask's own site scanner rates both sellers' domains as safe ("NONE").</li>
+    <li>300 payout addresses sampled at random from the x402 Trust Index's Base list of 30 October 2026 (2,997 addresses), each read with <code>eth_getCode</code> on Base: 289 without contract code, 11 contracts.</li>
+    <li>presign-guard's free quick check run on the same payment with a two-minute and a several-month validity window.</li>
+  </ul>
+  <p>We don't name the two sellers: they did nothing wrong.</p>
+
+  <h2>Questions</h2>
+  <h3 class="q">Is it safe to sign an x402 payment when MetaMask says &quot;High-risk approval&quot;?</h3>
+  <p>If the message is a TransferWithAuthorization (EIP-3009) and its to, value, token and validity match the 402 you are paying, it moves exactly that amount once and grants no allowance. Check those four fields in the wallet's message, or let a pre-sign check compare them with the 402 for you. Never sign a Permit, Permit2 or approve call because a payment page asks for it: those do grant an allowance.</p>
+  <h3 class="q">Why does MetaMask call the seller &quot;untrusted EOA&quot;?</h3>
+  <p>It reads the payment like a token approval and treats the payee as the spender. x402 sellers are almost always paid to a plain wallet (an EOA) that is on no trusted list, so the warning fires. The address carries no security flag of its own.</p>
+  <h3 class="q">What should an agent or wallet check before signing an x402 payment?</h3>
+  <p>That the amount, payee, token and chain in the signature equal the 402's accepted option, that the validity window is minutes rather than months, and that the payee is not on a sanctions list. presign-guard does this in one call and answers green, orange or red with reason codes.</p>
+  <p>Check a payment before you sign it with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, check the seller before you pay with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, and let an agent ask while you sign with the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
