@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to let an AI agent pay without handing it your money: daily limits, your approval, no keys at the provider (October 2026)</title>
+<meta name="description" content="Three ways to give an AI agent a wallet for x402 payments, and what each does when the agent is fooled: the agent holds a key, a provider holds the key, or the owner keeps the key and the agent asks. A checklist (where the key lives, where the limits are enforced, what happens when the limit server is down) and a real purchase by Grok through the Fizzl Agent Wallet on 30 October 2026, including the two bugs it found.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/ai-agent-wallet-daily-limit-approval-october-2026/">
+<meta property="og:title" content="How to let an AI agent pay without handing it your money">
+<meta property="og:description" content="Daily limits in code, your approval per payment, no keys at the provider: three wallet designs for AI agents compared, and a real test.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/ai-agent-wallet-daily-limit-approval-october-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to let an AI agent pay without handing it your money: daily limits, your approval, no keys at the provider (October 2026)", "description": "Three ways to give an AI agent a wallet for x402 payments, and what each does when the agent is fooled: the agent holds a key, a provider holds the key, or the owner keeps the key and the agent asks. A checklist (where the key lives, where the limits are enforced, what happens when the limit server is down) and a real purchase by Grok through the Fizzl Agent Wallet on 30 October 2026, including the two bugs it found.", "datePublished": "2026-10-30", "dateModified": "2026-10-30", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/ai-agent-wallet-daily-limit-approval-october-2026/", "about": ["AI agent wallet", "x402", "spending limits", "human in the loop", "Fizzl Agent Wallet", "prompt injection"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an AI agent overspend if its limit is in the prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A prompt is not an enforcement point: an injected instruction in a web page, tweet or tool answer can talk the agent past it. A limit is only real when code outside the model checks it before a signature exists."}}, {"@type": "Question", "name": "What should happen when an agent wants to pay more than its limit?", "acceptedAnswer": {"@type": "Answer", "text": "It should wait for its owner's decision on a channel the owner sees, such as a phone notification or Telegram, and treat no answer as no. The Fizzl Agent Wallet waits up to 10 minutes and then doesn't sign."}}, {"@type": "Question", "name": "Does the Fizzl Agent Wallet hold my keys or money?", "acceptedAnswer": {"@type": "Answer", "text": "No. In the connector the owner signs each payment in their own wallet; agents that sign with their own key only ask the server for permission first, and stop if it can't be reached."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallets · October 2026</div>
+  <h1>How to let an AI agent pay <span>without handing it your money</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · with a purchase by Grok through the Fizzl Agent Wallet on 30 October 2026</p>
+  <p>An AI agent that can pay per call is useful: it buys a price, a forecast or a check the moment it needs one. It is also an easy target. A web page, a tweet or a tool answer can tell it to pay someone else, and on 4 May 2026 <a href="https://fizzl.eu/research/grok-wallet-morse-code-prompt-injection-2026/">a reply in Morse code on X</a> got an agent to carry out a transfer. So the question isn't whether the agent may pay, but who holds the key, where the limits live, and who says yes.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>3</b><span>ways to give an agent a wallet; only one keeps the key away from both the agent and the provider</span></div>
+    <div class="kpi"><b>0</b><span>keys or funds the Fizzl Agent Wallet holds: the owner signs in their own wallet</span></div>
+    <div class="kpi"><b>1 s</b><span>from the owner's signature to the seller's answer in our test</span></div>
+    <div class="kpi"><b>2</b><span>bugs a real purchase by Grok found, both fixed the same day</span></div>
+  </div>
+
+  <h2>Three designs, and what happens when the agent is fooled</h2>
+  <div class="tbl"><table>
+    <tr><th>Design</th><th>Who holds the key</th><th>Where limits live</th><th>A fooled agent can…</th></tr>
+    <tr><td>Key in the agent</td><td>the agent's own environment</td><td>often only in the prompt</td><td>spend everything the key holds</td></tr>
+    <tr><td>Key at a provider</td><td>the wallet provider</td><td>the provider's policy engine</td><td>spend up to the policy, if the policy itself can't be changed by the agent</td></tr>
+    <tr><td>Owner keeps the key, agent asks</td><td>the owner's own wallet</td><td>a server the agent can't edit, before any signature</td><td>ask; the owner sees what and to whom before signing</td></tr>
+  </table></div>
+  <p>A limit written in a prompt is a suggestion: an injected instruction can talk the agent past it. A limit is only real when it is enforced in code, outside the model, before a signature exists. With a provider-held key, also ask how the policy is changed. If a reset link goes to an inbox the agent can read, the agent can change its own limits.</p>
+
+  <h2>A checklist for any agent wallet</h2>
+  <ul>
+    <li><b>Where is the key?</b> In the agent, at a provider, or in your own wallet.</li>
+    <li><b>Where are the limits enforced?</b> In code before signing, per purchase and per day, for every agent together. Two agents mustn't both fit in the last of a budget.</li>
+    <li><b>What happens above the limit?</b> The agent should wait for you, on a channel you actually see (phone, Telegram, dashboard). No answer must mean no signature.</li>
+    <li><b>What happens when the limit server is down?</b> The agent must stop, not sign anyway.</li>
+    <li><b>Is the payment checked before signing?</b> The amount, the payee and the token against what the seller asked, and the payee against sanctions lists.</li>
+    <li><b>Is the answer checked?</b> Did the seller deliver what was paid for, and does the answer try to instruct the agent?</li>
+    <li><b>Is there a receipt?</b> What was bought, from whom, for how much, who approved it.</li>
+  </ul>
+
+  <h2>A real purchase: Grok buys a bitcoin price</h2>
+  <p>On 30 October 2026 we gave Grok the Fizzl Agent Wallet's MCP connector and asked it to buy a bitcoin price as a customer would, with every step reported. This is the "owner keeps the key" design: the connector never pays by itself.</p>
+  <ul>
+    <li><b>Pick.</b> Fizzl Buy's free pick suggested a seller with a clean payout record, at $0.001.</li>
+    <li><b>Ask.</b> Grok called <code>pay_x402</code>. The wallet read the seller's price, checked the seller against the OFAC sanctions list and x402 Doctor's payout record, and returned a link for the owner. Nothing was signed yet.</li>
+    <li><b>Sign.</b> The owner opened the link and signed one payment of exactly $0.001 in their own wallet.</li>
+    <li><b>Answer.</b> One second after the signature the seller's answer was back. The wallet checked it matched the request and contained no instructions for the agent, and Grok showed it.</li>
+  </ul>
+  <p>The test also found two problems, both fixed the same day:</p>
+  <ul>
+    <li><b>A lost input.</b> Grok passed the seller's example input as the body of a GET request, and the wallet dropped it. The seller would have been paid for a request without the input. The wallet now puts a GET's input in the URL. The pick now says where an example input goes.</li>
+    <li><b>A scary but harmless alert.</b> MetaMask showed "High-risk approval: the spender is untrusted EOA" for the payment. It does that for almost every x402 payment, because sellers are paid to plain wallets. The approval page now explains it. <a href="https://fizzl.eu/research/metamask-x402-high-risk-approval-october-2026/">Why, and what to check instead.</a></li>
+  </ul>
+
+  <h2>How the Fizzl Agent Wallet does it</h2>
+  <ul>
+    <li><b>No keys, no funds.</b> The server holds neither. In the connector the owner signs each payment in their own wallet: USDC on Base from an Ethereum wallet, USDC on Solana from Phantom, or RLUSD on the XRP Ledger in Xaman.</li>
+    <li><b>Agents that sign themselves</b> (with presign-guard-wallet) ask the server "may I?" first: a maximum per purchase and a daily budget per token, one budget for all agents, an optional allow list. If the server can't be reached, the agent stops.</li>
+    <li><b>Approvals above the limit</b> on the dashboard, a phone notification or Telegram buttons; the agent waits up to 10 minutes, and no answer means no signature.</li>
+    <li><b>Checks before and after:</b> the seller's sanctions status and payout record before, the answer and any injected instructions after.</li>
+    <li><b>Receipts</b> for every signature: what, how much, to whom, who approved, the settlement and the answer.</li>
+  </ul>
+
+  <h2>How we checked</h2>
+  <ul>
+    <li>The purchase: Grok with the Fizzl Agent Wallet's MCP connector, 30 October 2026, 0.001 USDC on Base; times from the wallet's own event log (signed 10:49:24 UTC, answer 10:49:25 UTC, answer check "delivered").</li>
+    <li>The designs: how each one stores keys and enforces limits, as their own documentation describes it. We don't name other providers; the checklist applies to all of them, ours included.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">Can an AI agent overspend if its limit is in the prompt?</h3>
+  <p>Yes. A prompt is not an enforcement point: an injected instruction in a web page, tweet or tool answer can talk the agent past it. A limit is only real when code outside the model checks it before a signature exists.</p>
+  <h3 class="q">What should happen when an agent wants to pay more than its limit?</h3>
+  <p>It should wait for its owner&#x27;s decision on a channel the owner sees, such as a phone notification or Telegram, and treat no answer as no. The Fizzl Agent Wallet waits up to 10 minutes and then doesn&#x27;t sign.</p>
+  <h3 class="q">Does the Fizzl Agent Wallet hold my keys or money?</h3>
+  <p>No. In the connector the owner signs each payment in their own wallet; agents that sign with their own key only ask the server for permission first, and stop if it can&#x27;t be reached.</p>
+  <p>Give an agent a wallet with limits and your approval at <a href="https://wallet.fizzl.eu/">wallet.fizzl.eu</a>, check a payment before signing with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, and let it buy with <a href="https://buy.fizzl.eu/">Fizzl Buy</a>.</p>
+
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
