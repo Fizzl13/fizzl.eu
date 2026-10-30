@@ -1,0 +1,10 @@
+# xrp-ledger.toml (XLS-26): binds Fizzl's XRP Ledger account to fizzl.eu. The account's Domain field is set to
+# fizzl.eu (AccountSet), and this file lists the account, so wallets and directories can check both ways.
+
+[METADATA]
+modified = 2026-10-30T00:00:00.000Z
+
+[[ACCOUNTS]]
+address = "r9xmBsRr8Ao7jRgjjxreMiAwGiCK2FGwqw"
+name = "Fizzl"
+desc = "Receives RLUSD payments for Fizzl's x402 services (x402 Doctor, presign-guard, Ichimoku Signal, Fizzl Buy)."

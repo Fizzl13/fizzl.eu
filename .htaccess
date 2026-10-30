@@ -33,5 +33,14 @@ AddCharset utf-8 .txt
 # skill.md, the starting point for agents: Markdown, UTF-8.
 AddType text/markdown .md
 AddCharset utf-8 .md
+# xrp-ledger.toml (XLS-26), read by XRPL wallets and directories.
+AddType application/toml .toml
+AddCharset utf-8 .toml
+</IfModule>
+<IfModule mod_headers.c>
+# XLS-26: xrp-ledger.toml must be readable from any origin (browser-based XRPL tools fetch it directly).
+<Files "xrp-ledger.toml">
+Header set Access-Control-Allow-Origin "*"
+</Files>
 </IfModule>
 # END fizzl.eu deploy
