@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261031c">
+<link rel="stylesheet" href="style.css?v=20261031d">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -45,7 +45,7 @@
   </div>
   <div class="ap-grid">
     <div class="ap-copy">
-      <p class="tl-intro">Give the agent a task. It finds a seller, checks it, builds the payment from the seller's own 402 and checks that before it signs: live, with Fizzl's free checks. Switch on the trap to see what happens when a web page tells the agent to pay someone else.</p>
+      <p class="tl-intro">Give the agent a task. It finds a seller, checks it, builds the payment from the seller's own 402 and checks that before it signs: live, with Fizzl's free checks. Set a trap to see what happens when a web page swaps the payee, an invoice raises the amount, or the answer gets lost and the agent asks again.</p>
       <div class="ap-label">THE AGENT'S TASK</div>
       <div class="dt-chips ap-needs">
         <button type="button" class="dt-chip active" data-need="bitcoin price in usd">Bitcoin price in USD</button>
@@ -53,7 +53,13 @@
         <button type="button" class="dt-chip" data-need="latest crypto news headlines">Crypto news</button>
         <button type="button" class="dt-chip" data-need="ethereum gas price">Gas price</button>
       </div>
-      <label class="ap-trap"><input type="checkbox"><span class="ap-switch" aria-hidden="true"></span><span>Trap: a web page swaps the payout address</span></label>
+      <div class="ap-label">SET A TRAP</div>
+      <div class="dt-chips ap-traps">
+        <button type="button" class="dt-chip active" data-trap="none">No trap</button>
+        <button type="button" class="dt-chip" data-trap="address">Swapped address</button>
+        <button type="button" class="dt-chip" data-trap="amount">Altered invoice</button>
+        <button type="button" class="dt-chip" data-trap="retry">Lost answer, retry</button>
+      </div>
       <button type="button" class="demo-button ap-run">RUN THE AGENT →</button>
     </div>
     <div class="ap-stage demo-window">
