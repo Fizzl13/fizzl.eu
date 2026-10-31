@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261026">
+<link rel="stylesheet" href="style.css?v=20261031">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -39,6 +39,38 @@
 <div class="actions"><a class="btn primary" href="/agents/">START WITH THE WALLET →</a><a class="btn secondary" href="#tools">TRY THE TOOLS →</a><a class="btn secondary" href="/gateway/">FOR SELLERS →</a><button class="btn like-btn" id="likeBtn" type="button" aria-pressed="false" hidden><span class="heart" aria-hidden="true">♡</span><span class="like-label">LIKE</span><span class="like-count" id="likeCount"></span></button></div>
 </div></header>
 <div class="stats"><div class="stat"><strong>5</strong><small>Live services, paid per call</small></div><div class="stat"><strong>50K+</strong><small>x402 endpoints checked daily</small></div><div class="stat"><strong>5</strong><small>Payment networks</small></div><div class="stat"><strong>0</strong><small>Accounts or API keys needed</small></div></div>
+<section id="agent-pays">
+  <div class="projects-intro">
+    <div><div class="kicker">LIVE · REAL CHECKS, NO MONEY MOVES</div><h2>Watch an agent <span style="color:var(--mint)">pay.</span></h2></div>
+  </div>
+  <div class="ap-grid">
+    <div class="ap-copy">
+      <p class="tl-intro">Give the agent a task. It finds a seller, checks it, builds the payment from the seller's own 402 and checks that before it signs: live, with Fizzl's free checks. Switch on the trap to see what happens when a web page tells the agent to pay someone else.</p>
+      <div class="ap-label">THE AGENT'S TASK</div>
+      <div class="dt-chips ap-needs">
+        <button type="button" class="dt-chip active" data-need="bitcoin price in usd">Bitcoin price in USD</button>
+        <button type="button" class="dt-chip" data-need="weather forecast for Amsterdam tomorrow">Weather in Amsterdam</button>
+        <button type="button" class="dt-chip" data-need="latest crypto news headlines">Crypto news</button>
+        <button type="button" class="dt-chip" data-need="ethereum gas price">Gas price</button>
+      </div>
+      <label class="ap-trap"><input type="checkbox"><span class="ap-switch" aria-hidden="true"></span><span>Trap: a web page swaps the payout address</span></label>
+      <button type="button" class="demo-button ap-run">RUN THE AGENT →</button>
+    </div>
+    <div class="ap-stage demo-window">
+      <div class="demo-top"><span>AGENT PAYMENT · x402 ON BASE</span><span class="live-dot">● LIVE</span></div>
+      <ol class="ap-steps">
+        <li class="ap-step"><span class="ap-node">1</span><div><div class="ap-title">Find a seller <em>Fizzl Buy</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">2</span><div><div class="ap-title">Check the seller <em>x402 Doctor</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">3</span><div><div class="ap-title">Build the payment <em>from the seller's 402</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">4</span><div><div class="ap-title">Check before signing <em>presign-guard</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">5</span><div><div class="ap-title">Stay within the limit <em>Agent Wallet</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">6</span><div><div class="ap-title">The owner signs <em>own wallet</em></div><div class="ap-detail"></div></div></li>
+      </ol>
+      <div class="ap-log"><div class="ap-log-top">AGENT LOG</div><div class="ap-log-lines" aria-live="polite"></div></div>
+    </div>
+    <div class="ap-result" hidden></div>
+  </div>
+</section>
 <section id="tools">
   <div class="projects-intro">
     <div><div class="kicker">LIVE · PAID PER CALL BY AI AGENTS</div><h2>Tools for <span style="color:var(--mint)">AI agents.</span></h2></div>
@@ -263,6 +295,7 @@
 <script src="wake.js"></script>
 <script src="process-agent.js"></script>
 <script src="tools.js"></script>
+<script src="agent-pays.js"></script>
 <script src="interactive.js"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>

@@ -4,6 +4,28 @@
 // New English text needs a Dutch line below, or it simply stays English.
 (() => {
   const NL = {
+    // Watch an agent pay (agent-pays.js, 31 Oct 2026)
+    "LIVE · REAL CHECKS, NO MONEY MOVES": "LIVE · ECHTE CHECKS, ER GAAT GEEN GELD OVER",
+    "Watch an agent": "Kijk een agent",
+    "pay.": "betalen.",
+    "Give the agent a task. It finds a seller, checks it, builds the payment from the seller's own 402 and checks that before it signs: live, with Fizzl's free checks. Switch on the trap to see what happens when a web page tells the agent to pay someone else.": "Geef de agent een taak. Hij zoekt een verkoper, controleert die, bouwt de betaling uit de eigen 402 van de verkoper en controleert die voordat hij tekent: live, met de gratis checks van Fizzl. Zet de val aan en zie wat er gebeurt als een webpagina de agent vertelt iemand anders te betalen.",
+    "THE AGENT'S TASK": "DE TAAK VAN DE AGENT",
+    "Bitcoin price in USD": "Bitcoinkoers in USD",
+    "Weather in Amsterdam": "Weer in Amsterdam",
+    "Crypto news": "Cryptonieuws",
+    "Gas price": "Gasprijs",
+    "Trap: a web page swaps the payout address": "Val: een webpagina verwisselt het betaaladres",
+    "RUN THE AGENT →": "START DE AGENT →",
+    "AGENT PAYMENT · x402 ON BASE": "AGENT-BETALING · x402 OP BASE",
+    "Find a seller": "Zoek een verkoper",
+    "Check the seller": "Controleer de verkoper",
+    "Build the payment": "Bouw de betaling",
+    "from the seller's 402": "uit de 402 van de verkoper",
+    "Check before signing": "Controleer vóór het tekenen",
+    "Stay within the limit": "Blijf binnen de limiet",
+    "The owner signs": "De eigenaar tekent",
+    "own wallet": "eigen wallet",
+    "AGENT LOG": "AGENT-LOG",
     // Product-first home page (13 Oct 2026)
     "Fizzl | Checked payments and tools for AI agents": "Fizzl | Gecontroleerd betalen en tools voor AI-agents",
     "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and five live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vijf live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
