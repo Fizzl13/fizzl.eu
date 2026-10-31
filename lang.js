@@ -39,6 +39,11 @@
     "Paste a web page, email, tool answer or message an agent received…": "Plak een webpagina, mail, tool-antwoord of bericht dat een agent kreeg…",
     "Free: 10 checks an hour, texts up to 8,000 characters. Nothing is stored.": "Gratis: 10 checks per uur, teksten tot 8.000 tekens. Er wordt niets bewaard.",
     "The paid check says why ↗": "De betaalde check zegt waarom ↗",
+    // Who really gets the money? (payee-view.js, 31 Oct 2026)
+    "LIVE · ERC-8478 PAYEE CHECK": "LIVE · ERC-8478-ONTVANGERSCHECK", "Who really gets": "Wie krijgt", "the money?": "echt het geld?",
+    "An x402 seller's server says where to pay. If that server is hijacked, or a page swaps the address, the money goes elsewhere and nobody notices. Unless the address is bound on chain to the seller's agent identity. Give a paid endpoint: x402 Doctor reads its 402 and the seller's ERC-8004 identity, and checks every payout address.": "De server van een x402-verkoper zegt waar je moet betalen. Wordt die server gekaapt, of verwisselt een pagina het adres, dan gaat het geld ergens anders heen en merkt niemand het. Tenzij het adres op de chain gebonden is aan de agent-identiteit van de verkoper. Geef een betaald endpoint: x402 Doctor leest de 402 en de ERC-8004-identiteit van de verkoper, en controleert elk betaaladres.",
+    "PAYEE CHECK · ERC-8004 + ERC-8478": "ONTVANGERSCHECK · ERC-8004 + ERC-8478", "CHECK WHO GETS PAID →": "CONTROLEER WIE BETAALD WORDT →",
+    "Free, nothing is paid: Doctor only reads the 402 and the chain. Fizzl is the first outside implementation of ERC-8478, with all nine outcomes.": "Gratis, er wordt niets betaald: Doctor leest alleen de 402 en de chain. Fizzl is de eerste externe implementatie van ERC-8478, met alle negen uitkomsten.",
     // Live Trust Index (trust-live.js, 31 Oct 2026)
     "LIVE · THE x402 TRUST INDEX": "LIVE · DE x402 TRUST INDEX", "Which paid APIs": "Welke betaalde API's", "work today?": "werken vandaag?", "FULL TRUST INDEX ↗": "VOLLEDIGE TRUST INDEX ↗",
     "Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is today's scan.": "Elke dag roept x402 Doctor elk betaald x402-endpoint aan dat het kan vinden, zoals een betalende agent dat doet. Agents gebruiken de uitslag voordat ze betalen. Dit is de scan van vandaag.",
