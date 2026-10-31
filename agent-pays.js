@@ -1,6 +1,7 @@
 // agent-pays.js: "Watch an agent pay", step by step, with the real free checks.
 // 1. Fizzl Buy picks a seller for the task (free pick).
-// 2. x402 Doctor checks that seller's paid endpoint the way a paying agent would (free web check).
+// 2. x402 Doctor checks that seller's paid endpoint the way a paying agent would (free web check); a seller
+//    that fails is skipped for the next of Fizzl Buy's alternatives.
 // 3. The agent builds the payment it would sign from the seller's own 402: an EIP-3009 USDC authorization on Base.
 // 4. presign-guard checks that authorization against the seller's requirements (free quick check).
 // 5. The wallet's spending limit (an example wallet) and 6. the owner's signature are shown, not done:
@@ -71,7 +72,7 @@
     box.replaceChildren(el('strong', '', title), el('p', '', text), ...(links || []));
     box.hidden = false;
   }
-  const link = (href, text) => Object.assign(el('a', 'project-link', text), { href, target: href.startsWith('http') ? '_blank' : '', rel: 'noopener' });
+  const link = (href, text) => Object.assign(el('a', 'project-link', text), { href, target: href.startsWith('https://fizzl.eu/') ? '' : '_blank', rel: 'noopener' });
 
   // The Base USDC option of a 402 (v2 accepts with amount, or v1 with maxAmountRequired and the network "base").
   function baseOption(challenge) {
@@ -103,29 +104,41 @@
         finish('warn', t('The agent stops.', 'De agent stopt.'), t('Nothing trustworthy sells this within $0.01, so nothing is bought.', 'Niets betrouwbaars verkoopt dit onder $0,01, dus er wordt niets gekocht.'));
         return;
       }
-      const seller = pick.pick;
+      // The pick and its alternatives: when a seller fails the check, the agent moves on to the next (as Fizzl Buy does).
+      const candidates = [pick.pick, ...(pick.alternatives || [])].slice(0, 3);
+      let seller = candidates[0];
       const rec = seller.record || {};
-      logLine('in', `200 pick ${hostOf(seller.url)} · $${seller.price_usd} · ${rec.payableDays}/${rec.days} ${t('days paid out', 'dagen uitbetaald')}`);
+      logLine('in', `200 pick ${hostOf(seller.url)} · $${seller.price_usd} · ${rec.payableDays}/${rec.days} ${t('days paid out', 'dagen uitbetaald')}${candidates.length > 1 ? ` · +${candidates.length - 1} ${t('backup', 'reserve')}` : ''}`);
       setStep(0, 'ok', facts(chip('ok', hostOf(seller.url)), `$${seller.price_usd}`, t(`paid out ${rec.payableDays} of ${rec.days} days`, `${rec.payableDays} van ${rec.days} dagen uitbetaald`)));
       progress(1);
 
-      // 2. Check the seller.
-      setStep(1, 'active', el('span', 'ap-wait', t('Calling the endpoint the way a paying agent would…', 'Roept het endpoint aan zoals een betalende agent dat doet…')));
-      logLine('out', `POST x402-doctor.fizzl.eu/api/diagnose {url: ${hostOf(seller.url)}}`);
-      const [diag] = await Promise.all([post(`${API.doctor}/api/diagnose`, { url: seller.url }), wait(pace(900))]);
-      const count = (s) => diag.checks.filter((c) => c.status === s).length;
-      logLine('in', `200 ${diag.overall} · ${count('pass')} pass · ${count('warn')} warn · ${count('fail')} fail`);
-      const option = baseOption(diag.challenge);
-      if (diag.overall === 'fail' || !option) {
+      // 2. Check the seller, and the next one if it fails.
+      let diag = null, option = null;
+      const failed = [];
+      for (const candidate of candidates) {
+        seller = candidate;
+        setStep(1, 'active', [...failed, el('span', 'ap-wait', t(`Calling ${hostOf(seller.url)} the way a paying agent would…`, `Roept ${hostOf(seller.url)} aan zoals een betalende agent dat doet…`))]);
+        logLine('out', `POST x402-doctor.fizzl.eu/api/diagnose {url: ${hostOf(seller.url)}}`);
+        [diag] = await Promise.all([post(`${API.doctor}/api/diagnose`, { url: seller.url }), wait(pace(900))]);
+        const n = (s) => diag.checks.filter((c) => c.status === s).length;
+        logLine('in', `200 ${diag.overall} · ${n('pass')} pass · ${n('warn')} warn · ${n('fail')} fail`);
+        option = baseOption(diag.challenge);
+        if (diag.overall !== 'fail' && option) break;
         const why = diag.checks.find((c) => c.status === 'fail');
-        setStep(1, 'bad', facts(chip('bad', 'fail'), why ? why.message : t('No USDC payment option on Base.', 'Geen USDC-betaaloptie op Base.')));
-        logLine('bad', t('Seller failed the check: the agent does not pay.', 'Verkoper zakt voor de check: de agent betaalt niet.'));
-        finish('bad', t('Stopped before paying.', 'Gestopt vóór het betalen.'), t('x402 Doctor found a problem with this seller, so the agent never signs. That is the point: no money goes to an endpoint that would not deliver.', 'x402 Doctor vond een probleem bij deze verkoper, dus de agent tekent nooit. Daar gaat het om: geen geld naar een endpoint dat niet zou leveren.'));
+        logLine('bad', t(`${hostOf(seller.url)} failed: ${why ? why.message : 'no USDC option on Base'}. Not paying it.`, `${hostOf(seller.url)} zakt: ${why ? why.message : 'geen USDC-optie op Base'}. Die wordt niet betaald.`));
+        failed.push(chip('bad', t(`${hostOf(seller.url)} failed`, `${hostOf(seller.url)} gezakt`)));
+        option = null;
+      }
+      const count = (s) => diag.checks.filter((c) => c.status === s).length;
+      if (!option) {
+        setStep(1, 'bad', [...failed, ...facts(t('no seller passed the check', 'geen verkoper kwam door de check'))]);
+        finish('bad', t('Stopped before paying.', 'Gestopt vóór het betalen.'), t('x402 Doctor found a problem with every seller it tried, so the agent never signs. That is the point: no money goes to an endpoint that would not deliver.', 'x402 Doctor vond een probleem bij elke verkoper die het probeerde, dus de agent tekent nooit. Daar gaat het om: geen geld naar een endpoint dat niet zou leveren.'));
         progress(2);
         return;
       }
+      if (failed.length) logLine('in', t(`switched to ${hostOf(seller.url)}`, `overgestapt op ${hostOf(seller.url)}`));
       const price = usd(option.amount);
-      setStep(1, diag.overall === 'pass' ? 'ok' : 'warn', facts(chip(diag.overall === 'pass' ? 'ok' : 'warn', diag.overall), t(`${count('pass')} checks pass`, `${count('pass')} checks in orde`), t(`asks ${money(price)} USDC on Base`, `vraagt ${money(price)} USDC op Base`), t(`pays out to ${short(option.payTo)}`, `betaalt uit aan ${short(option.payTo)}`)));
+      setStep(1, diag.overall === 'pass' ? 'ok' : 'warn', [...failed, ...facts(failed.length ? chip('ok', hostOf(seller.url)) : null, chip(diag.overall === 'pass' ? 'ok' : 'warn', diag.overall), t(`${count('pass')} checks pass`, `${count('pass')} checks in orde`), t(`asks ${money(price)} USDC on Base`, `vraagt ${money(price)} USDC op Base`), t(`pays out to ${short(option.payTo)}`, `betaalt uit aan ${short(option.payTo)}`))]);
       progress(2);
 
       // 3. Build the payment the agent would sign, from the seller's own 402.
@@ -176,7 +189,8 @@
       logLine('in', t('owner signs in their own wallet → seller delivers', 'eigenaar tekent in eigen wallet → verkoper levert'));
       setStep(5, 'sim', facts(t('signed by the owner, in their own wallet', 'getekend door de eigenaar, in de eigen wallet'), t('not on this page: no money moves here', 'niet op deze pagina: hier gaat geen geld over')));
       progress(6);
-      finish('ok', t('Checked, then paid.', 'Gecontroleerd, dan betaald.'), t(`Three real checks in a few seconds: a seller with a track record, an endpoint that asks ${money(price)} the right way, and a signature that pays exactly that to the seller. Your agent can do this itself, or let Fizzl Buy do it for $0.02.`, `Drie echte checks in een paar seconden: een verkoper met een staat van dienst, een endpoint dat netjes ${money(price)} vraagt, en een handtekening die precies dat aan de verkoper betaalt. Je agent kan dit zelf, of Fizzl Buy doet het voor $0,02.`), [link('/agents/', t('START WITH THE WALLET →', 'BEGIN MET DE WALLET →')), link('https://buy.fizzl.eu', t('OPEN FIZZL BUY ↗', 'OPEN FIZZL BUY ↗'))]);
+      const skipped = failed.length ? t(`It skipped ${failed.length} seller${failed.length > 1 ? 's' : ''} that failed the check. `, `${failed.length} verkoper${failed.length > 1 ? 's' : ''} die zakte${failed.length > 1 ? 'n' : ''} voor de check werd${failed.length > 1 ? 'en' : ''} overgeslagen. `) : '';
+      finish('ok', t('Checked, then paid.', 'Gecontroleerd, dan betaald.'), skipped + t(`Three real checks in a few seconds: a seller with a track record, an endpoint that asks ${money(price)} the right way, and a signature that pays exactly that to the seller. Your agent can do this itself, or let Fizzl Buy do it for $0.02.`, `Drie echte checks in een paar seconden: een verkoper met een staat van dienst, een endpoint dat netjes ${money(price)} vraagt, en een handtekening die precies dat aan de verkoper betaalt. Je agent kan dit zelf, of Fizzl Buy doet het voor $0,02.`), [link('https://fizzl.eu/agents/', t('START WITH THE WALLET →', 'BEGIN MET DE WALLET →')), link('https://buy.fizzl.eu', t('OPEN FIZZL BUY ↗', 'OPEN FIZZL BUY ↗'))]);
     } catch (err) {
       const i = steps.findIndex((s) => s.classList.contains('is-active'));
       if (i >= 0) setStep(i, 'bad', facts(err.message));
