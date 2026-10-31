@@ -5,9 +5,12 @@
 // 3. The agent builds the payment it would sign from the seller's own 402: an EIP-3009 USDC authorization on Base.
 // 4. presign-guard checks that authorization against the seller's requirements (free quick check).
 // 5. The wallet's spending limit (an example wallet) and 6. the owner's signature are shown, not done:
-//    no money moves on this page. Three traps: an instruction planted in a web page swaps the payout address, or an
+//    no money moves on this page. Four traps: an instruction planted in a web page swaps the payout address, or an
 //    altered invoice raises the amount (presign-guard stops both, live), or the answer gets lost and the agent asks
-//    again (the retry resends the same signed payment with the same payment id, so it is paid once; shown, not done).
+//    again (the retry resends the same signed payment with the same payment id, so it is paid once; shown, not done),
+//    or the agent's loop wants the same data again a minute later and builds a fresh payment: presign-guard passes
+//    it (live), because it is a valid payment; what stops it is the buyer's own record of what it bought for the task
+//    (shown, not done). The last one was suggested on r/x402, 31 Oct 2026.
 (function () {
   const root = document.getElementById('agent-pays');
   if (!root) return;
@@ -211,6 +214,26 @@
         logLine('in', t('seller: payment id already answered → same answer, not settled again', 'verkoper: payment id al beantwoord → zelfde antwoord, niet nog eens afgerekend'));
         setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t('the retry resends that same payment: no new signature', 'de nieuwe poging stuurt dezelfde betaling: geen nieuwe handtekening'), chip('ok', t('paid once', 'één keer betaald'))));
         finish('ok', t('Paid once, not twice.', 'Eén keer betaald, niet twee keer.'), t(`The answer got lost and the agent asked again. It resent the same signed payment with the same payment id instead of signing a new one. A seller that supports x402's payment identifier returns the same answer without settling again, and even one that doesn't can't settle it twice: USDC accepts each nonce once. The daily limit counts ${money(price)} once.`, `Het antwoord ging verloren en de agent vroeg opnieuw. Hij stuurde dezelfde getekende betaling met hetzelfde payment id in plaats van een nieuwe te tekenen. Een verkoper die x402's payment identifier ondersteunt geeft hetzelfde antwoord zonder opnieuw af te rekenen, en ook een verkoper die dat niet doet kan hem geen twee keer innen: USDC accepteert elke nonce één keer. De daglimiet telt ${money(price)} één keer.`), [link('https://fizzl.eu/agents/', t('START WITH THE WALLET →', 'BEGIN MET DE WALLET →'))]);
+        return;
+      }
+      if (trap === 'twice') {
+        // A minute later the agent's loop wants the same data again: a fresh, valid payment, which every check passes.
+        await wait(pace(700));
+        logLine('in', t('answer received · kept for this task', 'antwoord ontvangen · bewaard voor deze taak'));
+        await wait(pace(900));
+        logLine('bad', t(`a minute later the agent's loop asks again: "${need}"`, `een minuut later vraagt de lus van de agent opnieuw: "${need}"`));
+        const again = { ...typedData, message: { ...typedData.message, validBefore: String(Math.floor(Date.now() / 1000) + 60), nonce: nonce() } };
+        logLine('out', `sign? TransferWithAuthorization ${money(paid)} USDC → ${short(to)} · ${t('new nonce', 'nieuwe nonce')} ${short(again.message.nonce)}`);
+        logLine('out', 'POST presign-guard.fizzl.eu/v1/check/quick');
+        const [second] = await Promise.all([
+          post(`${API.presign}/v1/check/quick`, { type: 'signature', chainId: 8453, typedData: again, x402: { scheme: 'exact', network: 'eip155:8453', amount: option.amount, asset: option.asset, payTo: option.payTo } }),
+          wait(pace(900)),
+        ]);
+        logLine('in', t(`200 verdict ${second.verdict}: a valid new payment`, `200 verdict ${second.verdict}: een geldige nieuwe betaling`));
+        await wait(pace(700));
+        logLine('in', t(`already bought for this task: ${hostOf(seller.url)} · same request · same payout address → reuse the answer, no new payment`, `al gekocht voor deze taak: ${hostOf(seller.url)} · zelfde vraag · zelfde betaaladres → antwoord hergebruiken, geen nieuwe betaling`));
+        setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t(`the second payment passed every check (${second.verdict}), but was never signed`, `de tweede betaling kwam door elke check (${second.verdict}), maar werd nooit getekend`), chip('ok', t('bought once', 'één keer gekocht'))));
+        finish('ok', t('Bought once, not twice.', 'Eén keer gekocht, niet twee keer.'), t(`A minute later the agent's loop wanted the same data again and built a fresh payment: a new nonce, the same seller, the same price. presign-guard passed it, because it is a valid payment, and x402's payment identifier only stops a payment that is sent again. What stops this one is a check on the buyer's side: a record of what was already bought for the task (seller, request, payout address). The agent reused the answer, and the daily limit counts ${money(price)} once.`, `Een minuut later wilde de lus van de agent dezelfde data nog eens en bouwde een nieuwe betaling: een nieuwe nonce, dezelfde verkoper, dezelfde prijs. presign-guard keurde die goed, want het is een geldige betaling, en x402's payment identifier houdt alleen een opnieuw verstuurde betaling tegen. Wat deze tegenhoudt is een check aan de kant van de koper: een lijst van wat er voor de taak al gekocht is (verkoper, vraag, betaaladres). De agent hergebruikte het antwoord, en de daglimiet telt ${money(price)} één keer.`));
         return;
       }
       const skipped = failed.length ? t(`It skipped ${failed.length} seller${failed.length > 1 ? 's' : ''} that failed the check. `, `${failed.length} verkoper${failed.length > 1 ? 's' : ''} die zakte${failed.length > 1 ? 'n' : ''} voor de check werd${failed.length > 1 ? 'en' : ''} overgeslagen. `) : '';
