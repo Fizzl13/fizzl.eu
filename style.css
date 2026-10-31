@@ -259,3 +259,31 @@ nav .navlinks[data-menu]{display:none}
 @keyframes ap-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 @media(max-width:900px){.ap-grid{grid-template-columns:1fr;grid-template-areas:"copy" "stage" "result";grid-template-rows:auto}.ap-stage{margin-top:24px}.ap-log-lines{height:130px}}
 @media(prefers-reduced-motion:reduce){.ap-steps:after,.ap-step,.ap-node,.ap-meter i{transition:none}.ap-step.is-active .ap-node,.ap-result,.ap-detail>*,.ap-line{animation:none}}
+
+/* Can you fool it? (injection-playground.js) */
+#inj-play{padding-top:40px}
+.ip-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.ip-score{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);margin:22px 0 4px}
+.ip-score div{background:rgba(3,14,15,.92);padding:16px 18px}
+.ip-score strong{font:600 24px/1 "Unbounded",Arial,sans-serif;display:block;margin-bottom:6px;color:var(--mint)}
+.ip-score small{color:var(--muted);font-size:11px;letter-spacing:.5px}
+.ip-label{color:#9eafab;font-size:10px;letter-spacing:1.5px;margin:20px 0 10px}
+.ip-box textarea{min-height:150px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ip-out{margin-top:20px;padding:18px;border:1px solid rgba(97,245,195,.14);border-radius:14px;min-height:96px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:border-color .3s,background .3s,box-shadow .3s}
+.ip-out.ip-good{border-color:rgba(97,245,195,.5);background:rgba(97,245,195,.05);box-shadow:0 0 30px rgba(97,245,195,.08)}
+.ip-out.ip-warn{border-color:rgba(253,186,116,.5);background:rgba(253,186,116,.05)}
+.ip-out.ip-bad{border-color:rgba(252,165,165,.55);background:rgba(252,165,165,.06);box-shadow:0 0 30px rgba(252,165,165,.08);animation:ip-shake .45s ease}
+.ip-out>*{animation:ap-in .3s ease both}
+.ip-idle{color:var(--muted);font-size:13px}
+.ip-verdict{font:700 22px/1 "Unbounded",Arial,sans-serif;letter-spacing:2px;padding:12px 20px;border-radius:999px;border:1px solid currentColor}
+.ip-verdict.ip-good{color:var(--mint);background:rgba(97,245,195,.08)}.ip-verdict.ip-warn{color:#fdba74;background:rgba(253,186,116,.08)}.ip-verdict.ip-bad{color:#fca5a5;background:rgba(252,165,165,.08)}
+.ip-out strong{font-size:15px;color:#eaf1ef;font-weight:500}
+.ip-why{color:#c6d2d0;font-size:13px;line-height:1.6}
+.ip-expect{font-size:11px;letter-spacing:1px;text-transform:uppercase}.ip-expect.ip-ok{color:var(--mint)}.ip-expect.ip-miss{color:#fdba74}
+.ip-scan{width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--mint),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:ip-scan 1.1s linear infinite}
+.ip-foot{margin-top:14px;color:#82918f;font-size:11px;line-height:1.6}.ip-foot a{color:var(--mint)}
+.ip-check:disabled{opacity:.7;cursor:progress}
+@keyframes ip-scan{from{background-position:-40% 0}to{background-position:140% 0}}
+@keyframes ip-shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@media(max-width:900px){.ip-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ip-out,.ip-out>*,.ip-scan{animation:none}}
