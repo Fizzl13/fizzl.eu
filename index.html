@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261031d">
+<link rel="stylesheet" href="style.css?v=20261031e">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -142,6 +142,30 @@
       <div class="tlv-search"><input class="tlv-q" list="tlvSellers" placeholder="e.g. fizzl.eu or a seller from the ticker" aria-label="Seller domain"><datalist id="tlvSellers"></datalist><button type="button" class="demo-button tlv-find">LOOK UP →</button></div>
       <div class="tlv-seller" hidden></div>
       <p class="tl-muted tlv-hint">Tap a name in the ticker to look it up. Every endpoint links to Doctor's free check.</p>
+    </div>
+  </div>
+</section>
+<section id="money-flows">
+  <div class="projects-intro">
+    <div><div class="kicker">LIVE · x402 PAYMENTS ON-CHAIN</div><h2>Where the money <span style="color:var(--mint)">goes.</span></h2></div>
+  </div>
+  <p class="tl-intro">Every hour x402 Doctor counts what agents pay to the payout addresses x402 sellers publish, on six networks. Each band is as wide as the money that went that way; the dots run where the payments are. Tap an address to see who pays it.</p>
+  <div class="mf-stats">
+    <div><strong data-mf="usd">$0</strong><small>paid in the last 7 days</small></div>
+    <div><strong data-mf="payments">0</strong><small>payments</small></div>
+    <div><strong data-mf="paid">0</strong><small>payout addresses paid</small></div>
+    <div><strong data-mf="nets">0</strong><small>networks counted</small></div>
+  </div>
+  <div class="mf-grid">
+    <div class="demo-window mf-stage">
+      <div class="demo-top"><span>WHO GETS PAID · LAST 7 DAYS</span><span class="live-dot mf-updated">● LIVE</span></div>
+      <div class="mf-controls"><div class="dt-chips mf-nets"></div><div class="dt-chips mf-metric"><button type="button" class="dt-chip active" data-metric="usd">By money</button><button type="button" class="dt-chip" data-metric="payments">By payments</button></div></div>
+      <div class="mf-canvas"><svg class="mf-svg" role="img" aria-label="x402 payments per network to the payout addresses paid most"></svg><canvas class="mf-dots" aria-hidden="true"></canvas></div>
+    </div>
+    <div class="demo-window mf-side">
+      <div class="demo-top"><span>PAYOUT ADDRESS</span><span class="live-dot">● ON-CHAIN</span></div>
+      <div class="mf-detail"><p class="tl-muted">Loading the payment counts…</p></div>
+      <p class="tl-muted mf-note">Counts USDC (RLUSD on the XRP Ledger, USD₮0 on X Layer) the payer signed to a published payout address. Not every payment is a purchase: some payers are checkers, and some sellers pay themselves. Networks counted since late October show fewer days.</p>
     </div>
   </div>
 </section>
@@ -372,6 +396,7 @@
 <script src="agent-pays.js"></script>
 <script src="injection-playground.js"></script>
 <script src="trust-live.js"></script>
+<script src="money-flows.js"></script>
 <script src="interactive.js"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
