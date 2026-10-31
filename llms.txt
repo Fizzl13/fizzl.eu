@@ -1,6 +1,6 @@
 # Fizzl
 
-> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base, Solana, Algorand or Stellar, or RLUSD on the XRP Ledger), need no account or API key, and never sign anything for you. Only Fizzl Buy pays anyone: the seller it buys from on your behalf, from its own wallet.
+> Safety checks for AI agents that pay. Fizzl checks what an agent is about to sign, which paid API it is about to buy from, and what that API sent back. All services are paid per call over x402 (USDC on Base, Solana, Algorand or Stellar, USD₮0 on X Layer, or RLUSD on the XRP Ledger), need no account or API key, and never sign anything for you. Only Fizzl Buy pays anyone: the seller it buys from on your behalf, from its own wallet.
 
 Use Fizzl when an agent is about to: sign a transaction, approval or typed-data signature (presign-guard); buy, hold or accept a token (presign-guard); pay an x402 endpoint it has not used before (x402 Doctor); get data or a result it doesn't have from the right paid API, in one call (Fizzl Buy); or let its owner set spending rules and approve payments (Fizzl Agent Wallet).
 
@@ -27,7 +27,7 @@ Checks a transaction or signature before an agent signs it, on EVM chains (Ether
 
 ## Before paying an endpoint: x402 Doctor
 
-Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "why is my endpoint broken?". Checks over 35,000 paid endpoints every day.
+Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "why is my endpoint broken?". Checks over 40,000 paid endpoints every day.
 
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…&max_usd=…` ($0.001): go / caution / no_go before paying, with the cheapest option that will settle, a bait check (fake brands, airdrop lures, output that doesn't match) and an OFAC sanctions screen of the seller's payout address (listed = no_go)
 - `GET https://x402-doctor.fizzl.eu/api/v1/preflight/batch?url=a&url=b` ($0.005): the same for up to 10 endpoints
@@ -44,11 +44,11 @@ Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "w
 
 ## Buying for an agent: Fizzl Buy
 
-Say what the agent needs ("weather forecast for Amsterdam tomorrow", "BTC price", "search the web for x402") and Fizzl Buy buys it: it picks the paid x402 API that x402 Doctor has seen paying out day after day at a fair price, fills in its input, pays it (up to $0.01, from its own wallet, after a preflight) and returns the answer, checked by TypeSafe Jev, with a signed receipt. When a seller doesn't deliver it tries the next; nothing is charged when none delivers.
+Say what the agent needs ("weather forecast for Amsterdam tomorrow", "BTC price", "search the web for x402") and Fizzl Buy buys it: it picks the paid x402 API that x402 Doctor has seen paying out day after day at a fair price, fills in its input, pays it (up to $0.01, from its own wallet, after a preflight) and returns the answer, checked by TypeSafe Jev, with a signed receipt. When a seller doesn't deliver it tries the next (at most three); nothing is charged when none delivers. One payment buys one answer: a retry with the same payment id (x402 payment-identifier) gets the answer back without paying again. It refuses needs for a private person's personal data or for breaking in (paywall or login bypass, stolen credentials, card data) with 422, nothing charged. Who gets paid: Fizzl Buy is ERC-8004 agent #988891, and every payTo in its 402 is covered by a payee delegation its agent wallet signed (ERC-8478).
 
-- `POST https://buy.fizzl.eu/v1/buy` with `{"need": "…"}` ($0.02, USDC on Base or Solana): the answer, which service it came from and what it cost
+- `POST https://buy.fizzl.eu/v1/buy` with `{"need": "…"}` ($0.02, USDC on Base, Solana, Algorand or Stellar, USD₮0 on X Layer, or RLUSD on the XRP Ledger): the answer, which service it came from and what it cost
 - `GET https://buy.fizzl.eu/v1/pick?need=…` (free, 10 an hour): which service it would buy, its track record and price, and the alternatives
-- MCP server: `https://buy.fizzl.eu/mcp` (Streamable HTTP), free tool `x402_pick`
+- MCP server: `https://buy.fizzl.eu/mcp` (Streamable HTTP), free tool `x402_pick` and paid tool `x402_buy` ($0.02, paid inside the call)
 - Docs: [buy.fizzl.eu/llms.txt](https://buy.fizzl.eu/llms.txt), source in [x402 Doctor on GitHub](https://github.com/Fizzl13/x402-doctor)
 
 ## For agent owners: Fizzl Agent Wallet
