@@ -1,4 +1,4 @@
-# Deploy fizzl.eu to the Strato web space (folder CV-website) on every push to main.
+# Deploy fizzl.eu to the Strato web space (folder CV-website) on every push to main, and daily for the live counts.
 #
 # Uploads the site files over SFTP and never deletes anything on the server.
 # The SFTP user should have CV-website as its start folder, so it can't reach the
@@ -14,6 +14,9 @@ name: Deploy to Strato
 on:
   push:
     branches: [main]
+  # Daily, after x402 Doctor's Trust Index scan (done around 01:30 UTC): today's endpoint count (.github/live-counts.py).
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -36,6 +39,8 @@ jobs:
           # llms-full.txt: llms.txt plus the full text of every research article and guide, built from the pages.
           python3 .github/llms-full.py > _site/llms-full.txt
           test -s _site/llms-full.txt
+          # The endpoint count in the present-tense pages: the latest scan's, not the one written in the file.
+          python3 .github/live-counts.py _site
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
       - name: Install lftp
