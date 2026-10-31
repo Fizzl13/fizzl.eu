@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)</title>
-<meta name="description" content="Data from x402 Doctor's daily scan of 50,000 paid x402 and MPP endpoints: 93% are payable, one seller holds 41% of all endpoints, Base carries 97%, the median price is $0.01, and the most common seller mistakes with their fixes. Plus what happened when we paid 27 random endpoints.">
+<title>We check 42,000 paid x402 endpoints every day: what works and what breaks (October 2026)</title>
+<meta name="description" content="Data from x402 Doctor's daily scan of 42,000 paid x402 and MPP endpoints: 93% are payable, one seller holds 41% of all endpoints, Base carries 97%, the median price is $0.01, and the most common seller mistakes with their fixes. Plus what happened when we paid 27 random endpoints.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/research/x402-health-october-2026/">
-<meta property="og:title" content="We check 50,000 paid x402 endpoints every day: what works and what breaks">
+<meta property="og:title" content="We check 42,000 paid x402 endpoints every day: what works and what breaks">
 <meta property="og:description" content="93% payable, one seller with 41% of all endpoints, Base on 97%, a median price of $0.01, and the seller mistakes that break the rest.">
 <meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"We check 50,000 paid x402 endpoints every day: what works and what breaks (October 2026)","datePublished":"2026-10-19","dateModified":"2026-10-19","author":{"@type":"Person","name":"Frits Zwager","url":"https://fizzl.eu/"},"publisher":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu/","logo":{"@type":"ImageObject","url":"https://fizzl.eu/logo-512.png"}},"mainEntityOfPage":"https://fizzl.eu/research/x402-health-october-2026/","about":["x402","HTTP 402 Payment Required","AI agent payments","MPP"],"isBasedOn":["https://x402-doctor.fizzl.eu/trust","https://huggingface.co/datasets/x402Fizzl/x402-trust-index"]}
+{"@context":"https://schema.org","@type":"Article","headline":"We check 42,000 paid x402 endpoints every day: what works and what breaks (October 2026)","datePublished":"2026-10-19","dateModified":"2026-10-19","author":{"@type":"Person","name":"Frits Zwager","url":"https://fizzl.eu/"},"publisher":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu/","logo":{"@type":"ImageObject","url":"https://fizzl.eu/logo-512.png"}},"mainEntityOfPage":"https://fizzl.eu/research/x402-health-october-2026/","about":["x402","HTTP 402 Payment Required","AI agent payments","MPP"],"isBasedOn":["https://x402-doctor.fizzl.eu/trust","https://huggingface.co/datasets/x402Fizzl/x402-trust-index"]}
 </script>
 <style>
 .doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
@@ -48,7 +48,7 @@
 
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 data · October 2026</div>
-  <h1>We check 50,000 paid x402 endpoints every day. <span>Here's what works and what breaks.</span></h1>
+  <h1>We check 42,000 paid x402 endpoints every day. <span>Here's what works and what breaks.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 17 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live numbers</a></p>
 
   <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins without an account or API key. Before an agent pays an endpoint it has never seen, it wants to know two things: will the payment go through, and will it get what it paid for? x402 Doctor checks that for every paid endpoint we can find, every day. This is what the October data shows.</p>
@@ -62,7 +62,7 @@
 
   <h2>1. Most endpoints work</h2>
   <p>Of the 50,373 endpoints that answered on 17 October, 46,906 (93.1%) were payable as listed. 2,392 (4.7%) got a <em>caution</em>, usually a detail that some clients refuse, and 1,074 (2.1%) a <em>no_go</em>: an agent should not pay them. 49,955 were x402 endpoints and 418 MPP (Machine Payments Protocol) endpoints.</p>
-  <p>The scan has grown fast: from 16,598 endpoints on 23 September to over 50,000 now, as new sellers list their APIs in the CDP Bazaar and in Circle's Agent Marketplace.</p>
+  <p>The scan has grown fast: from 16,598 endpoints on 23 September to about 42,000 now, as new sellers list their APIs in the CDP Bazaar and in Circle's Agent Marketplace.</p>
 
   <h2>2. One seller holds 41% of the market</h2>
   <p>The index counts 61,860 payable endpoints. They come from 2,034 sellers, who sell 25,273 distinct services: many sellers publish the same service under thousands of URLs, one per ticker, city or query. The largest, datapackvibe.com, alone has 25,621 endpoints (41%) for 1,174 services. The ten largest sellers together hold 60% of all payable endpoints.</p>
