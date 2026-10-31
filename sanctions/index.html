@@ -90,7 +90,7 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
     <li><b><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> preflight</b> ($0.001, also an MCP tool): before your agent pays an x402 or MPP endpoint, it screens the seller's payout address (<code>payTo</code>, or the MPP recipient). A listed address answers <code>no_go</code> with reason <code>payto_sanctioned</code> and the SDN entry. <a href="https://www.npmjs.com/package/x402-safe-fetch" target="_blank" rel="noopener">x402-safe-fetch</a> runs it before every payment and never pays a <code>no_go</code>.</li>
     <li><b><a href="https://presign-guard.fizzl.eu/">presign-guard</a> <code>POST /v1/check</code></b> ($0.01): before signing, it screens everyone a transaction pays or hands control to, on EVM, Solana, the XRP Ledger and Algorand. A listed party is red <code>SANCTIONED_ADDRESS</code>.</li>
     <li><b>Agent tools:</b> <code>screen_wallet</code> in <a href="https://fizzl.eu/agents/ai-sdk/">the AI SDK tools</a>, <a href="https://fizzl.eu/agents/langchain-js/">LangChain.js</a> and <a href="https://fizzl.eu/agents/python/">Python</a>, and in presign-guard's MCP server.</li>
-    <li><b>The daily Trust Index</b> applies the same screen to the ~34,000 x402 and MPP endpoints it checks: <a href="https://x402-doctor.fizzl.eu/trust">x402-doctor.fizzl.eu/trust</a>.</li>
+    <li><b>The daily Trust Index</b> applies the same screen to the ~42,000 x402 and MPP endpoints it checks: <a href="https://x402-doctor.fizzl.eu/trust">x402-doctor.fizzl.eu/trust</a>.</li>
   </ul>
 
   <h2 id="screen">One address: GET /v1/screen ($0.01)</h2>
