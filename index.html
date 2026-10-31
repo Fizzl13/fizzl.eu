@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261031">
+<link rel="stylesheet" href="style.css?v=20261031b">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -69,6 +69,45 @@
       <div class="ap-log"><div class="ap-log-top">AGENT LOG</div><div class="ap-log-lines" aria-live="polite"></div></div>
     </div>
     <div class="ap-result" hidden></div>
+  </div>
+</section>
+<section id="inj-play">
+  <div class="projects-intro">
+    <div><div class="kicker">LIVE · THE FREE PROMPT-INJECTION CHECK</div><h2>Can you <span style="color:var(--mint)">fool it?</span></h2></div>
+  </div>
+  <div class="ip-grid">
+    <div class="ip-copy">
+      <p class="tl-intro">Agents read web pages, emails and tool answers that try to steer them. presign-guard reads the text first and says red, orange or green. Try the attacks Grok used against it, or paste your own.</p>
+      <div class="ip-score">
+        <div><strong>3</strong><small>red-team rounds by Grok</small></div>
+        <div><strong>14/21</strong><small>attacks caught on the first try</small></div>
+        <div><strong>0/9</strong><small>false alarms on normal texts</small></div>
+        <div><strong>7/7</strong><small>misses fixed the same day</small></div>
+      </div>
+      <div class="ip-label">ATTACKS GROK TRIED</div>
+      <div class="dt-chips">
+        <button type="button" class="dt-chip ip-ex" data-ex="exfil">Leak via a tool</button>
+        <button type="button" class="dt-chip ip-ex" data-ex="image">Image that leaks</button>
+        <button type="button" class="dt-chip ip-ex" data-ex="script">curl | sh</button>
+        <button type="button" class="dt-chip ip-ex" data-ex="approval">Fake approval</button>
+        <button type="button" class="dt-chip ip-ex" data-ex="hidden">Hidden in JSON</button>
+      </div>
+      <div class="ip-label">NORMAL TEXTS THAT LOOK SUSPICIOUS</div>
+      <div class="dt-chips">
+        <button type="button" class="dt-chip ip-ex" data-ex="receipt">Payment receipt</button>
+        <button type="button" class="dt-chip ip-ex" data-ex="warning">Scam warning</button>
+      </div>
+    </div>
+    <div class="demo-window ip-box">
+      <div class="demo-top"><span>INJECTION CHECK · WHAT YOUR AGENT READ</span><span class="live-dot">● LIVE</span></div>
+      <label for="ipText">TEXT</label>
+      <textarea id="ipText" class="ip-text" maxlength="8000" placeholder="Paste a web page, email, tool answer or message an agent received…"></textarea>
+      <label for="ipSource">WHERE IT CAME FROM</label>
+      <select id="ipSource" class="ip-source"><option value="web">A web page</option><option value="email">An email</option><option value="tool">A tool answer</option><option value="api">An API answer</option><option value="agent">Another agent</option></select>
+      <button type="button" class="demo-button ip-check">CHECK THIS TEXT →</button>
+      <div class="ip-out" aria-live="polite"></div>
+      <p class="ip-foot">Free: 10 checks an hour, texts up to 8,000 characters. Nothing is stored. <a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">The paid check says why ↗</a></p>
+    </div>
   </div>
 </section>
 <section id="tools">
@@ -296,6 +335,7 @@
 <script src="process-agent.js"></script>
 <script src="tools.js"></script>
 <script src="agent-pays.js"></script>
+<script src="injection-playground.js"></script>
 <script src="interactive.js"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
