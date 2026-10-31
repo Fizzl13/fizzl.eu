@@ -43,7 +43,7 @@
     "LIVE · THE x402 TRUST INDEX": "LIVE · DE x402 TRUST INDEX", "Which paid APIs": "Welke betaalde API's", "work today?": "werken vandaag?", "FULL TRUST INDEX ↗": "VOLLEDIGE TRUST INDEX ↗",
     "Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is today's scan.": "Elke dag roept x402 Doctor elk betaald x402-endpoint aan dat het kan vinden, zoals een betalende agent dat doet. Agents gebruiken de uitslag voordat ze betalen. Dit is de scan van vandaag.",
     "endpoints in the index": "endpoints in de index", "checked in the latest scan": "gecontroleerd in de laatste scan", "of those payable": "daarvan betaalbaar", "sellers": "verkopers",
-    "SINCE THE LAST SCAN": "SINDS DE VORIGE SCAN", "30 DAYS OF VERDICTS": "30 DAGEN UITSLAGEN", "payable": "betaalbaar", "unreachable": "onbereikbaar", "Loading the latest scan…": "De laatste scan laden…",
+    "SINCE THE LAST SCAN": "SINDS DE VORIGE SCAN", "30 DAYS OF VERDICTS": "30 DAGEN UITSLAGEN", "payable": "betaalbaar", "caution": "let op", "unreachable": "onbereikbaar", "Loading the latest scan…": "De laatste scan laden…",
     "LOOK UP A SELLER": "ZOEK EEN VERKOPER OP", "LOOK UP →": "OPZOEKEN →", "e.g. fizzl.eu or a seller from the ticker": "bv. fizzl.eu of een verkoper uit de strook",
     "Tap a name in the ticker to look it up. Every endpoint links to Doctor's free check.": "Tik op een naam in de strook om die op te zoeken. Elk endpoint linkt naar de gratis check van Doctor.",
     // Product-first home page (13 Oct 2026)
