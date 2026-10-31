@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261031b">
+<link rel="stylesheet" href="style.css?v=20261031c">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -107,6 +107,35 @@
       <button type="button" class="demo-button ip-check">CHECK THIS TEXT →</button>
       <div class="ip-out" aria-live="polite"></div>
       <p class="ip-foot">Free: 10 checks an hour, texts up to 8,000 characters. Nothing is stored. <a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">The paid check says why ↗</a></p>
+    </div>
+  </div>
+</section>
+<section id="trust-live">
+  <div class="projects-intro">
+    <div><div class="kicker">LIVE · THE x402 TRUST INDEX</div><h2>Which paid APIs <span style="color:var(--mint)">work today?</span></h2></div>
+    <a class="btn secondary projects-cta" href="https://x402-doctor.fizzl.eu/trust" target="_blank" rel="noopener">FULL TRUST INDEX ↗</a>
+  </div>
+  <p class="tl-intro">Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is today's scan.</p>
+  <div class="tlv-stats">
+    <div><strong data-stat="endpoints">0</strong><small>endpoints in the index</small></div>
+    <div><strong data-stat="scanned">0</strong><small>checked in the latest scan</small></div>
+    <div><strong data-stat="payable">0</strong><small>of those payable</small></div>
+    <div><strong data-stat="sellers">0</strong><small>sellers</small></div>
+  </div>
+  <div class="tlv-ticker" aria-label="What changed since the previous scan"><span class="tlv-ticker-label">SINCE THE LAST SCAN</span><div class="tlv-viewport"><div class="tlv-track"><span class="tlv-item">Loading…</span></div></div></div>
+  <div class="tlv-grid">
+    <div class="demo-window">
+      <div class="demo-top"><span>30 DAYS OF VERDICTS</span><span class="live-dot tlv-updated">● LIVE</span></div>
+      <div class="dt-chips tlv-nets"></div>
+      <svg class="tlv-chart" role="img" aria-label="Endpoints checked per day, by verdict"></svg>
+      <div class="tlv-legend"><span class="tlv-go">payable</span><span class="tlv-caution">caution</span><span class="tlv-nogo">no-go</span><span class="tlv-down">unreachable</span></div>
+      <p class="tlv-tip tl-muted">Loading the latest scan…</p>
+    </div>
+    <div class="demo-window">
+      <div class="demo-top"><span>LOOK UP A SELLER</span><span class="live-dot">● LIVE</span></div>
+      <div class="tlv-search"><input class="tlv-q" list="tlvSellers" placeholder="e.g. fizzl.eu or a seller from the ticker" aria-label="Seller domain"><datalist id="tlvSellers"></datalist><button type="button" class="demo-button tlv-find">LOOK UP →</button></div>
+      <div class="tlv-seller" hidden></div>
+      <p class="tl-muted tlv-hint">Tap a name in the ticker to look it up. Every endpoint links to Doctor's free check.</p>
     </div>
   </div>
 </section>
@@ -336,6 +365,7 @@
 <script src="tools.js"></script>
 <script src="agent-pays.js"></script>
 <script src="injection-playground.js"></script>
+<script src="trust-live.js"></script>
 <script src="interactive.js"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
