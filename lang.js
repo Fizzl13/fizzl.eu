@@ -39,6 +39,13 @@
     "Paste a web page, email, tool answer or message an agent received…": "Plak een webpagina, mail, tool-antwoord of bericht dat een agent kreeg…",
     "Free: 10 checks an hour, texts up to 8,000 characters. Nothing is stored.": "Gratis: 10 checks per uur, teksten tot 8.000 tekens. Er wordt niets bewaard.",
     "The paid check says why ↗": "De betaalde check zegt waarom ↗",
+    // Live Trust Index (trust-live.js, 31 Oct 2026)
+    "LIVE · THE x402 TRUST INDEX": "LIVE · DE x402 TRUST INDEX", "Which paid APIs": "Welke betaalde API's", "work today?": "werken vandaag?", "FULL TRUST INDEX ↗": "VOLLEDIGE TRUST INDEX ↗",
+    "Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is today's scan.": "Elke dag roept x402 Doctor elk betaald x402-endpoint aan dat het kan vinden, zoals een betalende agent dat doet. Agents gebruiken de uitslag voordat ze betalen. Dit is de scan van vandaag.",
+    "endpoints in the index": "endpoints in de index", "checked in the latest scan": "gecontroleerd in de laatste scan", "of those payable": "daarvan betaalbaar", "sellers": "verkopers",
+    "SINCE THE LAST SCAN": "SINDS DE VORIGE SCAN", "30 DAYS OF VERDICTS": "30 DAGEN UITSLAGEN", "payable": "betaalbaar", "unreachable": "onbereikbaar", "Loading the latest scan…": "De laatste scan laden…",
+    "LOOK UP A SELLER": "ZOEK EEN VERKOPER OP", "LOOK UP →": "OPZOEKEN →", "e.g. fizzl.eu or a seller from the ticker": "bv. fizzl.eu of een verkoper uit de strook",
+    "Tap a name in the ticker to look it up. Every endpoint links to Doctor's free check.": "Tik op een naam in de strook om die op te zoeken. Elk endpoint linkt naar de gratis check van Doctor.",
     // Product-first home page (13 Oct 2026)
     "Fizzl | Checked payments and tools for AI agents": "Fizzl | Gecontroleerd betalen en tools voor AI-agents",
     "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and five live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vijf live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
