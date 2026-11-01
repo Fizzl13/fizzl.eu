@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When an AI agent decides not to pay, the seller never hears why. A small x402 extension changes that (November 2026)</title>
+<meta name="description" content="About 1 in 12 x402 endpoints gets &quot;careful&quot; or &quot;don&#x27;t pay&quot; from a pre-payment check (42,073 checked on 31 October 2026), and the seller never learns why: a refused offer looks like a client that went away. The draft refusal extension (x402-foundation/x402#4087) lets a buyer tell the seller why, with a reason code and a hash of the refused offer, and nothing about the buyer. How it works, how it is protected against abuse, and how to add it in a few lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-refusals-november-2026/">
+<meta property="og:title" content="When an AI agent decides not to pay, the seller never hears why">
+<meta property="og:description" content="About 1 in 12 x402 endpoints gets &quot;careful&quot; or &quot;don't pay&quot; from a pre-payment check. A draft x402 extension lets the buyer tell the seller why.">
+<meta property="og:image" content="https://fizzl.eu/logo-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-refusals-november-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "When an AI agent decides not to pay, the seller never hears why. A small x402 extension changes that (November 2026)", "description": "About 1 in 12 x402 endpoints gets \"careful\" or \"don't pay\" from a pre-payment check (42,073 checked on 31 October 2026), and the seller never learns why: a refused offer looks like a client that went away. The draft refusal extension (x402-foundation/x402#4087) lets a buyer tell the seller why, with a reason code and a hash of the refused offer, and nothing about the buyer. How it works, how it is protected against abuse, and how to add it in a few lines.", "datePublished": "2026-11-01", "dateModified": "2026-11-01", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-refusals-november-2026/", "about": ["x402", "AI agent payments", "refusal extension", "sellers", "x402 extensions"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the x402 refusal extension?", "acceptedAnswer": {"@type": "Answer", "text": "A draft x402 extension (x402-foundation/x402#4087). The seller's 402 names a refusal url on its own site; a buyer that decides not to pay posts a short report there: a reason code from a fixed list, the sha256 of the refused accepts[] entry, the resource without its query, and the time. Nothing is paid and nothing about the buyer is sent."}}, {"@type": "Question", "name": "Can a competitor flood a seller with fake refusals?", "acceptedAnswer": {"@type": "Answer", "text": "Buyers only send to a url on the seller's own site, at most once a day per resource and reason, and sellers rate-limit the endpoint. Unsigned reports are hints that a seller should never act on automatically; a report signed by a wallet (EIP-191) shows a real wallet sent it."}}, {"@type": "Question", "name": "How do I add it to my x402 endpoint?", "acceptedAnswer": {"@type": "Answer", "text": "Add extensions.refusal = { info: { url: \"https://<your host>/.well-known/x402-refusal\", version: \"0.1-draft\" } } to each paid route and answer POSTed reports there with 204. x402 Doctor's free check tells you whether it works."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 and sellers · November 2026</div>
+  <h1>When an AI agent decides not to pay, <span>the seller never hears why</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · numbers from the x402 Trust Index scan of 31 October 2026 (42,073 x402 endpoints checked) and the reasons in the scan of 1 November</p>
+
+  <p>More and more AI agents and wallets check an x402 endpoint before they pay it: is the price within the budget, is the payout address the one it was yesterday, can this wallet pay on that network at all? When the answer is no, the agent simply doesn't pay. The seller sees a 402 go out and nothing come back. From the seller's side, a refused offer looks exactly like a client that went away, so they can't tell "my price is above common limits" from "my payout address changed and wallets stopped trusting it" from "my challenge is broken".</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>1 in 12</b><span>x402 endpoints got "careful" or "don't pay" from a pre-payment check (3,478 of 42,073 on 31 Oct)</span></div>
+    <div class="kpi"><b>0</b><span>standard ways in x402 today for a buyer to tell the seller why it didn't pay</span></div>
+    <div class="kpi"><b>12</b><span>reason codes in the draft refusal extension, plus "other"</span></div>
+    <div class="kpi"><b>0</b><span>fields about the buyer in a refusal report</span></div>
+  </div>
+
+  <h2>Why buyers stop</h2>
+  <p>x402 Doctor runs the same checks an agent runs before it pays, on every endpoint in the x402 Trust Index, every day. These are the most common reasons a check gave in the scan of 1 November for a 402 a buyer could have paid, next to the refusal reason a buyer would send. (Endpoints that were down or answered no 402 are left out: there was nothing to refuse.)</p>
+  <div class="tbl"><table>
+    <tr><th>What the check found</th><th class="n">Endpoints</th><th>Refusal reason</th></tr>
+    <tr><td>Only Circle Gateway, which standard x402 clients can't pay</td><td class="n">1,651</td><td><code>network_unsupported</code></td></tr>
+    <tr><td>The 402 names another resource than the URL that was asked</td><td class="n">707</td><td><code>terms_mismatch</code></td></tr>
+    <tr><td>A token that is not a known stablecoin</td><td class="n">176</td><td><code>asset_unsupported</code></td></tr>
+    <tr><td>Testnet only</td><td class="n">160</td><td><code>network_unsupported</code></td></tr>
+    <tr><td>The 402 asks more than the price the seller advertises</td><td class="n">83</td><td><code>terms_mismatch</code></td></tr>
+    <tr><td>An invalid challenge</td><td class="n">16</td><td><code>challenge_invalid</code></td></tr>
+    <tr><td>A very high or suspicious amount</td><td class="n">24</td><td><code>policy_blocked</code></td></tr>
+    <tr><td>No option the buyer can pay</td><td class="n">13</td><td><code>network_unsupported</code></td></tr>
+  </table></div>
+  <p>Real buyers add their own reasons on top: a spend limit per payment (<code>price_above_limit</code>), a payout address that changed since last time (<code>payto_changed</code>), a sanctions hit (<code>screening_hit</code>). Every one of these is something a seller can fix, if they hear about it.</p>
+
+  <h2>How the refusal extension works</h2>
+  <p>We proposed it as an open x402 extension, <a href="https://github.com/x402-foundation/x402/issues/4087">x402-foundation/x402#4087</a>, so any wallet can send it and any seller can read it. Two steps:</p>
+  <p><b>1. The seller says where refusals go.</b> One small entry in the 402's extensions:</p>
+  <p><code>"refusal": { "info": { "url": "https://seller.example/.well-known/x402-refusal", "version": "0.1-draft" } }</code></p>
+  <p><b>2. A buyer that doesn't pay posts a short report there</b>, and doesn't wait for the answer:</p>
+  <p><code>{ "x402Version": 2, "resource": "https://seller.example/api/weather", "offer": { "hash": "&lt;sha256 of the refused accepts[] entry&gt;", "acceptIndex": 0 }, "reason": "price_above_limit", "detail": "limit $0.05, asked $0.25", "checkedAt": "2026-11-01T08:00:00Z" }</code></p>
+  <p>The offer hash is the sha256 of the refused <code>accepts[]</code> entry in canonical JSON (keys sorted, no spaces). The seller can tie the refusal to the exact terms it showed, without the buyer sending them back. The resource goes without its query string, so none of the buyer's input travels with it.</p>
+
+  <h2>Protected against the obvious abuse</h2>
+  <ul>
+    <li><b>No buyer identity.</b> A report has no payer address. A wallet can sign one (EIP-191) when it wants the report to count as a real wallet's.</li>
+    <li><b>Only to the seller's own site.</b> Buyers send only to an https url on the same site as the resource. On shared hosting such as onrender.com or vercel.app it must be the exact same host. So a 402 can't turn buyers into a flood against someone else's server.</li>
+    <li><b>Once a day.</b> At most one report per resource and reason a day per buyer, with redirects refused.</li>
+    <li><b>Hints, not commands.</b> Sellers rate-limit the endpoint and never change prices or payout addresses because of unsigned reports.</li>
+  </ul>
+
+  <h2>Add it to your endpoint</h2>
+  <p>In Express it is the extension entry in each paid route plus one small route:</p>
+  <p><code>app.post("/.well-known/x402-refusal", express.json({ limit: "4kb" }), (req, res) =&gt; { console.log("refusal", req.body?.reason, req.body?.resource); res.status(204).end(); });</code></p>
+  <p>Then run <a href="https://x402-doctor.fizzl.eu/">x402 Doctor's free check</a> on your endpoint: it now says whether your 402 takes refusals, whether buyers would send to your url, and whether it answers. A full implementation of both sides (reason codes, offer hash, a seller endpoint with optional signature checks and counts) is open source in <a href="https://github.com/Fizzl13/x402-doctor/blob/master/lib/refusal.js">x402 Doctor's lib/refusal.js</a>.</p>
+
+  <h2>Who already uses it</h2>
+  <ul>
+    <li><b>Taking refusals:</b> x402 Doctor, presign-guard, Ichimoku Signal and Fizzl Buy. Each 402 names its own <code>/.well-known/x402-refusal</code>.</li>
+    <li><b>Sending refusals:</b> Fizzl Buy, which buys from other sellers for agents, when it skips a seller. The Fizzl Agent Wallet, when its own checks stop a payment before the owner is asked (never the owner's own "no"). And <a href="https://www.npmjs.com/package/x402-safe-fetch">x402-safe-fetch</a> 0.11 with <code>tellSellers: true</code>.</li>
+  </ul>
+  <p>It is a draft. Comments on the issue are very welcome, especially from sellers on which reason codes they would want.</p>
+
+  <h2>How we counted</h2>
+  <ul>
+    <li>Verdicts from the x402 Trust Index scan of 31 October 2026: 38,595 go, 2,572 caution, 906 no_go (42,073 endpoints with an answer; 247 unreachable left out). The scan of 1 November is skewed by one large seller that was down that morning (about 10,600 endpoints answering 502), so we use 31 October for the share.</li>
+    <li>Reasons from the 1 November scan's summary, leaving out server errors, endpoints without a 402, unreachable ones and switched-off deployments. One endpoint can have more than one reason.</li>
+    <li>These are x402 Doctor's checks, not counts of actual refusals by buyers: no x402 buyer reports refusals to sellers yet, which is the point of the extension.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">What is the x402 refusal extension?</h3>
+  <p>A draft x402 extension (x402-foundation/x402#4087). The seller&#x27;s 402 names a refusal url on its own site; a buyer that decides not to pay posts a short report there: a reason code from a fixed list, the sha256 of the refused accepts[] entry, the resource without its query, and the time. Nothing is paid and nothing about the buyer is sent.</p>
+  <h3 class="q">Can a competitor flood a seller with fake refusals?</h3>
+  <p>Buyers only send to a url on the seller&#x27;s own site, at most once a day per resource and reason, and sellers rate-limit the endpoint. Unsigned reports are hints that a seller should never act on automatically; a report signed by a wallet (EIP-191) shows a real wallet sent it.</p>
+  <h3 class="q">How do I add it to my x402 endpoint?</h3>
+  <p>Add extensions.refusal = { info: { url: &quot;https://&lt;your host&gt;/.well-known/x402-refusal&quot;, version: &quot;0.1-draft&quot; } } to each paid route and answer POSTed reports there with 204. x402 Doctor&#x27;s free check tells you whether it works.</p>
+  <p>Check your endpoint with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, check a payment before signing with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, and let an agent buy safely with the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
