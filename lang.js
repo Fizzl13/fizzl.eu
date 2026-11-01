@@ -4,6 +4,9 @@
 // New English text needs a Dutch line below, or it simply stays English.
 (() => {
   const NL = {
+    // Fizzl Pass block in the tools section (1 Nov 2026)
+    "For agent owners who use these tools often: the Fizzl Pass gives 5 times the free limits and 10% of every paid call back as credit, on all four services. Bronze comes with Agent Wallet Pro ($5 for 30 days). Sellers can check a pass for free and give pass holders their own terms.": "Voor eigenaars van agents die deze tools vaak gebruiken: de Fizzl Pass geeft 5 keer de gratis limieten en 10% van elke betaalde call terug als tegoed, bij alle vier de diensten. Brons zit bij Agent Wallet Pro ($5 voor 30 dagen). Verkopers kunnen een pass gratis controleren en pass-houders hun eigen voorwaarden geven.",
+    "How the pass works →": "Zo werkt de pass →",
     // Watch an agent pay (agent-pays.js, 31 Oct 2026)
     "LIVE · REAL CHECKS, NO MONEY MOVES": "LIVE · ECHTE CHECKS, ER GAAT GEEN GELD OVER",
     "Watch an agent": "Kijk een agent",
