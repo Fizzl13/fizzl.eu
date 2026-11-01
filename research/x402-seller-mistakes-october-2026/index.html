@@ -130,6 +130,7 @@ app.use((req, res, next) =&gt; (req.method === &quot;HEAD&quot; ? res.sendStatus
     <li><b>Free web check:</b> <a href="https://x402-doctor.fizzl.eu/">x402-doctor.fizzl.eu</a> reads your 402 the way a paying agent does, flags every problem above and gives the fix as code for your stack.</li>
     <li><b>In CI:</b> <code>npx github:Fizzl13/x402-doctor &lt;url&gt;</code> (exits 1 on failures), or the GitHub Action <code>Fizzl13/x402-doctor-action@v1</code>.</li>
     <li><b>For the CDP Bazaar:</b> Coinbase's free validate API. How it compares to six other checkers: <a href="https://fizzl.eu/guides/x402-endpoint-checkers/">x402 endpoint checkers compared</a>.</li>
+    <li><b>When payments fail after the 402:</b> the payment never reaches your server, the facilitator refuses it, or the route errors after settling: <a href="https://fizzl.eu/guides/x402-endpoint-fails/">Why does my x402 endpoint fail? A debugging checklist</a>.</li>
   </ul>
 
   <h2>How we measure</h2>
