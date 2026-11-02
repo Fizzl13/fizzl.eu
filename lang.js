@@ -10,6 +10,7 @@
     // Watch an agent pay (agent-pays.js, 31 Oct 2026)
     "LIVE · REAL CHECKS, NO MONEY MOVES": "LIVE · ECHTE CHECKS, ER GAAT GEEN GELD OVER",
     "Watch an agent": "Kijk een agent",
+    "NEW: TAKE A PAYMENT APART IN 3D ↗": "NIEUW: HAAL EEN BETALING UIT ELKAAR IN 3D ↗",
     "pay.": "betalen.",
     "Give the agent a task. It finds a seller, checks it, builds the payment from the seller's own 402 and checks that before it signs: live, with Fizzl's free checks. Set a trap to see what happens when a web page swaps the payee, an invoice raises the amount, the answer gets lost and the agent asks again, or the agent buys the same thing twice.": "Geef de agent een taak. Hij zoekt een verkoper, controleert die, bouwt de betaling uit de eigen 402 van de verkoper en controleert die voordat hij tekent: live, met de gratis checks van Fizzl. Zet een val en zie wat er gebeurt als een webpagina de ontvanger verwisselt, een factuur het bedrag verhoogt, het antwoord verloren gaat en de agent opnieuw vraagt, of de agent twee keer hetzelfde koopt.",
     "THE AGENT'S TASK": "DE TAAK VAN DE AGENT",
