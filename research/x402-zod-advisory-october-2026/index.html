@@ -18,10 +18,10 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Every x402 project fails npm audit: what the zod advisory really means (October 2026)", "description": "npm audit marks every x402 seller and buyer high through zod 3 (GHSA-mrhx-c7xc-m3w5, CVE-2023-54404). We read where x402's own code runs zod: only on the facilitator's answers. npm audit fix would downgrade to empty 0.0.x packages and stop payments. The real risk is your own zod 3 schemas: a 2 MB array took 309 MB of memory.", "datePublished": "2026-10-26", "dateModified": "2026-10-28", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-zod-advisory-october-2026/", "about": ["x402", "npm audit", "zod", "GHSA-mrhx-c7xc-m3w5", "CVE-2023-54404", "dependency security", "AI agent payments"]}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Every x402 project fails npm audit: what the zod advisory really means (October 2026)", "description": "npm audit marks every x402 seller and buyer high through zod 3 (GHSA-mrhx-c7xc-m3w5, CVE-2023-54404). We read where x402's own code runs zod: only on the facilitator's answers. npm audit fix would downgrade to empty 0.0.x packages and stop payments. The real risk is your own zod 3 schemas: a 2 MB array took 309 MB of memory.", "datePublished": "2026-10-26", "dateModified": "2026-11-02", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-zod-advisory-october-2026/", "about": ["x402", "npm audit", "zod", "GHSA-mrhx-c7xc-m3w5", "CVE-2023-54404", "dependency security", "AI agent payments"]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my x402 server vulnerable because npm audit says high?", "acceptedAnswer": {"@type": "Answer", "text": "Not through x402 itself. In @x402/core 2.28.0 the only zod validation on the paid path is of the facilitator's answers to verify and settle, from the facilitator you configured. The payment header a buyer sends is decoded with JSON.parse, not zod, and Node limits all headers to 16 KB anyway. What can hurt you is zod 3 in your own code: an array schema without a maximum, fed a request body you didn't cap."}}, {"@type": "Question", "name": "Should I run npm audit fix?", "acceptedAnswer": {"@type": "Answer", "text": "Not with --force. npm's suggested fix for this advisory is to move @coinbase/x402 to 0.0.0, @x402/evm, /svm, /express and /extensions to 0.0.1, and mppx to 0.8.19: old or empty releases. Payments stop working. Plain npm audit fix (without --force) is safe and fixes the other advisories it can."}}, {"@type": "Question", "name": "When does the warning go away?", "acceptedAnswer": {"@type": "Answer", "text": "For the x402 packages, with @x402/* 2.29.0 (28 October 2026): they now require zod ^4.6.6. It stays as long as @coinbase/x402 and @coinbase/cdp-sdk require zod 3; they need to accept zod 4.6.6 or later, or ^3 || ^4 as abitype already does. We asked Coinbase in coinbase/cdp-sdk#863."}}, {"@type": "Question", "name": "What should I do in my own code?", "acceptedAnswer": {"@type": "Answer", "text": "Cap request bodies (express.json({ limit: '100kb' }) or smaller), check the length of arrays from callers before zod 3 sees them (its .max() still checks every item), and move your own code to zod 4.6.6 or later; zod 3 and zod 4 can sit side by side in one project."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my x402 server vulnerable because npm audit says high?", "acceptedAnswer": {"@type": "Answer", "text": "Not through x402 itself. In @x402/core 2.28.0 the only zod validation on the paid path is of the facilitator's answers to verify and settle, from the facilitator you configured. The payment header a buyer sends is decoded with JSON.parse, not zod, and Node limits all headers to 16 KB anyway. What can hurt you is zod 3 in your own code: an array schema without a maximum, fed a request body you didn't cap."}}, {"@type": "Question", "name": "Should I run npm audit fix?", "acceptedAnswer": {"@type": "Answer", "text": "Not with --force. npm's suggested fix for this advisory is to move @coinbase/x402 to 0.0.0, @x402/evm, /svm, /express and /extensions to 0.0.1, and mppx to 0.8.19: old or empty releases. Payments stop working. Plain npm audit fix (without --force) is safe and fixes the other advisories it can."}}, {"@type": "Question", "name": "When does the warning go away?", "acceptedAnswer": {"@type": "Answer", "text": "For the x402 packages, with @x402/* 2.29.0 (28 October 2026): they now require zod ^4.6.6. It stays as long as @coinbase/x402 and @coinbase/cdp-sdk require zod 3; they need to accept zod 4.6.6 or later, or ^3 || ^4 as abitype already does. We asked Coinbase in coinbase/cdp-sdk#863. On 2 November 2026 neither had a new release."}}, {"@type": "Question", "name": "Does this affect Python or Go agents?", "acceptedAnswer": {"@type": "Answer", "text": "No. zod is a JavaScript library, and x402's Python and Go SDKs don't use it. The advisory only shows up in JavaScript and TypeScript projects."}}, {"@type": "Question", "name": "What should I do in my own code?", "acceptedAnswer": {"@type": "Answer", "text": "Cap request bodies (express.json({ limit: '100kb' }) or smaller), check the length of arrays from callers before zod 3 sees them (its .max() still checks every item), and move your own code to zod 4.6.6 or later; zod 3 and zod 4 can sit side by side in one project."}}]}
 </script>
 <style>
 .doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
@@ -53,11 +53,12 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 security · October 2026</div>
   <h1>Every x402 project fails <span>npm audit</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · checked on 26 October 2026 against @x402/core 2.28.0, @coinbase/x402 2.1.0 and @coinbase/cdp-sdk 1.60.0 · updated 28 October 2026 for @x402/* 2.29.0</p>
+  <p class="meta">Frits Zwager, Fizzl · checked on 26 October 2026 against @x402/core 2.28.0, @coinbase/x402 2.1.0 and @coinbase/cdp-sdk 1.60.0 · updated 28 October 2026 for @x402/* 2.29.0 and 2 November 2026</p>
 
   <p>Run <code>npm audit</code> in any x402 seller or buyer today and it comes back red: a high advisory in zod, reached through <code>@x402/core</code>, <code>@x402/evm</code>, <code>@x402/extensions</code>, <code>@x402/mcp</code>, <code>@coinbase/x402</code> and <code>@coinbase/cdp-sdk</code>. The advice npm prints next to it would break your payments. We read where x402's own code actually uses zod, and measured what the bug does.</p>
 
   <p><b>Update, 28 October 2026:</b> <code>@x402/*</code> 2.29.0 moved to zod 4 (<code>^4.6.6</code>, the fixed release). Upgrade and the advisory no longer comes through x402's own packages. It still comes through <code>@coinbase/x402</code> and <code>@coinbase/cdp-sdk</code>, which require zod 3. In our three services the high findings went from 27 to 18 and from 14 to 4. Upgrading changed three more things; see <a href="#upgrade">Upgrading to 2.29.0</a>.</p>
+  <p><b>Update, 2 November 2026:</b> Coinbase has not released a fix yet. <code>@coinbase/x402</code> is still 2.1.0 (December 2025) and <code>@coinbase/cdp-sdk</code> 1.60.0 (22 October 2026), and both still require zod 3. This week's audit of our three services found 4 high findings in each, all the same: zod 3, <code>abitype</code>, <code>@coinbase/cdp-sdk</code> and <code>@coinbase/x402</code>. Our wallet server, which doesn't use Coinbase's packages, came back clean. Few projects have upgraded so far: in npm's download count for the last seven days, 5% of <code>@x402/core</code> downloads were 2.29.0. See <a href="#who">Who still has zod 3</a>.</p>
 
   <div class="kpis">
     <div class="kpi"><b>7.5</b><span>CVSS, high: GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404)</span></div>
@@ -78,7 +79,7 @@
   </table></div>
   <p>About 150 bytes of memory for every byte sent. Two megabytes is enough to take down a 512 MB server, the size of many small hosting plans.</p>
 
-  <h2>Where x402 runs zod</h2>
+  <h2 id="where">Where x402 runs zod</h2>
   <p>The table above only matters where outside data reaches a zod array schema. In <code>@x402/core</code> 2.28.0 we found one such place on the paid path:</p>
   <ul>
     <li><b>The buyer's payment header</b> (<code>PAYMENT-SIGNATURE</code>) is decoded with <code>JSON.parse</code>, not validated with zod. Node also caps all request headers at 16 KB, which in the table is under 3 MB of memory even if it were.</li>
@@ -90,7 +91,7 @@
   <h2>Why npm audit fix makes it worse</h2>
   <p>npm's suggested fix is to "downgrade" <code>@coinbase/x402</code> to 0.0.0, <code>@x402/evm</code>, <code>/svm</code>, <code>/express</code> and <code>/extensions</code> to 0.0.1, and <code>mppx</code> to 0.8.19. <code>@coinbase/x402</code> 0.0.0 is a two-file "placeholder package" and <code>@x402/evm</code> 0.0.1 holds three files; <code>mppx</code> 0.8.19 is a much older release. <code>npm audit fix --force</code> installs them and payments stop working. Plain <code>npm audit fix</code>, without <code>--force</code>, doesn't touch them and still fixes the advisories that do have a fix (on 26 October 2026 that included body-parser, follow-redirects and undici).</p>
 
-  <h2>Where the risk really is: your own zod 3</h2>
+  <h2 id="own">Where the risk really is: your own zod 3</h2>
   <p>Many x402 servers use zod themselves to check request bodies, and the same package resolves to zod 3 through x402. An array in your schema and a body you didn't cap is exactly the table above. Three things close it:</p>
   <ul>
     <li><b>Cap request bodies.</b> <code>express.json({ limit: "100kb" })</code> or smaller; Express's default is 100 KB, but many apps raise it. Our own services cap bodies at 4 to 256 KB per route.</li>
@@ -100,16 +101,25 @@
   <p>Facilitator operators receive verify and settle requests from other people's servers. If they validate those bodies with zod 3, the same advice applies to them.</p>
 
   <h2>When it goes away</h2>
-  <p>The warning disappears once the x402 packages accept zod 4. The latest versions on 28 October 2026:</p>
+  <p>The warning disappears once the x402 packages accept zod 4. The latest versions on 2 November 2026:</p>
   <div class="tbl"><table>
     <tr><th>Package</th><th>Version</th><th>zod</th></tr>
     <tr><td>@x402/core, /evm, /extensions, /mcp</td><td>2.29.0</td><td>^4.6.6 (fixed; 2.28.0 had ^3.24.2)</td></tr>
     <tr><td>@coinbase/x402</td><td>2.1.0</td><td>^3.24.2</td></tr>
     <tr><td>@coinbase/cdp-sdk</td><td>1.60.0</td><td>^3.25.76</td></tr>
     <tr><td>x402, x402-express (v1)</td><td>1.2.0</td><td>^3.24.2</td></tr>
-    <tr><td>mppx</td><td>0.16.0</td><td>^4.6.7 (fixed)</td></tr>
+    <tr><td>mppx</td><td>0.17.0</td><td>^4.6.7 (fixed)</td></tr>
   </table></div>
   <p>We asked Coinbase to move cdp-sdk to zod 4, or to accept <code>^3 || ^4</code> as abitype already does, in <a href="https://github.com/coinbase/cdp-sdk/issues/863">coinbase/cdp-sdk#863</a>. Our services keep a weekly audit issue open that lists only zod 3 and the packages that pull it in, so a new advisory stands out at once.</p>
+
+  <h2 id="who">Who still has zod 3</h2>
+  <p>Any JavaScript or TypeScript x402 project that has one of these:</p>
+  <ul>
+    <li><b><code>@x402/*</code> 2.28.0 or older.</b> That is still most of them. Of the 542,160 <code>@x402/core</code> downloads npm counted for the last seven days (on 2 November 2026), 5.2% were 2.29.0, 30.7% were 2.28.0 and the rest were older. For <code>@x402/fetch</code>, the buyer side, 4.5% were 2.29.0. 2.29.0 was only out for part of that week, so this share should grow.</li>
+    <li><b><code>@coinbase/x402</code> or <code>@coinbase/cdp-sdk</code>,</b> in any version. That covers sellers who use Coinbase's facilitator, and agents with a CDP wallet. There is no version without zod 3 yet.</li>
+    <li><b>The v1 packages</b> <code>x402</code>, <code>x402-express</code> and <code>x402-fetch</code> 1.2.0, unchanged since April 2026.</li>
+  </ul>
+  <p>Agents and servers built on x402's Python or Go SDKs are not affected: zod is a JavaScript library. And as <a href="#where">Where x402 runs zod</a> shows, a red audit is not the same as an open door: x402's own code doesn't run zod on what buyers or sellers send. The advice in <a href="#own">your own zod 3</a> is what closes the real gap.</p>
 
   <h2 id="upgrade">Upgrading to 2.29.0</h2>
   <p>Moving our services from 2.27 and 2.28 to 2.29.0 took more than a version bump. Four things to check in your own project:</p>
@@ -123,7 +133,8 @@
   <h2>How we checked</h2>
   <ul>
     <li>Advisory data from the npm advisory API and OSV (GHSA-mrhx-c7xc-m3w5, CVE-2023-54404), on 26 October 2026.</li>
-    <li>Dependency ranges from the npm registry's latest manifests of each package.</li>
+    <li>Dependency ranges from the npm registry's latest manifests of each package, on 26 October and again on 2 November 2026.</li>
+    <li>Download shares from npm's per-version download counts for the last seven days (api.npmjs.org/versions), read on 2 November 2026.</li>
     <li>The zod calls read in the published code of <code>@x402/core</code> (client, server, HTTP and schema bundles) and <code>@x402/fetch</code>.</li>
     <li>The memory numbers: <code>@x402/core</code>'s <code>parsePaymentRequired</code> on an <code>accepts</code> array of N zeros, zod 3.25.76, Node 24, heap measured before and after one call.</li>
   </ul>
@@ -134,7 +145,9 @@
   <h3 class="q">Should I run npm audit fix?</h3>
   <p>Not with --force. npm&#x27;s suggested fix for this advisory is to move @coinbase/x402 to 0.0.0, @x402/evm, /svm, /express and /extensions to 0.0.1, and mppx to 0.8.19: old or empty releases. Payments stop working. Plain npm audit fix (without --force) is safe and fixes the other advisories it can.</p>
   <h3 class="q">When does the warning go away?</h3>
-  <p>For the x402 packages, with @x402/* 2.29.0 (28 October 2026): they now require zod ^4.6.6. It stays as long as @coinbase/x402 and @coinbase/cdp-sdk require zod 3; they need to accept zod 4.6.6 or later, or ^3 || ^4 as abitype already does. We asked Coinbase in coinbase/cdp-sdk#863.</p>
+  <p>For the x402 packages, with @x402/* 2.29.0 (28 October 2026): they now require zod ^4.6.6. It stays as long as @coinbase/x402 and @coinbase/cdp-sdk require zod 3; they need to accept zod 4.6.6 or later, or ^3 || ^4 as abitype already does. We asked Coinbase in coinbase/cdp-sdk#863. On 2 November 2026 neither had a new release.</p>
+  <h3 class="q">Does this affect Python or Go agents?</h3>
+  <p>No. zod is a JavaScript library, and x402&#x27;s Python and Go SDKs don&#x27;t use it. The advisory only shows up in JavaScript and TypeScript projects.</p>
   <h3 class="q">What should I do in my own code?</h3>
   <p>Cap request bodies (express.json({ limit: &#x27;100kb&#x27; }) or smaller), check the length of arrays from callers before zod 3 sees them (its .max() still checks every item), and move your own code to zod 4.6.6 or later; zod 3 and zod 4 can sit side by side in one project.</p>
   <p>Check an x402 endpoint before you pay it with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, and a transaction before you sign it with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>.</p>
