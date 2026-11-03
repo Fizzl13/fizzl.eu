@@ -4,6 +4,10 @@
 // New English text needs a Dutch line below, or it simply stays English.
 (() => {
   const NL = {
+    // Which service answers which question (3 Nov 2026)
+    "Is what your agent signs safe?": "Is wat je agent tekent veilig?",
+    "Is this seller safe to pay, and does its 402 work?": "Is deze verkoper veilig om te betalen, en werkt zijn 402?",
+    "Which paid API should my agent use? It buys it.": "Welke betaalde API moet mijn agent gebruiken? Fizzl Buy koopt hem.",
     // Fizzl Pass block in the tools section (1 Nov 2026)
     "For agent owners who use these tools often: the Fizzl Pass gives 5 times the free limits and 10% of every paid call back as credit, on all four services. Bronze comes with Agent Wallet Pro ($5 for 30 days). Sellers can check a pass for free and give pass holders their own terms.": "Voor eigenaars van agents die deze tools vaak gebruiken: de Fizzl Pass geeft 5 keer de gratis limieten en 10% van elke betaalde call terug als tegoed, bij alle vier de diensten. Brons zit bij Agent Wallet Pro ($5 voor 30 dagen). Verkopers kunnen een pass gratis controleren en pass-houders hun eigen voorwaarden geven.",
     "How the pass works →": "Zo werkt de pass →",
@@ -101,7 +105,7 @@
     "Calling the endpoint the way a paying agent would…": "Het endpoint wordt aangeroepen zoals een betalende agent dat zou doen…",
     "WALLET SAFETY · FROM $0.01": "WALLETVEILIGHEID · VANAF $0,01",
     "Check it before your agent signs.": "Controleer het voordat je agent tekent.",
-    "A green, orange or red verdict before an agent or wallet signs a transaction, a token approval or a signature, or buys a token. Paid answers come with the reasons and a signed receipt.": "Een groen, oranje of rood oordeel voordat een agent of wallet een transactie, tokentoestemming of handtekening ondertekent, of een token koopt. Betaalde antwoorden komen met de redenen en een ondertekend bewijs.",
+    "A green, orange or red verdict before an agent or wallet signs a transaction, a token approval or a signature, or buys a token. Paid answers come with the reasons, what to change to get green, and a signed receipt.": "Een groen, oranje of rood oordeel voordat een agent of wallet een transactie, tokentoestemming of handtekening ondertekent, of een token koopt. Betaalde antwoorden komen met de redenen, wat er moet veranderen voor groen, en een ondertekend bewijs.",
     "OPEN PRESIGN-GUARD ↗": "OPEN PRESIGN-GUARD ↗", "TOKEN CHECK": "TOKENCHECK", "OR PASTE A TOKEN ADDRESS": "OF PLAK EEN TOKENADRES",
     "CHECK →": "CONTROLEER →", "Pick a token.": "Kies een token.",
     "BUYS FOR YOUR AGENT · $0.02 A PURCHASE": "KOOPT IN VOOR JE AGENT · $0,02 PER AANKOOP",

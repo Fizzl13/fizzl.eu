@@ -134,7 +134,7 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 .tl-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);gap:28px;align-items:start;animation:tl-in .35s ease}
 .tl-panel[hidden]{display:none}
 @keyframes tl-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.tl-copy{padding:18px 0}.tl-copy h3{font-family:"Unbounded",Arial,sans-serif;font-size:34px;font-weight:600;line-height:1.05;margin:18px 0 14px}.tl-copy p{color:#b8c5c3;font-size:16px;line-height:1.7;max-width:560px}
+.tl-which{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}.tl-which li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}.tl-which b{color:var(--mint);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600}.tl-which span{color:#dfe9e7;font-size:15px;line-height:1.45}@media(max-width:800px){.tl-which{grid-template-columns:1fr;gap:0}}.tl-copy{padding:18px 0}.tl-copy h3{font-family:"Unbounded",Arial,sans-serif;font-size:34px;font-weight:600;line-height:1.05;margin:18px 0 14px}.tl-copy p{color:#b8c5c3;font-size:16px;line-height:1.7;max-width:560px}
 .dt-chip.active{border-color:var(--mint);color:var(--mint);background:rgba(97,245,195,.08)}
 .tl-verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:54px;margin:6px 0 4px}
 .tl-badge{font:700 18px/1 "Unbounded",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:12px 18px;border-radius:999px;border:1px solid currentColor}
