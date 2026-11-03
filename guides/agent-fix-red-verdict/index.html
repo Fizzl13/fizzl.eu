@@ -21,7 +21,7 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "Red is a verdict, not a direction: how an AI agent fixes a red pre-sign check", "datePublished": "2026-11-03", "dateModified": "2026-11-03", "image": "https://fizzl.eu/guides/agent-fix-red-verdict/fix-red-poster.jpg", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-fix-red-verdict/", "about": ["AI agent security", "pre-sign check", "transaction security for AI agents", "x402", "presign-guard"]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an AI agent do when a pre-sign check says red?", "acceptedAnswer": {"@type": "Answer", "text": "Not retry the same request, and not sign. With presign-guard, read each reason's fix: with retry \"change\", rebuild the request as the fix says and check it again, signing only on green; with \"elsewhere\" or \"ask\", use another contract, pool or site, or ask the user; with \"never\", don't sign at all."}}, {"@type": "Question", "name": "Does the fix change the verdict?", "acceptedAnswer": {"@type": "Answer", "text": "No. The verdict is the check's. The fix is advice for the next attempt, and the rebuilt request goes through the full check again."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The quick verdict (POST /v1/check/quick) is free. The full answer with the reasons, the details and the fix (POST /v1/check) is $0.01 per check, paid by the agent over x402 or MPP. No account or API key."}}, {"@type": "Question", "name": "Which chains does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Every chain presign-guard checks: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Monad, X Layer and Robinhood Chain, plus Solana, the XRP Ledger, Algorand, Stellar and NEAR, over HTTP and MCP."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an AI agent do when a pre-sign check says red?", "acceptedAnswer": {"@type": "Answer", "text": "Not retry the same request, and not sign. With presign-guard, read each reason's fix: with retry \"change\", rebuild the request as the fix says and check it again, signing only on green; with \"elsewhere\" or \"ask\", use another contract, pool or site, or ask the user; with \"never\", don't sign at all."}}, {"@type": "Question", "name": "Does the fix change the verdict?", "acceptedAnswer": {"@type": "Answer", "text": "No. The verdict is the check's. The fix is advice for the next attempt, and the rebuilt request goes through the full check again."}}, {"@type": "Question", "name": "Does a green verdict mean the transaction is safe?", "acceptedAnswer": {"@type": "Answer", "text": "It means nothing wrong was found in what was checked. Every presign-guard answer lists checked and not_checked: what ran, what couldn't run this time (checks_complete is then false), which fields were missing (send names them) and what is out of scope."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The quick verdict (POST /v1/check/quick) is free. The full answer with the reasons, the details and the fix (POST /v1/check) is $0.01 per check, paid by the agent over x402 or MPP. No account or API key."}}, {"@type": "Question", "name": "Which chains does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Every chain presign-guard checks: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Monad, X Layer and Robinhood Chain, plus Solana, the XRP Ledger, Algorand, Stellar and NEAR, over HTTP and MCP."}}]}
 </script>
 <style>
 .doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
@@ -99,6 +99,23 @@ for (let i = 0; i &lt; 3; i++) {
 return askUser();                              // the same result twice: stop retrying</code></pre>
   <p>Two rules make it safe. The fix never changes the verdict: every rebuilt request is checked again in full, and only green gets signed. And when the same request comes back the same way twice, stop: more attempts won't help, the missing piece is something the agent can't change.</p>
 
+  <h2>And green? Read what it covered</h2>
+  <p>The same problem has a mirror image. A green check is easy to over-read: it means nothing wrong was found <i>in what was checked</i>, never more. Addy Osmani put it in one line in <a href="https://x.com/addyosmani/status/2117512471930167377" target="_blank" rel="noopener">his piece on critical thinking with agents</a>: <i>a green check means one thing. What did it check? What did it not check?</i></p>
+  <p>So every presign-guard answer now also says that, green or not:</p>
+  <pre><code>"checks_complete": true,
+"checked": [
+  { "check": "permissions", "what": "What signing grants: allowances, transfer rights and payments…" },
+  { "check": "reputation",  "what": "GoPlus address and contract security for 2 addresses…" },
+  { "check": "sanctions",   "what": "The addresses against the OFAC SDN sanctions list." }
+],
+"not_checked": [
+  { "check": "simulation", "because": "not_sent", "send": "from",
+    "why": "No from: the transaction wasn't simulated, so hidden approvals or transfers inside the call weren't looked for." },
+  { "check": "site", "because": "not_sent", "send": "origin", "why": "No origin: …" }
+]</code></pre>
+  <p>Each <code>not_checked</code> item says why: <code>unavailable</code> (a source didn't answer this time, and <code>checks_complete</code> turns false), <code>not_sent</code> (the request lacks a field; <code>send</code> names it, so the agent can ask again for a fuller check) or <code>out_of_scope</code> (something presign-guard doesn't check, and what does). An agent that reads it can treat a green with <code>checks_complete: false</code> as a green on less than usual: ask again, or keep the amount small.</p>
+  <p>x402 Doctor's pre-payment check, for the seller side, answers the same way. Its "go" lists what it read and leaves two things out of scope every time: whether the seller answers your own request (Doctor doesn't pay), and what your agent signs to pay (that is presign-guard's job).</p>
+
   <h2>What it covers</h2>
   <ul>
     <li><b>Allowances and signatures:</b> exact amounts instead of unlimited, an expiry within the hour, the canonical Permit2 contract, one NFT instead of a whole collection, personal_sign or typed data instead of <code>eth_sign</code>.</li>
@@ -114,7 +131,7 @@ return askUser();                              // the same result twice: stop re
   <p>The quick verdict is free and returns only green, orange or red:</p>
   <pre><code>curl -s https://presign-guard.fizzl.eu/v1/check/quick -H 'content-type: application/json' \
   -d '{"type":"approval","chainId":8453,"token":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","spender":"0x6ff5693b99212da76ad316178a184ab56d299b43","amount":"115792089237316195423570985008687907853269984665640564039457584007913129639935"}'</code></pre>
-  <p>The same body at <code>POST /v1/check</code> returns the reasons, the details and the fix for $0.01, paid by the agent itself over x402 (USDC on Base, Solana, Monad, Algorand or Stellar, RLUSD on the XRP Ledger, USD₮0 on X Layer) or MPP. No account, no API key. Agents connect over MCP with:</p>
+  <p>The same body at <code>POST /v1/check</code> returns the reasons, the details, the fix and what was and wasn't checked for $0.01, paid by the agent itself over x402 (USDC on Base, Solana, Monad, Algorand or Stellar, RLUSD on the XRP Ledger, USD₮0 on X Layer) or MPP. No account, no API key. Agents connect over MCP with:</p>
   <pre><code>claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp</code></pre>
   <p>More on the check itself: <a href="https://presign-guard.fizzl.eu/">presign-guard.fizzl.eu</a> and its <a href="https://presign-guard.fizzl.eu/llms.txt">llms.txt</a>.</p>
 
@@ -123,6 +140,8 @@ return askUser();                              // the same result twice: stop re
   <p>Not retry the same request, and not sign. Read each reason's fix: with retry <code>change</code>, rebuild the request as the fix says and check it again, signing only on green; with <code>elsewhere</code> or <code>ask</code>, use another contract, pool or site, or ask the user; with <code>never</code>, don't sign at all.</p>
   <h3>Does the fix change the verdict?</h3>
   <p>No. The verdict is the check's. The fix is advice for the next attempt, and the rebuilt request goes through the full check again.</p>
+  <h3>Does a green verdict mean the transaction is safe?</h3>
+  <p>It means nothing wrong was found in what was checked. The answer lists <code>checked</code> and <code>not_checked</code>: what ran, what couldn't run this time, which fields were missing and what is out of scope.</p>
   <h3>What does it cost?</h3>
   <p>The quick verdict is free. The full answer with the reasons, the details and the fix is $0.01 per check, paid by the agent over x402 or MPP.</p>
 
