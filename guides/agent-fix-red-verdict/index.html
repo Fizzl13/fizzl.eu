@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red is a verdict, not a direction: how an AI agent fixes a red pre-sign check (November 2026)</title>
+<meta name="description" content="Most pre-sign checks tell an AI agent one thing: stop. presign-guard now returns a fix with every orange or red reason: what a safe request looks like, what to change, which field, and whether a retry makes sense at all. How it works, a retry loop for your agent, and what it covers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/agent-fix-red-verdict/">
+<meta property="og:title" content="Red is a verdict, not a direction">
+<meta property="og:description" content="Most pre-sign checks tell your AI agent one thing: stop. presign-guard also tells it how to fix it.">
+<meta property="og:image" content="https://fizzl.eu/guides/agent-fix-red-verdict/fix-red-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/agent-fix-red-verdict/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Red is a verdict, not a direction: how an AI agent fixes a red pre-sign check", "datePublished": "2026-11-03", "dateModified": "2026-11-03", "image": "https://fizzl.eu/guides/agent-fix-red-verdict/fix-red-poster.jpg", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-fix-red-verdict/", "about": ["AI agent security", "pre-sign check", "transaction security for AI agents", "x402", "presign-guard"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an AI agent do when a pre-sign check says red?", "acceptedAnswer": {"@type": "Answer", "text": "Not retry the same request, and not sign. With presign-guard, read each reason's fix: with retry \"change\", rebuild the request as the fix says and check it again, signing only on green; with \"elsewhere\" or \"ask\", use another contract, pool or site, or ask the user; with \"never\", don't sign at all."}}, {"@type": "Question", "name": "Does the fix change the verdict?", "acceptedAnswer": {"@type": "Answer", "text": "No. The verdict is the check's. The fix is advice for the next attempt, and the rebuilt request goes through the full check again."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The quick verdict (POST /v1/check/quick) is free. The full answer with the reasons, the details and the fix (POST /v1/check) is $0.01 per check, paid by the agent over x402 or MPP. No account or API key."}}, {"@type": "Question", "name": "Which chains does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Every chain presign-guard checks: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Monad, X Layer and Robinhood Chain, plus Solana, the XRP Ledger, Algorand, Stellar and NEAR, over HTTP and MCP."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc p{margin:0 0 14px}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+.vid{width:100%;border-radius:16px;border:1px solid var(--line);margin:8px 0 26px;background:#000;aspect-ratio:16/9}
+.r{color:#ff6b6b}.g{color:var(--mint)}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a><a href="https://wallet.fizzl.eu/">WALLET</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent guide · November 2026</div>
+  <h1>Red is a verdict. <span>Your agent needs a direction.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · presign-guard, named below, is ours</p>
+
+  <video class="vid" src="fix-red.mp4" poster="fix-red-poster.jpg" controls playsinline preload="none"></video>
+
+  <p>An AI agent is about to sign a transaction. It asks a security check first, and gets back one word: <b class="r">red</b>. Then what?</p>
+  <p>Most pre-sign checks stop there: approve or deny; approve, warn or block; a score. That verdict matters, because it keeps the agent from signing something dangerous. But an agent that only hears "stop" does one of two things: it tries the same request again, or it gives up and hands the problem back to a person. m4lkxx's piece on <a href="https://x.com/m4lkxx/status/2114338456750997922" target="_blank" rel="noopener">harnesses, loops and graphs</a> puts it in one line: <i>red is not feedback, it is a verdict.</i> Feedback says what is wrong, where, and what to try next.</p>
+  <p>So we changed what presign-guard answers. Since 3 November 2026, every orange or red reason it returns carries a <b>fix</b>: what to change to get to <b class="g">green</b>. As far as we could find, it is the first pre-sign check for AI agents that does this.</p>
+
+  <h2>What the answer looks like</h2>
+  <p>A real Uniswap v4 swap on Base with no minimum anywhere in the transaction (no <code>amountOutMinimum</code>, no <code>TAKE_ALL</code> minimum, no <code>SWEEP</code> amountMin), checked with <code>POST https://presign-guard.fizzl.eu/v1/check</code>. Shortened: the info reasons and the subject are left out.</p>
+  <pre><code>{
+  "verdict": "orange",
+  "fixable": true,
+  "reasons": [{
+    "code": "V4_SWAP_NO_LIMIT",
+    "severity": "orange",
+    "fix": {
+      "expected": "a minimum you receive",
+      "saw": "amountOutMinimum 0 and no other check on what arrives",
+      "change": "Set amountOutMinimum to your quote minus your slippage (for example 0.5%); a TAKE_ALL minAmount or the router's SWEEP amountMin works too.",
+      "retry": "change",
+      "set": { "amountOutMinimum": "quote × (1 − slippage)" }
+    }
+  }]
+}</code></pre>
+  <p>Each fix has <code>expected</code> (what a safe request looks like), <code>saw</code> (what this one does), <code>change</code> (what to do), <code>set</code> (the field to set, where there is one) and <code>retry</code>. The whole answer gets <code>fixable: true</code> when every orange and red reason can be changed away.</p>
+
+  <h2>Four kinds of retry</h2>
+  <div class="tbl"><table>
+    <tr><th>retry</th><th>Meaning</th><th>Examples</th></tr>
+    <tr><td><code>change</code></td><td>The request can be rebuilt into a green one. Apply the change and check again.</td><td>An exact approval amount instead of unlimited; an expiry within the hour; the seller's own payTo and amount from its 402; the real token instead of a copy; a swap minimum.</td></tr>
+    <tr><td><code>elsewhere</code></td><td>Nothing in this request fixes it: the contract, pool or site is the problem.</td><td>An unverified contract; a Uniswap v4 hook that can block withdrawals or be upgraded; a look-alike site.</td></tr>
+    <tr><td><code>ask</code></td><td>Only the user can decide.</td><td>A smart account to delegate the wallet to (EIP-7702); a token's own transfer tax; a brand-new wallet as spender.</td></tr>
+    <tr><td><code>never</code></td><td>Don't sign. No version of this is safe.</td><td>A sanctioned address, a phishing site, a signature that lets a plain wallet take your tokens, a honeypot token.</td></tr>
+  </table></div>
+
+  <h2>A retry loop for your agent</h2>
+  <pre><code>let req = buildRequest();
+for (let i = 0; i &lt; 3; i++) {
+  const r = await check(req);                 // POST /v1/check
+  if (r.verdict === "green") return sign(req);
+  if (!r.fixable) return askUser(r);           // elsewhere, ask or never
+  req = applyFixes(req, r.reasons.map((x) =&gt; x.fix));
+}
+return askUser();                              // the same result twice: stop retrying</code></pre>
+  <p>Two rules make it safe. The fix never changes the verdict: every rebuilt request is checked again in full, and only green gets signed. And when the same request comes back the same way twice, stop: more attempts won't help, the missing piece is something the agent can't change.</p>
+
+  <h2>What it covers</h2>
+  <ul>
+    <li><b>Allowances and signatures:</b> exact amounts instead of unlimited, an expiry within the hour, the canonical Permit2 contract, one NFT instead of a whole collection, personal_sign or typed data instead of <code>eth_sign</code>.</li>
+    <li><b>Tokens:</b> the real contract for a copy (<code>set.token</code>); honeypots and scam airdrops are <code>never</code>.</li>
+    <li><b>Recipients and sites:</b> the address a look-alike imitates (<code>set.to</code>), or the real site.</li>
+    <li><b>x402 payments</b>, checked against the seller's own 402: its payTo, amount, asset, timeout and EIP-712 domain.</li>
+    <li><b>Uniswap v4:</b> the swap limit to set (<code>amountOutMinimum</code> or <code>amountInMaximum</code>) and withdrawal minimums; a hook problem is <code>elsewhere</code>.</li>
+    <li><b>EIP-7702:</b> a delegation valid on every chain gets its chain id; a delegate the user didn't choose is <code>ask</code>.</li>
+  </ul>
+  <p>It runs on every chain presign-guard checks: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Monad, X Layer and Robinhood Chain, plus Solana, the XRP Ledger, Algorand, Stellar and NEAR, over HTTP and over MCP.</p>
+
+  <h2>Try it</h2>
+  <p>The quick verdict is free and returns only green, orange or red:</p>
+  <pre><code>curl -s https://presign-guard.fizzl.eu/v1/check/quick -H 'content-type: application/json' \
+  -d '{"type":"approval","chainId":8453,"token":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","spender":"0x6ff5693b99212da76ad316178a184ab56d299b43","amount":"115792089237316195423570985008687907853269984665640564039457584007913129639935"}'</code></pre>
+  <p>The same body at <code>POST /v1/check</code> returns the reasons, the details and the fix for $0.01, paid by the agent itself over x402 (USDC on Base, Solana, Monad, Algorand or Stellar, RLUSD on the XRP Ledger, USD₮0 on X Layer) or MPP. No account, no API key. Agents connect over MCP with:</p>
+  <pre><code>claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp</code></pre>
+  <p>More on the check itself: <a href="https://presign-guard.fizzl.eu/">presign-guard.fizzl.eu</a> and its <a href="https://presign-guard.fizzl.eu/llms.txt">llms.txt</a>.</p>
+
+  <h2>Questions</h2>
+  <h3>What should an AI agent do when a pre-sign check says red?</h3>
+  <p>Not retry the same request, and not sign. Read each reason's fix: with retry <code>change</code>, rebuild the request as the fix says and check it again, signing only on green; with <code>elsewhere</code> or <code>ask</code>, use another contract, pool or site, or ask the user; with <code>never</code>, don't sign at all.</p>
+  <h3>Does the fix change the verdict?</h3>
+  <p>No. The verdict is the check's. The fix is advice for the next attempt, and the rebuilt request goes through the full check again.</p>
+  <h3>What does it cost?</h3>
+  <p>The quick verdict is free. The full answer with the reasons, the details and the fix is $0.01 per check, paid by the agent over x402 or MPP.</p>
+
+  <h2>How we checked "first"</h2>
+  <p>Before writing "as far as we could find, the first", we looked at what other pre-sign and transaction checks for agents return, from their public pages on 3 November 2026: approve or deny with a simulation and balance changes, a verdict with threat data, or approve, warn or block with a score and an explanation. None of them, as described, returns what to change to get an approval. If you know one that does, tell us at <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and we will correct this page.</p>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
