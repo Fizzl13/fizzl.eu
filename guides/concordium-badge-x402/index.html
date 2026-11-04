@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prove your x402 payTo is yours: a Concordium badge for sellers (November 2026)</title>
+<meta name="description" content="An AI agent can't tell from a 402 whether the payTo belongs to the seller. A Concordium badge ties it to an identity-backed agent, and x402 Doctor checks it before the agent pays. The steps, what it costs (about €0.10), and the mistakes to avoid, from registering x402 Doctor itself on mainnet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/concordium-badge-x402/">
+<meta property="og:title" content="Prove your x402 payTo is yours">
+<meta property="og:description" content="A Concordium badge for x402 sellers: the steps, the cost and the mistakes to avoid.">
+<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/concordium-badge-x402/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Prove your x402 payTo is yours: a Concordium badge for sellers", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "image": "https://fizzl.eu/og-image.jpg?v=4", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/concordium-badge-x402/", "about": ["x402", "Concordium", "agent identity", "CIS-8004", "payee verification"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does an AI agent know an x402 payTo really belongs to the seller?", "acceptedAnswer": {"@type": "Answer", "text": "It can't from the 402 alone: anyone can copy a seller's page or swap the address. With a Concordium badge, the seller's agent card names an agent in Concordium's Agent Registry, owned by an identity-verified account, and the card's hash is pinned on chain. x402 Doctor checks that the payTo is that agent's wallet or a key the agent bound with CIS-8, before the agent pays."}}, {"@type": "Question", "name": "What does a Concordium badge cost a seller?", "acceptedAnswer": {"@type": "Answer", "text": "On 4 November 2026 registering x402 Doctor's own agent was free (a sponsored transaction), linking the Base key was free, pinning the card cost about 15.6 CCD and binding the key about 28.1 CCD: about 44 CCD, roughly €0.10. You need a Concordium account with a verified identity."}}, {"@type": "Question", "name": "Which payTo addresses can a badge cover?", "acceptedAnswer": {"@type": "Answer", "text": "A Concordium payTo when it is the agent's wallet, and an EVM payTo (Base, X Layer, Monad and other EVM chains) when its key is bound to the agent with CIS-8. A payTo on Solana, the XRP Ledger, Algorand or Stellar shows as not-bound: the badge doesn't vouch for it."}}, {"@type": "Question", "name": "What happens when I change my agent card?", "acceptedAnswer": {"@type": "Answer", "text": "The badge breaks until you pin again: the card's SHA-256 must equal the metadata_hash on chain. Serve the card byte for byte from a file and run the pin step after every change."}}, {"@type": "Question", "name": "Does x402 Doctor hold my keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every transaction is signed in your own wallets: the Concordium Wallet for Web and, for the EVM key, MetaMask, which signs one message to show the public key (no transaction)."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc p{margin:0 0 14px}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc pre{background:rgba(3,14,15,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+.vid{width:100%;border-radius:16px;border:1px solid var(--line);margin:8px 0 26px;background:#000;aspect-ratio:16/9}
+.r{color:#ff6b6b}.g{color:var(--mint)}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a><a href="https://wallet.fizzl.eu/">WALLET</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Seller guide · November 2026</div>
+  <h1>Prove your x402 payTo <span>is yours.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 4 November 2026 · x402 Doctor, named below, is ours</p>
+
+  <p>An AI agent about to pay an x402 endpoint sees one address: the <code>payTo</code> in the 402. It can't tell whether that address belongs to the seller, or whether someone swapped it in, copied the seller's page, or runs a look-alike server. A <b>Concordium badge</b> closes that gap. It ties your endpoint to an agent in <a href="https://agent-registry.concordium.com" target="_blank" rel="noopener">Concordium's Agent Registry</a>, owned by an account with a verified identity, and says which wallet and which key are that agent's.</p>
+  <p>We did every step below for x402 Doctor itself on 4 November 2026: it is <a href="https://agent-registry-mcp.concordium.com/v1/check-badge/Mf22oVsbu3vf4Jb1cga49" target="_blank" rel="noopener">agent #5120 on mainnet</a>, and its own payee check now says <code>verified-external-key</code> for its payTo on Base, X Layer and Monad.</p>
+
+  <h2>What x402 Doctor checks</h2>
+  <p>Before an agent pays, x402 Doctor's free payee check (and its paid preflight) does this for your endpoint:</p>
+  <ol>
+    <li>Reads your agent card at <code>/.well-known/agent-card.json</code> and takes the Concordium badge from it.</li>
+    <li>Resolves the badge in the official registry. The badge's own contract decides mainnet (<code>&lt;10082,0&gt;</code>) or testnet; the card can't claim another chain.</li>
+    <li>Requires the agent to be Active, fetches the card at the on-chain <code>agent_uri</code>, and requires its SHA-256 to be the on-chain <code>metadata_hash</code>.</li>
+    <li>Requires that card to list your endpoint's origin. A copied card on another server fails here.</li>
+    <li>Gives each payTo an outcome: <code>verified-wallet</code> (a Concordium payTo is the agent's wallet), <code>verified-external-key</code> (an EVM payTo is the address of the key the agent bound with CIS-8), or <code>mismatch</code>, <code>not-bound</code>, <code>revoked</code>, <code>card-mismatch</code> or <code>endpoint-unlisted</code>.</li>
+  </ol>
+
+  <h2>The steps</h2>
+  <p>You need a Concordium account with a verified identity, a few dozen CCD, the <b>Concordium Wallet for Web</b> in Chrome or Brave, and MetaMask with your EVM payTo account. Do it on a computer: on 4 November the Concordium mobile app over WalletConnect answered "Unsupported method" to the registry app, and the pin page needs the browser wallet.</p>
+
+  <h3>1. Register your agent</h3>
+  <p>In <a href="https://agent-registry.concordium.com" target="_blank" rel="noopener">agent-registry.concordium.com</a>, choose Mainnet and connect the browser wallet. Register Agent, type <b>Native</b>, Metadata URL your card's address (<code>https://your-host/.well-known/agent-card.json</code>), then Sign &amp; Register. The wallet shows <code>CIS-8004.register</code> on contract <code>10082 (0)</code>; for us it was a free, sponsored transaction. Your agent appears under My Agents with an <b>Agent ID</b>.</p>
+
+  <h3>2. Put the badge in your card</h3>
+  <p>The badge is the agent's CIS-2 token address in its short form. The registry app's Agent ID is a longer form of the same address; the <a href="https://x402-doctor.fizzl.eu/concordium-agent.html">pin page</a> turns one into the other when you press Check. Add the badge extension to your card, and make sure the card lists your endpoint's origin in <code>url</code>, <code>services[].endpoint</code> or <code>supportedInterfaces[].url</code>:</p>
+  <pre><code>"capabilities": {
+  "extensions": [{
+    "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+    "required": false,
+    "params": {
+      "tokenAddress": "ccd:9dd9ca4d19e9393877d2c44b70f89acb/cis-2:&lt;your badge&gt;",
+      "owner": { "account": "ccd:9dd9ca4d19e9393877d2c44b70f89acb:&lt;your account&gt;" },
+      "agentWallet": "ccd:9dd9ca4d19e9393877d2c44b70f89acb:&lt;your account&gt;",
+      "contracts": {
+        "cis8004": "ccd:9dd9ca4d19e9393877d2c44b70f89acb:10082.0",
+        "cis8": "ccd:9dd9ca4d19e9393877d2c44b70f89acb:10081.0"
+      },
+      "verification": {
+        "service": "Concordium Agent Registry",
+        "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/&lt;your badge&gt;"
+      }
+    }
+  }]
+}</code></pre>
+  <p>A card shows one badge. Serve it byte for byte from a file: its hash goes on chain in the next step.</p>
+
+  <h3>3. Pin the card</h3>
+  <p>On <a href="https://x402-doctor.fizzl.eu/concordium-agent.html">x402-doctor.fizzl.eu/concordium-agent.html</a>, enter the badge (or the Agent ID) and your card's URL, press Check, then Connect and sign. The browser wallet signs <code>setAgentURI</code> with your card's SHA-256 (about 15.6 CCD for us). The page waits for Concordium's own badge check and should end with "Pinned: the badge is valid."</p>
+
+  <h3>4. Bind your EVM payTo (optional, but this is what verifies a Base payTo)</h3>
+  <p>First link the key in the registry app: Register Agent → <b>Cross-Chain</b> → your chain (Base) → Connect Wallet with MetaMask on your payTo account → Prove Ownership → Link Key. When it says "Key linked. Now Sign &amp; Register", <b>stop</b>: Sign &amp; Register would create a second agent. Close the window, go back to the pin page and press <b>Find my key and bind it</b>. MetaMask signs one message to show your public key (no transaction), and the browser wallet signs <code>setExternalReference</code> (about 28.1 CCD for us). One bound key covers that address on every EVM chain you are paid on.</p>
+
+  <h3>5. Check it</h3>
+  <ul>
+    <li>Concordium's own check: <code>https://agent-registry-mcp.concordium.com/v1/check-badge/&lt;your badge&gt;</code> should say <code>"badge_valid": true</code> with no issues.</li>
+    <li>x402 Doctor's free payee check on your paid URL, on <a href="https://x402-doctor.fizzl.eu/">x402-doctor.fizzl.eu</a> or as the MCP tool <code>x402_payee_check</code>: each EVM payTo should read <code>verified-external-key</code>.</li>
+  </ul>
+
+  <h2>Mistakes we made, so you don't</h2>
+  <ul>
+    <li><b>An empty badge field</b> on the pin page gave a cryptic JSON error. Fixed on 4 November: it now says what to fill in, and accepts the registry's Agent ID.</li>
+    <li><b>The mobile wallet.</b> WalletConnect from the Concordium app failed with "Unsupported method"; the browser wallet worked first time.</li>
+    <li><b>Changing the card</b> after pinning breaks the badge (hash mismatch) until you pin again. Between our card update and the pin, Concordium's check reported exactly that.</li>
+    <li><b>Sign &amp; Register in step 4</b> would mint a second agent. Stop at "Key linked".</li>
+  </ul>
+
+  <h2>What it doesn't cover</h2>
+  <p>A badge vouches for Concordium and EVM payTos. Doctor reports a payTo on Solana, the XRP Ledger, Algorand or Stellar as <code>not-bound</code> (the agent's CIS-8 key is for EVM). For those, an ERC-8004 registration with delegations, which Doctor also reads, is the way today. And a badge says who gets paid, not whether the seller delivers: x402 Doctor's preflight looks at that separately.</p>
+
+  <h2>Questions</h2>
+  <h3>How does an AI agent know an x402 payTo really belongs to the seller?</h3>
+  <p>It can't from the 402 alone: anyone can copy a seller's page or swap the address. With a Concordium badge, the seller's agent card names an agent in Concordium's Agent Registry, owned by an identity-verified account, and the card's hash is pinned on chain. x402 Doctor checks that the payTo is that agent's wallet or a key the agent bound with CIS-8, before the agent pays.</p>
+  <h3>What does a Concordium badge cost a seller?</h3>
+  <p>On 4 November 2026 registering x402 Doctor's own agent was free (a sponsored transaction), linking the Base key was free, pinning the card cost about 15.6 CCD and binding the key about 28.1 CCD: about 44 CCD, roughly €0.10. You need a Concordium account with a verified identity.</p>
+  <h3>Which payTo addresses can a badge cover?</h3>
+  <p>A Concordium payTo when it is the agent's wallet, and an EVM payTo (Base, X Layer, Monad and other EVM chains) when its key is bound to the agent with CIS-8. A payTo on Solana, the XRP Ledger, Algorand or Stellar shows as not-bound: the badge doesn't vouch for it.</p>
+  <h3>What happens when I change my agent card?</h3>
+  <p>The badge breaks until you pin again: the card's SHA-256 must equal the metadata_hash on chain. Serve the card byte for byte from a file and run the pin step after every change.</p>
+  <h3>Does x402 Doctor hold my keys?</h3>
+  <p>No. Every transaction is signed in your own wallets: the Concordium Wallet for Web and, for the EVM key, MetaMask, which signs one message to show the public key (no transaction).</p>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
