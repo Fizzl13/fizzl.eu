@@ -56,7 +56,7 @@
     "Tap a name in the ticker to look it up. Every endpoint links to Doctor's free check.": "Tik op een naam in de strook om die op te zoeken. Elk endpoint linkt naar de gratis check van Doctor.",
     // Product-first home page (13 Oct 2026)
     "Fizzl | Checked payments and tools for AI agents": "Fizzl | Gecontroleerd betalen en tools voor AI-agents",
-    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and five live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vijf live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
+    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and four live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vier live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
     "CHECKED PAYMENTS FOR AI AGENTS": "GECONTROLEERD BETALEN VOOR AI-AGENTS",
     "AI agents now pay on their own. Fizzl checks every payment before your agent signs it, and every paid answer after.": "AI-agents betalen nu zelf. Fizzl controleert elke betaling voordat je agent tekent, en elk betaald antwoord daarna.",
     "All articles and guides": "Alle artikelen en gidsen",
