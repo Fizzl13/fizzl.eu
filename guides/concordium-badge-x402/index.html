@@ -106,6 +106,7 @@
   <ul>
     <li>Concordium's own check: <code>https://agent-registry-mcp.concordium.com/v1/check-badge/&lt;your badge&gt;</code> should say <code>"badge_valid": true</code> with no issues.</li>
     <li>x402 Doctor's free payee check on your paid URL, on <a href="https://x402-doctor.fizzl.eu/">x402-doctor.fizzl.eu</a> or as the MCP tool <code>x402_payee_check</code>: each EVM payTo should read <code>verified-external-key</code>.</li>
+    <li>Or ask an agent: the free MCP tool <code>concordium_badge_check</code> on <code>https://x402-doctor.fizzl.eu/mcp/free</code> takes the badge or the registry app's Agent ID and returns <code>valid</code> with any issues, the owner, the origins your card lists and the CIS-8 key with its address and whether it is still bound.</li>
   </ul>
 
   <h2>Mistakes we made, so you don't</h2>
