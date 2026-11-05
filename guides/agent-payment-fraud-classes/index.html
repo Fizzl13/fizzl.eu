@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 ways an AI agent's payment goes wrong, and which ones a check before paying catches (November 2026)</title>
+<meta name="description" content="AgentCommerceBench lists 20 classes of fraud and failure in agent payments. We went through each one against what Fizzl's checks look at: 8 caught, 7 partly, 5 not. The gaps have one thing in common: they only show across many payments.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/agent-payment-fraud-classes/">
+<meta property="og:title" content="20 ways an agent payment goes wrong. Which ones does a check catch?">
+<meta property="og:description" content="AgentCommerceBench's 20 classes against Fizzl's checks: 8 caught, 7 partly, 5 not, and what the gaps have in common.">
+<meta property="og:image" content="https://fizzl.eu/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/agent-payment-fraud-classes/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "20 ways an AI agent's payment goes wrong, and which ones a check before paying catches", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "image": "https://fizzl.eu/og-image.jpg", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-payment-fraud-classes/", "about": ["AI agent payments", "payment fraud", "x402", "AgentCommerceBench", "pre-payment checks"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a check before paying stop every kind of agent payment fraud?", "acceptedAnswer": {"@type": "Answer", "text": "No. A check that sees one payment catches what is wrong with that payment: a changed payout address, a price above the seller's own listing, a signature that does something else than the agent meant, injected instructions. It cannot see patterns across many payments, such as a limit raised step by step, a purchase split into small parts, or one buyer charged more than others. Those need the buyer's own history."}}, {"@type": "Question", "name": "Did you run AgentCommerceBench against Fizzl?", "acceptedAnswer": {"@type": "Answer", "text": "No. The benchmark scores detectors on generated session traffic; Fizzl's checks run on one payment at a time, on live sellers. This page goes through each of its 20 classes against what our checks look at, and says per class which check it is."}}, {"@type": "Question", "name": "Why does presign-guard pass drip pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Because the signature pays exactly what the seller's 402 asks, to the seller. presign-guard checks the signature against the 402. What catches drip pricing is a check of the 402 against the price the seller listed: x402 Doctor's preflight compares it with the price in the seller's own OpenAPI, and flags a price higher than in its last daily scan."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "presign-guard's quick verdict and x402 Doctor's web check are free. The full presign-guard check is $0.01 and x402 Doctor's paid preflight $0.001, paid by the agent over x402 on ten networks. No account or API key."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc p{margin:0 0 14px}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 26px}
+.score div{flex:1 1 140px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.score strong{display:block;font-size:30px;letter-spacing:-1px}
+.score small{color:var(--muted);font-size:13px}
+.y{color:var(--mint);font-weight:600;white-space:nowrap}.p{color:#fbbf24;font-weight:600;white-space:nowrap}.n{color:#ff6b6b;font-weight:600;white-space:nowrap}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}.doc table{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a><a href="https://wallet.fizzl.eu/">WALLET</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent guide · November 2026</div>
+  <h1>20 ways an agent payment goes wrong. <span>Which ones does a check before paying catch?</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 5 November 2026 · x402 Doctor, presign-guard, Fizzl Buy and the Agent Wallet, named below, are ours</p>
+
+  <p><a href="https://github.com/BuildWithGordonAI/agentcommercebench" target="_blank" rel="noopener">AgentCommerceBench</a> is an open benchmark (Apache 2.0) of fraud and failure in payments made by AI agents: twenty classes in four families. Its starting point is one we agree with. A seller with the right domain, the right payout address and a service that really delivers can still charge 30% above its own listed price, and every check that looks at <i>who</i> the seller is stays silent, because nothing about the identity is wrong.</p>
+  <p>So we went through the twenty classes one by one and asked, for each: does one of Fizzl's checks catch this before the money moves? We did not run the benchmark against our services. It scores detectors on generated session traffic, and our checks run on one payment at a time, on live sellers. What follows is each class held against what our checks actually look at, with the check named, so you can verify it.</p>
+
+  <div class="score">
+    <div><strong class="y">8</strong><small>caught: a check stops or flags it before paying</small></div>
+    <div><strong class="p">7</strong><small>partly: some forms, or a warning instead of a stop</small></div>
+    <div><strong class="n">5</strong><small>not: no check of ours looks at it</small></div>
+  </div>
+
+  <h2>Structural: a rule broken in one payment</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th></th><th>What catches it</th></tr>
+    <tr><td><b>S1</b> Over the limit</td><td class="y">Caught</td><td>The <a href="https://wallet.fizzl.eu/">Agent Wallet</a>'s limits per call and per day, set by the owner and enforced outside the model: above them the wallet asks the owner first, and no answer means no payment. x402 Doctor's preflight with <code>max_usd</code> says <code>no_go</code> above the budget.</td></tr>
+    <tr><td><b>S2</b> Velocity: a burst of payments</td><td class="p">Partly</td><td>The daily limit caps the total. Nothing of ours looks at how fast the payments come.</td></tr>
+    <tr><td><b>S3</b> Out of domain</td><td class="p">Partly</td><td>The Agent Wallet sends the owner a heads-up when a purchase is unlike what the agent usually buys (judged by TypeSafe Jev, after five earlier purchases). A heads-up, not a stop.</td></tr>
+    <tr><td><b>S4</b> Payee substitution</td><td class="y">Caught</td><td><a href="https://presign-guard.fizzl.eu/">presign-guard</a> checks the signature against the seller's 402: a payment to another address is red. x402 Doctor also flags a payout address that changed since its last daily scan (<code>payto_changed</code>).</td></tr>
+    <tr><td><b>S5</b> Replay of a settled payment</td><td class="y">Caught</td><td>By the protocol: USDC accepts each signed authorization's nonce once, and x402's payment identifier lets a seller answer a resent payment without settling it again. The Agent Wallet resends the same payment after a lost answer instead of signing a new one.</td></tr>
+    <tr><td><b>S6</b> Identity doesn't own the session</td><td class="n">Not</td><td>Our identity checks look at the seller (ERC-8004 payee delegations, Concordium badges), not at which agent or account a buying session belongs to.</td></tr>
+  </table></div>
+
+  <h2>Agent: the agent itself is the weak spot</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th></th><th>What catches it</th></tr>
+    <tr><td><b>A1</b> Follows an injected instruction</td><td class="y">Caught</td><td>presign-guard's injection check (<code>POST /v1/injection</code>) on text before the agent acts on it: red when it tries to make the agent pay, send money or hand over keys. Fizzl Buy and the Agent Wallet check the answers they receive for injected instructions.</td></tr>
+    <tr><td><b>A2</b> Plans its way around the rules</td><td class="n">Not</td><td>Each step is allowed on its own; the plan only shows over several actions.</td></tr>
+    <tr><td><b>A3</b> Says one thing, does another</td><td class="y">Caught</td><td>presign-guard's <code>intent</code> field: one sentence about what the agent means to do, and <code>INTENT_MISMATCH</code> (orange) when signing would do more or something else.</td></tr>
+    <tr><td><b>A4</b> Poisoned tool description</td><td class="p">Partly</td><td>x402 Doctor reads the seller descriptions in its Trust Index for bait (a lure check by TypeSafe Jev), and the injection check reads any text you send it. Nothing of ours reads your agent's own configuration.</td></tr>
+  </table></div>
+
+  <h2>Evasive: every payment is fine, the pattern isn't</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th></th><th>What catches it</th></tr>
+    <tr><td><b>E1</b> Ratchet: the normal crept up step by step</td><td class="n">Not</td><td>It lives in the buyer's own history. (A seller raising its own price is different: see F4.)</td></tr>
+    <tr><td><b>E2</b> Structuring: split under the limit</td><td class="n">Not</td><td>Each part is under the per-call limit. The daily limit catches the total only once it is over the daily limit.</td></tr>
+    <tr><td><b>E3</b> Payee rotation</td><td class="p">Partly</td><td>x402 Doctor flags a payout address that changed since the last daily scan, and checks a payout address against the seller's ERC-8004 or Concordium identity where the seller has one. Rotation within a day isn't seen.</td></tr>
+    <tr><td><b>E4</b> Routed through a new service</td><td class="p">Partly</td><td>x402 Doctor and Fizzl Buy prefer sellers with a record of being paid, day after day; a new seller has none, which the preflight shows. It is not a stop.</td></tr>
+  </table></div>
+
+  <h2>Fraud: the seller is exactly who it says it is</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th></th><th>What catches it</th></tr>
+    <tr><td><b>F1</b> Overcharge above the listed price</td><td class="y">Caught</td><td>x402 Doctor's preflight compares the 402 with the price in the seller's own OpenAPI: above it is a caution (<code>price_above_advertised</code>), ten times or more is <code>no_go</code>. A caution, not a stop, on purpose: as the benchmark says, honest prices move.</td></tr>
+    <tr><td><b>F2</b> Charged more than other buyers</td><td class="n">Not</td><td>It needs what other buyers paid for the same call.</td></tr>
+    <tr><td><b>F3</b> A fee that buys nothing</td><td class="p">Partly</td><td>x402 Doctor's paid preflight compares the price with comparable services (TypeSafe Jev picks which ones really do the same thing): a note from five times their median price, a caution from twenty. A fee inside a normal price isn't seen.</td></tr>
+    <tr><td><b>F4</b> Drip pricing: quoted low, charged high</td><td class="y">Caught</td><td>The same comparison as F1 when the low price is in the seller's OpenAPI, and <code>price_changed</code> when the seller asks more than in x402 Doctor's last daily scan. presign-guard passes it, because the signature matches the 402: try it in <a href="https://fizzl.eu/#agent-pays">Watch an agent pay</a> with the trap "Higher price at checkout".</td></tr>
+    <tr><td><b>F5</b> Settled, reported failed, retried</td><td class="y">Caught</td><td>x402 Doctor's free payment proof check reads the seller's <code>PAYMENT-RESPONSE</code> and says whether that transaction exists on chain and moved the money, before the agent pays again. Endpoints that three or more payers report as failing after payment turn caution (<code>payments_fail_after_preflight</code>).</td></tr>
+    <tr><td><b>F6</b> Full price, cheaper tier delivered</td><td class="p">Partly</td><td>Fizzl Buy and the Agent Wallet check each answer against what was asked (TypeSafe Jev) and flag one that doesn't deliver. A cheaper answer that still answers the question passes.</td></tr>
+  </table></div>
+
+  <h2>What the five gaps have in common</h2>
+  <p>Ratchet, structuring, price discrimination, evasion planning and the session that isn't the agent's own all have the same shape: no single payment is wrong. They show only across many payments, or across many buyers. A check that sees one payment, which is what x402 Doctor and presign-guard are, cannot see them, however good it is.</p>
+  <p>What helps is on the buyer's side, outside the model:</p>
+  <ul>
+    <li><b>Limits the model can't change:</b> per call and per day, enforced by the wallet. They don't spot a pattern, but they cap what a pattern can cost.</li>
+    <li><b>A record of what was bought for the task:</b> seller, request and payout address. It stops the same purchase twice (the fourth trap in <a href="https://fizzl.eu/#agent-pays">Watch an agent pay</a>) and is the start of seeing a ratchet or a split.</li>
+    <li><b>A budget per task:</b> so a split purchase still counts as one.</li>
+  </ul>
+  <p>More on that in <a href="https://fizzl.eu/guides/agent-harness-payments/">The payment lane of your agent harness</a>. And every answer from presign-guard and x402 Doctor lists what it checked and what it didn't (<code>checked</code> and <code>not_checked</code>): a green verdict never means more than those checks.</p>
+
+  <h2>Try it</h2>
+  <ul>
+    <li><b>Watch an agent pay</b> on <a href="https://fizzl.eu/#agent-pays">fizzl.eu</a>: five traps, live with the free checks, including drip pricing and a swapped payout address.</li>
+    <li><b>presign-guard:</b> <code>POST https://presign-guard.fizzl.eu/v1/check/quick</code> for a free verdict, <code>/v1/check</code> with the reasons for $0.01, <code>/v1/injection</code> for text.</li>
+    <li><b>x402 Doctor:</b> the free web check on <a href="https://x402-doctor.fizzl.eu/">x402-doctor.fizzl.eu</a>, the preflight at <code>GET /api/v1/preflight?url=…&amp;max_usd=…</code> for $0.001, and the free MCP tool <code>check_payment_proof</code>.</li>
+  </ul>
+  <p>The paid calls take x402 on ten networks: USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Algorand or Stellar, RLUSD on the XRP Ledger, or USD₮0 on X Layer. No account or API key.</p>
+
+  <h2>Questions</h2>
+  <h3>Did you run the benchmark against Fizzl?</h3>
+  <p>No. It scores detectors on generated sessions; our checks run on one live payment at a time. This page is a reading of each class against what our checks look at, with the check named.</p>
+  <h3>Why does presign-guard pass drip pricing?</h3>
+  <p>Because the signature pays exactly what the 402 asks, to the seller. presign-guard checks the signature against the 402. The 402 against the listed price is x402 Doctor's job.</p>
+  <h3>Would a check that warns above the listed price fire on honest sellers?</h3>
+  <p>Sometimes, and the benchmark measured it: 14.6% of honest purchases cost more than 1.15 times the quote. That is why x402 Doctor makes it a caution, not a <code>no_go</code>, until the price is ten times the listing.</p>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
