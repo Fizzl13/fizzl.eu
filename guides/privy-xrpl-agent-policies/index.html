@@ -148,7 +148,7 @@ const { data } = await privy.wallets().rpc(walletId, {
   method: &quot;xrpl_signTransaction&quot;,
   params: { transaction: encodeForSigning({ ...prepared, SigningPubKey: walletPublicKey }), encoding: &quot;hex&quot; },
 });</code></pre>
-  <p>The full check costs $0.01, paid over x402 in RLUSD on the XRP Ledger or USDC on Base, Solana, Algorand or Stellar. A failed check is never charged and never comes back green. For the verdict only, free and limited per hour, an agent can call <code>presign_quick_check</code> on presign-guard's MCP server (<code>https://presign-guard.fizzl.eu/mcp</code>) with the same <code>{"type": "xrpl", "tx": {…}}</code>.</p>
+  <p>The full check costs $0.01, paid over x402 in RLUSD on the XRP Ledger, USD₮0 on X Layer or USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Algorand or Stellar. A failed check is never charged and never comes back green. For the verdict only, free and limited per hour, an agent can call <code>presign_quick_check</code> on presign-guard's MCP server (<code>https://presign-guard.fizzl.eu/mcp</code>) with the same <code>{"type": "xrpl", "tx": {…}}</code>.</p>
   <p>Before paying a seller, <a href="https://x402-doctor.fizzl.eu/">x402 Doctor's preflight</a> also checks the seller's XRPL side: whether the payout account exists, has the RLUSD trust line, accepts the payment, and is not on the sanctions list.</p>
 
   <h2>Questions</h2>
