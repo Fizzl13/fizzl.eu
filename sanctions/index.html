@@ -94,7 +94,7 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
   </ul>
 
   <h2 id="screen">One address: GET /v1/screen ($0.01)</h2>
-  <p>Any chain's address: EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand or another currency OFAC lists. Paid per call over x402 (USDC on Base, Solana, Monad, Algorand or Stellar, RLUSD on the XRP Ledger) or MPP. EVM addresses also get theft, phishing and mixer reports. Every answer is signed, so your agent can show later which verdict it got.</p>
+  <p>Any chain's address: EVM, Solana, Tron, Bitcoin, XRP Ledger, Algorand or another currency OFAC lists. Paid per call over x402 (USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Algorand or Stellar, RLUSD on the XRP Ledger, USD₮0 on X Layer) or MPP. EVM addresses also get theft, phishing and mixer reports. Every answer is signed, so your agent can show later which verdict it got.</p>
 <pre><code>GET https://presign-guard.fizzl.eu/v1/screen?address=TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81
 
 {

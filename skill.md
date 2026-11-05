@@ -45,7 +45,7 @@ Also free, over plain HTTP: every crypto address on the OFAC sanctions list (`GE
 
 ## Paying for the full answers
 
-Paid calls cost $0.001 to $0.50 and use x402: the first request answers `402 Payment Required` with the price, your client pays and sends the request again. USDC on Base, Solana, Algorand or Stellar, or RLUSD on the XRP Ledger; the HTTP endpoints also take MPP. You need one of:
+Paid calls cost $0.001 to $0.50 and use x402: the first request answers `402 Payment Required` with the price, your client pays and sends the request again. USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Algorand or Stellar, USD₮0 on X Layer, or RLUSD on the XRP Ledger; the HTTP endpoints also take MPP. You need one of:
 
 - **The Fizzl Agent Wallet** (recommended): your owner sets the limits once, and you pay within them. Follow https://wallet.fizzl.eu/skill.md.
 - **Any x402 client** with its own wallet, for example `@x402/fetch`, or **an MPP client** such as `mppx`.
