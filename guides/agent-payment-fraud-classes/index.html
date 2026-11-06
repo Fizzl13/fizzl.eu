@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>20 ways an AI agent's payment goes wrong, and which ones a check before paying catches (November 2026)</title>
-<meta name="description" content="AgentCommerceBench lists 20 classes of fraud and failure in agent payments. We went through each one against what Fizzl's checks look at: 8 caught, 9 partly, 3 not. The gaps have one thing in common: they only show across many payments.">
+<meta name="description" content="AgentCommerceBench lists 20 classes of fraud and failure in agent payments. We went through each one against what Fizzl's checks look at: 8 caught, 10 partly, 2 not. The gaps have one thing in common: they only show across many payments.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/guides/agent-payment-fraud-classes/">
 <meta property="og:title" content="20 ways an agent payment goes wrong. Which ones does a check catch?">
-<meta property="og:description" content="AgentCommerceBench's 20 classes against Fizzl's checks: 8 caught, 9 partly, 3 not, and what the gaps have in common.">
+<meta property="og:description" content="AgentCommerceBench's 20 classes against Fizzl's checks: 8 caught, 10 partly, 2 not, and what the gaps have in common.">
 <meta property="og:image" content="https://fizzl.eu/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
@@ -61,8 +61,8 @@
 
   <div class="score">
     <div><strong class="y">8</strong><small>caught: a check stops or flags it before paying</small></div>
-    <div><strong class="p">9</strong><small>partly: some forms, or a warning instead of a stop</small></div>
-    <div><strong class="n">3</strong><small>not: no check of ours looks at it</small></div>
+    <div><strong class="p">10</strong><small>partly: some forms, or a warning instead of a stop</small></div>
+    <div><strong class="n">2</strong><small>not: no check of ours looks at it</small></div>
   </div>
 
   <h2>Structural: a rule broken in one payment</h2>
@@ -98,7 +98,7 @@
   <div class="tbl"><table>
     <tr><th>Class</th><th></th><th>What catches it</th></tr>
     <tr><td><b>F1</b> Overcharge above the listed price</td><td class="y">Caught</td><td>x402 Doctor's preflight compares the 402 with the price in the seller's own OpenAPI: above it is a caution (<code>price_above_advertised</code>), ten times or more is <code>no_go</code>. A caution, not a stop, on purpose: as the benchmark says, honest prices move.</td></tr>
-    <tr><td><b>F2</b> Charged more than other buyers</td><td class="n">Not</td><td>It needs what other buyers paid for the same call.</td></tr>
+    <tr><td><b>F2</b> Charged more than other buyers</td><td class="p">Partly</td><td>x402 Doctor calls every paid URL in its Trust Index each day, the way any buyer would. The Agent Wallet compares what the agent paid with the price the seller asked Doctor for the same URL, and sends the owner a heads-up from 1.25× that price (since 6 November 2026). A heads-up, not a stop, since a seller that prices per request looks the same; a URL Doctor doesn't know isn't compared.</td></tr>
     <tr><td><b>F3</b> A fee that buys nothing</td><td class="p">Partly</td><td>x402 Doctor's paid preflight compares the price with comparable services (TypeSafe Jev picks which ones really do the same thing): a note from five times their median price, a caution from twenty. A fee inside a normal price isn't seen.</td></tr>
     <tr><td><b>F4</b> Drip pricing: quoted low, charged high</td><td class="y">Caught</td><td>The same comparison as F1 when the low price is in the seller's OpenAPI, and <code>price_changed</code> when the seller asks more than in x402 Doctor's last daily scan. presign-guard passes it, because the signature matches the 402: try it in <a href="https://fizzl.eu/#agent-pays">Watch an agent pay</a> with the trap "Higher price at checkout".</td></tr>
     <tr><td><b>F5</b> Settled, reported failed, retried</td><td class="y">Caught</td><td>x402 Doctor's free payment proof check reads the seller's <code>PAYMENT-RESPONSE</code> and says whether that transaction exists on chain and moved the money, before the agent pays again. Endpoints that three or more payers report as failing after payment turn caution (<code>payments_fail_after_preflight</code>).</td></tr>
@@ -106,7 +106,7 @@
   </table></div>
 
   <h2>What the gaps have in common</h2>
-  <p>Price discrimination, evasion planning and the session that isn't the agent's own, and structuring and ratchet until 5 and 6 November, all have the same shape: no single payment is wrong. They show only across many payments, or across many buyers. A check that sees one payment, which is what x402 Doctor and presign-guard are, cannot see them, however good it is.</p>
+  <p>Evasion planning and the session that isn't the agent's own, and structuring, ratchet and price discrimination until 5 and 6 November, all have the same shape: no single payment is wrong. They show only across many payments, or across many buyers. A check that sees one payment, which is what x402 Doctor and presign-guard are, cannot see them, however good it is.</p>
   <p>What helps is on the buyer's side, outside the model:</p>
   <ul>
     <li><b>Limits the model can't change:</b> per call and per day, enforced by the wallet. They don't spot a pattern, but they cap what a pattern can cost.</li>
