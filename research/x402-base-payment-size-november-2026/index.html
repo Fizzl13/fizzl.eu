@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x402 on Base: a $30 median, or 3 cents? What the open x402 market pays (November 2026)</title>
+<meta name="description" content="x402 payments on Base are rising fast, and a Coinbase engineer reports a $30 median. On the open side, the 3,402 payout addresses listed in public x402 catalogs, we counted 1,217,238 signed USDC payments worth $34,414 from 30 October to 5 November 2026: 2.8 cents on average, 99% of them at sellers averaging under ten cents, and only 7 payments at sellers averaging $30 or more. Why both can be true, and why bigger payments make a check before paying matter more.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-base-payment-size-november-2026/">
+<meta property="og:title" content="x402 on Base: a $30 median, or 3 cents?">
+<meta property="og:description" content="1.2 million x402 payments to publicly listed sellers on Base in a week, 2.8 cents on average. Why that and a $30 median can both be true.">
+<meta property="og:image" content="https://fizzl.eu/logo-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-base-payment-size-november-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402 on Base: a $30 median, or 3 cents? What the open x402 market pays (November 2026)", "description": "On the 3,402 payout addresses listed in public x402 catalogs, 1,217,238 signed USDC payments worth $34,414 from 30 October to 5 November 2026: 2.8 cents on average, 99% at sellers averaging under ten cents, 7 payments at sellers averaging $30 or more. Why that and a $30 median for all x402 on Base can both be true.", "datePublished": "2026-11-06", "dateModified": "2026-11-06", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-base-payment-size-november-2026/", "about": ["x402", "Base", "AI agent payments", "USDC", "payment size"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big is an x402 payment on Base?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on which sellers you count. To the 3,402 payout addresses in public x402 catalogs, 1,217,238 signed USDC payments worth $34,414 were made from 30 October to 5 November 2026: 2.8 cents on average, and 99% went to sellers that averaged under ten cents a payment. A Coinbase engineer, who sees the payments Coinbase's facilitator settles, reported a $30 median on 5 November."}}, {"@type": "Question", "name": "Why do the numbers differ so much?", "acceptedAnswer": {"@type": "Answer", "text": "They count different sellers. Public catalogs list open pay-per-call APIs, which mostly charge a cent or two. Businesses that use x402 for larger purchases often aren't listed anywhere, but many of their payments go through Coinbase's facilitator. A median also ignores the millions of tiny calls that dominate a payment count."}}, {"@type": "Question", "name": "Are all these payments real purchases?", "acceptedAnswer": {"@type": "Answer", "text": "Not all. 52 wallets paid ten or more different sellers in the week (checkers, scanners, test harnesses), and 985 of the 1,655 sellers that were paid got money only from such wallets. 53 sellers sent at least half of what came in back to the wallets that paid them (a closed loop), $4,642 in all."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 on Base · November 2026</div>
+  <h1>x402 on Base: a $30 median, <span>or 3 cents?</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · on-chain counts by x402 Doctor, 30 October to 5 November 2026 (UTC), every Base block read</p>
+
+  <p>On 5 November a Coinbase Developer Platform engineer posted that x402 payment volume on Base is going "up, to the right", and that the payments are getting bigger too, with a $30 median: real businesses whose users expect their agents to buy on their own. We count x402 payments on Base every hour as well, for the payout addresses in the x402 Trust Index. Those are the sellers listed in public catalogs, the open side of x402 that any agent can find and pay. On that side, volume is rising fast too. The payments, though, are tiny.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>1,217,238</b><span>signed USDC payments to publicly listed x402 sellers on Base in 7 days</span></div>
+    <div class="kpi"><b>$34,414</b><span>paid in those payments</span></div>
+    <div class="kpi"><b>2.8¢</b><span>average payment</span></div>
+    <div class="kpi"><b>7</b><span>payments at sellers that averaged $30 or more</span></div>
+  </div>
+
+  <h2>Up and to the right: yes</h2>
+  <p>In our first full count, 20 to 22 October, publicly listed sellers on Base received about 48,800 payments and $2,280 a day (<a href="https://fizzl.eu/research/x402-where-the-money-goes-october-2026/">x402 runs on cents, but the money comes from a few big payments</a>). From 30 October to 5 November it was about 174,000 payments and $4,920 a day: 3.6 times the payments and 2.2 times the money in two weeks. Part of that is the catalogs growing: we watch more payout addresses now than in October.</p>
+
+  <h2>Bigger payments: not on the open side</h2>
+  <p>Payments grew faster than money, so the average payment fell from 4.7 cents to 2.8 cents. This is where the payments went, grouped by what each seller averaged per payment that day:</p>
+  <div class="tbl"><table>
+    <tr><th>Seller's average payment</th><th class="n">Payments</th><th class="n">Share</th><th class="n">USD</th><th class="n">Share</th></tr>
+    <tr><td>Under $0.10</td><td class="n">1,204,085</td><td class="n">98.9%</td><td class="n">$19,886</td><td class="n">57.8%</td></tr>
+    <tr><td>$0.10 to $1</td><td class="n">8,176</td><td class="n">0.7%</td><td class="n">$1,424</td><td class="n">4.1%</td></tr>
+    <tr><td>$1 to $10</td><td class="n">4,913</td><td class="n">0.4%</td><td class="n">$10,807</td><td class="n">31.4%</td></tr>
+    <tr><td>$10 and more</td><td class="n">64</td><td class="n">0.005%</td><td class="n">$2,298</td><td class="n">6.7%</td></tr>
+  </table></div>
+  <p>The typical payment, the median, is about two cents. Only 10 sellers averaged $10 or more on any day, and only 4 averaged $30 or more, with 7 payments between them. The bigger payments do bring in real money: the 54 sellers averaging a dollar or more had 0.4% of the payments and 38% of the dollars.</p>
+  <p>The open side is also very concentrated. One payout address received 58% of all payments in the week, and three received 84%.</p>
+
+  <h2>Not every payment is a purchase</h2>
+  <ul>
+    <li><b>Checkers and scanners.</b> 52 wallets paid ten or more different sellers in the week: monitoring tools, catalog crawlers that test-buy, harnesses. 985 of the 1,655 sellers that were paid at all got money only from wallets like these (we wrote about this in <a href="https://fizzl.eu/research/x402-real-buyers-october-2026/">Half the x402 sellers paid on Base were paid only by scanners</a>).</li>
+    <li><b>Money going round.</b> 53 sellers sent at least half of what came in back to the wallets that paid them, a closed loop that looks like a busy seller on chain. In all, $4,642 went back to 270 of the 7,910 paying wallets.</li>
+  </ul>
+
+  <h2>Why a $30 median and 3 cents can both be true</h2>
+  <p>We count different sellers. Public catalogs, such as the Bazaar, list open pay-per-call APIs: a price, a search, a model call, for a cent or two. Businesses that use x402 for larger purchases, a report, a booking, a batch of work, often aren't in any catalog: their agents and their customers already know where to pay. Coinbase's facilitator settles payments for many sellers on both sides, so it sees what we can't. A median also ignores how many tiny calls there are: a hundred thousand two-cent calls a day to one seller don't move it, but they decide a payment count.</p>
+  <p>So the open market is still mostly agents paying cents for data. The larger payments are growing somewhere else, mostly out of public view.</p>
+
+  <h2>Why bigger payments make a check worth more</h2>
+  <p>At two cents a call, a wrong payment costs two cents, and few people bother to check the seller first. At $30 it's different. A payout address that changed overnight, a price several times what the seller advertises, a seller that takes the money and doesn't answer: each of these now costs real money. In our own test buys from random sellers that a check passed, 74 to 89% delivered (<a href="https://fizzl.eu/research/x402-picked-sellers-delivered-october-2026/">Random x402 sellers delivered 74 to 89% of the time</a>).</p>
+  <p>What an agent should check before a large x402 payment:</p>
+  <ul>
+    <li><b>The seller's payout address</b>: is it the one it was yesterday, and is it bound to the seller's identity (an ERC-8004 agent wallet or a payee delegation)?</li>
+    <li><b>The price</b>: does the 402 ask what the seller advertises, and what it asked before?</li>
+    <li><b>The track record</b>: has this payout address been paid by ordinary buyers, or only by scanners and its own wallets?</li>
+    <li><b>The payment itself</b>: amount, token, network and validity against the 402, before signing.</li>
+  </ul>
+  <p>A <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> preflight does the first three for $0.001, which is 0.003% of a $30 payment. <a href="https://presign-guard.fizzl.eu/">presign-guard</a> checks the payment itself before signing. The <a href="https://fizzl.eu/guides/agent-payment-fraud-classes/">fraud-classes guide</a> says which kinds of payment fraud a check before paying catches and which it can't.</p>
+
+  <h2>How we counted</h2>
+  <ul>
+    <li>x402 Doctor reads every Base block for USDC transfers to the payout addresses in the x402 Trust Index (3,402 on Base this week). Only transfers the payer signed with EIP-3009 (<code>transferWithAuthorization</code>, the way x402's exact scheme settles) count. Plain transfers, Permit2 and Circle Gateway batches don't. x402 Doctor's own test wallet is left out.</li>
+    <li>The window is 30 October to 5 November 2026, UTC. The count is open data: <a href="https://github.com/Fizzl13/x402-doctor/tree/payments-data">payments-data on GitHub</a>, and daily on <a href="https://huggingface.co/collections/x402Fizzl/x402-agent-payments-6ad62101ba3cdbcf5f990a0e">Hugging Face</a>.</li>
+    <li>We store a count and a total per payout address per day, not each payment. So the size bands use each seller's daily average, and the median of about two cents is the median of those averages, weighted by payments.</li>
+    <li>Wallets that paid ten or more different sellers in the window count as checkers and scanners. A closed loop is a seller whose ordinary payers all got USDC back from it, at least half of what came in.</li>
+    <li>Base went from 2-second to 0.2-second blocks on 5 November around 17:55 UTC. Our counter assumed 2 seconds, which put some evening payments on the wrong hour, but within the same week. It now measures the block time (x402-doctor#540). The 7-day totals are not affected.</li>
+    <li>We don't see payments to sellers that aren't in a public catalog. The Coinbase figure is theirs, and we can't check it.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">How big is an x402 payment on Base?</h3>
+  <p>It depends on which sellers you count. To the 3,402 payout addresses in public x402 catalogs, 1,217,238 signed USDC payments worth $34,414 were made from 30 October to 5 November 2026: 2.8 cents on average, and 99% went to sellers that averaged under ten cents a payment. A Coinbase engineer, who sees the payments Coinbase's facilitator settles, reported a $30 median on 5 November.</p>
+  <h3 class="q">Why do the numbers differ so much?</h3>
+  <p>They count different sellers. Public catalogs list open pay-per-call APIs, which mostly charge a cent or two. Businesses that use x402 for larger purchases often aren&#x27;t listed anywhere, but many of their payments go through Coinbase&#x27;s facilitator. A median also ignores the millions of tiny calls that dominate a payment count.</p>
+  <h3 class="q">Are all these payments real purchases?</h3>
+  <p>Not all. 52 wallets paid ten or more different sellers in the week (checkers, scanners, test harnesses), and 985 of the 1,655 sellers that were paid got money only from such wallets. 53 sellers sent at least half of what came in back to the wallets that paid them (a closed loop), $4,642 in all.</p>
+  <p>Check a seller before paying with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, check a payment before signing with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, and let an agent buy within your limits with the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
