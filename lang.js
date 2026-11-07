@@ -15,6 +15,8 @@
     "PAY WITH $AFUEL": "BETAAL MET $AFUEL",
     "AgentFuel (agentfuel.eu) is a rug-check and launch-feed API for Solana bots and AI agents. Its access token, $AFUEL, works here too: x402 Doctor and presign-guard take it on Solana at 25% below the USDC price, in the same x402 payment. On AgentFuel itself it gives 25% off every call and, for holders, free calls each day. An access token only: no yield, and it can lose all its value.": "AgentFuel (agentfuel.eu) is een rug-check- en launch-feed-API voor Solana-bots en AI-agents. Het toegangstoken, $AFUEL, werkt hier ook: x402 Doctor en presign-guard nemen het aan op Solana, 25% onder de USDC-prijs, in dezelfde x402-betaling. Bij AgentFuel zelf geeft het 25% korting op elke call en, voor houders, elke dag gratis calls. Alleen een toegangstoken: geen rendement, en het kan al zijn waarde verliezen.",
     "Token facts ↗": "Feiten over het token ↗",
+    "Official $AFUEL token address (Solana)": "Officieel $AFUEL-tokenadres (Solana)",
+    "COPY": "KOPIEER", "COPIED ✓": "GEKOPIEERD ✓", "SELECTED": "GESELECTEERD",
     // Watch an agent pay (agent-pays.js, 31 Oct 2026)
     "LIVE · REAL CHECKS, NO MONEY MOVES": "LIVE · ECHTE CHECKS, ER GAAT GEEN GELD OVER",
     "Watch an agent": "Kijk een agent",
