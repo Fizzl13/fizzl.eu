@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>217 AI agent loops on GitHub, no budget file in any of them. What changes when the loop can pay (November 2026)</title>
+<meta name="description" content="A 2026 study of 36,645 GitHub repositories found 217 AI agent loops that run on a schedule or an event, without a person starting each run, and no budget file or cost log among them. Three more studies count runaway loops by tokens. Nobody counts them in money yet. At our own paywalls, 17 clients asked the same paid request 50 times or more in one week (87.6% of all 65,732 price quotes) and none of them paid. What a loop with a wallet needs: a limit in the signer, a stop rule, gates that can fail, retries that can't pay twice, and a spend log.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/agent-loops-that-pay-november-2026/">
+<meta property="og:title" content="217 AI agent loops on GitHub, no budget file in any of them">
+<meta property="og:description" content="Runaway agent loops are counted in tokens. Give the loop a wallet and they are counted in payments. What a loop that can pay needs.">
+<meta property="og:image" content="https://fizzl.eu/logo-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/agent-loops-that-pay-november-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "217 AI agent loops on GitHub, no budget file in any of them. What changes when the loop can pay (November 2026)", "description": "A 2026 study of 36,645 GitHub repositories found 217 AI agent loops that run on a schedule or an event, and no budget file or cost log among them. Three more studies count runaway loops by tokens. At our own paywalls, 17 clients asked the same paid request 50 times or more in one week and none paid. What a loop with a wallet needs.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/agent-loops-that-pay-november-2026/", "about": ["AI agent loops", "spend limits", "agent budgets", "x402", "AI agent payments"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an agent loop?", "acceptedAnswer": {"@type": "Answer", "text": "An AI agent that a schedule or an event starts again and again, without a person starting each run: a nightly triage job, an agent that answers every new issue, a bot that checks a price every 15 minutes. The Loop Engineering study (arXiv:2608.21884) found 217 of them in 36,645 GitHub repositories."}}, {"@type": "Question", "name": "Why is a token budget not enough when an agent can pay?", "acceptedAnswer": {"@type": "Answer", "text": "A token budget limits what the model costs you. A loop that pays sellers spends money on every call, outside the model provider's bill, and a payment can't be refunded by stopping the loop. The limit has to sit where the payment is signed: per payment, per day, and across runs, so a restart or a new scheduled run doesn't reset it."}}, {"@type": "Question", "name": "How do I stop an agent loop from paying twice?", "acceptedAnswer": {"@type": "Answer", "text": "Give each purchase one payment identifier (x402's payment-identifier extension) and reuse it on a retry, so the seller treats the retry as the same purchase. When a seller took the money and gave no answer, stop and tell the owner instead of paying again. When an agent hands work to sub-agents, reserve the budget before it spawns them, so they can't all spend the same remaining amount at once."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc pre{white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(3,14,15,.6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#dff;line-height:1.6}
+.doc blockquote{border-left:3px solid var(--mint);margin:16px 0;padding:4px 0 4px 16px;color:var(--muted);font-style:italic}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent loops and money · November 2026</div>
+  <h1>217 AI agent loops on GitHub, <span>no budget file in any of them</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 8 November 2026 · four studies from 2026, and the usage log of our own paid services from 1 to 7 November 2026. x402 Doctor, presign-guard, Ichimoku Signal, Fizzl Buy and the Fizzl Agent Wallet, named below, are ours</p>
+
+  <p>The next step after an agent that does a task is an agent that keeps doing it: a schedule or an event starts it again and again, and nobody presses a button for each run. A nightly triage job. An agent that answers every new issue. A bot that checks a price every 15 minutes. Researchers have started to count these loops, and what they find is the same every time: the loops run, and very few of them know when to stop or what they may spend.</p>
+  <p>All four studies below measure that cost in tokens. Give the loop a wallet and the same runaway is counted in payments, which no model provider refunds and no restart undoes. This page puts the numbers next to each other, adds what we see at our own paywalls, and ends with what a loop that can pay needs.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>217</b><span>confirmed agent loops in 36,645 GitHub repositories (0.59%)</span></div>
+    <div class="kpi"><b>0</b><span>budget files and cost logs with measured values committed among them</span></div>
+    <div class="kpi"><b>63</b><span>budget-overrun incidents in 21 agent frameworks</span></div>
+    <div class="kpi"><b>17</b><span>clients that asked our paywalls the same paid request 50+ times in a week; 0 of them paid</span></div>
+  </div>
+
+  <h2>What the studies found</h2>
+  <p><b>Loop Engineering</b> (<a href="https://arxiv.org/abs/2608.21884">arXiv:2608.21884</a>, Lulla, Nersesyan, Mohsenimofidi, Treude and Baltes, August 2026) looked for agents that run without a person starting each run. Of 36,710 repositories sampled, 36,645 could be scanned; 256 looked like loops, and 217 were confirmed. Most start on an event (195, of which 180 only on an event); 36 run on a schedule. In the files committed with those loops the authors found no budget file and no cost log with measured values. Only 55 of the 256 repositories they inspected by hand had a goal or a stop condition at all, and 13 had human oversight they could confirm. One scheduled triage workflow they looked at ran 6,290 times without ever reaching the agent step: a loop that costs a run every hour, whether there is work or not. And from the gray literature they collected: <q>roughly eight million tokens spent in 48 hours</q>.</p>
+  <p><b>Token Budgets</b> (<a href="https://arxiv.org/abs/2606.04056">arXiv:2606.04056</a>, Sajjad Khan, June 2026) collected 63 budget-overrun incidents from 21 agent frameworks. Its summary of the risk:</p>
+  <blockquote>a single retry loop can spend thousands of dollars before an operator notices</blockquote>
+  <p>In 11 of the 63 the cause was a race: an agent handed work to several sub-agents at once, and each of them saw the same remaining budget and spent it.</p>
+  <p><b>When Agents Do Not Stop</b> (<a href="https://arxiv.org/abs/2607.01641">arXiv:2607.01641</a>, Hou, Wang, Zhao and Wang, July 2026) scanned 6,549 repositories and confirmed 68 infinite-loop failures in 47 projects. The harms it lists are <q>cost exhaustion, model denial of service, context growth, and repeated external side effects</q>. A payment is the clearest repeated external side effect there is.</p>
+  <p><b>Bounded Loops</b> (<a href="https://arxiv.org/abs/2609.27871">arXiv:2609.27871</a>, Bhardwaj, Singh and Bhardwaj, 2026) went through a catalogue of 69 loops and found 47 vacuous gates: checks that look like a limit but can't actually stop anything. Its sharpest line is about where the limit sits:</p>
+  <blockquote>the ceiling is enforced inside an attempt, not between attempts</blockquote>
+  <p>A cap of 20 steps per run means nothing for a loop that starts a new run every 15 minutes.</p>
+
+  <h2>What loops look like at a paywall</h2>
+  <p>Our four paid services (x402 Doctor, presign-guard, Ichimoku Signal and Fizzl Buy) log every request in a usage log, with an anonymous visitor id instead of an IP address. From 1 to 7 November 2026, leaving out our own monitor and test payments:</p>
+  <div class="tbl"><table>
+    <tr><th>What we saw</th><th class="n">Count</th></tr>
+    <tr><td>Requests that got a price quote (an x402 402) and didn't pay</td><td class="n">65,732</td></tr>
+    <tr><td>Paid calls</td><td class="n">12, from 7 payers</td></tr>
+    <tr><td>Clients that got a price quote</td><td class="n">974</td></tr>
+    <tr><td>Of those, clients that ever paid</td><td class="n">8</td></tr>
+    <tr><td>Clients that sent the same paid request, with the same input, 50 times or more</td><td class="n">17</td></tr>
+    <tr><td>Their share of all price quotes</td><td class="n">87.6% (57,550)</td></tr>
+    <tr><td>Of those 17, clients that ever paid</td><td class="n">0</td></tr>
+    <tr><td>Paid requests repeated by the same payer within 10 minutes</td><td class="n">0</td></tr>
+  </table></div>
+  <p>The repeaters come in two shapes. Some run on a clock. One asked Doctor the same question every 30 minutes, 48 times a day, all week. Two others asked presign-guard the same question every 15 minutes, about 94 times a day; on 4 November both started asking twice per tick, and went to 190 a day. Had they paid per call, their cost would have doubled overnight, without anyone touching a budget. Others come in bursts, with no pause between requests: the largest sent 33,441 quote requests to Doctor's preflight in the week, the same input up to 3,356 times.</p>
+  <p>We can't tell from a request whether it came from an agent loop, a status monitor or a scanner, and many of these are surely monitors checking that our 402 is up. What matters is what they did: they asked for the price, got it, and stopped. A 402 is a natural brake. A loop without a wallet hits it and goes no further.</p>
+  <p>Now picture the same client with a wallet that pays every 402 it gets. At Doctor's list price of $0.001, the burst client above would have spent about $33 in a week. At ten cents a call, a common price for data APIs, it would have been over $3,300, for answers that mostly didn't change between calls. That is the token-budget incident from the studies, moved to the payment side: no model provider sees it, and stopping the loop doesn't bring the money back.</p>
+
+  <h2>What a loop that can pay needs</h2>
+  <ol>
+    <li><b>A money limit in the signer, across runs.</b> A limit in the prompt is a wish. Put it where the payment is signed: per payment, per day, per task. And count it between attempts, not only inside one: the day total has to survive a restart and a new scheduled run, or every run starts with a fresh budget. Fizzl Buy, for example, rebuilds its day budget from its own log when it restarts.</li>
+    <li><b>A stop rule that can fire.</b> A done-when line, a maximum number of runs, and one rule that the studies keep missing: the same request with the same answer twice means stop, not try again. Only 55 of 256 loops in the Loop Engineering sample had a stop condition.</li>
+    <li><b>Gates that can fail.</b> A check that always passes is a vacuous gate. Test that each gate can actually say no. We learned this on our own monitor: on 7 and 8 November a wrong argument made one check print "0 events" for hours, which read like a quiet night. Our monitor scripts now exit with an error when they can't see what they should, and a failed check is never a quiet run.</li>
+    <li><b>A check of the seller before paying, and of the signature before signing.</b> A loop pays the same seller again and again, so a seller that changed its price or payout address since yesterday should stop the loop, not get paid. x402 Doctor's preflight ($0.001, or the free MCP tool <code>x402_quick_check</code>) checks the 402; presign-guard's quick check is free for anything a loop is about to sign.</li>
+    <li><b>Retries that can't pay twice, and sub-agents that can't race.</b> Reuse one payment identifier (x402's <code>payment-identifier</code> extension) when a paid answer was lost, so the seller treats the retry as the same purchase. When a seller took the money and gave nothing, stop and tell the owner. And reserve the budget before spawning sub-agents, so they don't all spend the same remainder at once.</li>
+    <li><b>A spend log with real values.</b> Not "budget: $5" in a config, but each payment as it happened: when, to whom, how much, the transaction. The next run reads it before it pays. None of the 217 loops committed one.</li>
+    <li><b>No paid call for an answer that didn't change.</b> A loop that asks every 15 minutes should keep the last answer and how long it is good for, and only pay when it is stale.</li>
+  </ol>
+  <p>A task line for a loop that can pay, the way we write it in our own agents:</p>
+  <pre>Goal: refresh the BTC signal in signal/latest.json
+Runs: every 4 hours, at most 6 a day
+Budget: at most $0.01 per payment, $0.10 a day, counted from spend/ (not per run)
+Sellers: go verdict only; same payout address as last time, else ask me
+Stop when: the answer equals the previous one twice, or any payment failed
+Done when: signal/latest.json is updated and the payment is in spend/</pre>
+  <p>The full setup, with the limits in the wallet, approval above them and the free checks as MCP servers, is in our guide <a href="https://fizzl.eu/guides/agent-harness-payments/">The payment lane of your agent harness</a>.</p>
+
+  <h2>How we counted</h2>
+  <ul>
+    <li>The study numbers are the papers' own, as published on arXiv (Loop Engineering v2 of 26 August 2026). Some posts about Loop Engineering give other counts; we only use the figures in the paper.</li>
+    <li>Our numbers come from the public usage log of x402 Doctor, presign-guard, Ichimoku Signal and Fizzl Buy, 1 to 7 November 2026 (UTC), with our own monitor, test agents and test payers left out (69,718 requests). A client is one anonymous visitor id; a "same request" has the same service, route and input.</li>
+    <li>A price quote is a 402 that wasn't followed by payment on the same request. A client that asks again after a quote is not always a loop: monitors, scanners and directories check paid endpoints on purpose.</li>
+    <li>The dollar amounts for a paying loop are a calculation at a given price, not money anyone spent.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">What is an agent loop?</h3>
+  <p>An AI agent that a schedule or an event starts again and again, without a person starting each run: a nightly triage job, an agent that answers every new issue, a bot that checks a price every 15 minutes. The Loop Engineering study (arXiv:2608.21884) found 217 of them in 36,645 GitHub repositories.</p>
+  <h3 class="q">Why is a token budget not enough when an agent can pay?</h3>
+  <p>A token budget limits what the model costs you. A loop that pays sellers spends money on every call, outside the model provider&#x27;s bill, and a payment can&#x27;t be refunded by stopping the loop. The limit has to sit where the payment is signed: per payment, per day, and across runs, so a restart or a new scheduled run doesn&#x27;t reset it.</p>
+  <h3 class="q">How do I stop an agent loop from paying twice?</h3>
+  <p>Give each purchase one payment identifier (x402&#x27;s payment-identifier extension) and reuse it on a retry, so the seller treats the retry as the same purchase. When a seller took the money and gave no answer, stop and tell the owner instead of paying again. When an agent hands work to sub-agents, reserve the budget before it spawns them, so they can&#x27;t all spend the same remaining amount at once.</p>
+  <p>Check an endpoint with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, check a payment before signing with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, and give a loop a wallet with limits outside the model with the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
