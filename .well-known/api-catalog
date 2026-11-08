@@ -1,0 +1,234 @@
+{
+ "linkset": [
+  {
+   "anchor": "https://fizzl.eu/.well-known/api-catalog",
+   "item": [
+    {
+     "href": "https://x402-doctor.fizzl.eu/"
+    },
+    {
+     "href": "https://presign-guard.fizzl.eu/"
+    },
+    {
+     "href": "https://buy.fizzl.eu/"
+    },
+    {
+     "href": "https://ichimoku-signal.fizzl.eu/"
+    },
+    {
+     "href": "https://wallet.fizzl.eu/"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://fizzl.eu/llms.txt",
+     "type": "text/plain"
+    },
+    {
+     "href": "https://fizzl.eu/skill.md",
+     "type": "text/markdown"
+    }
+   ]
+  },
+  {
+   "anchor": "https://x402-doctor.fizzl.eu/",
+   "title": [
+    {
+     "value": "x402 Doctor"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-desc": [
+    {
+     "href": "https://x402-doctor.fizzl.eu/openapi.json",
+     "type": "application/json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://x402-doctor.fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-meta": [
+    {
+     "href": "https://x402-doctor.fizzl.eu/.well-known/x402",
+     "type": "application/json",
+     "title": "x402 discovery"
+    },
+    {
+     "href": "https://x402-doctor.fizzl.eu/.well-known/mcp/server-card.json",
+     "type": "application/json",
+     "title": "MCP server card"
+    }
+   ],
+   "about": [
+    {
+     "value": "Check an x402, MPP or L402 paid endpoint before an AI agent pays it: go / caution / no_go. Free MCP tool x402_quick_check."
+    }
+   ]
+  },
+  {
+   "anchor": "https://presign-guard.fizzl.eu/",
+   "title": [
+    {
+     "value": "presign-guard"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-desc": [
+    {
+     "href": "https://presign-guard.fizzl.eu/openapi.json",
+     "type": "application/json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://presign-guard.fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-meta": [
+    {
+     "href": "https://presign-guard.fizzl.eu/.well-known/x402",
+     "type": "application/json",
+     "title": "x402 discovery"
+    },
+    {
+     "href": "https://presign-guard.fizzl.eu/.well-known/mcp/server-card.json",
+     "type": "application/json",
+     "title": "MCP server card"
+    }
+   ],
+   "about": [
+    {
+     "value": "Check a transaction, signature, token or text before an AI agent signs or acts on it: green / orange / red. Free MCP tools presign_quick_check, token_quick_verdict, injection_quick_check."
+    }
+   ]
+  },
+  {
+   "anchor": "https://buy.fizzl.eu/",
+   "title": [
+    {
+     "value": "Fizzl Buy"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-desc": [
+    {
+     "href": "https://buy.fizzl.eu/openapi.json",
+     "type": "application/json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://buy.fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-meta": [
+    {
+     "href": "https://buy.fizzl.eu/.well-known/x402",
+     "type": "application/json",
+     "title": "x402 discovery"
+    },
+    {
+     "href": "https://buy.fizzl.eu/.well-known/mcp/server-card.json",
+     "type": "application/json",
+     "title": "MCP server card"
+    }
+   ],
+   "about": [
+    {
+     "value": "Say what the agent needs; Fizzl Buy picks a paid x402 API with a payout record, buys it and checks the answer. Free pick, $0.02 per purchase."
+    }
+   ]
+  },
+  {
+   "anchor": "https://ichimoku-signal.fizzl.eu/",
+   "title": [
+    {
+     "value": "Ichimoku Signal"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-desc": [
+    {
+     "href": "https://ichimoku-signal.fizzl.eu/openapi.json",
+     "type": "application/json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://ichimoku-signal.fizzl.eu/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "service-meta": [
+    {
+     "href": "https://ichimoku-signal.fizzl.eu/.well-known/x402",
+     "type": "application/json",
+     "title": "x402 discovery"
+    },
+    {
+     "href": "https://ichimoku-signal.fizzl.eu/.well-known/mcp/server-card.json",
+     "type": "application/json",
+     "title": "MCP server card"
+    }
+   ],
+   "about": [
+    {
+     "value": "Crypto trend signals, levels and trade setups for AI agents, paid per call over x402."
+    }
+   ]
+  },
+  {
+   "anchor": "https://wallet.fizzl.eu/",
+   "title": [
+    {
+     "value": "Fizzl Agent Wallet"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://wallet.fizzl.eu/llms.txt",
+     "type": "text/plain"
+    },
+    {
+     "href": "https://wallet.fizzl.eu/skill.md",
+     "type": "text/markdown"
+    },
+    {
+     "href": "https://wallet.fizzl.eu/connector",
+     "type": "text/html",
+     "title": "Remote MCP connector (OAuth) for ChatGPT, Claude and Grok: https://wallet.fizzl.eu/mcp"
+    }
+   ],
+   "about": [
+    {
+     "value": "A wallet for AI agents that pay within limits their owner sets, with approval above them."
+    }
+   ]
+  }
+ ]
+}

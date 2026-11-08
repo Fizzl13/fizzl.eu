@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# AI agents and assistants: start at https://fizzl.eu/llms.txt (full text: https://fizzl.eu/llms-full.txt).
+# Every Fizzl API in one catalog (RFC 9727): https://fizzl.eu/.well-known/api-catalog
+
 Sitemap: https://fizzl.eu/sitemap.xml

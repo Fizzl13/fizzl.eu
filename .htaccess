@@ -33,6 +33,10 @@ AddCharset utf-8 .txt
 # skill.md, the starting point for agents: Markdown, UTF-8.
 AddType text/markdown .md
 AddCharset utf-8 .md
+# /.well-known/api-catalog (RFC 9727): every Fizzl API in one linkset, for agents and API directories.
+<Files "api-catalog">
+ForceType application/linkset+json
+</Files>
 # xrp-ledger.toml (XLS-26), read by XRPL wallets and directories.
 AddType application/toml .toml
 AddCharset utf-8 .toml
