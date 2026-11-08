@@ -90,7 +90,7 @@ Fizzl Pass (Bronze comes with Agent Wallet Pro, $5 for 30 days): 5 times the fre
 
 ## Other paid APIs
 
-- Ichimoku signal: `GET https://ichimoku-signal.fizzl.eu/signal/{pair}` ($0.01) trend signal for top-200 coins; `/signals/{pair}` ($0.15) six-indicator confluence; `/levels/{pair}` ($0.05) support, resistance and a trade plan; `/scan` ($0.10) all 148 coins; `/setups` ($0.50) ranked setups. XRP Ledger DEX pairs with the `xrpl:` prefix (`/signal/xrpl:XRP-RLUSD`). Not trade advice
+- Ichimoku signal: `GET https://ichimoku-signal.fizzl.eu/signal/{pair}` ($0.01) trend signal for top-200 coins; `/signals/{pair}` ($0.15) six-indicator confluence; `/levels/{pair}` ($0.05) support, resistance and a trade plan; `/scan` ($0.10) all 148 coins; `/setups` ($0.50) ranked setups; `POST /watch` or the MCP tool `signal_alert` ($0.05): for 30 days a Telegram message (entry, stop, two targets, support/resistance) or a signed webhook whenever the signal turns, on 15m to 1w; people buy it in the browser at https://ichimoku-signal.fizzl.eu/telegram-alerts. XRP Ledger DEX pairs with the `xrpl:` prefix (`/signal/xrpl:XRP-RLUSD`). Not trade advice
 
 ## Research
 
