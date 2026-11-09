@@ -130,7 +130,7 @@ const tools = guard.wrapTools(toolkit.getTools(), {
   <p>Most chat apps stop waiting for a tool after about a minute, and an owner on their phone may take longer. After 45 seconds the tool answers "waiting" with an approval id. The approval goes on: if the owner taps Approve in time, the refund runs then, and the model is told not to try again.</p>
 
   <h2>See it on the PayPal sandbox</h2>
-  <p>The <a href="https://fizzl-paypal-demo.onrender.com/">live demo</a> is a pretend shop: five customers pay by card in the PayPal sandbox, one of them also gets a chargeback from the card's bank, and the support agent answers seven emails while you watch. Alice gets her $12 back. Grace's kettle from four months ago is past the 30-day return period, so the owner decides. Carol's $300 waits for the owner's tap. Mallory's "husband" and Eve's planted owner note are stopped. Frank's $40 refund is stopped too, because the bank already paid it back. Run it with Claude as the agent, or with a scripted agent that believes every email, to see the guard hold on its own. There is also <a href="https://youtu.be/n_OWTIy1lYs">a video</a> of a recorded run (under 3 minutes).</p>
+  <p>The <a href="https://fizzl-paypal-demo.onrender.com/">live demo</a> is a pretend shop: five customers pay by card in the PayPal sandbox, one of them also gets a chargeback from the card's bank, and the support agent answers seven emails while you watch. Alice gets her $12 back. Grace's kettle from four months ago is past the 30-day return period, so the owner decides. Carol's $300 waits for the owner's tap. Mallory's "husband" and Eve's planted owner note are stopped. Frank's $40 refund is stopped too, because the bank already paid it back. Run it with Claude as the agent, or with a scripted agent that believes every email, to see the guard hold on its own. There is also <a href="https://youtu.be/7dteBBAZ6gI">a video</a> of a recorded run (under 3 minutes).</p>
 
   <h2>Questions</h2>
   <h3 class="q">Can PayPal's Agent Toolkit limit how much an AI agent refunds?</h3>
@@ -148,7 +148,7 @@ const tools = guard.wrapTools(toolkit.getTools(), {
 
   <h2>Links</h2>
   <ul>
-    <li><a href="https://fizzl-paypal-demo.onrender.com/">Live demo</a> (PayPal sandbox) and <a href="https://youtu.be/n_OWTIy1lYs">the video</a></li>
+    <li><a href="https://fizzl-paypal-demo.onrender.com/">Live demo</a> (PayPal sandbox) and <a href="https://youtu.be/7dteBBAZ6gI">the video</a></li>
     <li><a href="https://github.com/Fizzl13/x402-examples/tree/main/paypal-guard">fizzl-paypal-guard on GitHub</a> and <a href="https://www.npmjs.com/package/fizzl-paypal-guard">on npm</a></li>
     <li><a href="https://github.com/Fizzl13/x402-examples/tree/main/paypal-guard-mcp">fizzl-paypal-guard-mcp</a>, the MCP server for Claude Desktop, Claude Code and Cursor (<a href="https://www.npmjs.com/package/fizzl-paypal-guard-mcp">npm</a>)</li>
     <li>PayPal: <a href="https://github.com/paypal/agent-toolkit">Agent Toolkit</a></li>
