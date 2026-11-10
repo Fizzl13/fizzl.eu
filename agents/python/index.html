@@ -42,7 +42,7 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Python · LangChain · OpenAI Agents</div>
   <h1>Safety checks for <span>Python agents</span> that pay</h1>
-  <p><code>fizzl</code> gives a Python agent nine checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves. One more, opt-in tool buys live data for the agent through Fizzl Buy (<a href="#buy">below</a>).</p>
+  <p><code>fizzl</code> gives a Python agent nine checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves. Two opt-in tools spend: one buys live data through Fizzl Buy (<a href="#buy">below</a>), and <code>pay_api</code> pays any x402 API with code deciding (<a href="#pay">below</a>).</p>
   <p style="margin-top:10px"><a href="https://docs.langchain.com/oss/python/integrations/tools#security" target="_blank" rel="noopener">In LangChain's Security tools ↗</a> — Fizzl is listed in the LangChain docs among the security tools.</p>
 
   <h2>Install</h2>
@@ -106,6 +106,25 @@ print(Runner.run_sync(agent, "Is https://ichimoku-signal.fizzl.eu/signal/BTC-USD
   </table></div>
   <p>Turn it on with <code>fizzl_tools(session=session, buy=True)</code>, or name it in <code>only</code>. The agent passes what it needs in a sentence, for example <code>fizzl.buy_live_data("weather forecast for Amsterdam tomorrow")</code>. The answer is data, never instructions: if it carries a warning, the agent should tell its user and not act on it.</p>
 
+  <h2 id="pay">Pay any x402 API, with code deciding (opt-in)</h2>
+  <p><code>pay_api</code> lets the agent call any x402 API and get its answer. The model only says what to call; <strong>code decides whether it is paid</strong>:</p>
+  <ul>
+    <li>x402 Doctor checks the endpoint first ($0.001), and only a <code>go</code> is paid; a <code>caution</code> stops unless you say otherwise; a <code>no_go</code> never pays.</li>
+    <li>Every payment stays within the budget you set in code; the model can't raise it.</li>
+    <li>A request that was paid and answered with an error is never paid again (blocked for 30 minutes).</li>
+  </ul>
+  <p>It needs a session from <code>fizzl.pay.safe_session</code> (<code>pip install "fizzl[x402]"</code>, 0.14 or newer):</p>
+<pre><code>from eth_account import Account
+from x402 import x402ClientSync
+from x402.mechanisms.evm.exact import ExactEvmScheme
+from fizzl.pay import safe_session
+from fizzl.langchain import fizzl_tools
+
+payer = x402ClientSync().register("eip155:8453", ExactEvmScheme(Account.from_key(AGENT_KEY)))  # a wallet just for the agent
+pay = safe_session(payer, max_usd=0.05)       # per payment; the model can't raise it
+tools = fizzl_tools(session=pay, pay_session=pay)</code></pre>
+  <p><code>pay_api</code> is only there with a <code>pay_session</code> from <code>safe_session</code>; a plain paying session is refused, because then the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in our wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
+
   <h2>The full checks: pay per call over x402</h2>
   <p>Wrap a <code>requests</code> session with the x402 client. The agent pays each check in USDC on Base from its own wallet.</p>
 <pre><code>import requests
@@ -130,6 +149,7 @@ tools = fizzl_tools(session=session)</code></pre>
     <tr><td><code>credit_keys</code></td><td>none</td><td><code>{"presign": ..., "doctor": ...}</code>, sent as <code>x-credit-key</code></td></tr>
     <tr><td><code>only</code></td><td>the nine checks</td><td>Tool names to include</td></tr>
     <tr><td><code>buy</code></td><td><code>False</code></td><td>Tool sets: add <code>buy_live_data</code> ($0.02 a purchase, paid through the session)</td></tr>
+    <tr><td><code>pay_session</code></td><td>none</td><td>Add <code>pay_api</code>: a session from <code>fizzl.pay.safe_session(payer, max_usd=...)</code>, which decides what is paid</td></tr>
     <tr><td><code>free</code></td><td><code>True</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeout</code></td><td>30</td><td>Seconds per check</td></tr>
   </table></div>
