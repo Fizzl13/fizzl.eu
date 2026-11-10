@@ -110,7 +110,7 @@ print(Runner.run_sync(agent, "Is https://ichimoku-signal.fizzl.eu/signal/BTC-USD
   <p><code>pay_api</code> lets the agent call any x402 API and get its answer. The model only says what to call; <strong>code decides whether it is paid</strong>:</p>
   <ul>
     <li>x402 Doctor checks the endpoint first ($0.001), and only a <code>go</code> is paid; a <code>caution</code> stops unless you say otherwise; a <code>no_go</code> never pays.</li>
-    <li>Every payment stays within the budget you set in code; the model can't raise it.</li>
+    <li>Every payment stays within the budget you set in code; the model can't raise it. With <code>max_total_usd</code> (fizzl 0.15) the budget also holds for all payments together, so a seller can't split its answer over many cheap calls that add up past it.</li>
     <li>A request that was paid and answered with an error is never paid again (blocked for 30 minutes).</li>
   </ul>
   <p>It needs a session from <code>fizzl.pay.safe_session</code> (<code>pip install "fizzl[x402]"</code>, 0.14 or newer):</p>
@@ -121,7 +121,8 @@ from fizzl.pay import safe_session
 from fizzl.langchain import fizzl_tools
 
 payer = x402ClientSync().register("eip155:8453", ExactEvmScheme(Account.from_key(AGENT_KEY)))  # a wallet just for the agent
-pay = safe_session(payer, max_usd=0.05)       # per payment; the model can't raise it
+pay = safe_session(payer, max_usd=0.05,       # per payment; the model can't raise it
+                   max_total_usd=1)           # all payments of this session together: one per task or user
 tools = fizzl_tools(session=pay, pay_session=pay)</code></pre>
   <p><code>pay_api</code> is only there with a <code>pay_session</code> from <code>safe_session</code>; a plain paying session is refused, because then the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in our wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
 
