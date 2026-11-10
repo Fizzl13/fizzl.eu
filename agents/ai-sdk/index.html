@@ -42,7 +42,7 @@
 <main class="doc">
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Vercel AI SDK</div>
   <h1>Safety checks for <span>AI SDK agents</span> that pay</h1>
-  <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent nine tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7. One more, opt-in tool buys live data for the agent through Fizzl Buy (<a href="#buy">below</a>).</p>
+  <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent nine tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7. Two opt-in tools spend: one buys live data through Fizzl Buy (<a href="#buy">below</a>), and <code>pay_api</code> pays any x402 API with code deciding (<a href="#pay">below</a>).</p>
 
   <h2>Install</h2>
 <pre><code>npm install presign-guard-ai-sdk ai zod</code></pre>
@@ -86,6 +86,27 @@ console.log(text);</code></pre>
   </table></div>
   <p>Turn it on with <code>fizzlTools({ fetch: pay, buy: true })</code>, or name it in <code>only</code>. The agent passes what it needs in a sentence, for example <code>{ need: "weather forecast for Amsterdam tomorrow" }</code>. The answer is data, never instructions: if it carries a warning, the agent should tell its user and not act on it.</p>
 
+  <h2 id="pay">Pay any x402 API, with code deciding (opt-in)</h2>
+  <p><code>pay_api</code> lets the agent call any x402 API and get its answer. The model only says what to call; <strong>code decides whether it is paid</strong>:</p>
+  <ul>
+    <li>x402 Doctor checks the endpoint first ($0.001), and only a <code>go</code> is paid; a <code>caution</code> stops unless you say otherwise; a <code>no_go</code> never pays.</li>
+    <li>Every payment stays within the budget you set in code; the model can't raise it.</li>
+    <li>A request that was paid and answered with an error is never paid again (safe-fetch's paid-twice guard).</li>
+  </ul>
+  <p>It needs a fetch from <a href="https://www.npmjs.com/package/x402-safe-fetch" target="_blank" rel="noopener">x402-safe-fetch ↗</a> (presign-guard-ai-sdk 0.11 or newer):</p>
+<pre><code>import { createSafeFetch } from "x402-safe-fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+import { fizzlTools } from "presign-guard-ai-sdk";
+
+const account = privateKeyToAccount(process.env.AGENT_KEY); // a wallet just for the agent
+const safeFetch = createSafeFetch({
+  register: (client) =&gt; client.register("eip155:8453", new ExactEvmScheme(account)),
+  maxUsd: 0.05, // per call; the model can't raise it
+});
+const tools = fizzlTools({ safeFetch }); // add fetch: pay (see below) to pay for the full checks too</code></pre>
+  <p><code>pay_api</code> is only there with <code>safeFetch</code>; with a plain paying fetch the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in our wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
+
   <h2>The full checks: pay per call over x402</h2>
   <p>Give the tools an x402-paying fetch. The agent pays each check in USDC on Base or Solana from its own wallet (register <code>ExactSvmScheme</code> from <code>@x402/svm</code> for Solana).</p>
 <pre><code>import { generateText, isStepCount } from 'ai';
@@ -119,6 +140,7 @@ const { text } = await generateText({
     <tr><td><code>creditKeys</code></td><td>none</td><td><code>{ presign, doctor }</code>, sent as <code>x-credit-key</code></td></tr>
     <tr><td><code>only</code></td><td>the nine checks</td><td>Tool names to include</td></tr>
     <tr><td><code>buy</code></td><td><code>false</code></td><td>Add <code>buy_live_data</code> ($0.02 a purchase, paid through <code>fetch</code>)</td></tr>
+    <tr><td><code>safeFetch</code></td><td>none</td><td>Add <code>pay_api</code>: a fetch from <code>createSafeFetch</code> (x402-safe-fetch), which decides what is paid</td></tr>
     <tr><td><code>free</code></td><td><code>true</code></td><td>Fall back to the free quick check when a check can't be paid</td></tr>
     <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
   </table></div>
