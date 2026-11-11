@@ -69,6 +69,8 @@ Say what the agent needs ("weather forecast for Amsterdam tomorrow", "BTC price"
 
 ## For agent owners: Fizzl Agent Wallet
 
+Start in one minute: [fizzl.eu/start](https://fizzl.eu/start/): on a phone or the web, add the connector https://wallet.fizzl.eu/mcp in Claude or ChatGPT; in Claude Desktop, install https://wallet.fizzl.eu/download/claude-desktop and approve the code on your phone; in a terminal or for your own agent, run `npx x402-safe-fetch connect` and approve the code on your phone. Then fund the wallet with a few dollars of USDC on Base.
+
 Spending rules in plain words, one-tap approvals in Telegram for payments above them, a pre-sign check on every payment, and a check on every paid answer (did the agent get what it paid for, does the answer contain instructions aimed at the agent). It never holds keys.
 
 On the XRP Ledger too: with `XRPL_SEED` (presign-guard-wallet-mcp 0.11+, or `xrplSigner` in presign-guard-wallet 0.10+) the agent pays x402 offers in RLUSD from its own XRPL account, including sellers on t54's facilitator (the XRPL AI Hub). Each Payment is checked by presign-guard first, only real RLUSD from Ripple's issuer is paid, and it counts toward the USDC limits. Owners can sign in to the dashboard with Xaman and pay Pro in RLUSD.
