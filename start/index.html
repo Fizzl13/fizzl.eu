@@ -38,10 +38,7 @@
 .copy button.done{background:var(--mint);color:#020708}
 .big{display:inline-block;margin:10px 0;padding:12px 18px;border-radius:12px;border:1px solid var(--mint);color:var(--mint)!important;text-decoration:none;letter-spacing:1px;font-size:14px}
 .doc h3.sub{font-size:15px;text-transform:none;letter-spacing:0;margin:18px 0 4px;color:#dff}
-.buy{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
-.buy input{flex:1 1 280px;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.buy input:focus{outline:none;border-color:var(--mint)}
-.buy button{border:0;background:var(--mint);color:#020708;border-radius:10px;padding:0 18px;font:inherit;font-size:13px;letter-spacing:1px;cursor:pointer;min-height:44px;font-weight:600}
+.buybtn{display:inline-block;margin:12px 0 4px;padding:12px 18px;border-radius:12px;background:var(--mint);color:#020708!important;text-decoration:none;letter-spacing:1px;font-size:13px;font-weight:600}
 .doc .hint{font-size:13px;margin:0}
 .same{border-left:3px solid var(--mint);padding-left:14px;margin:30px 0}
 @media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
@@ -97,13 +94,10 @@
       <h2>Add a few dollars</h2>
       <p>Your agent pays in USDC on the <b>Base</b> network, usually a cent or less per call. $5 lasts a long time.</p>
       <h3 class="sub">No crypto yet? Pay with a card</h3>
-      <p>Paste the address the wallet shows you. Coinbase sells you USDC with a card, Apple Pay or Google Pay and sends it straight to that address on Base. You pay Coinbase; Fizzl never holds your money.</p>
-      <form class="buy" id="buy" action="https://x402-doctor.fizzl.eu/api/onramp" method="get" target="_blank" rel="noopener">
-        <input name="address" id="buy-address" required pattern="0x[0-9a-fA-F]{40}" placeholder="0x… your wallet address" autocomplete="off" spellcheck="false" aria-label="Wallet address on Base">
-        <input type="hidden" name="amount" value="5">
-        <button type="submit">BUY $5 OF USDC →</button>
-      </form>
-      <p class="hint" id="buy-hint">You can change the amount at Coinbase. It's a new link each time; it works for 5 minutes.</p>
+      <p>Coinbase sells you USDC with a card, Apple Pay or Google Pay and sends it straight to your agent's wallet on Base. Your Fizzl wallet checks it's yours first. You pay Coinbase; Fizzl never holds your money. Outside the US you sign in to (or create) a Coinbase account.</p>
+      <a class="buybtn" href="https://wallet.fizzl.eu/?fund=1#/agents">SIGN IN AND BUY $5 OF USDC →</a>
+      <p class="hint">In a terminal, once connected:</p>
+      <div class="copy"><code>npx x402-safe-fetch fund</code><button type="button" data-copy="npx x402-safe-fetch fund">COPY</button></div>
       <h3 class="sub">Already have crypto?</h3>
       <ol>
         <li><b>From Coinbase:</b> Send → USDC → paste the address → choose network <b>Base</b>.</li>
@@ -128,8 +122,6 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     else { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   });
 });
-var addr = document.getElementById('buy-address');
-if (addr) addr.addEventListener('input', function () { var v = addr.value.replace(/\s+/g, ''); if (v !== addr.value) addr.value = v; });
 </script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 </body>
