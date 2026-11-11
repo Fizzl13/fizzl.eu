@@ -43,8 +43,16 @@ jobs:
           python3 .github/live-counts.py _site
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
+      # apt can fail when the runner can't reach Ubuntu's mirrors (11 Nov 2026: security.ubuntu.com didn't resolve for
+      # hours). Then lftp runs from a small Alpine image instead, through a wrapper with the same command line.
       - name: Install lftp
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+        run: |
+          if timeout 120 sudo apt-get update -qq && timeout 180 sudo apt-get install -y -qq lftp; then exit 0; fi
+          echo "apt could not install lftp: using lftp from an Alpine container"
+          printf 'FROM alpine:3.20\nRUN apk add --no-cache lftp openssh-client\n' | docker build -q -t deploy-lftp -
+          printf '#!/bin/sh\nexec docker run --rm -i -v "$PWD:$PWD" -w "$PWD" -e LFTP_PASSWORD deploy-lftp lftp "$@"\n' | sudo tee /usr/local/bin/lftp >/dev/null
+          sudo chmod +x /usr/local/bin/lftp
+          lftp --version | head -1
 
       - name: Merge .htaccess with the one on the server
         env:
