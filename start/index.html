@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start: let your AI agent pay safely, on your phone, in Claude Desktop or in a terminal | Fizzl</title>
+<meta name="description" content="Pick where you work: the Claude or ChatGPT app on your phone, Claude Desktop, or a terminal. One step each. Every payment is checked before it is made, within your limits, and you approve the rest on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/start/">
+<meta property="og:title" content="Start in a minute: let your AI agent pay, checked first">
+<meta property="og:description" content="Phone, Claude Desktop or terminal: one step each. Your limits, your approval, checked before every payment.">
+<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/start/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "Let your AI agent pay for APIs, checked first", "description": "Connect an AI agent to the Fizzl Agent Wallet on a phone, in Claude Desktop or in a terminal, and fund it with USDC on Base.", "step": [{"@type": "HowToStep", "name": "On your phone", "text": "In the Claude or ChatGPT app, add the custom connector https://wallet.fizzl.eu/mcp and sign in to your Fizzl wallet."}, {"@type": "HowToStep", "name": "Claude Desktop", "text": "Open https://wallet.fizzl.eu/download/claude-desktop, install, ask Claude \"what is my wallet status?\" and approve the code on your phone."}, {"@type": "HowToStep", "name": "Terminal or your own agent", "text": "Run npx x402-safe-fetch connect, approve the code on your phone, then npx x402-safe-fetch pay <url>."}, {"@type": "HowToStep", "name": "Add money", "text": "Send a few dollars of USDC on the Base network to the address you are shown."}]}
+</script>
+<style>
+.doc{max-width:900px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:22px;text-transform:none;margin:0 0 10px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ol{padding-left:20px;margin:8px 0}
+.doc a{color:var(--mint)}
+.lead{font-size:18px!important;margin-bottom:28px}
+.paths{display:grid;gap:16px;margin:26px 0}
+.path{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(3,14,15,.6)}
+.path .who{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.copy{display:flex;gap:8px;align-items:stretch;margin:12px 0;flex-wrap:wrap}
+.copy code{flex:1 1 260px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:10px 12px;word-break:break-all}
+.copy button{border:1px solid var(--mint);background:transparent;color:var(--mint);border-radius:10px;padding:0 16px;font:inherit;font-size:13px;letter-spacing:1px;cursor:pointer;min-height:42px}
+.copy button.done{background:var(--mint);color:#020708}
+.big{display:inline-block;margin:10px 0;padding:12px 18px;border-radius:12px;border:1px solid var(--mint);color:var(--mint)!important;text-decoration:none;letter-spacing:1px;font-size:14px}
+.same{border-left:3px solid var(--mint);padding-left:14px;margin:30px 0}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://buy.fizzl.eu/">FIZZL BUY</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Start · one minute</div>
+  <h1>Let your AI agent pay. <span>Checked first, within your limits.</span></h1>
+  <p class="lead">Pick where you work. Each path is one step; your agent can then buy data and paid APIs for you. Every seller is checked before a cent moves, and anything above your limits waits for your Approve on your phone.</p>
+
+  <div class="paths">
+    <section class="path" id="phone">
+      <div class="who">On your phone or the web</div>
+      <h2>Claude or ChatGPT app</h2>
+      <p>Add one URL as a connector:</p>
+      <div class="copy"><code>https://wallet.fizzl.eu/mcp</code><button type="button" data-copy="https://wallet.fizzl.eu/mcp">COPY</button></div>
+      <ol>
+        <li><b>Claude:</b> Settings → Connectors → Add custom connector, paste it, then Connect and Allow. Added once, it also works in the phone app.</li>
+        <li><b>ChatGPT:</b> Settings → Apps &amp; Connectors → Advanced → Developer mode on, then Create and paste it.</li>
+        <li>Ask: <i>"find me the bitcoin price"</i>. You sign each payment in your own wallet app.</li>
+      </ol>
+      <p><a href="https://wallet.fizzl.eu/connector">Step by step, with Grok too →</a></p>
+    </section>
+
+    <section class="path" id="desktop">
+      <div class="who">On your computer</div>
+      <h2>Claude Desktop</h2>
+      <a class="big" href="https://wallet.fizzl.eu/download/claude-desktop">INSTALL IN CLAUDE DESKTOP →</a>
+      <ol>
+        <li>Open the file you downloaded; Claude Desktop installs it.</li>
+        <li>Ask Claude: <i>"what is my wallet status?"</i>. It shows a code.</li>
+        <li>Approve the code on your phone. No key to copy: the wallet's key stays on your computer.</li>
+      </ol>
+    </section>
+
+    <section class="path" id="terminal">
+      <div class="who">In a terminal, or for your own agent</div>
+      <h2>One command</h2>
+      <div class="copy"><code>npx x402-safe-fetch connect</code><button type="button" data-copy="npx x402-safe-fetch connect">COPY</button></div>
+      <ol>
+        <li>It shows a link and a code: open it on your phone and approve.</li>
+        <li>Then your agent pays with <code>npx x402-safe-fetch pay &lt;url&gt;</code>, or finds a seller first with <code>npx x402-safe-fetch find "what you need"</code> (free).</li>
+      </ol>
+      <p>Needs Node.js 20 or newer. <a href="https://www.npmjs.com/package/x402-safe-fetch">All options →</a></p>
+    </section>
+
+    <section class="path" id="money">
+      <div class="who">Once, for every path</div>
+      <h2>Add a few dollars</h2>
+      <p>Your agent pays in USDC on the <b>Base</b> network, usually a cent or less per call. Send $5 or so to the address the wallet shows you:</p>
+      <ol>
+        <li><b>From Coinbase:</b> Send → USDC → paste the address → choose network <b>Base</b>.</li>
+        <li><b>From another exchange or wallet app:</b> the same, as long as you pick Base. USDC on another network won't arrive.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="same">
+    <p><b>The same rules on every path.</b> Before a payment, <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> checks the seller: the price, the payout address, sanctions, and whether it delivered to others. Your limits per payment and per day are set once on <a href="https://wallet.fizzl.eu/">wallet.fizzl.eu</a>; above them you get Approve or Deny on your phone. A seller that took money without delivering isn't paid again.</p>
+  </div>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var done = function () { b.textContent = 'COPIED'; b.classList.add('done'); setTimeout(function () { b.textContent = 'COPY'; b.classList.remove('done'); }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+});
+</script>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
