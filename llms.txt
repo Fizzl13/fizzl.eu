@@ -69,7 +69,7 @@ Say what the agent needs ("weather forecast for Amsterdam tomorrow", "BTC price"
 
 ## For agent owners: Fizzl Agent Wallet
 
-Start in one minute: [fizzl.eu/start](https://fizzl.eu/start/): on a phone or the web, add the connector https://wallet.fizzl.eu/mcp in Claude or ChatGPT; in Claude Desktop, install https://wallet.fizzl.eu/download/claude-desktop and approve the code on your phone; in a terminal or for your own agent, run `npx x402-safe-fetch connect` and approve the code on your phone. Then fund the wallet with a few dollars of USDC on Base.
+Start in one minute: [fizzl.eu/start](https://fizzl.eu/start/): on a phone or the web, add the connector https://wallet.fizzl.eu/mcp in Claude or ChatGPT; in Claude Desktop, install https://wallet.fizzl.eu/download/claude-desktop and approve the code on your phone; in a terminal or for your own agent, run `npx x402-safe-fetch connect` and approve the code on your phone. Then fund the wallet with a few dollars of USDC on Base. No crypto yet? Buy it with a card, Apple Pay or Google Pay through Coinbase, sent straight to the wallet on Base (Fizzl never holds the money): sign in at https://wallet.fizzl.eu/?fund=1, run `npx x402-safe-fetch fund` once connected, or in Claude Desktop ask the agent (its `buy_usdc` tool gives the link). Outside the US the buyer signs in to (or creates) a Coinbase account.
 
 Spending rules in plain words, one-tap approvals in Telegram for payments above them, a pre-sign check on every payment, and a check on every paid answer (did the agent get what it paid for, does the answer contain instructions aimed at the agent). It never holds keys.
 
