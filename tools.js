@@ -22,7 +22,17 @@
 
   // Tabs; each demo loads the first time its tab opens.
   const loaded = {};
-  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), buy: () => pickFor('weather forecast for Amsterdam tomorrow') };
+  const loaders = { ichimoku: () => { loadTrend('BTC-USDT'); loadSetup(); }, presign: () => checkToken('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'), buy: () => pickFor('weather forecast for Amsterdam tomorrow'), doctor: () => concordiumBadge() };
+  // x402 Doctor is agent #5120 in Concordium's Agent Registry. Its "Verified by Concordium" badge shows only when
+  // Concordium's own check (not ours) says, right now, that it is valid on mainnet: the agent Active, its card the one
+  // pinned on chain. If the check fails or can't be reached, nothing is shown.
+  function concordiumBadge() {
+    const a = $('tl-doctor-ccd');
+    if (!a) return;
+    getJson(a.href, { headers: { accept: 'application/json' } })
+      .then((d) => { if (d && d.badge_valid === true && d.network === 'mainnet' && d.checks && d.checks.status_active === true && d.checks.hash_matches_on_chain === true) a.hidden = false; })
+      .catch(() => {});
+  }
   let opened = false;
   function openTab(name) {
     opened = true;
