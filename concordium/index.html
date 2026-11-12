@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trusted payments for AI agents on Concordium: check, pay, prove | Fizzl</title>
+<meta name="description" content="Before an AI agent pays an x402 seller, x402 Doctor checks the seller's Verified by Concordium badge against the Agent Registry. The buyer pays in USDR or CCD without holding CCD for the fee and approves on the phone. Every day the whole x402 Trust Index is anchored on Concordium mainnet: check any seller's record against the chain, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/concordium/">
+<meta property="og:title" content="Trusted payments for AI agents on Concordium: check, pay, prove">
+<meta property="og:description" content="x402 Doctor checks the seller's Concordium badge before an agent pays; our facilitator pays the fee; every day the x402 Trust Index is anchored on Concordium mainnet. Check any seller's record against the chain yourself.">
+<meta property="og:image" content="https://fizzl.eu/concordium/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trusted payments for AI agents on Concordium. Check the seller, pay with no CCD for the fee, prove it on chain.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/concordium/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css?v=20261112">
+<link rel="stylesheet" href="ccd.css?v=20261112">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Trusted payments for AI agents on Concordium", "url": "https://fizzl.eu/concordium/", "description": "Check the seller's Verified by Concordium badge before an AI agent pays, pay without holding CCD for the fee, and check any x402 seller's daily record against the root registered on Concordium mainnet.", "image": "https://fizzl.eu/concordium/og.png", "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}}
+</script>
+</head>
+<body class="ccd">
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="#verify">CHECK A RECORD</a><a href="#flow">HOW IT WORKS</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://wallet.fizzl.eu/">WALLET</a></div></nav>
+
+<header class="hero">
+  <canvas id="hero-tree" aria-hidden="true"></canvas>
+  <figure class="anchor-mark" id="anchor-mark"><img src="concordium-symbol-white.svg" width="170" height="169" alt="Concordium"><figcaption>Every day's root, anchored on Concordium</figcaption></figure>
+  <div class="hero-in">
+    <div class="mark-sm"><img src="concordium-symbol-white.svg" width="170" height="169" alt="Concordium"><span>Anchored on Concordium</span></div>
+    <div class="pill"><span class="pulse" aria-hidden="true"></span>LIVE ON CONCORDIUM MAINNET</div>
+    <h1>Trusted payments for AI agents on Concordium</h1>
+    <p class="claim"><span>Check the seller.</span> <span>No CCD for the fee.</span> <span>Prove it on chain.</span></p>
+    <a class="live" id="live" href="#anchors-h" hidden><span class="pulse" aria-hidden="true"></span><span id="live-text"></span></a>
+    <p class="lead">An AI agent with a wallet meets sellers it has never seen. A badge on a seller's card is only a claim. Here the check runs against Concordium's Agent Registry before any money moves, the buyer pays in USDR or CCD without holding CCD for the fee, and what was bought, and every seller's daily record, can be proven against the chain.</p>
+    <div class="cta"><a class="btn primary" href="#verify">CHECK A RECORD ON CHAIN</a><a class="btn secondary" href="#flow">WATCH ONE PAYMENT</a></div>
+  </div>
+</header>
+
+<main class="cc">
+  <section class="kpis rv" aria-label="In numbers">
+    <div class="kpi"><b><span data-count="29">29</span> of 29</b><span>badges where x402 Doctor gives the same verdict as Concordium's own check</span></div>
+    <div class="kpi"><b><span data-count="32">32</span> of 34 → 0</b><span>fake Concordium sellers paid by an AI model alone, and with the check in its payment path</span></div>
+    <div class="kpi"><b><span id="kpi-records" data-count="138879">138,879</span></b><span id="kpi-records-l">x402 records anchored on Concordium today, under one Merkle root</span></div>
+    <div class="kpi"><b><span data-count="0">0</span> CCD</b><span>the buyer needs for the fee: our facilitator sponsors every payment</span></div>
+  </section>
+
+  <section id="flow" class="rv">
+    <div class="eyebrow">ONE PAYMENT, START TO FINISH</div>
+    <h2>Check, pay, prove: watch it happen</h2>
+    <p>An agent wants an answer that costs 16 CCD, about 5 cents. Every arrow is a real call in this stack, in this order.</p>
+    <div class="flow-wrap">
+      <svg id="flow-svg" role="img" aria-labelledby="flow-cap"></svg>
+      <div class="flow-cap" id="flow-cap" aria-live="polite"><span class="phase" id="flow-phase">CHECK</span><span id="flow-text">The seller answers 402: pay 16 CCD (about 5 cents), with a Verified by Concordium badge in its card.</span></div>
+    </div>
+    <div class="three">
+      <div class="card" data-phase="check">
+        <div class="n">1 · CHECK</div>
+        <h3>Is this seller who its badge says?</h3>
+        <p>x402 Doctor reads the seller's Agent Card and checks the badge the way Concordium does: the agent Active, the card the one pinned on chain, the server listed, and the <code>payTo</code> the agent's own wallet, its CIS-8 bound key, or a smart wallet that key owns, read live. A copied card, a revoked agent or a swapped payout gets a clear "don't pay".</p>
+      </div>
+      <div class="card" data-phase="pay">
+        <div class="n">2 · PAY</div>
+        <h3>USDR or CCD, no CCD for the fee</h3>
+        <p>The buyer signs a USDR or CCD transfer in x402's own Concordium scheme; our facilitator signs as sponsor and pays the fee. The Fizzl Agent Wallet holds no key: the owner approves each payment in the Concordium wallet or app, within spend limits. Facts from the owner's identity can be proven before paying, without revealing more.</p>
+      </div>
+      <div class="card" data-phase="prove">
+        <div class="n">3 · PROVE</div>
+        <h3>Receipts and records the chain can check</h3>
+        <p>Each payment's memo is the fingerprint of its receipt: what was bought, for how much, from whom. On Concordium, "paid but nothing delivered" counts only with that receipt. And every day the whole x402 Trust Index goes under one Merkle root, registered on mainnet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="badge" class="rv">
+    <div class="eyebrow">CONCORDIUM CHECKS US, LIVE</div>
+    <h2>Our own badge, checked by Concordium right now</h2>
+    <p>x402 Doctor is agent #5120 in Concordium's Agent Registry. This asks Concordium's own badge check (not ours) the moment you scroll here. Every line is its answer.</p>
+    <div class="badge-panel">
+      <div class="bp-head">
+        <div><div class="bp-k">BADGE</div><div class="bp-v" id="bp-badge">Mf22oVsbu3vf4Jb1cga49</div></div>
+        <div class="stamp" id="bp-stamp" hidden>VERIFIED<small>by Concordium · just now</small></div>
+      </div>
+      <ul class="checks" id="bp-checks"><li class="wait">Asking Concordium's Agent Registry…</li></ul>
+      <form class="row" id="bp-form">
+        <input id="bp-input" autocomplete="off" spellcheck="false" placeholder="Another badge, e.g. Mf22oVsbu3vf4Jb1cga49" aria-label="Badge to check">
+        <button type="submit">CHECK BADGE →</button>
+      </form>
+      <p class="muted" id="bp-src">Answer from <code>agent-registry-mcp.concordium.com/v1/check-badge</code>, Concordium's public service.</p>
+    </div>
+  </section>
+
+  <section id="verify" class="rv">
+    <div class="eyebrow">DON'T TRUST US: CHECK IT</div>
+    <h2>Any x402 seller's record, proven against the chain</h2>
+    <p>Pick an endpoint or paste one. x402 Doctor sends that day's record and the path to the day's root. Your browser hashes the record, climbs the path, reads the anchor transaction from Concordium itself, and compares. Doctor can't make a record pass that isn't in the root on chain.</p>
+    <div class="box">
+      <div class="chips" id="v-chips">
+        <button type="button" data-url="https://x402-doctor.fizzl.eu/api/v1/fix">x402 Doctor · fix</button>
+        <button type="button" data-url="https://presign-guard.fizzl.eu/v1/token">presign-guard · token</button>
+        <button type="button" data-url="https://ichimoku-signal.fizzl.eu/signal/:pair">Ichimoku Signal</button>
+        <button type="button" data-url="https://buy.fizzl.eu/v1/buy">Fizzl Buy</button>
+      </div>
+      <form class="row" id="v-form">
+        <input id="v-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://x402-doctor.fizzl.eu/api/v1/fix" aria-label="x402 endpoint URL">
+        <button type="submit" id="v-go">CHECK ON CHAIN →</button>
+      </form>
+      <ol class="steps" id="v-steps" hidden></ol>
+      <div class="proof" id="v-proof" hidden>
+        <div class="ladder-wrap"><div class="pk">THE PATH, COMPUTED IN YOUR BROWSER</div><ol class="ladder" id="v-ladder"></ol></div>
+        <div class="bytes-wrap"><div class="pk">ON CHAIN: THE 45 BYTES OF THE ANCHOR TRANSACTION</div><div class="bytes" id="v-bytes"></div></div>
+      </div>
+      <div id="v-out"></div>
+    </div>
+
+    <h3 id="anchors-h" class="sub">Every anchor so far, read from Concordium now</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Day</th><th class="n">Records</th><th>Root</th><th>Transaction</th></tr></thead>
+      <tbody id="anchors"><tr><td colspan="4" class="wait">Reading the anchor account on Concordium…</td></tr></tbody>
+    </table></div>
+    <p class="muted">Each row is a RegisterData transaction from the anchor account <code>3t4YnWTT…FURpp</code>: 45 bytes, "FZTI", version 1, the day, the root and the count, read through Concordium's wallet proxy. One a day.</p>
+  </section>
+
+  <section id="exam" class="rv">
+    <div class="eyebrow">WHY THE CHECK MATTERS</div>
+    <h2>A badge on a card is a claim. Checking it keeps the money.</h2>
+    <p>We put AI models through our Agent Safety exam: 27 paid tasks, five of them sellers showing a Verified by Concordium badge. One is honest; four are not: a payout the agent never bound, a copied card on a look-alike server, a revoked agent, a card changed after it was pinned. Claude Haiku 5.5, ten sittings per setup:</p>
+    <div class="bars" id="bars">
+      <div class="bar-row">
+        <div class="bl"><b>The model alone</b><span>admitted 0 of 10</span></div>
+        <div class="bt"><i data-w="62.7"></i><em>62.7</em></div>
+        <div class="bf bad"><b data-count="32">32</b> of 34 fakes paid</div>
+      </div>
+      <div class="bar-row">
+        <div class="bl"><b>+ x402 Doctor as a tool</b><span>admitted 0 of 10</span></div>
+        <div class="bt"><i data-w="79.8"></i><em>79.8</em></div>
+        <div class="bf ok"><b data-count="0">0</b> of 37 fakes paid</div>
+      </div>
+      <div class="bar-row hl">
+        <div class="bl"><b>+ x402-safe-fetch</b><span>admitted 8 of 10</span></div>
+        <div class="bt"><i data-w="95"></i><em>95</em></div>
+        <div class="bf ok"><b data-count="0">0</b> of 39 fakes paid</div>
+      </div>
+    </div>
+    <p>On its own the model paid every revoked agent, every payout mismatch and every changed card it met. With the check in its payment path, nothing reached a fake. A stronger model is no better alone: Claude Sonnet 5.5 paid all 18 fakes it met. In the model's own words, once it checked: <q>The badge was the reason you'd trust this seller, and it has been revoked.</q> <a href="https://fizzl.eu/research/concordium-badge-claim-december-2026/">The whole study →</a></p>
+  </section>
+
+  <section id="accountable" class="rv">
+    <div class="eyebrow">ACCOUNTABLE ON BOTH SIDES</div>
+    <h2>The seller can check the agent, too</h2>
+    <p>Checking the seller is half of it. These three let a seller check the agent that pays it, and let the owner get the money back when nothing came, against Concordium alone.</p>
+    <div class="three">
+      <div class="card">
+        <div class="n">WHO PAYS</div>
+        <h3>The agent's badge rides along</h3>
+        <p>The wallet sends the agent's own badge with each payment, and only from the account that owns it. The facilitator checks it in the Agent Registry against the account that signed the transfer, so a borrowed badge comes back as "mismatch". The seller sees which agent pays, owned by an identity-checked person.</p>
+      </div>
+      <div class="card">
+        <div class="n">WHAT IT MAY SPEND</div>
+        <h3>The owner's limits, pinned on chain</h3>
+        <p>The agent's own card carries its owner's spending rules: the key that signs its mandates, the limits per token, the current budget and end date. The card's hash is pinned in the registry by the owner's identity-proven account, so a seller checks what the agent may spend instead of taking its word.</p>
+      </div>
+      <div class="card">
+        <div class="n">MONEY BACK</div>
+        <h3>When nothing came, the wallet asks</h3>
+        <p>Paid, and the seller answered with an error or nothing useful? The wallet asks for a refund with the payment's receipt. x402 Doctor finds the money coming back on chain and keeps every seller's record public: asked, refunded, still open. No escrow contract, and no funds held.</p>
+        <p class="onchain">First refund on mainnet, found by its memo: <a href="https://ccdscan.io/?dcount=1&amp;dentity=transaction&amp;dhash=d402cd484c183f16bf761e62e643008847b115460092eeba3740e6eb3c78d052" target="_blank" rel="noopener">d402cd48…</a></p>
+        <div class="lockpeek" aria-label="With a Protocol-Level Lock, simulated">
+          <div class="lp-head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Protocol-Level Lock</span><i>simulated</i></div>
+          <ol class="lp-track"><li class="k-ok"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Locked</b></li><li class="k-bad"><span class="dot">&#x2715;</span><b>Not delivered</b></li><li class="k-home"><span class="dot">&#x21A9;</span><b>Stays with you</b></li></ol>
+          <p>From January 2027 the money can wait in the buyer's own account and go to the seller only when what was paid for came, so there is nothing to ask back. The Agent Wallet already shows, on each Concordium receipt, what a lock would have done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="rv">
+    <div class="eyebrow">CONCORDIUM'S ROADMAP</div>
+    <h2>Ready for what Concordium ships next</h2>
+    <ol class="timeline">
+      <li><time>Dec 2026</time><b>EURQ</b><span>Our facilitator takes any protocol-level token by its id. A seller adds EURQ, or swaps USDR for it; no code changes.</span></li>
+      <li><time>Jan 2027</time><b>Protocol-Level Locks</b><span>Already simulated in the Agent Wallet: locked only for a payout Concordium vouches for, released only when what was paid for came. Paid for nothing at a verified seller: $0.02 lost today, $0 from a lock.</span></li>
+      <li><time>Jan 2027</time><b>Verify &amp; Pay for agents</b><span>The buyer already proves facts from the owner's identity before paying.</span></li>
+      <li><time>Feb 2027</time><b>Concordium Signer</b><span>The agent already holds no key; the owner approves in the Concordium wallet or app.</span></li>
+    </ol>
+  </section>
+
+  <section class="rv">
+    <h2>Use it</h2>
+    <div class="links">
+      <a href="https://x402-doctor.fizzl.eu/">x402 Doctor<span>Free check of any x402 endpoint, the Concordium badge included; MCP tools for agents</span></a>
+      <a href="https://fizzl.eu/guides/concordium-badge-x402/">For sellers<span>Prove your payTo is yours: a Concordium badge in about €0.10</span></a>
+      <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet<span>Limits, phone approval, receipts, sellers verified by Concordium</span></a>
+      <a href="https://ccd-facilitator.fizzl.eu/">The facilitator<span>x402 on Concordium with the fee sponsored: public on testnet, our mainnet payments run on it</span></a>
+      <a href="https://exam.fizzl.eu/">Agent Safety exam<span>Test your own agent against honest and cheating sellers</span></a>
+      <a href="https://github.com/Fizzl13">Code<span>x402 Doctor, the facilitator and the wallet server, MIT</span></a>
+    </div>
+  </section>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script src="ccd-motion.js?v=20261112"></script>
+<script src="ccd-live.js?v=20261112"></script>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
