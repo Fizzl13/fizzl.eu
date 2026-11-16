@@ -52,6 +52,6 @@ Paid calls cost $0.001 to $0.50 and use x402: the first request answers `402 Pay
 
 ## For code instead of tools
 
-The same checks as packages: `presign-guard-wallet` (wraps a viem wallet), `presign-guard-wallet-mcp` (MCP server with a wallet), `presign-guard-ai-sdk` (Vercel AI SDK), `fizzl-langchain` (LangChain.js), `presign-guard-agentkit` (Coinbase AgentKit), `x402-safe-fetch` (fetch that checks before it pays) on npm, and `fizzl` on PyPI (Python, LangChain, OpenAI Agents SDK). Overview: https://fizzl.eu/agents/
+The same checks as packages: `presign-guard-wallet` (wraps a viem wallet), `presign-guard-wallet-mcp` (MCP server with a wallet), `presign-guard-ai-sdk` (Vercel AI SDK), `fizzl-langchain` (LangChain.js), `presign-guard-agentkit` (Coinbase AgentKit), `x402-safe-fetch` (fetch that checks before it pays; `x402-safe-fetch/wdk` for Tether WDK wallets) on npm, and `fizzl` on PyPI (Python, LangChain, OpenAI Agents SDK). Overview: https://fizzl.eu/agents/
 
 Everything in one file, with prices and the research behind the checks: https://fizzl.eu/llms.txt
