@@ -437,6 +437,18 @@
     sndBtn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
   });
 
+
+  // Keep the intro clear of the numbers bar on short screens: step down (shorter lead, no lead, smaller title)
+  // until there is a gap. Phones have their own layout.
+  var introEl = document.querySelector('.intro'), statsEl = document.getElementById('stats');
+  function fitIntro() {
+    var root = document.documentElement;
+    root.classList.remove('fit-1', 'fit-2', 'fit-3');
+    if (innerWidth <= 800 || statsEl.hidden) return;
+    for (var s = 1; s <= 4 && introEl.getBoundingClientRect().bottom > statsEl.getBoundingClientRect().top - 16; s++) root.classList.add('fit-' + s);
+  }
+  addEventListener('resize', fitIntro);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitIntro);
   var lead = document.getElementById('lead');
   lead.addEventListener('click', function () { lead.classList.toggle('open'); });
   var about = document.getElementById('about'), aboutBtn = document.getElementById('about-open');
@@ -517,6 +529,6 @@
   }
 
   fetch('graph.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
-    build(data); applyFocus(); loop();
+    build(data); applyFocus(); fitIntro(); loop();
   }).catch(function () { document.getElementById('fallback').hidden = false; loop(); });
 })();
