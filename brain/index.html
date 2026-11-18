@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fizzl Brain | The memory our agent starts every session with</title>
+<meta name="description" content="Every Claude session and scheduled task at Fizzl starts by reading one private repository: a map, the standing rules, one file per project, contact, routine and conversation. Explore its live shape in 3D: every neuron a file, every line a link. Names and contents stay private.">
+<link rel="canonical" href="https://fizzl.eu/brain/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/brain/">
+<meta property="og:site_name" content="FIZZL.EU">
+<meta property="og:title" content="Fizzl Brain | The memory our agent starts every session with">
+<meta property="og:description" content="The live shape of the private memory every Fizzl agent session starts with: every neuron a file, every line a link. In 3D, names and contents left out.">
+<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020708">
+<meta name="author" content="Frits">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/logo-512.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/consent.js" defer></script>
+<style>
+html,body{height:100%;background:#020708}
+body{overflow:hidden}
+.navlinks a:first-child{color:inherit}.navlinks a:first-child:after{display:none}
+.navlinks a.on{color:var(--mint)}
+.navlinks a.on:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--mint);box-shadow:0 0 12px rgba(97,245,195,.55)}
+@media(max-width:800px){.navlinks a[href="https://fizzl.eu/"]{display:inline}}
+
+#stage{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 60% at 60% 50%,#06201b 0%,#031110 38%,#020708 75%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas.dragging{cursor:grabbing}
+#stage canvas.over{cursor:pointer}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 60% 50%,transparent 55%,rgba(2,7,8,.85) 100%)}
+
+.intro{position:fixed;z-index:3;top:118px;left:max(5vw,env(safe-area-inset-left,0px));width:min(470px,90vw);pointer-events:none}
+.intro .eyebrow{margin-bottom:16px}
+.intro h1{font-size:clamp(30px,3.4vw,50px);letter-spacing:-1.5px;line-height:.98}
+.intro h1 span{-webkit-text-stroke:1.2px rgba(245,248,247,.9)}
+.intro p{color:#c3cfcc;font-size:15px;line-height:1.65;margin-top:20px;max-width:440px;text-wrap:pretty}
+.intro p b{color:var(--text);font-weight:500}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:12px;box-shadow:0 0 14px rgba(97,245,195,.8);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.55}}
+
+.stats-bar{position:fixed;z-index:3;left:max(5vw,env(safe-area-inset-left,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;gap:0;border:1px solid var(--line);border-radius:14px;background:rgba(3,14,15,.62);backdrop-filter:blur(12px);overflow:hidden}
+.stats-bar div{padding:12px 18px;border-right:1px solid var(--line)}.stats-bar div:last-child{border:0}
+.stats-bar strong{display:block;font-family:"Unbounded",Arial,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stats-bar small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
+
+.legend{position:fixed;z-index:3;right:max(5vw,env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.legend .hint{color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(3,14,15,.6);backdrop-filter:blur(10px);color:#d6e0de;font:500 12px/1 "Lexend",Arial,sans-serif;letter-spacing:.6px;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.chip em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--c)}
+.chip.on{border-color:var(--c);background:rgba(97,245,195,.08)}
+.legend.filtering .chip:not(.on){opacity:.45}
+
+.tip{position:fixed;z-index:5;pointer-events:none;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:rgba(2,9,10,.92);font-size:12px;line-height:1.5;color:#dbe5e3;white-space:nowrap;transform:translate(14px,14px);opacity:0;transition:opacity .15s}
+.tip.show{opacity:1}
+.tip b{color:var(--c,var(--mint));font-weight:600;letter-spacing:.4px}
+
+.card{position:fixed;z-index:4;top:118px;right:max(5vw,env(safe-area-inset-right,0px));width:min(300px,90vw);padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(3,14,15,.78);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card .kind{display:flex;align-items:center;gap:10px;color:var(--c);font-size:11px;letter-spacing:2.4px;text-transform:uppercase}
+.card .kind i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.card h2{font-family:"Unbounded",Arial,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.4px;margin:12px 0 14px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13px}
+.card dt{color:var(--muted)}.card dd{text-align:right;font-variant-numeric:tabular-nums}
+.card p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px;border-top:1px solid rgba(97,245,195,.12);padding-top:12px}
+.card button{position:absolute;top:12px;right:12px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.card button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+.btag{position:fixed;z-index:2;left:0;top:0;pointer-events:none;font:600 10px/1 "Lexend",Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--c);text-shadow:0 0 12px rgba(2,7,8,1),0 0 4px rgba(2,7,8,1);white-space:nowrap;will-change:transform,opacity}
+.btag.root{color:#eafff7;letter-spacing:1.4px;font-size:11px;font-weight:500}
+
+.fallback{position:fixed;inset:auto 5vw 120px;z-index:3;color:var(--muted);font-size:14px}
+
+@media(max-width:1000px){.intro{width:min(400px,90vw)}.intro p{font-size:14px}}
+@media(max-width:800px){
+  .intro{top:92px;left:16px;right:16px;width:auto}
+  .vignette{background:linear-gradient(180deg,rgba(2,7,8,.92) 0,rgba(2,7,8,.75) 300px,transparent 380px),radial-gradient(ellipse 90% 70% at 50% 60%,transparent 55%,rgba(2,7,8,.85) 100%)}
+  .intro h1{font-size:28px}
+  .intro p{font-size:13px;margin-top:12px;max-width:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;pointer-events:auto}
+  .intro p.open{-webkit-line-clamp:unset}
+  .stats-bar{left:16px;right:16px;bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .stats-bar div{flex:1;padding:9px 10px;min-width:0}
+  .stats-bar strong{font-size:15px}.stats-bar small{font-size:8.5px;letter-spacing:1px}
+  .stats-bar div:nth-child(4){display:none}
+  .legend{left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:row;overflow-x:auto;padding:0 16px;scrollbar-width:none;align-items:center}
+  .legend::-webkit-scrollbar{display:none}
+  .legend .hint{display:none}
+  .chip{flex:none}
+  .card{top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));left:16px;right:16px;width:auto}
+  .btag{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.live{animation:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://lab.fizzl.eu/">LAB</a><a href="https://atlas.fizzl.eu/">ATLAS</a><a class="on" href="https://fizzl.eu/brain/" aria-current="page">BRAIN</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://ai.fizzl.eu/">AI</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div><a class="cv" href="https://cv.fizzl.eu">CV ↓</a></nav>
+
+<div id="stage" aria-label="3D view of the Fizzl brain: drag to turn, scroll or pinch to zoom, tap a neuron for details"></div>
+<div class="vignette"></div>
+
+<section class="intro">
+  <div class="eyebrow"><span class="live"></span>Fizzl brain · live shape</div>
+  <h1>The memory our agent <span>starts with</span></h1>
+  <p id="lead">Every Claude session and scheduled task at Fizzl begins by reading one private repository: <b>a map, the standing rules, one file per project, contact, routine and conversation</b>. Each neuron here is one of those files, sized by its length and lit by how recently it changed. Each line is a file that points to another. Names and contents stay private: you see the shape, not the words.</p>
+</section>
+
+<div class="stats-bar" id="stats" hidden>
+  <div><strong data-k="files">0</strong><small>Files</small></div>
+  <div><strong data-k="links">0</strong><small>Links</small></div>
+  <div><strong data-k="words">0</strong><small>Words</small></div>
+  <div><strong data-k="commits">0</strong><small>Commits</small></div>
+  <div><strong data-k="since">–</strong><small>Since</small></div>
+</div>
+
+<div class="legend" id="legend"><span class="hint">Tap a region</span></div>
+<div class="tip" id="tip"></div>
+<aside class="card" id="card" hidden></aside>
+<p class="fallback" id="fallback" hidden>This view needs WebGL. The brain holds one file per project, contact, routine and session, plus the map and the rules every session reads first.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="brain.js?v=20261118"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
