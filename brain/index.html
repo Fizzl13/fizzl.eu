@@ -33,9 +33,9 @@ body{overflow:hidden}
 #stage canvas.over{cursor:pointer}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 60% 50%,transparent 55%,rgba(2,7,8,.85) 100%)}
 
-.intro{position:fixed;z-index:3;top:118px;left:max(5vw,env(safe-area-inset-left,0px));width:min(470px,90vw);pointer-events:none}
+.intro{position:fixed;z-index:3;top:clamp(98px,13vh,118px);left:max(5vw,env(safe-area-inset-left,0px));width:min(500px,90vw);pointer-events:none}
 .intro .eyebrow{margin-bottom:16px}
-.intro h1{font-size:clamp(30px,3.4vw,50px);letter-spacing:-1.5px;line-height:.98}
+.intro h1{font-size:clamp(26px,min(3.4vw,5.4vh),50px);letter-spacing:-1.5px;line-height:.98}
 .intro h1 span{-webkit-text-stroke:1.2px rgba(245,248,247,.9)}
 .intro p{color:#c3cfcc;font-size:15px;line-height:1.65;margin-top:20px;max-width:440px;text-wrap:pretty}
 .intro p b{color:var(--text);font-weight:500}
@@ -103,6 +103,17 @@ body{overflow:hidden}
 .bab .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 4px}
 .bab .flow div{padding:10px 8px;border:1px solid var(--line);border-radius:10px;font-size:11px;line-height:1.35;color:#d6e0de;text-align:center}
 .bab .flow div b{display:block;font-family:"Unbounded",Arial,sans-serif;font-size:10px;color:var(--mint);margin-bottom:4px;letter-spacing:.6px}
+
+@media(min-width:801px) and (max-height:820px){.intro .eyebrow{margin-bottom:12px}.intro p{font-size:14px;line-height:1.55;margin-top:14px}.intro .more{margin-top:14px;min-height:38px}}
+@media(min-width:801px){
+  .fit-1 .intro h1{font-size:clamp(24px,min(2.9vw,4.6vh),44px)}
+  .fit-2 .intro p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .fit-3 .intro p{display:none}
+  .fit-3 .intro .eyebrow{margin-bottom:8px}
+  .fit-4 .stats-bar{display:none}
+}
+@media(min-width:1600px){.intro{width:580px}.intro p{max-width:480px}
+}
 
 @media(max-width:1000px){.intro{width:min(400px,90vw)}.intro p{font-size:14px}}
 @media(max-width:800px){
@@ -189,7 +200,7 @@ body{overflow:hidden}
 <p class="fallback" id="fallback" hidden>This view needs WebGL. The brain holds one file per project, contact, routine and session, plus the map and the rules every session reads first.</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="brain.js?v=20261118"></script>
+<script src="brain.js?v=20261118b"></script>
 <script src="/menu.js"></script>
 </body>
 </html>
