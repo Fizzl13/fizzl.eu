@@ -294,7 +294,7 @@
     if (!n) { card.hidden = true; return; }
     // Turn the brain so the chosen neuron faces the viewer, clear of the card.
     var want = Math.atan2(n.p.x, n.p.z); want += Math.round((yaw - want) / (Math.PI * 2)) * Math.PI * 2;
-    yawTo = want; pitchTo = Math.max(-0.5, Math.min(0.6, Math.atan2(n.p.y, 3) + 0.15)); vYaw = vPitch = 0;
+    sound.select(n); yawTo = want; pitchTo = Math.max(-0.5, Math.min(0.6, Math.atan2(n.p.y, 3) + 0.15)); vYaw = vPitch = 0;
     var real = n.links.filter(function (e) { return e.kind === 'link'; }).length;
     card.style.setProperty('--c', n.G.color);
     card.innerHTML = '<button type="button" aria-label="Close">×</button><div class="kind"><i></i>' + n.G.name + '</div><h2>' + title(n) + '</h2>' +
@@ -306,6 +306,7 @@
   function focusGroup(g) {
     focus.group = g; focus.node = null; applyFocus();
     if (!g) { card.hidden = true; return; }
+    sound.region(g);
     var G = GROUPS[g], members = nodes.filter(function (n) { return n.g === g; });
     var lines = members.reduce(function (s, n) { return s + n.d.lines; }, 0);
     var newest = Math.min.apply(null, members.map(function (n) { return n.d.age == null ? 1e9 : n.d.age; }));
@@ -361,7 +362,7 @@
   function pickHover() {
     var n = pick(mouse.x, mouse.y);
     canvas.classList.toggle('over', !!n);
-    if (n !== hover) { hover = n; }
+    if (n !== hover) { hover = n; if (n) sound.hover(); }
     if (!n) return hideTip();
     tip.style.setProperty('--c', n.G.color);
     tip.innerHTML = '<b>' + title(n) + '</b><br>' + n.d.lines + ' lines · changed ' + ago(n.d.age);
@@ -369,8 +370,81 @@
   }
   function hideTip() { tip.classList.remove('show'); }
 
+
+  // ---------- sound: a generated sci-fi ambience (Web Audio, no files), off until the visitor turns it on ----------
+  var sound = (function () {
+    var ctx = null, master = null, verb = null, on = false, lastPing = 0, nodesAudio = [];
+    var SCALE = { core: 0, projects: 2, contacts: 4, sessions: 7, routines: 9, services: 12, craft: 14 }; // a pentatonic step per region
+    function impulse(seconds, decay) {
+      var len = Math.floor(ctx.sampleRate * seconds), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+      return buf;
+    }
+    function build() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      verb = ctx.createConvolver(); verb.buffer = impulse(5, 2.6);
+      var wet = ctx.createGain(); wet.gain.value = 0.55; verb.connect(wet); wet.connect(master);
+      // Drone: detuned saws and a fifth through a slowly breathing low-pass, over a sub sine.
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 340; lp.Q.value = 6;
+      var dg = ctx.createGain(); dg.gain.value = 0.16; lp.connect(dg); dg.connect(master); dg.connect(verb);
+      [[55, 'sawtooth', -7], [55, 'sawtooth', 7], [82.41, 'sawtooth', 3], [110, 'triangle', -4]].forEach(function (v) {
+        var o = ctx.createOscillator(); o.type = v[1]; o.frequency.value = v[0]; o.detune.value = v[2]; o.connect(lp); o.start(); nodesAudio.push(o);
+      });
+      var sub = ctx.createOscillator(), sg = ctx.createGain(); sub.frequency.value = 27.5; sg.gain.value = 0.22; sub.connect(sg); sg.connect(master); sub.start(); nodesAudio.push(sub);
+      var lfo = ctx.createOscillator(), lfoG = ctx.createGain(); lfo.frequency.value = 0.045; lfoG.gain.value = 210; lfo.connect(lfoG); lfoG.connect(lp.frequency); lfo.start(); nodesAudio.push(lfo);
+      // Air: filtered noise swept high, like a ship's ventilation far away.
+      var nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), nd = nb.getChannelData(0);
+      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      var ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 1.4;
+      var ng = ctx.createGain(); ng.gain.value = 0.018; ns.connect(bp); bp.connect(ng); ng.connect(verb); ng.connect(master); ns.start(); nodesAudio.push(ns);
+      var lfo2 = ctx.createOscillator(), l2g = ctx.createGain(); lfo2.frequency.value = 0.03; l2g.gain.value = 1400; lfo2.connect(l2g); l2g.connect(bp.frequency); lfo2.start(); nodesAudio.push(lfo2);
+      // A high glassy pad that drifts in and out.
+      var pad = ctx.createOscillator(), pg = ctx.createGain(), pl = ctx.createOscillator(), plg = ctx.createGain();
+      pad.type = 'sine'; pad.frequency.value = 659.25; pg.gain.value = 0.0; pl.frequency.value = 0.07; plg.gain.value = 0.018;
+      pl.connect(plg); plg.connect(pg.gain); pad.connect(pg); pg.connect(verb); pad.start(); pl.start(); nodesAudio.push(pad, pl);
+    }
+    function tone(freq, gain, len, type) {
+      if (!on || !ctx) return;
+      var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 1.004, t + len);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(verb); g.connect(master); o.start(t); o.stop(t + len + 0.05);
+    }
+    function note(g, oct) { return 220 * Math.pow(2, ((SCALE[g] || 0) + 12 * (oct || 1)) / 12); }
+    return {
+      toggle: function () {
+        if (!ctx) build();
+        on = !on;
+        if (ctx.state === 'suspended') ctx.resume();
+        var t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(on ? 0.5 : 0, t + (on ? 2.5 : 0.6));
+        if (on) setTimeout(function () { tone(note('core', 1), 0.05, 2.5); tone(note('sessions', 1), 0.035, 3); }, 300);
+        return on;
+      },
+      // A neuron receives a signal: a soft ping in its region's pitch (at most a few per second).
+      ping: function (n) { if (!on) return; var now = performance.now(); if (now - lastPing < 260 || Math.random() < 0.55) return; lastPing = now; tone(note(n.g, 1 + (Math.random() < 0.3 ? 1 : 0)), 0.03 + 0.03 * n.fresh, 1.6, 'sine'); },
+      select: function (n) { if (!on) return; tone(note(n.g, 0), 0.07, 2.4, 'triangle'); tone(note(n.g, 1) * 1.5, 0.04, 2.8, 'sine'); },
+      region: function (g) { if (!on) return; [0, 1, 2].forEach(function (k) { setTimeout(function () { tone(note(g, 1) * [1, 1.25, 1.5][k], 0.04, 2.2, 'sine'); }, k * 110); }); },
+      hover: function () { tone(1760, 0.012, 0.12, 'sine'); },
+      pause: function (p) { if (ctx) { if (p) ctx.suspend(); else if (on) ctx.resume(); } }
+    };
+  })();
+  var sndBtn = document.getElementById('sound');
+  sndBtn.addEventListener('click', function () {
+    var on = sound.toggle(); sndBtn.setAttribute('aria-pressed', String(on)); sndBtn.classList.toggle('on', on);
+    sndBtn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
+  });
+
   var lead = document.getElementById('lead');
   lead.addEventListener('click', function () { lead.classList.toggle('open'); });
+  var about = document.getElementById('about'), aboutBtn = document.getElementById('about-open');
+  function showAbout(v) { about.hidden = !v; aboutBtn.setAttribute('aria-expanded', String(v)); if (v) about.querySelector('.about-close').focus(); }
+  aboutBtn.addEventListener('click', function () { showAbout(about.hidden); });
+  about.querySelector('.about-close').addEventListener('click', function () { showAbout(false); aboutBtn.focus(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !about.hidden) showAbout(false); });
+  if (location.hash === '#about') showAbout(true);
 
   // ---------- frame loop ----------
   function resize() {
@@ -387,7 +461,7 @@
   addEventListener('resize', resize); resize();
 
   var clock = new THREE.Clock(), running = true, tmp = new THREE.Vector3();
-  document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) { clock.getDelta(); loop(); } });
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; sound.pause(document.hidden); if (running) { clock.getDelta(); loop(); } });
   function loop() {
     if (!running) return;
     requestAnimationFrame(loop);
@@ -417,7 +491,7 @@
       if (!imp) { imp = impulses[k] = { s: new THREE.Sprite(impMat(0xffffff)), t: Math.random() }; imp.s.scale.set(0.07, 0.07, 1); brain.add(imp.s); spawn(imp); }
       if (!imp.e) { if (Math.random() < 0.02) spawn(imp); continue; }
       imp.t += dt * imp.speed;
-      if (imp.t >= 1) { (imp.dir ? imp.e.a : imp.e.b).flash = 1; spawn(imp); continue; }
+      if (imp.t >= 1) { var hitN = imp.dir ? imp.e.a : imp.e.b; hitN.flash = 1; if (imp.e.kind === 'link') sound.ping(hitN); spawn(imp); continue; }
       imp.e.curve.getPoint(imp.dir ? 1 - imp.t : imp.t, tmp); imp.s.position.copy(tmp);
       var sc = (imp.e.kind === 'link' ? 0.085 : 0.05) * (0.6 + 0.4 * Math.sin(imp.t * Math.PI));
       imp.s.scale.set(sc, sc, 1); imp.s.material.opacity = Math.sin(imp.t * Math.PI) * (imp.e.kind === 'link' ? 1 : 0.55);

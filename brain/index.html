@@ -75,6 +75,35 @@ body{overflow:hidden}
 
 .fallback{position:fixed;inset:auto 5vw 120px;z-index:3;color:var(--muted);font-size:14px}
 
+.intro .more{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:42px;padding:0 18px;border:1px solid var(--mint);border-radius:999px;background:rgba(0,0,0,.3);color:var(--text);font:800 11px/1 "Lexend",Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
+.intro .more:hover{box-shadow:0 0 24px rgba(97,245,195,.25)}
+.snd{position:fixed;z-index:6;top:104px;right:max(5vw,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(3,14,15,.62);backdrop-filter:blur(10px);color:#cfd9d7;font:600 11px/1 "Lexend",Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.snd:hover{border-color:var(--mint)}
+.snd svg{width:18px;height:18px;flex:none}
+.snd .wave{opacity:0;transition:opacity .3s}.snd .x{transition:opacity .3s}
+.snd.on{border-color:var(--mint);color:var(--mint)}.snd.on .wave{opacity:1}.snd.on .x{opacity:0}
+.snd.on .bars i{animation:eq 1.1s ease-in-out infinite}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.bars i{width:2px;height:4px;background:currentColor;border-radius:1px;opacity:.8}
+.bars i:nth-child(2){animation-delay:.2s!important}.bars i:nth-child(3){animation-delay:.45s!important}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.card{top:160px}
+[hidden]{display:none!important}
+.bab{position:fixed;z-index:30;top:86px;right:0;bottom:0;width:min(520px,100vw);overflow-y:auto;padding:34px max(32px,env(safe-area-inset-right,0px)) 48px 36px;background:rgba(2,9,10,.94);backdrop-filter:blur(18px);border-left:1px solid var(--line);box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.bab h2{font-family:"Unbounded",Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin:10px 0 18px;text-wrap:balance}
+.bab h3{font-family:"Unbounded",Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.2px;color:var(--mint);margin:28px 0 10px}
+.bab p,.bab li{color:#c6d1cf;font-size:14.5px;line-height:1.7}
+.bab p+p{margin-top:12px}
+.bab b{color:var(--text);font-weight:500}
+.bab ul{list-style:none;display:grid;gap:10px;margin-top:4px}
+.bab li{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:baseline}
+.bab li i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);transform:translateY(-1px)}
+.bab code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#e8fff7;background:rgba(97,245,195,.08);padding:1px 6px;border-radius:5px}
+.bab .about-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
+.bab .about-close:hover{color:var(--text);border-color:var(--mint)}
+.bab .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 4px}
+.bab .flow div{padding:10px 8px;border:1px solid var(--line);border-radius:10px;font-size:11px;line-height:1.35;color:#d6e0de;text-align:center}
+.bab .flow div b{display:block;font-family:"Unbounded",Arial,sans-serif;font-size:10px;color:var(--mint);margin-bottom:4px;letter-spacing:.6px}
+
 @media(max-width:1000px){.intro{width:min(400px,90vw)}.intro p{font-size:14px}}
 @media(max-width:800px){
   .intro{top:92px;left:16px;right:16px;width:auto}
@@ -92,6 +121,10 @@ body{overflow:hidden}
   .chip{flex:none}
   .card{top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));left:16px;right:16px;width:auto}
   .btag{font-size:9px}
+  .snd{top:82px;right:16px;min-height:36px;padding:0 12px 0 10px}.snd span{display:none}
+  .intro .more{margin-top:12px;min-height:38px}
+  .bab{top:72px;width:100vw;padding:28px 20px 40px}
+  .bab .flow{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){.live{animation:none}}
 </style>
@@ -105,8 +138,11 @@ body{overflow:hidden}
 <section class="intro">
   <div class="eyebrow"><span class="live"></span>Fizzl brain · live shape</div>
   <h1>The memory our agent <span>starts with</span></h1>
-  <p id="lead">Every Claude session and scheduled task at Fizzl begins by reading one private repository: <b>a map, the standing rules, one file per project, contact, routine and conversation</b>. Each neuron here is one of those files, sized by its length and lit by how recently it changed. Each line is a file that points to another. Names and contents stay private: you see the shape, not the words.</p>
+  <p id="lead">Every Claude session and scheduled task at Fizzl begins by reading one private repository of notes: <b>the agent's long-term memory</b>. Each neuron here is one of its files, each bright line a file that points to another. You see the shape, never the words.</p>
+  <button class="more" id="about-open" type="button" aria-controls="about" aria-expanded="false">What is the Fizzl brain? <span aria-hidden="true">→</span></button>
 </section>
+
+<button class="snd" id="sound" type="button" aria-pressed="false" aria-label="Background sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>Sound off</span><em class="bars" aria-hidden="true"><i></i><i></i><i></i></em></button>
 
 <div class="stats-bar" id="stats" hidden>
   <div><strong data-k="files">0</strong><small>Files</small></div>
@@ -117,6 +153,37 @@ body{overflow:hidden}
 </div>
 
 <div class="legend" id="legend"><span class="hint">Tap a region</span></div>
+
+<aside class="bab" id="about" hidden aria-label="About the Fizzl brain">
+  <button class="about-close" type="button" aria-label="Close">×</button>
+  <div class="eyebrow"><span class="dot"></span>About</div>
+  <h2>An AI agent forgets. This is how ours remembers.</h2>
+  <p>Fizzl is one founder working with an AI agent (Claude) that builds, checks, writes and keeps watch over the services. Every conversation with an agent starts empty: it knows nothing of yesterday's decisions, last week's lessons or who said what. <b>The Fizzl brain is the agent's long-term memory</b>: a private Git repository of plain text (Markdown) files that it reads, follows and keeps up to date itself.</p>
+
+  <h3>Every session starts with the map</h3>
+  <p>The first thing any session or scheduled task does is read one file, the map: who Fizzl is, how the work is done, every standing rule, the live services, the projects, the contacts and the routines. From there it opens only the files the task needs. The founder put it in one line: everything has to start with the map.</p>
+  <div class="flow"><div><b>1</b>Read the map</div><div><b>2</b>Open what the task needs</div><div><b>3</b>Do the work</div><div><b>4</b>Write back what changed</div></div>
+
+  <h3>What is inside</h3>
+  <ul>
+    <li><i style="--c:#61f5c3"></i><span><b>Core</b>: the map, the standing rules (each with its reason), the decisions taken and the lessons learned from mistakes.</span></li>
+    <li><i style="--c:#6fc3ff"></i><span><b>Projects</b>: one file per project in progress, with its status, next step and deadlines.</span></li>
+    <li><i style="--c:#ffb46b"></i><span><b>Contacts</b>: one file per company or person: what was agreed and what is still open.</span></li>
+    <li><i style="--c:#c39bff"></i><span><b>Sessions</b>: what was asked, chosen and done in each conversation.</span></li>
+    <li><i style="--c:#ff6f96"></i><span><b>Routines</b>: the scheduled tasks (monitoring, checks, reminders) and what each may and may not do.</span></li>
+    <li><i style="--c:#f4dd72"></i><span><b>Services</b>: where each live service runs and how it is checked.</span></li>
+    <li><i style="--c:#a6f56b"></i><span><b>Craft</b>: how recurring work is done, such as making a video.</span></li>
+  </ul>
+
+  <h3>It keeps itself current</h3>
+  <p>In the same session as a change, the agent writes it down: a new project or contact gets its file, a decision goes on top of the decisions, a mistake becomes a lesson so it is not repeated. Every edit is a Git commit, so the memory has a full history that can be read back and corrected. Only the founder sets or changes rules; the agent follows them, such as never paying for anything or touching a key without a yes.</p>
+
+  <h3>How to read this view</h3>
+  <p>Each neuron is one file, placed in its region. <b>Size</b> is its length, <b>glow</b> how recently it changed: files touched today pulse. A <b>bright line</b> means one file names another; a faint line ties a file to its region. The signals running along the lines are decoration, but they only travel where real links are. Tap a neuron or a region to see its numbers; drag to turn, pinch or scroll to zoom.</p>
+
+  <h3>What stays private</h3>
+  <p>Names and text never leave the repository. This page gets one small file, made by a script in the brain itself, with only a category, a line count, an age and the links for each file. The neurons you see are real; what they say is not shown.</p>
+</aside>
 <div class="tip" id="tip"></div>
 <aside class="card" id="card" hidden></aside>
 <p class="fallback" id="fallback" hidden>This view needs WebGL. The brain holds one file per project, contact, routine and session, plus the map and the rules every session reads first.</p>
