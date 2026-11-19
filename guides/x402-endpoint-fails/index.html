@@ -52,6 +52,7 @@
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://x402-doctor.fizzl.eu/sellers">SELLERS</a></div></nav>
 
 <main class="doc">
+  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · November 2026</div>
   <h1>Why does my x402 endpoint fail? <span>A debugging checklist.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 1 November 2026 · we make x402 Doctor, one of the tools named here</p>
@@ -138,6 +139,7 @@
   <p>Either the server never saw the payment (an x402 v1 client sends X-PAYMENT instead of PAYMENT-SIGNATURE, a browser is blocked by CORS, or a proxy strips the header), or the facilitator rejected it, and then the 402 carries an error reason such as insufficient_funds, invalid_network or an expired authorization.</p>
   <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Why does my x402 endpoint answer 200 or 401 instead of 402?</h3>
   <p>The payment middleware runs after the route handler or after an API-key check, or its route key doesn't match the request's method and path. Register the payment middleware first: in x402 the payment is the authorization.</p>
+  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 
 
