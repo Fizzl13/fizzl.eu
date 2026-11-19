@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accept USDC on NEAR with x402: a seller's guide (November 2026)</title>
+<meta name="description" content="Take payments in USDC on NEAR on your x402 API: register ExactNearScheme from @x402/near, point your resource server at a facilitator that pays the gas, register your payout account on the USDC contract once, and check the result before an agent pays. With working code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/accept-usdc-near-x402/">
+<meta property="og:title" content="Accept USDC on NEAR with x402: a seller's guide">
+<meta property="og:description" content="Add a NEAR option to your x402 route: @x402/near, a facilitator that pays the gas, and the one-time USDC registration. Working code.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/accept-usdc-near-x402/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Accept USDC on NEAR with x402: a seller's guide (November 2026)", "datePublished": "2026-11-19", "dateModified": "2026-11-19", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}, "mainEntityOfPage": "https://fizzl.eu/guides/accept-usdc-near-x402/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I accept x402 payments in USDC on NEAR?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The x402 exact scheme has a NEAR mechanism, @x402/near. The buyer signs a NEP-366 delegate for one ft_transfer of USDC to your payTo, and a facilitator's relayer submits it and pays the gas, so neither buyer nor seller needs NEAR for gas."}}, {"@type": "Question", "name": "Which facilitator settles USDC on NEAR?", "acceptedAnswer": {"@type": "Answer", "text": "Any facilitator that lists near:mainnet in its /supported. x402 Doctor's facilitator (https://x402-doctor.fizzl.eu/facilitator) is one: verify is free, the first 5 settles a day per payTo are free, then $0.002 each, and every payer and payTo is screened against the OFAC SDN list first."}}, {"@type": "Question", "name": "Why does a NEAR x402 payment fail with a storage error?", "acceptedAnswer": {"@type": "Answer", "text": "Your payTo must be registered on the USDC token contract (NEP-145 storage_deposit, about 0.00125 NEAR, once). Without it the ft_transfer can't credit your account, and a careful facilitator refuses the settle before sending anything."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
+.doc pre code{font-size:13px;line-height:1.55;white-space:pre}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://x402-doctor.fizzl.eu/sellers">SELLERS</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · November 2026</div>
+  <h1>Accept USDC on NEAR with x402. <span>A seller's guide.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · 19 November 2026 · we run x402 Doctor, whose facilitator is used in the example</p>
+
+  <p>x402 lets an AI agent pay for your API in the same request: your route answers <code>402 Payment Required</code> with a price, the agent pays and asks again, and gets the answer. Since the NEAR mechanism for x402's <code>exact</code> scheme (<code>@x402/near</code>), that payment can be USDC on NEAR. The buyer signs one transfer and a facilitator's relayer pays the gas, so nobody needs NEAR for gas.</p>
+  <p>This guide adds a NEAR option to an Express route, step by step. The code below was run against a live facilitator on 19 November 2026; the 402 it printed is shown in step 3.</p>
+
+  <h2>How a NEAR payment works</h2>
+  <ul>
+    <li><b>The buyer</b> signs a NEP-366 delegate for exactly one <code>ft_transfer</code> of USDC to your <code>payTo</code>, for the exact amount. It is signed with a full-access key; function-call keys are refused.</li>
+    <li><b>The facilitator</b> verifies it (signature, amount, recipient, nonce, balance, your storage registration) and its relayer submits it on chain and pays the gas.</li>
+    <li><b>You</b> get USDC (<code>17208628…36133a1</code>, 6 decimals) straight in your account. The facilitator never holds the money.</li>
+  </ul>
+
+  <h2>1. Install</h2>
+  <pre><code>npm install express @x402/express @x402/core @x402/near</code></pre>
+
+  <h2>2. Add NEAR to your route</h2>
+  <p>Register <code>ExactNearScheme</code> for <code>near:mainnet</code> on the resource server and point it at a facilitator that settles NEAR. The price is in dollars; the scheme turns <code>$0.01</code> into <code>10000</code> (USDC has 6 decimals).</p>
+  <pre><code>import express from "express";
+import { paymentMiddleware, x402ResourceServer } from "@x402/express";
+import { HTTPFacilitatorClient } from "@x402/core/server";
+import { ExactNearScheme } from "@x402/near/exact/server";
+
+const facilitator = new HTTPFacilitatorClient({
+  url: "https://x402-doctor.fizzl.eu/facilitator",
+  // Only needed after the free settles of the day (5 per payTo on NEAR):
+  createAuthHeaders: async () =&gt; ({
+    settle: process.env.DOCTOR_CREDIT_KEY ? { "x-credit-key": process.env.DOCTOR_CREDIT_KEY } : {},
+  }),
+});
+
+const resourceServer = new x402ResourceServer(facilitator)
+  .register("near:mainnet", new ExactNearScheme());
+
+const app = express();
+app.use(paymentMiddleware({
+  "GET /weather": {
+    accepts: [{ scheme: "exact", price: "$0.01", network: "near:mainnet", payTo: "yourname.near" }],
+    description: "Today's weather for a city",
+  },
+}, resourceServer));
+
+app.get("/weather", (req, res) =&gt; res.json({ city: "Amsterdam", temp_c: 8 }));
+app.listen(4021);</code></pre>
+  <p>Already selling on Base or Solana? Add NEAR as one more entry in <code>accepts</code>. Agents pick the network they can pay on:</p>
+  <pre><code>accepts: [
+  { scheme: "exact", price: "$0.01", network: "eip155:8453", payTo: "0xYourBaseAddress" },
+  { scheme: "exact", price: "$0.01", network: "near:mainnet", payTo: "yourname.near" },
+],</code></pre>
+  <p>(Register the EVM or Solana scheme too, and use a facilitator that supports each network you list.)</p>
+
+  <h2>3. What your 402 now offers</h2>
+  <p>A request without payment gets this option in the <code>PAYMENT-REQUIRED</code> header (base64 JSON):</p>
+  <pre><code>{
+  "scheme": "exact",
+  "network": "near:mainnet",
+  "amount": "10000",
+  "asset": "17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+  "payTo": "yourname.near",
+  "maxTimeoutSeconds": 300,
+  "extra": {}
+}</code></pre>
+
+  <h2>4. Register your payout account on USDC, once</h2>
+  <p>On NEAR a token account has to be registered before it can receive tokens (NEP-145 <code>storage_deposit</code>, about 0.00125 NEAR, once). Without it every payment fails. With <a href="https://github.com/near/near-cli-rs" target="_blank" rel="noopener">near-cli-rs</a>:</p>
+  <pre><code>near contract call-function as-transaction 17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1 \
+  storage_deposit json-args '{"account_id":"yourname.near","registration_only":true}' \
+  prepaid-gas '30 Tgas' attached-deposit '0.00125 NEAR' \
+  sign-as yourname.near network-config mainnet sign-with-keychain send</code></pre>
+  <p>An implicit account (a 64-character hex id) doesn't need to be created first, but still needs the registration.</p>
+
+  <h2>5. Check it before an agent pays</h2>
+  <p>Paste your route into <a href="https://x402-doctor.fizzl.eu/">x402 Doctor's free web check</a>. For NEAR it checks the network and asset, the amount in 6 decimals, and that your payout account exists and is registered on the token (<code>near-payout-registered</code>), with the command above as the fix when it isn't.</p>
+
+  <h2>Choosing a facilitator</h2>
+  <p>Any facilitator that lists <code>near:mainnet</code> in its <code>/supported</code> works with the code above; just change the URL. Several teams run one. x402 Doctor's facilitator, used in the example:</p>
+  <div class="tbl"><table>
+    <tr><th>What</th><th>Terms</th></tr>
+    <tr><td>Verify</td><td>Free (60 a minute per IP)</td></tr>
+    <tr><td>Settle on NEAR</td><td>First 5 a day per payTo free, then 2 credits ($0.002) each from a prepaid key (<code>x-credit-key</code>)</td></tr>
+    <tr><td>Gas</td><td>Paid by its relayer; buyer and seller need no NEAR</td></tr>
+    <tr><td>Screening</td><td>Payer and payTo against the OFAC SDN list before every settle</td></tr>
+    <tr><td>Replays</td><td>Each signed payment settles once</td></tr>
+  </table></div>
+  <p>Details and the Solana side: <a href="https://x402-doctor.fizzl.eu/facilitator">x402-doctor.fizzl.eu/facilitator</a>.</p>
+
+  <h2>For buyers: checking a NEAR payment before signing</h2>
+  <p>An agent that signs NEAR transactions or NEAR Intents messages can send them to <a href="https://presign-guard.fizzl.eu/">presign-guard</a> first (<code>type: "near"</code>). It answers green, orange or red. It says red for a full-access key added, an account deleted, code deployed over the wallet, a fake USDC contract or a look-alike receiver.</p>
+
+  <h2>Common questions</h2>
+  <p><b>Can I accept x402 payments in USDC on NEAR?</b><br>Yes. The x402 exact scheme has a NEAR mechanism, @x402/near. The buyer signs a NEP-366 delegate for one ft_transfer of USDC to your payTo, and a facilitator's relayer submits it and pays the gas, so neither buyer nor seller needs NEAR for gas.</p><p><b>Which facilitator settles USDC on NEAR?</b><br>Any facilitator that lists near:mainnet in its /supported. x402 Doctor's facilitator (https://x402-doctor.fizzl.eu/facilitator) is one: verify is free, the first 5 settles a day per payTo are free, then $0.002 each, and every payer and payTo is screened against the OFAC SDN list first.</p><p><b>Why does a NEAR x402 payment fail with a storage error?</b><br>Your payTo must be registered on the USDC token contract (NEP-145 storage_deposit, about 0.00125 NEAR, once). Without it the ft_transfer can't credit your account, and a careful facilitator refuses the settle before sending anything.</p>
+</main>
+</main>
+
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
