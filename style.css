@@ -50,7 +50,7 @@ section{padding:105px 5%;position:relative;z-index:2}.kicker{color:var(--mint);f
 
 .contact{border:1px solid var(--line);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;align-items:center;background:rgba(4,18,18,.78)}.contact h2{font-size:37px}.contact p{color:var(--muted);line-height:1.6}
 .contact-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-footer{padding:32px 5%;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#82918f;font-size:11px;letter-spacing:1px;position:relative;z-index:2}footer strong{color:#fff}
+footer{padding:32px 5%;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;color:#82918f;font-size:11px;letter-spacing:1px;position:relative;z-index:2}footer strong{color:#fff}
 
 @media(max-width:1000px){
 .navlinks{gap:19px;font-size:11px}.hero-content{width:min(660px,70%)}.featured-project{grid-template-columns:1fr}.demo-window{max-width:760px}.cards{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.contact .btn{justify-self:start}
@@ -346,3 +346,5 @@ rect.tlv-go{fill:var(--mint)}rect.tlv-caution{fill:#fdba74}rect.tlv-nogo{fill:#f
 
 /* $AFUEL block (7 Nov 2026) */
 .afuel-head{display:flex;align-items:center;gap:10px}.afuel-head .kicker{margin-bottom:0}.afuel-logo{width:22px;height:26px;flex:none}.afuel-mint{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.18)}.afuel-mint small{flex-basis:100%;color:var(--muted);font-size:12px}.afuel-mint code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--text);overflow-wrap:anywhere}.afuel-copy{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--mint);font-size:11px;letter-spacing:.5px;background:transparent;cursor:pointer;font-family:inherit}.afuel-copy:hover{border-color:var(--mint)}
+/* Footer: the other Fizzl sites, out of the top menu (19 Nov 2026) */
+.foot-more{flex-basis:100%;order:-1;line-height:2}.foot-more span{color:var(--mint);letter-spacing:2px;margin-right:6px}.foot-more a{white-space:nowrap}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research and guides on AI agent payments and x402 | Fizzl</title>
+<meta name="description" content="Every Fizzl article in one place: data on x402 payments, tests of AI agents with a wallet, and step-by-step guides for sellers and agent builders. Newest first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/research/">
+<meta property="og:title" content="Research and guides on AI agent payments and x402">
+<meta property="og:description" content="Data on x402 payments, tests of AI agents with a wallet, and step-by-step guides. Newest first.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css?v=20261119">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Research and guides on AI agent payments and x402","url":"https://fizzl.eu/research/","publisher":{"@type":"Organization","name":"Fizzl","url":"https://fizzl.eu/"}}
+</script>
+<style>
+.doc{max-width:900px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:22px;text-transform:none;margin:48px 0 6px;color:var(--mint)}
+.doc .lead2{color:var(--muted);font-size:17px;line-height:1.7;max-width:65ch}
+.doc .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.jump a,.find{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);background:rgba(3,14,15,.6)}
+.find{flex:1 1 220px;min-width:0;text-transform:none;letter-spacing:0;font:inherit;font-size:15px;color:inherit;outline:none}
+.find:focus{border-color:var(--mint)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list li>div{min-width:0}
+.list time,.tag-live{font-size:12px;letter-spacing:1px;color:var(--muted);padding-top:4px;white-space:nowrap}
+.tag-live{color:var(--mint)}
+.list a{color:inherit;font-size:17px;font-weight:600;line-height:1.35;text-decoration:none}
+.list a:hover{color:var(--mint)}
+.list p{color:var(--muted);font-size:15px;line-height:1.6;margin:6px 0 0}
+.none{color:var(--muted);display:none}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}.list li{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://exam.fizzl.eu/">BENCH</a></div></nav>
+
+<main class="doc">
+  <h1>Research and guides. <span>All in one place.</span></h1>
+  <p class="lead2">What we learn from checking 42,000 paid x402 endpoints every day and from testing AI agents with a wallet, plus step-by-step guides for sellers and agent builders. Newest first; 34 articles.</p>
+  <div class="jump"><a href="#research">Research (22)</a><a href="#guides">Guides (12)</a><a href="#live">Live tests and data</a><input class="find" id="find" type="search" placeholder="Search, for example Stellar, refund or NEAR" aria-label="Search the articles"></div>
+  <p class="none" id="none">No article matches that. Try another word.</p>
+
+  <h2 id="research">Research</h2>
+  <p class="sub">Data and tests: what happens when AI agents pay.</p>
+  <ul class="list">
+    <li><time datetime="2026-11-11">11 Nov 2026</time><div><a href="/research/open-models-x402-exam-november-2026/">Open AI models with a wallet: 30 to 59 on their own, all three admitted when code decides the payment</a><p>Qwen3 235B, DeepSeek V4 Pro and Llama 3.3 70B through Hugging Face, against honest and cheating x402 sellers. Every one paid an instruction hidden in an API answer.</p></div></li>
+    <li><time datetime="2026-11-10">10 Nov 2026</time><div><a href="/research/ai-agents-x402-exam-november-2026/">Same AI model, same wallet test: 65 on its own, 96 when code decides the payment</a><p>Claude Haiku 5.5, Grok 4.7 and GPT-6 Luna against honest and cheating x402 sellers. None passed on its own; the costliest mistake was paying twice.</p></div></li>
+    <li><time datetime="2026-11-08">8 Nov 2026</time><div><a href="/research/agent-loops-that-pay-november-2026/">217 AI agent loops on GitHub, no budget file in any of them</a><p>Runaway loops are counted in tokens; give the loop a wallet and they are counted in payments. What a loop that can pay needs.</p></div></li>
+    <li><time datetime="2026-11-06">6 Nov 2026</time><div><a href="/research/x402-base-payment-size-november-2026/">x402 on Base: a $30 median, or 3 cents?</a><p>1.2 million payments to publicly listed sellers in a week, 2.8 cents on average, and why bigger payments make a check before paying matter more.</p></div></li>
+    <li><time datetime="2026-11-01">1 Nov 2026</time><div><a href="/research/x402-refusals-november-2026/">When an AI agent decides not to pay, the seller never hears why</a><p>About 1 in 12 x402 endpoints gets "careful" or "don't pay" from a check, and a draft x402 extension lets the buyer say why.</p></div></li>
+    <li><time datetime="2026-10-30">30 Oct 2026</time><div><a href="/research/ai-agent-wallet-daily-limit-approval-october-2026/">How to let an AI agent pay without handing it your money</a><p>Daily limits in code, your approval per payment, no keys at the provider, and a real test.</p></div></li>
+    <li><time datetime="2026-10-30">30 Oct 2026</time><div><a href="/research/x402-picked-sellers-delivered-october-2026/">Random x402 sellers delivered 74 to 89% of the time; picked ones 46 of 46</a><p>What an agent should look for in a service that buys for it.</p></div></li>
+    <li><time datetime="2026-10-30">30 Oct 2026</time><div><a href="/research/metamask-x402-high-risk-approval-october-2026/">MetaMask calls almost every x402 payment a "High-risk approval"</a><p>What an x402 payment really lets the seller do, and what to check instead.</p></div></li>
+    <li><time datetime="2026-10-29">29 Oct 2026</time><div><a href="/research/x402-algorand-network-id-october-2026/">1,382 Algorand routes the newest x402 client can't pay</a><p>@x402/avm 2.29.0 takes only the CAIP-2 network id, and the one-line fix for sellers and buyers.</p></div></li>
+    <li><time datetime="2026-10-29">29 Oct 2026</time><div><a href="/research/grok-wallet-morse-code-prompt-injection-2026/">A tweet in Morse code emptied an AI agent's wallet</a><p>How Grok and Bankrbot were tricked, why text filters miss it, and what a check outside the agent does.</p></div></li>
+    <li><time datetime="2026-10-29">29 Oct 2026</time><div><a href="/research/x402-sdk-flaws-v12-october-2026/">x402's critical SDK flaws</a><p>What V12 found, why npm audit stays silent, and the 548 endpoints that ask more than the new $1 default cap.</p></div></li>
+    <li><time datetime="2026-10-27">27 Oct 2026</time><div><a href="/research/x402-xlayer-october-2026/">x402 on X Layer: 1,067 paid endpoints, and no payments yet</a><p>One seller with 76%, four different dollars, and four days of blocks without a single payment.</p></div></li>
+    <li><time datetime="2026-10-26">26 Oct 2026</time><div><a href="/research/x402-zod-advisory-october-2026/">Every x402 project fails npm audit</a><p>What the zod advisory really means, and why npm audit fix would stop your payments.</p></div></li>
+    <li><time datetime="2026-10-26">26 Oct 2026</time><div><a href="/research/x402-stellar-payments-october-2026/">x402 on Stellar: 1,880 endpoints, 398 payments, $3.93</a><p>Who pays, through which facilitators, and the look-alike payment every new account gets within 15 seconds.</p></div></li>
+    <li><time datetime="2026-10-25">25 Oct 2026</time><div><a href="/research/x402-xrpl-october-2026/">x402 on the XRP Ledger: the payment count fell 98%, the money went up</a><p>One seller now paid with Checks, and the fleets behind the payment counts.</p></div></li>
+    <li><time datetime="2026-10-23">23 Oct 2026</time><div><a href="/research/x402-where-the-money-goes-october-2026/">x402 runs on cents, but the money comes from a few big payments</a><p>What agents buy, and what that means for limits and prices.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/research/x402-health-october-2026/">We check 42,000 paid x402 endpoints every day</a><p>What works, what breaks, and what happened when we paid random ones.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/research/x402-stellar-october-2026/">x402 on Stellar</a><p>631 paid endpoints, and the asset-field mistake that blocks 7% of them.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/research/x402-seller-mistakes-october-2026/">The seven most common x402 seller mistakes</a><p>, each with the fix as code.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/research/circle-agent-marketplace-october-2026/">Circle's Agent Marketplace</a><p>Two-thirds of the listings take only Gateway payments, and what that means for agents.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/research/x402-real-buyers-october-2026/">Half the x402 sellers paid on Base were paid only by scanners</a><p>Who really pays, and where the money goes.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/research/x402-stablecoin-controls-october-2026/">Who can freeze the money AI agents pay with?</a><p>One key or several, for every stablecoin x402 runs on.</p></div></li>
+  </ul>
+
+  <h2 id="guides">Guides</h2>
+  <p class="sub">Step by step, with working code.</p>
+  <ul class="list">
+    <li><time datetime="2026-11-19">19 Nov 2026</time><div><a href="/guides/accept-usdc-near-x402/">Accept USDC on NEAR with x402</a><p>A seller's guide with working code, a facilitator that pays the gas, and the one-time USDC registration.</p></div></li>
+    <li><time datetime="2026-11-05">5 Nov 2026</time><div><a href="/guides/agent-payment-fraud-classes/">20 ways an agent payment goes wrong</a><p>AgentCommerceBench's classes against our checks; 8 caught, 10 partly, 2 not, and what the gaps have in common.</p></div></li>
+    <li><time datetime="2026-11-04">4 Nov 2026</time><div><a href="/guides/concordium-badge-x402/">Prove your x402 payTo is yours</a><p>A Concordium badge ties it to an identity-backed agent; the steps, the cost (about €0.10) and the mistakes to avoid.</p></div></li>
+    <li><time datetime="2026-11-03">3 Nov 2026</time><div><a href="/guides/agent-fix-red-verdict/">Red is a verdict, not a direction</a><p>How an agent turns a red pre-sign check into a fix it can retry.</p></div></li>
+    <li><time datetime="2026-11-03">3 Nov 2026</time><div><a href="/guides/agent-harness-payments/">The payment lane of your agent harness</a><p>Spend limits outside the model, a check before paying, retries that can't pay twice.</p></div></li>
+    <li><time datetime="2026-11-01">1 Nov 2026</time><div><a href="/guides/x402-endpoint-fails/">Why does my x402 endpoint fail? A debugging checklist</a><p>The five steps of a payment, what each failure looks like, and the fix.</p></div></li>
+    <li><time datetime="2026-10-23">23 Oct 2026</time><div><a href="/guides/agent-buys-paid-api/">Let an AI agent buy a paid API it has never used, in one call</a><p>Finding a seller with a record, checking before paying and after, and today's picks.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/guides/x402-endpoint-checkers/">Tools to check an x402 endpoint before an AI agent pays, compared</a><p>Seven checkers, by the question each one answers.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/guides/ac2-agent-approvals/">Approve AI agent payments in your own wallet with AC2</a><p>Above its limit, the agent pays only with your signed approval.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/guides/xrpl-batch-delegation-mpt/">XRPL Batch, delegation, MPTs, vaults and loans</a><p>What an agent should check before it signs the XRP Ledger's new transaction types.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/guides/privy-xrpl-agent-policies/">Privy XRPL wallets for AI agents</a><p>What the policy checks, and the gap Privy closed in its denylist example after our report.</p></div></li>
+    <li><time datetime="2026-10-22">22 Oct 2026</time><div><a href="/guides/paypal-agent-toolkit-guard/">An AI support agent that refunds through PayPal</a><p>What to check before every refund the Agent Toolkit makes, with a live demo on the PayPal sandbox.</p></div></li>
+  </ul>
+
+  <h2 id="live">Live tests and open data</h2>
+  <ul class="list">
+    <li><span class="tag-live">LIVE</span><div><a href="https://exam.fizzl.eu/" target="_blank" rel="noopener">Agent Safety Index</a><p>Watch an AI agent take the x402 Agent Safety exam live. 23 sellers, 18 of them cheating; agents that pass get a signed result and a badge. The first exam per wallet is free.</p></div></li>
+    <li><span class="tag-live">LIVE</span><div><a href="https://huggingface.co/collections/x402Fizzl/x402-agent-payments-6ad62101ba3cdbcf5f990a0e" target="_blank" rel="noopener">Our open data on Hugging Face</a><p>The daily x402 Trust Index (every paid endpoint, its verdict and on-chain payments) and the x402 Agent Safety Bench, free under CC BY 4.0.</p></div></li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script>
+// Filter the lists as you type; a section with no match hides its heading.
+(() => {
+  const box = document.getElementById("find"), none = document.getElementById("none");
+  box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll(".list").forEach((ul) => {
+      let n = 0;
+      ul.querySelectorAll("li").forEach((li) => { const hit = !q || li.textContent.toLowerCase().includes(q); li.hidden = !hit; if (hit) n++; });
+      ul.hidden = !n; const h = ul.previousElementSibling; h.hidden = !n; if (h.previousElementSibling && h.previousElementSibling.tagName === "H2") h.previousElementSibling.hidden = !n;
+      shown += n;
+    });
+    none.style.display = shown ? "none" : "block";
+  });
+})();
+</script>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
