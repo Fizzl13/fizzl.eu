@@ -66,6 +66,12 @@
     "CHECKED PAYMENTS FOR AI AGENTS": "GECONTROLEERD BETALEN VOOR AI-AGENTS",
     "AI agents now pay on their own. Fizzl checks every payment before your agent signs it, and every paid answer after.": "AI-agents betalen nu zelf. Fizzl controleert elke betaling voordat je agent tekent, en elk betaald antwoord daarna.",
     "All articles and guides": "Alle artikelen en gidsen",
+    // Simpler nav, footer and the research overview (19 Nov 2026)
+    "RESEARCH": "ONDERZOEK",
+    "MORE FROM FIZZL": "MEER VAN FIZZL",
+    "For sellers": "Voor verkopers",
+    "Research": "Onderzoek",
+    "All 34 articles and guides, with search →": "Alle 34 artikelen en gidsen, met zoeken →",
     "START WITH THE WALLET →": "BEGIN MET DE WALLET →",
     "TRY THE TOOLS →": "PROBEER DE TOOLS →",
     "FOR SELLERS →": "VOOR VERKOPERS →",
