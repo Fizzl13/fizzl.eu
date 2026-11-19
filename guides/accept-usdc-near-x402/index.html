@@ -52,6 +52,7 @@
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://x402-doctor.fizzl.eu/sellers">SELLERS</a></div></nav>
 
 <main class="doc">
+  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · November 2026</div>
   <h1>Accept USDC on NEAR with x402. <span>A seller's guide.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 19 November 2026 · we run x402 Doctor, whose facilitator is used in the example</p>
@@ -144,7 +145,7 @@ app.listen(4021);</code></pre>
 
   <h2>Common questions</h2>
   <p><b>Can I accept x402 payments in USDC on NEAR?</b><br>Yes. The x402 exact scheme has a NEAR mechanism, @x402/near. The buyer signs a NEP-366 delegate for one ft_transfer of USDC to your payTo, and a facilitator's relayer submits it and pays the gas, so neither buyer nor seller needs NEAR for gas.</p><p><b>Which facilitator settles USDC on NEAR?</b><br>Any facilitator that lists near:mainnet in its /supported. x402 Doctor's facilitator (https://x402-doctor.fizzl.eu/facilitator) is one: verify is free, the first 5 settles a day per payTo are free, then $0.002 each, and every payer and payTo is screened against the OFAC SDN list first.</p><p><b>Why does a NEAR x402 payment fail with a storage error?</b><br>Your payTo must be registered on the USDC token contract (NEP-145 storage_deposit, about 0.00125 NEAR, once). Without it the ft_transfer can't credit your account, and a careful facilitator refuses the settle before sending anything.</p>
-</main>
+  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 
 
