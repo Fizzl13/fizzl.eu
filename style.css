@@ -209,7 +209,7 @@ nav .navlinks[data-menu]{display:none}
 .menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-open .menu-toggle span:nth-child(2){opacity:0}
 .menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.menu-open nav .navlinks[data-menu]{display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;gap:0;padding:6px 20px 18px;background:rgba(2,7,8,.97);border-bottom:1px solid var(--line);font-size:15px;letter-spacing:2px;max-height:calc(100vh - 72px);overflow-y:auto}
+.menu-open nav .navlinks[data-menu]{display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;gap:0;padding:6px 20px 18px;background:#020708;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:2px;max-height:calc(100vh - 72px);overflow-y:auto}
 .menu-open nav .navlinks[data-menu]>:first-child{margin-left:0}
 .menu-open nav .navlinks[data-menu] a{padding:15px 0;border-bottom:1px solid rgba(97,245,195,.1)}
 .menu-open nav .navlinks[data-menu] a:after{display:none}
