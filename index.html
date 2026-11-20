@@ -10,14 +10,14 @@
 <meta property="og:site_name" content="FIZZL.EU">
 <meta property="og:title" content="Fizzl | Checked payments and tools for AI agents">
 <meta property="og:description" content="A wallet that checks every payment an AI agent makes, and four live pay-per-call tools for agents. Try them free.">
-<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=4">
+<meta property="og:image" content="https://fizzl.eu/og-image-city.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fizzl: checked payments for AI agents. A wallet that checks every payment an AI agent makes, and tools that agents pay per call: presign-guard, x402 Doctor, Fizzl Buy and Ichimoku Signal, with a mint globe">
+<meta property="og:image:alt" content="Fizzl: checked payments for AI agents. The x402 Trust Index as a 3D city: one tower per paid-API seller, red where a careful agent will not pay">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fizzl | Checked payments and tools for AI agents">
 <meta name="twitter:description" content="A wallet that checks every payment an AI agent makes, and four live pay-per-call tools for agents. Try them free.">
-<meta name="twitter:image" content="https://fizzl.eu/og-image.jpg?v=4">
+<meta name="twitter:image" content="https://fizzl.eu/og-image-city.jpg?v=2">
 <meta name="theme-color" content="#020708">
 <meta name="author" content="Frits">
 <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261120b">
+<link rel="stylesheet" href="style.css?v=20261120c">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -78,6 +78,7 @@
 
   <div class="tl-panel active" id="tl-presign" role="tabpanel">
     <div class="tl-copy">
+      <img class="tl-icon" src="media/icons/presign-guard.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
       <div class="project-number">WALLET SAFETY · FROM $0.01</div>
       <h3>Check it before your agent signs.</h3>
       <p>A green, orange or red verdict before an agent or wallet signs a transaction, a token approval or a signature, or buys a token. On EVM chains, Solana, the XRP Ledger, Algorand, Stellar and NEAR (also NEAR Intents messages). Paid answers come with the reasons, what to change to get green, and a signed receipt.</p>
@@ -99,6 +100,7 @@
 
   <div class="tl-panel" id="tl-buy" role="tabpanel" hidden>
     <div class="tl-copy">
+      <img class="tl-icon" src="media/icons/fizzl-buy.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
       <div class="project-number">BUYS FOR YOUR AGENT · $0.02 A PURCHASE</div>
       <h3>Say what your agent needs. Fizzl buys it.</h3>
       <p>One call buys the right paid API for your agent: Fizzl picks the x402 service that x402 Doctor has seen paying out day after day at a fair price, fills in its input, pays it (up to $0.01) and returns the answer, checked by TypeSafe Jev. Nothing is charged when no service delivers. Try the free pick: which service would it buy?</p>
@@ -121,6 +123,7 @@
 
   <div class="tl-panel" id="tl-doctor" role="tabpanel" hidden>
     <div class="tl-copy">
+      <img class="tl-icon" src="media/icons/x402-doctor.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
       <div class="project-number">DEVELOPER TOOL · FREE CHECK</div>
       <h3>Why is my x402 endpoint broken?</h3>
       <p>Checks a paid API the way a paying agent would: the 402 challenge, networks, price, payout wallet and discovery, with a fix for every problem, also as a free GitHub Action on every push. Agents also pay $0.001 to ask "is this safe to pay?" before paying an unknown endpoint. Sellers can settle USDC on Solana and NEAR through its facilitator; on NEAR our relayer pays the gas.</p>
@@ -141,6 +144,7 @@
 
   <div class="tl-panel" id="tl-ichimoku" role="tabpanel" hidden>
     <div class="tl-copy">
+      <img class="tl-icon" src="media/icons/ichimoku.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
       <div class="project-number">TRADING SIGNALS · FROM $0.01</div>
       <h3>Is a coin bullish or bearish right now?</h3>
       <p>Ichimoku Cloud signals, price levels and a ranked scan of 148 coins, for trading agents and for people. The daily trend is free; the full signal, levels and today's top 10 setups are paid per call. New: a Telegram message the moment your coin's signal turns, with entry, stop and two targets ($0.05 for 7 days; 1h, 4h, 1d or any timeframe up to 1w).</p>
@@ -283,6 +287,10 @@
     <div><strong data-stat="payable">0</strong><small>of those payable</small></div>
     <div><strong data-stat="sellers">0</strong><small>sellers</small></div>
   </div>
+  <figure class="tl-city">
+    <a class="tl-city-link" href="https://x402-doctor.fizzl.eu/trust/city"><img class="tl-city-media" src="media/trust-city.jpg" width="1280" height="720" alt="The x402 Trust Index as a 3D night city: towers lit green, amber and red, with red beacons on sellers not to pay" loading="lazy" decoding="async"><span class="tl-city-cta">Explore today's city in 3D →</span></a>
+    <figcaption>The Trust Index as a city: one tower per seller, as tall as its number of paid endpoints, coloured by the verdicts of the latest scan. <span class="tlv-go">Green</span> is payable, <span class="tlv-caution">amber</span> caution, <span class="tlv-nogo">red</span> a careful agent will not pay it. This picture is rendered in Blender; the live city is built in your browser from each day's scan: turn it, search a seller, click a tower.</figcaption>
+  </figure>
   <div class="tlv-ticker" aria-label="What changed since the previous scan"><span class="tlv-ticker-label">SINCE THE LAST SCAN</span><div class="tlv-viewport"><div class="tlv-track"><span class="tlv-item">Loading…</span></div></div></div>
   <div class="tlv-grid">
     <div class="demo-window">
