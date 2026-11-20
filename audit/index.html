@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x402 integration audit</title>
+<meta name="description" content="A fixed-price audit of your x402 or MPP paid API: every paid route checked the way buyers' agents check it, a fix list in plain language, and a re-check with a trust badge once it's fixed. €149, or €349 with the fixes done for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/audit/">
+<meta property="og:title" content="x402 integration audit: find out why agents don't pay you">
+<meta property="og:description" content="Every paid route checked, a plain fix list, a re-check and a trust badge. €149, or €349 with the fixes done for you.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/audit/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.tbl table{min-width:600px}
+.tbl td:last-child{min-width:240px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:18px 0}
+.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(3,14,15,.7)}
+.plan h3{margin:0 0 4px;font-size:18px;text-transform:none}
+.plan .price{font-size:40px;font-weight:700;color:var(--mint);letter-spacing:-1px;margin:6px 0 10px}
+.plan ul{margin:0;padding-left:18px}
+.plan li{font-size:15px}
+.contact{border:1px solid var(--mint);border-radius:18px;padding:24px;margin:28px 0;background:rgba(3,14,15,.85)}
+.contact .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;color:#dff;user-select:all}
+.contact button{margin-left:10px;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mint);cursor:pointer}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="#contact">ASK FOR AN AUDIT</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+<main class="doc">
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 integration audit</div>
+  <h1>Find out why agents <span>don't pay you</span></h1>
+  <p>Your API answers 402, but the payments don't come. Often the reason is one field in the challenge that a buyer's agent can't use: a network the client doesn't know, a missing fee payer, a price that doesn't match your listing, a <code>resource</code> URL that points somewhere else. The agent doesn't tell you. It simply moves on to the next seller.</p>
+  <p>We check your paid API the way buyers' agents check it, tell you exactly what stops them, and check again once it's fixed.</p>
+
+  <h2>What the daily scan finds</h2>
+  <p>x402 Doctor's <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a> checks every public x402 and MPP endpoint it can find, every day. On 20 November 2026, of 49,021 live endpoints, 1,824 got <b>no_go</b> (a buyer's check refuses to pay) and 3,005 <b>caution</b>. The most common reasons:</p>
+  <div class="tbl"><table>
+    <tr><th>Reason</th><th>Endpoints</th><th>What it means for a buyer</th></tr>
+    <tr><td><code>gateway_only</code></td><td>1,518</td><td>Only payable through one marketplace; agents that call you directly can't pay.</td></tr>
+    <tr><td><code>no_402</code></td><td>1,119</td><td>Listed as paid, but the route doesn't answer 402 at all.</td></tr>
+    <tr><td><code>resource_mismatch</code></td><td>872</td><td>The challenge names a different URL than the one called; careful clients won't sign it.</td></tr>
+    <tr><td><code>challenge_mismatch</code>, <code>invalid_challenge</code></td><td>201</td><td>The 402 doesn't parse, or the header and the body disagree.</td></tr>
+    <tr><td><code>price_above_advertised</code></td><td>138</td><td>The 402 asks more than your listing says; spending guards refuse it.</td></tr>
+  </table></div>
+  <p>And one we checked by hand that same day: of the 1,030 hosts that offer USDC on Solana, 16 leave out the fee payer, so no Solana buyer can pay them at all.</p>
+
+  <h2>What you get</h2>
+  <ol>
+    <li><b>Every paid route checked.</b> The 402 of each route parsed with the official x402 schema, every payment option tried against the facilitators that settle it, price, payout address and network checked, the payout address screened against the OFAC list, and the MPP challenge too if you offer one.</li>
+    <li><b>The pay-side view.</b> What the common buyers do with your 402: x402 clients, agent wallets, spending guards and the pre-payment checks agents run (including ours), and which of them would refuse to pay, and why.</li>
+    <li><b>A fix list in plain language.</b> Per problem: what's wrong, why a buyer stops there, and the exact change, with the line of config or code where we can see it.</li>
+    <li><b>A re-check after your fix</b>, and the x402 Doctor trust badge for your site once it passes.</li>
+  </ol>
+  <p>Nothing is paid from your wallet and nothing is changed on your server unless you ask for the second package. We test with the challenge your API sends, the way a buyer sees it.</p>
+
+  <h2>Two packages, fixed prices</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Audit</h3>
+      <div class="price">€149</div>
+      <ul>
+        <li>All paid routes of one API</li>
+        <li>Report with the fix list</li>
+        <li>One re-check after your fix</li>
+        <li>Trust badge once it passes</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>Audit + fixes</h3>
+      <div class="price">€349</div>
+      <ul>
+        <li>Everything in Audit</li>
+        <li>We make the changes: a pull request on your repository, or a patch you apply</li>
+        <li>Re-checked until it passes</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:14px">Scope and payment are agreed by e-mail before anything starts. Want to look first? The <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> shows the top-level verdict for any URL.</p>
+
+  <div class="contact" id="contact">
+    <h2 style="margin-top:0">Ask for an audit</h2>
+    <p>Send the URL of your API (or of one paid route) to:</p>
+    <p><span class="addr" id="addr">frits@fizzl.eu</span><button type="button" id="copy">Copy</button></p>
+    <p style="font-size:14px">Or <a href="mailto:frits@fizzl.eu?subject=x402%20audit">open it in your mail app</a>. You get an answer from Frits, who builds and runs Fizzl.</p>
+  </div>
+
+  <h2>Who does the work</h2>
+  <p>Fizzl runs <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (the daily Trust Index of x402 and MPP sellers), <a href="https://presign-guard.fizzl.eu/">presign-guard</a> (checks before an agent signs), the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>, and our own x402 facilitators on Solana and NEAR. The checks in your report are the same ones buyers' agents run against you.</p>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="https://fizzl.eu/research/">Research</a>: what the daily scans show about x402 payments</li>
+    <li><a href="https://fizzl.eu/sanctions/">OFAC sanctions screening for x402 payments</a></li>
+  </ul>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, addr = document.getElementById('addr').textContent;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, function () {});
+});
+</script>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>

@@ -57,6 +57,7 @@ Checks x402 and MPP paid APIs. Buyers ask "is this safe to pay?"; sellers ask "w
 - Free data: the [x402 Trust Index](https://x402-doctor.fizzl.eu/trust), a daily check of every CDP Bazaar and MPP endpoint (`GET https://x402-doctor.fizzl.eu/api/trust?url=…` for one resource's 30-day record, `/api/trust/summary` for the totals), and a weekly spot-buy: about 30 random endpoints that look payable are actually paid, with what came back (`GET https://x402-doctor.fizzl.eu/api/trust/spot`)
 - Free GitHub Action for sellers, checks your endpoints on every push: `uses: Fizzl13/x402-doctor-action@v1` ([Marketplace](https://github.com/marketplace/actions/x402-doctor-check))
 - Docs: [x402 Doctor on GitHub](https://github.com/Fizzl13/x402-doctor)
+- Sellers who want it done for them: [x402 integration audit](https://fizzl.eu/audit/), every paid route checked the way buyers' agents check it, a fix list in plain language and a re-check with a trust badge (€149, or €349 with the fixes made)
 
 ## Buying for an agent: Fizzl Buy
 
