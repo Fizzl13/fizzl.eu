@@ -1,0 +1,610 @@
+// fizzl.eu/concordium/proof: every on-chain claim of the submission, re-read from Concordium in the visitor's browser.
+// Sources, all Concordium's own public services (no Fizzl server is asked anything):
+// - CCDScan's GraphQL API (mainnet and testnet): each transaction, its block, sender, sponsor, events and memo.
+// - Concordium's wallet proxy: the anchor account's RegisterData transactions (the daily Trust Index roots).
+// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge, agent #5120.
+// The page holds only what each claim says (hash, network, expected sender, receiver, contract, entrypoint, memo);
+// the chain answers. A claim that the chain doesn't back shows a red cross.
+(function () {
+  const API = { mainnet: 'https://mainnet.api.ccdscan.io/api/graphql', testnet: 'https://testnet.api.ccdscan.io/api/graphql' };
+  const SCAN = { mainnet: 'https://ccdscan.io', testnet: 'https://testnet.ccdscan.io' };
+  const PROXY = 'https://wallet-proxy.mainnet.concordium.software';
+  const BADGE_CHECK = 'https://agent-registry-mcp.concordium.com/v1/check-badge/';
+  const ANCHOR_ACCOUNT = '3t4YnWTTYwqLNQHcrYvE5bQWtgkfx8gMNwwm1dRbi61ofFURpp';
+  const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
+  const SELLER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J'; // Fizzl's mainnet account: seller, owner, registrant
+  const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // the buyer's account in the Concordium app
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
+  const short = (h, a = 8, b = 4) => (h && h.length > a + b + 1 ? `${h.slice(0, a)}…${h.slice(-b)}` : h || '');
+  const scanTx = (net, h) => `${SCAN[net]}/?dcount=1&dentity=transaction&dhash=${h}`;
+  const scanAcc = (net, a) => `${SCAN[net]}/?dcount=1&dentity=account&daddress=${a}`;
+  const ccd = (micro) => `${(Number(micro) / 1e6).toLocaleString('en-US', { maximumFractionDigits: 6 })} CCD`;
+  const utc = (iso) => (iso ? `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC` : '');
+  const hexToBytes = (hex) => new Uint8Array((hex.match(/../g) || []).map((b) => parseInt(b, 16)));
+  const bytesToHex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+
+  // A memo is CBOR: a text string, or (from @x402/concordium) a tag-24 byte string that holds one.
+  function cborText(bytes) {
+    let i = 0;
+    const len = (ai) => {
+      if (ai < 24) return ai;
+      if (ai === 24) return bytes[i++];
+      if (ai === 25) { const v = (bytes[i] << 8) | bytes[i + 1]; i += 2; return v; }
+      return -1;
+    };
+    const ib = bytes[i++];
+    const mt = ib >> 5;
+    if (mt === 3) { const n = len(ib & 31); return n < 0 ? null : new TextDecoder().decode(bytes.slice(i, i + n)); }
+    if (mt === 6 && len(ib & 31) === 24) {
+      const ib2 = bytes[i++];
+      if (ib2 >> 5 !== 2) return null;
+      const n = len(ib2 & 31);
+      return n < 0 ? null : cborText(bytes.slice(i, i + n));
+    }
+    return null;
+  }
+  function memoText(m) {
+    if (!m || !m.decoded) return null;
+    if (m.decoded.decodeType !== 'HEX') return m.decoded.text;
+    try { return cborText(hexToBytes(m.decoded.text)); } catch { return null; }
+  }
+
+  // ---- What each claim says ----------------------------------------------------------------------------------------
+  const PAY = { type: 'SIMPLE_TRANSFER_WITH_MEMO', to: SELLER, sponsored: true };
+  const CLAIMS = [
+    {
+      id: 'pay', net: 'mainnet', title: 'Real CCD, paid on mainnet, the fee paid by our sponsor',
+      lead: 'x402 payments to a seller, approved by a person in a real Concordium wallet. The buyer pays only the price; the transaction fee is paid by our facilitator\'s sponsor account, which the chain records.',
+      txs: [
+        { h: 'c5984d956e46d7da4dbe10df7ec81055312f33db5fd8b9c15ef7ad9024649a5b', what: 'A real identity proof first, then paid (Concordium Wallet for Web)', expect: { ...PAY, memo: 'x402:' } },
+        { h: '60d661e8538f564ed4743030176f16271b1e6b6797a924043d7ff51f84dac815', what: 'Paid from the Concordium app on an iPhone (WalletConnect)', expect: { ...PAY, from: BUYER, memo: 'x402:' } },
+        { h: 'a75fee15808afc195a0cf4d448c57ce667f4b0c33dd2aeea0ee3800ecbd50a02', what: 'A provable receipt: the memo is the SHA-256 of the receipt, paid from the same iPhone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
+      ],
+    },
+    {
+      id: 'refund', net: 'mainnet', summary: ['chain'], title: 'A refund, matched to its payment by the memo',
+      lead: 'The seller sent a payment back. Both memos carry the same receipt fingerprint, so anyone can pair the refund with the payment it answers, without asking the seller.',
+      txs: [
+        { h: 'a5b1a6170e3e1ae01f9e8413ad2760ba2daac682e6a434697b4403b33a947ecf', what: 'The payment, with its receipt fingerprint (x402r:…)', expect: { ...PAY, memo: 'x402r:' } },
+        { h: 'd402cd484c183f16bf761e62e643008847b115460092eeba3740e6eb3c78d052', what: 'The refund, with the same fingerprint (x402refund:…)', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: SELLER, memo: 'x402refund:' } },
+      ],
+      cross: ([pay, ref]) => {
+        const fp = (t, p) => { const m = t.memo || ''; return m.startsWith(p) ? m.slice(p.length) : null; };
+        const a = fp(pay, 'x402r:'), b = fp(ref, 'x402refund:');
+        return [
+          [!!a && a === b, `Same receipt fingerprint in both memos (${(a || '?').slice(0, 12)}…)`],
+          [ref.from === pay.to, 'The refund comes from the account that was paid'],
+          [ref.to === pay.from, 'The refund goes back to the account that paid'],
+          [ref.amount === pay.amount, `The full amount goes back (${ccd(pay.amount)})`],
+          [Date.parse(ref.time) > Date.parse(pay.time), 'The refund comes after the payment'],
+        ];
+      },
+    },
+    {
+      id: 'mandate', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent paid on its own, then its owner pulled the plug from a phone',
+      lead: 'An agent with its own account paid under a mandate kept in its owner\'s on-chain registry. Minutes later the owner revoked the mandate in the Concordium app; the agent\'s next payment was refused before anything was signed.',
+      txs: [
+        { h: '3fc860fd4e4d5fed2847f5565375103e3c5b8fe198104a76c022aaf3102a00f7', what: 'The agent pays from its own account, under its owner\'s mandate', expect: { ...PAY, memo: 'x402r:', notFrom: SELLER } },
+        { h: 'b81efdbd186d614b7662d13c25717d731c32a319dc01953171ff786f1db567af', what: 'The owner revokes the mandate (the kill switch), approved in the Concordium app', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10110, entry: 'credential_registry.revokeCredentialIssuer' } },
+      ],
+      cross: ([pay, rev]) => [
+        [pay.from !== rev.from, `The agent paid from its own account (${short(pay.from)}), not its owner's`],
+        [Date.parse(rev.time) > Date.parse(pay.time), `The revocation came ${Math.round((Date.parse(rev.time) - Date.parse(pay.time)) / 60000)} minutes after the payment`],
+      ],
+    },
+    {
+      id: 'registry', net: 'mainnet', summary: ['chain', 'contract'], title: 'The owner\'s mandate registry, made with Concordium\'s own contract',
+      lead: 'A registry of the owner\'s mandates on Concordium\'s credential_registry contract: made from a Concordium wallet, a mandate written into it, and the mandate revoked from a phone with the fee sponsored, so revoking cost the owner nothing.',
+      txs: [
+        { h: 'a261e892e3816c6708c3db35cf76b7e6beda22df0f9e96dce6c5c9c951793e4b', what: 'The registry is made (Concordium Wallet for Web)', expect: { type: 'INITIALIZE_SMART_CONTRACT_INSTANCE', from: SELLER, init: 'init_credential_registry' } },
+        { h: '3e03bde4f1dd212ea89f35c65ab90711e140c9b1f7fe70853e6fe91ad4d39a74', what: 'A mandate is written into it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10109, entry: 'credential_registry.registerCredential' } },
+        { h: 'c513cbe8f8eed8491b28618a052f648bc6d2ed5d51dc83395ca6f6fcce665f24', what: 'The kill switch from a phone (WalletConnect)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10109, entry: 'credential_registry.revokeCredentialIssuer' } },
+      ],
+      cross: ([init, reg, rev]) => [
+        [init.contract === reg.contract && reg.contract === rev.contract, `All three act on the same contract, <${init.contract},0>`],
+        [Date.parse(init.time) < Date.parse(reg.time) && Date.parse(reg.time) < Date.parse(rev.time), 'In order: made, mandate written, revoked'],
+      ],
+    },
+    {
+      id: 'agent', net: 'mainnet', summary: ['chain', 'contract'], title: 'x402 Doctor is a registered agent in Concordium\'s Agent Registry',
+      lead: 'Agent #5120: registered, its Agent Card pinned by hash, its Base payout key bound with CIS-8. Then Concordium\'s own check-badge service is asked, live, whether the badge is valid.',
+      txs: [
+        { h: 'e86da1f3f49daf1898a488b7f2532b00793b5990f3b6bc826f339959015234d6', what: 'Registered in the Agent Registry (CIS-8004)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
+        { h: 'c900d51b95be9808466009462462558218f3468d17f536b4b0a57f5750b4ee00', what: 'Its Agent Card pinned', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: '6ba997caf1691b4511d254cead6461f2fae5f011f93155315ae8758052ea4ae3', what: 'Its Base payout key bound (CIS-8)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setExternalReference' } },
+      ],
+      badge: true,
+    },
+    {
+      id: 'testnet', net: 'testnet', collapsed: true, title: 'Also on testnet: the first steps, and another team\'s check',
+      lead: 'Where it started, and what we tried on testnet before mainnet: the first sponsored payment, x402\'s own unmodified client, a token with an allow-list that another team verified with its own verifier (10 of 10 checks), and the mandates.',
+      txs: [
+        { h: '1b2edc98d09914df0df49a96ff3371cdd6edbdf4c9390ce5d9e522b093254c98', what: 'First sponsored x402 payment', expect: {} },
+        { h: '9738ee11db6dd405502a774d3073269fefc5ff7775871d464dbe37f4e935d335', what: 'Buyer proof, then paid (real wallet, sponsor first)', expect: {} },
+        { h: '49f6a9dbc78cf113d156e9718907381ecafe437ea890db10d3bfb7f362cdabe3', what: 'Paid with x402\'s own client (@x402/concordium 2.30.0, unmodified)', expect: {} },
+        { h: 'cc82c764e3eccb457283caa8f547dceae46923550d3758646027cd4ab91758d8', what: 'A token with an allow-list (EUDemo), verified by another team: 10/10 checks', expect: {} },
+        { h: 'f7957cba63e040c365e5e00a1fb1329d7b7df2cd89d137b48f57a326fc1b658d', what: 'The owner\'s mandate registry', expect: { type: 'INITIALIZE_SMART_CONTRACT_INSTANCE', init: 'init_credential_registry' } },
+        { h: '05de39663b374bb768db8f98c1174f6c49b1e87f4e6c0be44402466ddb56954d', what: 'A mandate given: 20 CCD per payment, 50 per day', expect: {} },
+        { h: '24fa20a9bca78e322dcd89b142d1c9958220517023813cacff08b4bd92bb6920', what: 'The kill switch: the owner revoked it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', entry: 'credential_registry.revokeCredentialIssuer' } },
+        { h: '41723b1cf206dc4eb0e230f861fa1afa5b214af08f16413fe9200008ea41d803', what: 'A new mandate for an agent account of its own', expect: {} },
+        { h: 'c5cec1be8153c270fc91f4503de0f74c7d58a77f54c356413036d87e9077f4bf', what: 'The agent pays on its own with that mandate', expect: {} },
+      ],
+    },
+  ];
+
+  const TYPE_NAME = {
+    SIMPLE_TRANSFER_WITH_MEMO: 'a transfer with a memo',
+    SIMPLE_TRANSFER: 'a transfer',
+    UPDATE_SMART_CONTRACT_INSTANCE: 'a smart contract call',
+    INITIALIZE_SMART_CONTRACT_INSTANCE: 'a new smart contract instance',
+  };
+
+  // ---- Reading the chain -------------------------------------------------------------------------------------------
+  const FIELDS = `transactionHash block { blockHeight blockSlotTime finalized } senderAccountAddress { asString }
+    sponsorAccountAddress { asString } ccdCost transactionType { __typename ... on AccountTransaction { accountTransactionType } }
+    result { __typename ... on Success { events(first: 8) { nodes { __typename
+      ... on Transferred { amount to { ... on AccountAddress { asString } } }
+      ... on TransferMemo { decoded { text decodeType } }
+      ... on ContractUpdated { contractAddress { index } receiveName }
+      ... on ContractInitialized { contractAddress { index } initName } } } } }`;
+
+  async function readTxs(net, hashes) {
+    const query = `query { ${hashes.map((h, i) => `t${i}: transactionByTransactionHash(transactionHash: "${h}") { ${FIELDS} }`).join('\n')} }`;
+    const res = await fetch(API[net], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }) });
+    const body = await res.json().catch(() => null);
+    if (!res.ok || !body) throw new Error(`${net} explorer answered ${res.status}`);
+    const out = {};
+    hashes.forEach((h, i) => { out[h] = body.data ? body.data[`t${i}`] : null; });
+    return out;
+  }
+
+  function flatten(raw) {
+    if (!raw) return null;
+    const ev = (raw.result && raw.result.events && raw.result.events.nodes) || [];
+    const tr = ev.find((e) => e.__typename === 'Transferred');
+    const memo = ev.find((e) => e.__typename === 'TransferMemo');
+    const calls = ev.filter((e) => e.__typename === 'ContractUpdated');
+    const init = ev.find((e) => e.__typename === 'ContractInitialized');
+    const last = calls[calls.length - 1];
+    return {
+      ok: raw.result && raw.result.__typename === 'Success',
+      finalized: !!(raw.block && raw.block.finalized),
+      time: raw.block && raw.block.blockSlotTime,
+      height: raw.block && raw.block.blockHeight,
+      from: raw.senderAccountAddress && raw.senderAccountAddress.asString,
+      sponsor: raw.sponsorAccountAddress && raw.sponsorAccountAddress.asString,
+      cost: raw.ccdCost,
+      type: raw.transactionType && raw.transactionType.accountTransactionType,
+      amount: tr ? tr.amount : null,
+      to: tr && tr.to ? tr.to.asString : null,
+      memo: memoText(memo),
+      contract: last ? last.contractAddress.index : init ? init.contractAddress.index : null,
+      entries: calls.map((c) => c.receiveName),
+      init: init ? init.initName : null,
+    };
+  }
+
+  // The anchors are a claim of their own, read from the wallet proxy instead of CCDScan.
+  CLAIMS.splice(CLAIMS.length - 1, 0, {
+    id: 'anchors', net: 'mainnet', anchors: true, txs: [],
+    title: 'The x402 Trust Index, anchored on Concordium every day',
+    lead: 'Every day x402 Doctor checks every x402 resource it can find and writes the Merkle root of that day\'s records to Concordium mainnet, 45 bytes in one transaction. Anyone can check one seller\'s record against it on the Concordium page.',
+  });
+  const NAV = {
+    pay: 'Real CCD on mainnet, the fee paid by our sponsor',
+    refund: 'A refund, matched to its payment by the memo',
+    mandate: 'An agent paid on its own; its owner stopped it from a phone',
+    registry: 'The owner\'s mandate registry on Concordium\'s own contract',
+    agent: 'x402 Doctor: agent #5120 in the Agent Registry, badge valid',
+    anchors: 'The Trust Index, anchored every day',
+    testnet: 'Also on testnet: the first steps, another team\'s check',
+  };
+  // Who the accounts are, so the rows read as people and roles, not only as addresses.
+  const NAMES = {
+    [SELLER]: 'Fizzl (seller and owner)',
+    [BUYER]: 'The buyer',
+    '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ': 'Our sponsor',
+    '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
+    [ANCHOR_ACCOUNT]: 'The anchor account',
+  };
+  const who = (a) => (NAMES[a] ? `${NAMES[a]} · ${short(a, 6, 4)}` : short(a, 10, 6));
+  const lc = (x) => (/^(The|Our) /.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
+  const when = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return `${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}, ${iso.slice(11, 16)} UTC`;
+  };
+
+  // Every check of a transaction has a key, so a claim can say in one line what held for all its transactions.
+  function checksFor(net, t, x) {
+    const c = [['chain', t.finalized && t.ok, `Finalized and succeeded on Concordium ${net}`]];
+    if (x.type) c.push(['type', t.type === x.type, `It is ${TYPE_NAME[x.type] || x.type}`]);
+    if (x.from) c.push(['from', t.from === x.from, `Sent by ${NAMES[x.from] ? lc(NAMES[x.from]) : short(x.from)}`]);
+    if (x.notFrom) c.push(['notFrom', !!t.from && t.from !== x.notFrom, 'Not sent by the owner\'s account']);
+    if (x.to) c.push(['to', t.to === x.to, 'Paid to the seller']);
+    if (x.memo) c.push(['memo', typeof t.memo === 'string' && t.memo.startsWith(x.memo), `The memo starts with "${x.memo}"`]);
+    if (x.sponsored) c.push(['sponsored', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by our sponsor, not the buyer` : 'The fee paid by a sponsor']);
+    if (x.init) c.push(['contract', t.init === x.init, `Made from Concordium's ${x.init.replace(/^init_/, '')} contract`]);
+    if (x.entry) c.push(['contract', t.entries.includes(x.entry) && (x.contract == null || t.contract === x.contract), `Calls ${x.entry.split('.').pop()}${x.contract != null ? ` on <${x.contract},0>` : ''}`]);
+    return c;
+  }
+  const SUMMARY = {
+    chain: (n, net) => (n > 1 ? `All ${n} transactions are finalized and succeeded on ${net}` : `Finalized and succeeded on ${net}`),
+    to: (n) => (n > 1 ? `All ${n} paid the seller` : 'Paid the seller'),
+    memo: (n) => (n > 1 ? 'Each carries its x402 memo' : 'It carries its x402 memo'),
+    sponsored: (n) => (n > 1 ? 'Every fee paid by our sponsor, none by the buyer' : 'The fee paid by our sponsor, not the buyer'),
+    contract: (n) => (n > 1 ? 'Each calls the contract and entrypoint the claim names' : 'It calls the contract and entrypoint the claim names'),
+  };
+
+  // ---- Drawing -----------------------------------------------------------------------------------------------------
+  const tally = { pass: 0, fail: 0, mainnetTx: 0, testnetTx: 0 };
+  function tick(list, ok, text, bucket) {
+    const li = el('li', ok ? 'y' : 'n');
+    li.append(el('span', 'm', ok ? '✓' : '✗'), el('span', '', text));
+    list.append(li);
+    ok ? tally.pass++ : tally.fail++;
+    if (bucket) ok ? bucket.pass++ : bucket.fail++;
+  }
+  function link(text, href, cls) {
+    const a = el('a', cls || '', text);
+    a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  function renderSummary(done, ms) {
+    const s = $('score');
+    const total = tally.pass + tally.fail;
+    const claimsOk = CLAIMS.filter((c) => c.bucket && c.bucket.done && !c.bucket.fail).length;
+    $('score-n').textContent = done ? `${claimsOk} of ${CLAIMS.length}` : '…';
+    s.classList.toggle('bad', done && tally.fail > 0);
+    s.classList.toggle('busy', !done);
+    $('score-sub').textContent = done
+      ? (tally.fail ? `claims hold. ${tally.fail} check${tally.fail > 1 ? 's' : ''} did not: see the red crosses.` : 'claims hold, checked on Concordium just now.')
+      : 'Reading Concordium…';
+    $('score-meta').textContent = done
+      ? `${total} checks on ${tally.mainnetTx} mainnet and ${tally.testnetTx} testnet transactions, Concordium's own badge check and the daily anchors, in ${(ms / 1000).toFixed(1)} s (${new Date().toUTCString().replace(' GMT', ' UTC')}).`
+      : '';
+  }
+  // The overview at the top: one line per claim, its state, a link down to it.
+  function renderNav() {
+    const ol = $('toc');
+    ol.textContent = '';
+    for (const c of CLAIMS) {
+      const b = c.bucket || {};
+      const state = !b.done ? 'wait' : b.fail ? 'n' : 'y';
+      const li = el('li', state);
+      const a = el('a', '');
+      a.href = `#${c.id}`;
+      a.append(el('span', 'm', state === 'wait' ? '·' : state === 'y' ? '✓' : '✗'), el('span', 't', NAV[c.id] || c.title));
+      if (c.net === 'testnet') a.append(el('span', 'net testnet', 'testnet'));
+      a.addEventListener('click', () => { const d = document.getElementById(c.id); if (d && d.tagName === 'DETAILS') d.open = true; });
+      li.append(a);
+      ol.append(li);
+    }
+  }
+  function verdict(c) {
+    const b = c.bucket;
+    const v = c.verdictEl;
+    v.className = `verdict ${b.done ? (b.fail ? 'n' : 'y') : 'wait'}`;
+    const parts = [];
+    if (c.txs.length) parts.push(`${c.txs.length} transaction${c.txs.length > 1 ? 's' : ''}`);
+    parts.push(`${b.pass + b.fail} checks`);
+    v.textContent = b.done ? `${b.fail ? '✗ Does not fully hold' : '✓ Holds'} · ${parts.join(' · ')}` : 'Checking…';
+  }
+
+  function txCard(net, item, t, bucket) {
+    const card = el('article', 'tx');
+    const head = el('div', 'tx-h');
+    head.append(el('h3', '', item.what), link(short(item.h, 8, 4), scanTx(net, item.h), 'hash'));
+    card.append(head);
+    const list = el('ul', 'ticks');
+    if (!t) {
+      tick(list, false, `Not found on Concordium ${net}`, bucket);
+      card.append(list);
+      return { card, checks: [['chain', false, '']] };
+    }
+    const facts = el('dl', 'facts');
+    const fact = (k, v, href) => {
+      if (v == null || v === '') return;
+      const dd = el('dd');
+      href ? dd.append(link(v, href)) : (dd.textContent = v);
+      facts.append(el('dt', '', k), dd);
+    };
+    fact('When', when(t.time));
+    fact('From', who(t.from), t.from && scanAcc(net, t.from));
+    if (t.to) fact('To', `${who(t.to)}, ${ccd(t.amount)}`, scanAcc(net, t.to));
+    if (t.sponsor) fact('Fee', `${ccd(t.cost)}, paid by ${lc(who(t.sponsor))}`, scanAcc(net, t.sponsor));
+    if (t.memo) fact('Memo', t.memo.length > 40 ? `${t.memo.slice(0, 34)}…` : t.memo);
+    if (t.entries.length) fact('Calls', t.entries.map((e) => e.split('.').pop()).join(', '));
+    else if (t.init) fact('Made', `contract <${t.contract},0>`);
+    card.append(facts);
+    const checks = checksFor(net, t, item.expect);
+    for (const [, ok, text] of checks) tick(list, ok, text, bucket);
+    card.append(list);
+    return { card, checks };
+  }
+
+  async function badgeChecks(registrant, proves, grid, bucket) {
+    const card = el('article', 'tx live-card');
+    const head = el('div', 'tx-h');
+    head.append(el('h3', '', 'Asked just now: Concordium\'s own check of the badge'), link('check-badge', BADGE_CHECK + DOCTOR_BADGE, 'hash'));
+    const list = el('ul', 'ticks');
+    card.append(head, list);
+    grid.append(card);
+    const both = (ok, text) => { tick(proves, ok, text, bucket); tick(list, ok, text); tally.pass -= ok ? 1 : 0; tally.fail -= ok ? 0 : 1; };
+    try {
+      const res = await fetch(BADGE_CHECK + DOCTOR_BADGE, { headers: { accept: 'application/json' } });
+      const b = await res.json();
+      const oc = b.on_chain || {};
+      const ch = b.checks || {};
+      both(b.badge_valid === true && b.token_id === 5120, `Concordium's own badge check, asked just now: agent #${b.token_id} is valid`);
+      both(oc.status === 'Active', `Status in the registry: ${oc.status || 'unknown'}`);
+      both(ch.hash_matches_on_chain === true, 'The Agent Card it serves today matches the hash pinned on chain');
+      both(!!registrant && oc.owner_account === registrant, 'Its owner is the account that registered it');
+    } catch (e) {
+      both(false, `Concordium's check-badge service did not answer (${e.message})`);
+    }
+  }
+
+  // The Trust Index: one RegisterData a day from the anchor account, 45 bytes:
+  // "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) || count (uint32 BE).
+  function parseAnchor(hex) {
+    if (typeof hex !== 'string' || !/^[0-9a-f]{90}$/i.test(hex)) return null;
+    const b = hexToBytes(hex.toLowerCase());
+    if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'FZTI' || b[4] !== 1) return null;
+    const u32 = (o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
+    const d = String(u32(5));
+    return { day: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, root: bytesToHex(b.slice(9, 41)), count: u32(41) };
+  }
+  async function anchorChecks(proves, grid, bucket) {
+    const card = el('article', 'tx live-card wide');
+    const head = el('div', 'tx-h');
+    head.append(el('h3', '', 'One square per day: tap one to see its transaction'), link(short(ANCHOR_ACCOUNT, 8, 4), scanAcc('mainnet', ANCHOR_ACCOUNT), 'hash'));
+    const strip = el('div', 'days');
+    const facts = el('dl', 'facts');
+    card.append(head, strip, facts);
+    grid.append(card);
+    try {
+      const res = await fetch(`${PROXY}/v1/accTransactions/${ANCHOR_ACCOUNT}?order=d&limit=100`, { headers: { accept: 'application/json' } });
+      const body = await res.json();
+      const reg = (body.transactions || []).filter((t) => t.details && t.details.type === 'registerData' && t.details.outcome === 'success');
+      const parsed = reg.map((t) => ({ a: parseAnchor(t.details.registeredData), tx: t.transactionHash, time: t.blockTime }));
+      const good = parsed.filter((p) => p.a);
+      const byDay = new Map();
+      for (const p of good) if (!byDay.has(p.a.day)) byDay.set(p.a.day, p);
+      const days = [...byDay.keys()].sort();
+      const first = days[0], last = days[days.length - 1];
+      const span = first ? Math.round((Date.parse(last) - Date.parse(first)) / 86400000) + 1 : 0;
+      for (let i = 0; i < span; i++) {
+        const d = new Date(Date.parse(first) + i * 86400000).toISOString().slice(0, 10);
+        const p = byDay.get(d);
+        const dot = p ? link('', scanTx('mainnet', p.tx), 'day on') : el('span', 'day off');
+        dot.title = p ? `${d}: ${p.a.count.toLocaleString('en-US')} records, root ${short(p.a.root, 8, 6)}` : `${d}: no anchor`;
+        dot.setAttribute('aria-label', dot.title);
+        strip.append(dot);
+      }
+      const top = byDay.get(last);
+      const fact = (k, v, href) => { const dd = el('dd'); href ? dd.append(link(v, href)) : (dd.textContent = v); facts.append(el('dt', '', k), dd); };
+      if (top) {
+        fact('Latest', `${last}: ${top.a.count.toLocaleString('en-US')} x402 resources`);
+        fact('Root', short(top.a.root, 12, 6));
+        fact('Transaction', short(top.tx, 8, 4), scanTx('mainnet', top.tx));
+      }
+      tick(proves, span > 0 && days.length === span, `${days.length} days in a row, ${first} to ${last}`, bucket);
+      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is 45 bytes in the "FZTI" format, version 1', bucket);
+      const ageH = top ? (Date.now() - top.time * 1000) / 3600000 : Infinity;
+      tick(proves, ageH < 26, `The latest was written ${ageH < 1 ? 'less than an hour' : `${Math.round(ageH)} hours`} ago`, bucket);
+      $('anchor-days').textContent = String(days.length);
+    } catch (e) {
+      tick(proves, false, `Concordium's wallet proxy did not answer (${e.message})`, bucket);
+    }
+  }
+
+  // One claim: its verdict, what it proves (always shown), and the transactions behind it (on request).
+  function claimShell(c) {
+    const sec = el(c.collapsed ? 'details' : 'section', 'pclaim');
+    sec.id = c.id;
+    const h = el(c.collapsed ? 'summary' : 'div', 'pclaim-h');
+    h.append(el('span', `net ${c.net}`, c.net), el('h2', '', c.title));
+    c.bucket = { pass: 0, fail: 0, done: false };
+    c.verdictEl = el('div', 'verdict wait', 'Checking…');
+    const proves = el('ul', 'ticks proves');
+    const grid = el('div', 'txs');
+    sec.append(h, c.verdictEl, el('p', 'lead', c.lead), proves);
+    if (c.collapsed) sec.append(grid);
+    else {
+      const more = el('details', 'more');
+      const n = c.txs.length;
+      more.append(el('summary', '', n ? `Show the ${n > 1 ? `${n} transactions` : 'transaction'} and every check` : 'Show the anchors'), grid);
+      if (c.anchors) more.open = true;
+      sec.append(more);
+    }
+    return { sec, proves, grid };
+  }
+
+  async function fillClaim(c, parts, data) {
+    const { proves, grid } = parts;
+    const flat = [];
+    const all = [];
+    for (const item of c.txs) {
+      const t = flatten(data[item.h]);
+      if (t) c.net === 'mainnet' ? tally.mainnetTx++ : tally.testnetTx++;
+      flat.push(t);
+      const r = txCard(c.net, item, t, c.bucket);
+      all.push(r.checks);
+      grid.append(r.card);
+    }
+    // What held for every transaction of the claim, in one line per kind of check (the details stay below).
+    const keys = [...new Set(all.flat().map(([k]) => k))].filter((k) => SUMMARY[k] && (!c.summary || c.summary.includes(k)));
+    for (const k of keys) {
+      const rows = all.map((cs) => cs.filter(([kk]) => kk === k)).filter((cs) => cs.length);
+      const ok = rows.every((cs) => cs.every(([, o]) => o));
+      const li = el('li', ok ? 'y' : 'n');
+      li.append(el('span', 'm', ok ? '✓' : '✗'), el('span', '', SUMMARY[k](rows.length, c.net)));
+      proves.append(li);
+    }
+    if (c.cross && flat.every(Boolean)) for (const [ok, text] of c.cross(flat)) tick(proves, ok, text, c.bucket);
+    if (c.badge) await badgeChecks(flat[0] && flat[0].from, proves, grid, c.bucket);
+    if (c.anchors) await anchorChecks(proves, grid, c.bucket);
+    c.bucket.done = true;
+    verdict(c);
+    renderNav();
+  }
+
+  // ---- Paid by people outside Fizzl ------------------------------------------------------------------------------
+  // Not a claim with a verdict: a live list of x402 payments to the seller's account from accounts that aren't ours,
+  // read from CCDScan. CCD transfers count when their memo is an x402 one; token transfers (USDR and other PLTs) count
+  // as they are. Our own accounts are left out by name, so a test payment of ours never shows up here.
+  const OWN = new Set([SELLER, BUYER, ANCHOR_ACCOUNT,
+    '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ', // our sponsor
+    '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', // our agent's own account
+  ]);
+  const ACCOUNT_Q = `query($a: String!) { accountByAddress(accountAddress: $a) { transactions(first: 100) { nodes { transaction {
+    transactionHash block { blockSlotTime } senderAccountAddress { asString } sponsorAccountAddress { asString }
+    result { __typename ... on Success { events(first: 6) { nodes { __typename
+      ... on Transferred { amount to { ... on AccountAddress { asString } } }
+      ... on TransferMemo { decoded { text decodeType } }
+      ... on TokenUpdate { tokenId event { __typename ... on TokenTransferEvent { amount { value decimals }
+        from { address { asString } } to { address { asString } } } } } } } } } } } } } }`;
+  function tokenAmount(a) {
+    const d = Number(a.decimals) || 0;
+    const v = String(a.value).padStart(d + 1, '0');
+    return d ? `${v.slice(0, -d)}.${v.slice(-d)}`.replace(/\.?0+$/, '') : v;
+  }
+  async function outsideSection(root) {
+    const sec = el('section', 'pclaim');
+    sec.id = 'outside';
+    const h = el('div', 'pclaim-h');
+    h.append(el('span', 'net mainnet', 'mainnet'), el('h2', '', 'Paid by people outside Fizzl'));
+    const lead = el('p', 'lead', 'Every x402 payment to the seller\'s account from an account that isn\'t ours, read from Concordium as you open the page. Our own test payments are left out.');
+    const box = el('div', 'txs');
+    sec.append(h, lead, box);
+    root.append(sec);
+    const n = $('outside-n');
+    try {
+      const res = await fetch(API.mainnet, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: ACCOUNT_Q, variables: { a: SELLER } }) });
+      const body = await res.json();
+      if (!res.ok || !body.data) throw new Error(`answered ${res.status}`);
+      const rows = [];
+      for (const node of body.data.accountByAddress.transactions.nodes) {
+        const t = node.transaction;
+        if (!t.result || t.result.__typename !== 'Success') continue;
+        const ev = t.result.events.nodes;
+        const tr = ev.find((e) => e.__typename === 'Transferred' && e.to && e.to.asString === SELLER);
+        const memo = memoText(ev.find((e) => e.__typename === 'TransferMemo'));
+        const from = t.senderAccountAddress && t.senderAccountAddress.asString;
+        if (tr && from && !OWN.has(from) && typeof memo === 'string' && memo.startsWith('x402')) rows.push({ t, from, amount: ccd(tr.amount) });
+        for (const e of ev) {
+          const te = e.__typename === 'TokenUpdate' && e.event && e.event.__typename === 'TokenTransferEvent' ? e.event : null;
+          const tf = te && te.from && te.from.address && te.from.address.asString;
+          if (te && te.to && te.to.address && te.to.address.asString === SELLER && tf && !OWN.has(tf)) rows.push({ t, from: tf, amount: `${tokenAmount(te.amount)} ${e.tokenId}` });
+        }
+      }
+      n.textContent = String(rows.length);
+      if (!rows.length) {
+        box.append(el('p', 'muted', 'None yet. They appear here, with their transaction, as they happen.'));
+        return;
+      }
+      const card = el('article', 'tx wide');
+      const facts = el('dl', 'facts');
+      for (const r of rows) {
+        const dd = el('dd');
+        dd.append(link(`${r.amount} from ${short(r.from, 6, 4)}`, scanTx('mainnet', r.t.transactionHash)));
+        facts.append(el('dt', '', when(r.t.block.blockSlotTime)), dd);
+      }
+      card.append(facts);
+      box.append(card);
+    } catch (e) {
+      n.textContent = '?';
+      box.append(el('p', 'err', `CCDScan did not answer (${e.message}). Try again in a minute.`));
+    }
+  }
+
+  // ---- Other teams paying through our facilitator (testnet) -------------------------------------------------------
+  // Every transaction our testnet sponsor paid the fee for, sent by an account that isn't ours: another team's buyer
+  // paying its own seller, or ours, through our facilitator. Read from CCDScan (testnet).
+  const TESTNET_SPONSOR = '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6';
+  const TESTNET_OWN = new Set([TESTNET_SPONSOR, '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ', '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3']);
+  const TESTNET_SELLER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3';
+  async function facilitatorSection(root) {
+    const sec = el('section', 'pclaim');
+    sec.id = 'facilitator-users';
+    const h = el('div', 'pclaim-h');
+    h.append(el('span', 'net testnet', 'testnet'), el('h2', '', 'Other teams paying through our facilitator'));
+    const lead = el('p', 'lead', 'Our facilitator is open to anyone\'s seller. Every payment below was sent by an account that isn\'t ours, to its own seller or to ours, and our sponsor paid the fee. Read from Concordium as you open the page.');
+    const box = el('div', 'txs');
+    sec.append(h, lead, box);
+    root.append(sec);
+    const n = $('facil-n');
+    try {
+      const res = await fetch(API.testnet, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: ACCOUNT_Q, variables: { a: TESTNET_SPONSOR } }) });
+      const body = await res.json();
+      if (!res.ok || !body.data) throw new Error(`answered ${res.status}`);
+      const rows = [];
+      for (const node of body.data.accountByAddress.transactions.nodes) {
+        const t = node.transaction;
+        const from = t.senderAccountAddress && t.senderAccountAddress.asString;
+        const sp = t.sponsorAccountAddress && t.sponsorAccountAddress.asString;
+        if (sp !== TESTNET_SPONSOR || !from || TESTNET_OWN.has(from) || !t.result || t.result.__typename !== 'Success') continue;
+        for (const e of t.result.events.nodes) {
+          if (e.__typename === 'Transferred' && e.to) rows.push({ t, from, to: e.to.asString, amount: ccd(e.amount) });
+          const te = e.__typename === 'TokenUpdate' && e.event && e.event.__typename === 'TokenTransferEvent' ? e.event : null;
+          if (te && te.to && te.to.address) rows.push({ t, from, to: te.to.address.asString, amount: `${tokenAmount(te.amount)} ${e.tokenId}` });
+        }
+      }
+      const teams = new Set(rows.map((r) => r.from)).size;
+      n.textContent = String(rows.length);
+      if (!rows.length) { box.append(el('p', 'muted', 'None yet.')); return; }
+      const card = el('article', 'tx wide');
+      card.append(el('div', 'tx-h', ''));
+      card.firstChild.append(el('h3', '', `${rows.length} payment${rows.length > 1 ? 's' : ''} from ${teams} account${teams > 1 ? 's' : ''} that aren't ours, every fee paid by our sponsor`));
+      const facts = el('dl', 'facts');
+      for (const r of rows) {
+        const dd = el('dd');
+        const toWho = r.to === TESTNET_SELLER ? 'our demo seller' : `their seller ${short(r.to, 6, 4)}`;
+        dd.append(link(`${r.amount} from ${short(r.from, 6, 4)} to ${toWho}`, scanTx('testnet', r.t.transactionHash)));
+        facts.append(el('dt', '', when(r.t.block.blockSlotTime)), dd);
+      }
+      card.append(facts);
+      box.append(card);
+    } catch (e) {
+      n.textContent = '?';
+      box.append(el('p', 'err', `CCDScan did not answer (${e.message}). Try again in a minute.`));
+    }
+  }
+
+  let running = false;
+  async function run() {
+    if (running) return;
+    running = true;
+    $('again').disabled = true;
+    const t0 = performance.now();
+    Object.assign(tally, { pass: 0, fail: 0, mainnetTx: 0, testnetTx: 0 });
+    const root = $('claims');
+    root.textContent = '';
+    const shells = CLAIMS.map((c) => { const p = claimShell(c); root.append(p.sec); return p; });
+    renderNav();
+    renderSummary(false);
+    const byNet = { mainnet: [], testnet: [] };
+    for (const c of CLAIMS) for (const t of c.txs) byNet[c.net].push(t.h);
+    const data = {};
+    const errs = [];
+    await Promise.all(Object.entries(byNet).map(async ([net, hs]) => {
+      try { Object.assign(data, await readTxs(net, hs)); } catch (e) { errs.push(e.message); }
+    }));
+    if (errs.length) {
+      root.prepend(el('p', 'err', `Concordium's explorer API did not answer: ${errs.join('; ')}. Try again in a minute.`));
+      tally.fail++;
+    }
+    const outsideRoot = el('div', '');
+    root.insertBefore(outsideRoot, shells[shells.length - 1].sec);
+    await Promise.all([...CLAIMS.map((c, i) => fillClaim(c, shells[i], data)), outsideSection(outsideRoot), facilitatorSection(outsideRoot)]);
+    renderSummary(true, performance.now() - t0);
+    $('again').disabled = false;
+    running = false;
+  }
+
+  $('again').addEventListener('click', () => { run(); });
+  run();
+})();
