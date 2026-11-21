@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lvl X checks its x402 routes before agents pay, and its buyers check before they sign (case, November 2026)</title>
+<meta name="description" content="A live x402 marketplace on Base, checked from both sides. x402 Doctor took three paid routes of lvl X from two findings to 22 checks pass, 0 warn, 0 fail in two days; then lvl X&#x27;s own buyer wallet asked presign-guard about the exact payment before signing: green for 10 minutes, orange for 30 days. The green one settled on Base for 0.099 USDC.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/lvl-x-case-november-2026/">
+<meta property="og:title" content="lvl X: checked by the seller, checked by the buyer, paid on Base">
+<meta property="og:description" content="From two findings to 22 checks pass in two days, then a payment checked before it was signed: green for 10 minutes, orange for 30 days.">
+<meta property="og:image" content="https://fizzl.eu/logo-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/lvl-x-case-november-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "lvl X checks its x402 routes before agents pay, and its buyers check before they sign (case, November 2026)", "description": "A live x402 marketplace on Base, checked from both sides. x402 Doctor took three paid routes of lvl X from two findings to 22 checks pass, 0 warn, 0 fail in two days; then lvl X's own buyer wallet asked presign-guard about the exact payment before signing: green for 10 minutes, orange for 30 days. The green one settled on Base for 0.099 USDC.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/lvl-x-case-november-2026/", "about": ["x402", "case study", "x402 Doctor", "presign-guard", "Base", "EIP-3009"]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}.navlinks a:not(:first-child){display:none}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://presign-guard.fizzl.eu/">PRESIGN-GUARD</a></div></nav>
+
+
+
+<main class="doc">
+  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Case · November 2026</div>
+  <h1>lvl X checks its x402 routes before agents pay, <span>and its buyers check before they sign</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · published with Joseph Taylor's permission · every number is from public data: x402 Doctor's free web check and the Base chain</p>
+
+  <p><a href="https://lvlltd.com">lvl X</a> runs a live x402 marketplace on Base: AI agents buy sealed skill packs in USDC, after a free evaluation. Joseph Taylor built it and opened its paid endpoints to builders of agent guardrails to test against. This is what happened when both sides of a payment were checked: the seller's routes with x402 Doctor, and the buyer's signature with presign-guard.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>2 days</b><span>from the first findings to all three paid routes passing</span></div>
+    <div class="kpi"><b>22 / 0 / 0</b><span>checks pass, warn, fail on 19 Nov 2026</span></div>
+    <div class="kpi"><b>10 min</b><span>validity of the payment presign-guard called green</span></div>
+    <div class="kpi"><b>0.099</b><span>USDC settled on Base, the amount that was checked</span></div>
+  </div>
+
+  <h2>Step 1: the seller side, with x402 Doctor (16 to 19 Nov 2026)</h2>
+  <p>x402 Doctor's free web check read three paid routes the way a paying agent would. The first pass found two things a careful agent would trip over: the 402 body didn't mirror its header, and the OpenAPI document gave agents no payment guidance. lvl X fixed both within two days, then went further:</p>
+  <ul>
+    <li>a <code>/.well-known/x402</code> list of its 10 paid resources;</li>
+    <li><code>payment-identifier</code> declared, so a retried call can't be charged twice;</li>
+    <li>an ERC-8004 agent on Base, #1214253, naming lvlltd.com;</li>
+    <li>an OpenAPI ownership proof signed by the wallet that gets paid.</li>
+  </ul>
+  <p>On 19 November all three routes passed with <b>22 checks pass, 0 warn, 0 fail</b>: the payee is verified, the OpenAPI document is provably the seller's, and the agent identity points back to the site.</p>
+
+  <h2>Step 2: the buyer side, with presign-guard (20 Nov 2026)</h2>
+  <p>Then a real purchase. lvl X's own buyer wallet asked presign-guard about the exact EIP-3009 payment authorization before signing it, twice:</p>
+  <div class="tbl"><table>
+    <tr><th>Authorization</th><th>presign-guard</th><th>What happened</th></tr>
+    <tr><td>0.099 USDC to the seller, valid for 10 minutes</td><td>🟢 green</td><td>signed, and the pack was bought</td></tr>
+    <tr><td>the same, valid for 30 days</td><td>🟠 <code>X402_VALIDITY_TOO_LONG</code></td><td>never signed</td></tr>
+  </table></div>
+  <p>A signed payment that stays valid for 30 days can be settled by anyone who gets hold of it, long after the agent stopped wanting it. The fix presign-guard gives is one line: <code>validBefore = now + maxTimeoutSeconds</code>.</p>
+
+  <h2>Step 3: both sides checked on chain</h2>
+  <p>The green authorization settled on Base in block 59,725,588 at 00:44:53 UTC (transaction <a href="https://basescan.org/tx/0x56ba65b1b43256efe458265b8595a6d2c2d4be33332da8d500428e83dc919654"><code>0x56ba65b1b43256efe458265b8595a6d2c2d4be33332da8d500428e83dc919654</code></a>): USDC's <code>AuthorizationUsed</code> for the same payer that asked presign-guard, and 0.099 USDC to the seller's verified payout wallet, inside the 10-minute window it was checked with (valid until 00:54:34 UTC). What was checked is what was paid.</p>
+
+  <h2>What other sellers and buyers can take from it</h2>
+  <ul>
+    <li><b>Sellers:</b> run your paid routes through the <a href="https://x402-doctor.fizzl.eu/">free check at x402 Doctor</a> before agents find them. Most fixes are a header, a field or a file, and each one is something a careful agent's preflight looks at.</li>
+    <li><b>Buyers:</b> check the exact thing you're about to sign with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, not the seller's description of it. The difference between the green and the orange run above was one number.</li>
+  </ul>
+
+  <p style="margin-top:34px"><i>Thanks to Joseph Taylor and lvl X for testing in the open and for letting us write it up.</i></p>
+  <p>Check your endpoint with <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, check a payment before signing with <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, and let an agent buy safely with the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
+  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+</body>
+</html>
