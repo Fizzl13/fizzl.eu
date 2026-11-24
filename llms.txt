@@ -155,7 +155,7 @@ Free Gradio Spaces that are also MCP servers (add them under Hugging Face's MCP 
 
 ## Agent skills
 
-- [fizzl-skills](https://github.com/Fizzl13/fizzl-skills): every Fizzl SKILL.md for agents (x402 preflight, x402 seller check, pre-sign check with OFAC screening, agent wallet with limits, crypto trend signals). In Claude Code: `/plugin marketplace add Fizzl13/x402-doctor`, then `/plugin install x402-doctor@fizzl` (also `presign-guard@fizzl`, `fizzl-agent-wallet@fizzl`, `ichimoku-signal@fizzl`)
+- [fizzl-skills](https://github.com/Fizzl13/fizzl-skills): every Fizzl SKILL.md for agents (x402 preflight, x402 seller check, pre-sign check with OFAC screening, agent wallet with limits, crypto trend signals). In Claude Code: `/plugin marketplace add Fizzl13/x402-doctor`, then `/plugin install x402-doctor@fizzl` (also `presign-guard@fizzl` and `fizzl@fizzl` for the Agent Wallet, Ichimoku Signal, Fizzl Buy and x402 Forge; on claude.ai: Plugins → Add → Add marketplace → `Fizzl13/x402-doctor`)
 
 ## Discovery
 
