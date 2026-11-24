@@ -3,6 +3,7 @@
 // - CCDScan's GraphQL API (mainnet and testnet): each transaction, its block, sender, sponsor, events and memo.
 // - Concordium's wallet proxy: the anchor account's RegisterData transactions (the daily Trust Index roots).
 // - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge, agent #5120.
+// - Concordium's Agent Registry service (owner_of_key, MCP): who owns the Stellar key bound with CIS-8.
 // The page holds only what each claim says (hash, network, expected sender, receiver, contract, entrypoint, memo);
 // the chain answers. A claim that the chain doesn't back shows a red cross.
 (function () {
@@ -10,6 +11,7 @@
   const SCAN = { mainnet: 'https://ccdscan.io', testnet: 'https://testnet.ccdscan.io' };
   const PROXY = 'https://wallet-proxy.mainnet.concordium.software';
   const BADGE_CHECK = 'https://agent-registry-mcp.concordium.com/v1/check-badge/';
+  const REGISTRY_MCP = 'https://agent-registry-mcp.concordium.com/mcp';
   const ANCHOR_ACCOUNT = '3t4YnWTTYwqLNQHcrYvE5bQWtgkfx8gMNwwm1dRbi61ofFURpp';
   const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
   const SELLER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J'; // Fizzl's mainnet account: seller, owner, registrant
@@ -118,6 +120,14 @@
       badge: true,
     },
     {
+      id: 'stellar', net: 'mainnet', summary: ['chain', 'contract'], title: 'A Stellar key bound to the owner\'s Concordium account (CIS-8)',
+      lead: 'Concordium\'s External Key Registry (CIS-8) binds a key on another chain to a Concordium account, signed with that key. Stellar is one of the chains bound with a raw ed25519 signature (tier 2), which wallets on that chain can\'t make yet, so the key signed offline. Then the registry is asked, live, who owns the key, and your browser turns the key into its Stellar address.',
+      txs: [
+        { h: '51eef89e3e697d8e3888b14af6aff3b371c532c2932d7e47f61ae30224613b00', what: 'The binding, sent from the owner\'s Concordium Wallet for Web', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10081, entry: 'CIS-8.registerExternalKey' } },
+      ],
+      cis8: { namespace: 'stellar:pubnet', key: 'b02544164c154537d90c672d519d3b71c6b3f65476f385996b7435c46aa28ad3', address: 'GCYCKRAWJQKUKN6ZBRTS2UM5HNY4NM7WKR3PHBMZNN2DLRDKUKFNGDVJ' },
+    },
+    {
       id: 'testnet', net: 'testnet', collapsed: true, title: 'Also on testnet: the first steps, and another team\'s check',
       lead: 'Where it started, and what we tried on testnet before mainnet: the first sponsored payment, x402\'s own unmodified client, a token with an allow-list that another team verified with its own verifier (10 of 10 checks), and the mandates.',
       txs: [
@@ -198,6 +208,7 @@
     mandate: 'An agent paid on its own; its owner stopped it from a phone',
     registry: 'The owner\'s mandate registry on Concordium\'s own contract',
     agent: 'x402 Doctor: agent #5120 in the Agent Registry, badge valid',
+    stellar: 'A Stellar key bound to the owner\'s account (CIS-8)',
     anchors: 'The Trust Index, anchored every day',
     testnet: 'Also on testnet: the first steps, another team\'s check',
   };
@@ -263,7 +274,7 @@
       ? (tally.fail ? `claims hold. ${tally.fail} check${tally.fail > 1 ? 's' : ''} did not: see the red crosses.` : 'claims hold, checked on Concordium just now.')
       : 'Reading Concordium…';
     $('score-meta').textContent = done
-      ? `${total} checks on ${tally.mainnetTx} mainnet and ${tally.testnetTx} testnet transactions, Concordium's own badge check and the daily anchors, in ${(ms / 1000).toFixed(1)} s (${new Date().toUTCString().replace(' GMT', ' UTC')}).`
+      ? `${total} checks on ${tally.mainnetTx} mainnet and ${tally.testnetTx} testnet transactions, Concordium's own badge check, the CIS-8 key registry and the daily anchors, in ${(ms / 1000).toFixed(1)} s (${new Date().toUTCString().replace(' GMT', ' UTC')}).`
       : '';
   }
   // The overview at the top: one line per claim, its state, a link down to it.
@@ -344,6 +355,46 @@
       both(!!registrant && oc.owner_account === registrant, 'Its owner is the account that registered it');
     } catch (e) {
       both(false, `Concordium's check-badge service did not answer (${e.message})`);
+    }
+  }
+
+  // CIS-8, asked live: who owns the bound key (Concordium's Agent Registry service, owner_of_key), and the key as a
+  // Stellar address, computed here (StrKey: base32 of the version byte G, the key and its CRC16-XModem checksum).
+  function stellarAddress(hex) {
+    const key = hex.match(/../g).map((b) => parseInt(b, 16));
+    const body = [6 << 3, ...key];
+    let crc = 0;
+    for (const b of body) { crc ^= b << 8; for (let i = 0; i < 8; i++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff; }
+    const bytes = [...body, crc & 255, crc >> 8];
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    let bits = 0, acc = 0, out = '';
+    for (const b of bytes) { acc = ((acc << 8) | b) & 0xffff; bits += 8; while (bits >= 5) { bits -= 5; out += A[(acc >> bits) & 31]; } }
+    return bits ? out + A[(acc << (5 - bits)) & 31] : out;
+  }
+  async function cis8Checks(c, sender, proves, grid, bucket) {
+    const card = el('article', 'tx live-card');
+    const head = el('div', 'tx-h');
+    head.append(el('h3', '', 'Asked just now: who owns the key in Concordium\'s CIS-8 registry'));
+    const list = el('ul', 'ticks');
+    card.append(head, list);
+    grid.append(card);
+    const both = (ok, text) => { tick(proves, ok, text, bucket); tick(list, ok, text); tally.pass -= ok ? 1 : 0; tally.fail -= ok ? 0 : 1; };
+    both(stellarAddress(c.cis8.key) === c.cis8.address, `The key is the Stellar account ${short(c.cis8.address, 6, 4)} (worked out in your browser)`);
+    try {
+      const res = await fetch(REGISTRY_MCP, {
+        method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'owner_of_key', arguments: { network: 'mainnet', external_key: { namespace: c.cis8.namespace, key_type: 'ed25519', public_key_hex: c.cis8.key } } } }),
+      });
+      let text = await res.text();
+      if (/^\s*(event|data):/.test(text)) text = text.split('\n').filter((l) => l.startsWith('data:')).map((l) => l.slice(5)).join('');
+      const out = ((JSON.parse(text).result || {}).content || []).map((x) => x.text || '').join('');
+      const reg = out && out !== 'null' ? JSON.parse(out) : null;
+      const owner = reg && (reg.owner || reg.owner_account);
+      both(!!reg && (reg.status || 'Active') === 'Active', `The registry holds the binding, status ${reg ? reg.status || 'Active' : 'none'}`);
+      both(!!owner && owner === sender && owner === SELLER, 'Its owner is the account that sent the binding: Fizzl\'s');
+      both(!!reg && reg.proof_scheme === 'solana-ed25519', 'Proven with a raw ed25519 signature (scheme solana-ed25519)');
+    } catch (e) {
+      both(false, `Concordium's Agent Registry service did not answer (${e.message})`);
     }
   }
 
@@ -446,6 +497,7 @@
     }
     if (c.cross && flat.every(Boolean)) for (const [ok, text] of c.cross(flat)) tick(proves, ok, text, c.bucket);
     if (c.badge) await badgeChecks(flat[0] && flat[0].from, proves, grid, c.bucket);
+    if (c.cis8) await cis8Checks(c, flat[0] && flat[0].from, proves, grid, c.bucket);
     if (c.anchors) await anchorChecks(proves, grid, c.bucket);
     c.bucket.done = true;
     verdict(c);
