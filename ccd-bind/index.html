@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bind a Stellar key with CIS-8</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root { --bg: #f6f8fa; --panel: #fff; --line: #d0d7de; --text: #1f2328; --soft: #57606a; --ok: #1a7f37; --bad: #cf222e; --accent: #0a7a5c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #020708; --panel: #041212; --line: rgba(97,245,195,.16); --text: #f4f8f7; --soft: #a8b5b2; --ok: #3fb950; --bad: #f85149; --accent: #61f5c3; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 4px; border-bottom: 1px solid var(--line); word-break: break-all; font-size: .85rem; }
+  th { width: 32%; color: var(--soft); font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; }
+  button { background: var(--accent); color: var(--bg); border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .45; }
+  #log { margin-top: 10px; font-size: .88rem; white-space: pre-wrap; word-break: break-all; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="font-size:1.3rem">Bind a Stellar key to a Concordium account (CIS-8)</h1>
+  <p style="color:var(--soft)">One transaction, prepared in advance: <code>registerExternalKey</code> on Concordium's CIS-8 External Key Registry, binding a Stellar key to the account below. The Stellar key already signed Concordium's canonical bytes (a raw ed25519 signature, CIS-8 tier 2). Your Concordium Wallet for Web signs and pays the fee; nothing else is asked.</p>
+  <div class="box">
+    <table><tbody>
+      <tr><th>Stellar address</th><td>GCYCKRAWJQKUKN6ZBRTS2UM5HNY4NM7WKR3PHBMZNN2DLRDKUKFNGDVJ</td></tr>
+      <tr><th>Key (ed25519)</th><td>b02544164c154537d90c672d519d3b71c6b3f65476f385996b7435c46aa28ad3</td></tr>
+      <tr><th>Concordium account</th><td>45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J</td></tr>
+      <tr><th>Contract</th><td>CIS-8 &lt;10081,0&gt;, mainnet</td></tr>
+      <tr><th>Scheme</th><td>solana-ed25519 (raw ed25519)</td></tr>
+    </tbody></table>
+  </div>
+  <button id="send">Connect and sign</button>
+  <div id="log"></div>
+</div>
+<script type="module">
+const OWNER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J';
+const KEY = { namespace: 'stellar:pubnet', key_type: 'ed25519', public_key_hex: 'b02544164c154537d90c672d519d3b71c6b3f65476f385996b7435c46aa28ad3' };
+const PARAMS = {"external_key":{"namespace":"stellar:pubnet","key_type":"ed25519","public_key":[176,37,68,22,76,21,69,55,217,12,103,45,81,157,59,113,198,179,246,84,118,243,133,153,107,116,53,196,106,162,138,211]},"proof":{"scheme":"solana-ed25519","signature":[27,255,193,129,132,157,219,158,32,149,168,14,93,158,197,254,48,135,19,55,205,26,6,136,104,9,153,8,180,119,191,105,184,199,120,242,41,59,183,99,132,76,10,42,105,63,177,108,51,144,0,21,78,200,158,73,79,207,39,118,132,208,187,12]},"metadata":[]};
+const SCHEMA = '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';
+const MAINNET = '9dd9ca4d19e9393877d2c44b70f89acb';
+const REGISTRY = 'https://agent-registry-mcp.concordium.com/mcp';
+const $ = (id) => document.getElementById(id);
+const log = (m, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = m; $('log').appendChild(d); };
+async function ownerOfKey() {
+  const res = await fetch(REGISTRY, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'owner_of_key', arguments: { network: 'mainnet', external_key: KEY } } }) });
+  let text = await res.text();
+  if (/^\s*(event|data):/.test(text)) text = text.split('\n').filter((l) => l.startsWith('data:')).map((l) => l.slice(5)).join('');
+  const out = (JSON.parse(text).result?.content || []).map((c) => c.text || '').join('');
+  return out && out !== 'null' ? JSON.parse(out) : null;
+}
+(async () => {
+  const now = await ownerOfKey().catch(() => null);
+  if (now && (now.owner_account || now.owner)) { log(`Already bound to ${now.owner_account || now.owner} (${now.status || 'Active'}).`, 'ok'); $('send').disabled = true; }
+})();
+$('send').onclick = async () => {
+  $('send').disabled = true;
+  try {
+    const provider = window.concordium;
+    if (!provider) throw new Error('No Concordium Wallet for Web found in this browser (Chrome or Brave, on a computer).');
+    const [account] = await provider.requestAccounts();
+    const chain = String(await provider.getSelectedChain() || '');
+    if (!chain.startsWith(MAINNET)) throw new Error('Switch the wallet to Mainnet and try again.');
+    if (account !== OWNER) throw new Error(`Select the account ${OWNER} in the wallet (now ${account}).`);
+    const sdk = await import('https://esm.sh/@concordium/web-sdk@12.0.2');
+    log('Confirm the transaction in your wallet…');
+    const tx = await provider.sendTransaction(account, sdk.AccountTransactionType.Update, {
+      amount: sdk.CcdAmount.zero(),
+      address: sdk.ContractAddress.create(10081, 0),
+      receiveName: sdk.ReceiveName.fromString('CIS-8.registerExternalKey'),
+      maxContractExecutionEnergy: sdk.Energy.create(30000),
+    }, PARAMS, { type: 'module', value: SCHEMA });
+    log(`Sent: ${tx}`, 'ok');
+    const a = document.createElement('a'); a.href = `https://ccdscan.io/?dcount=1&dentity=transaction&dhash=${tx}`; a.textContent = 'View the transaction'; a.target = '_blank'; a.rel = 'noopener'; $('log').appendChild(a);
+    for (let i = 0; i < 40; i += 1) {
+      await new Promise((r) => setTimeout(r, 4000));
+      const reg = await ownerOfKey().catch(() => null);
+      if (reg && (reg.owner_account || reg.owner) === OWNER) { log('Bound: the CIS-8 registry now names this account as the key\'s owner.', 'ok'); return; }
+    }
+    log('Not visible in the registry yet; reload this page in a minute.');
+  } catch (err) {
+    log(err.message || String(err), 'bad');
+    $('send').disabled = false;
+  }
+};
+</script>
+</body>
+</html>
