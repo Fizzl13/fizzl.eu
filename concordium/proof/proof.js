@@ -8,7 +8,7 @@
 // the chain answers. A claim that the chain doesn't back shows a red cross.
 (function () {
   const API = { mainnet: 'https://mainnet.api.ccdscan.io/api/graphql', testnet: 'https://testnet.api.ccdscan.io/api/graphql' };
-  const SCAN = { mainnet: 'https://ccdscan.io', testnet: 'https://testnet.ccdscan.io' };
+  const SCAN = { mainnet: 'https://ccdexplorer.io/mainnet', testnet: 'https://ccdexplorer.io/testnet' }; // links: CCDExplorer
   const PROXY = 'https://wallet-proxy.mainnet.concordium.software';
   const BADGE_CHECK = 'https://agent-registry-mcp.concordium.com/v1/check-badge/';
   const REGISTRY_MCP = 'https://agent-registry-mcp.concordium.com/mcp';
@@ -16,12 +16,14 @@
   const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
   const SELLER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J'; // Fizzl's mainnet account: seller, owner, registrant
   const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // the buyer's account in the Concordium app
+  const TESTNET_OWNER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3'; // Fizzl's testnet account (agent #1516's owner)
+  const FREE_OWNER = '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ'; // the owner of agent #1518 (the free route)
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
   const short = (h, a = 8, b = 4) => (h && h.length > a + b + 1 ? `${h.slice(0, a)}…${h.slice(-b)}` : h || '');
-  const scanTx = (net, h) => `${SCAN[net]}/?dcount=1&dentity=transaction&dhash=${h}`;
-  const scanAcc = (net, a) => `${SCAN[net]}/?dcount=1&dentity=account&daddress=${a}`;
+  const scanTx = (net, h) => `${SCAN[net]}/transaction/${h}`;
+  const scanAcc = (net, a) => `${SCAN[net]}/account/${a}`;
   const ccd = (micro) => `${(Number(micro) / 1e6).toLocaleString('en-US', { maximumFractionDigits: 6 })} CCD`;
   const utc = (iso) => (iso ? `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC` : '');
   const hexToBytes = (hex) => new Uint8Array((hex.match(/../g) || []).map((b) => parseInt(b, 16)));
@@ -128,6 +130,20 @@
       cis8: { namespace: 'stellar:pubnet', key: 'b02544164c154537d90c672d519d3b71c6b3f65476f385996b7435c46aa28ad3', address: 'GCYCKRAWJQKUKN6ZBRTS2UM5HNY4NM7WKR3PHBMZNN2DLRDKUKFNGDVJ' },
     },
     {
+      id: 'badge', net: 'testnet', summary: ['chain', 'contract', 'ownerFree'], title: 'An agent\'s own badge, made from a real Concordium wallet, also for free',
+      lead: 'The Agent Wallet\'s own-badge flow with Concordium Wallet for Web and Concordium\'s Agent Registry on testnet: register the agent, then pin its Agent Card with the badge on it. First the owner paid the two fees (agent #1516); then the free route (agent #1518): the owner signed both, a sponsor paid both fees. On mainnet Concordium\'s own registry sponsor service pays; on testnet, where it doesn\'t run, our sponsor stands in. The cards were hosted on a preview that ends at the release, so this checks the chain, not the cards.',
+      txs: [
+        { h: 'fc2c2e11dd24e990d2cac7a035426127da6603fe38011bd765b341e11d58ffab', what: 'Agent #1516 registered, the owner pays the fee', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: TESTNET_OWNER, contract: 12802, entry: 'CIS-8004.register' } },
+        { h: 'f57b7b955e5192aab702dd725e3ef032b201bb34b2fcdf7a278bf6d6d99236b0', what: 'Its Agent Card pinned with the badge', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: TESTNET_OWNER, contract: 12802, entry: 'CIS-8004.setAgentURI' } },
+        { h: '374f605462b6d451ab23bbc75184236b9390a8f9ed616e31c7be66e0a03ff85a', what: 'Agent #1518 registered, free for the owner', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.register', ownerFree: true } },
+        { h: '06ecb5c07d1334284c0a8394d35ce5f8b59a57d6618e3d63e1d97a7ab5385693', what: 'Its Agent Card pinned with the badge, free for the owner', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.setAgentURI', ownerFree: true } },
+      ],
+      cross: ([r1, p1, r2, p2]) => [
+        [Date.parse(r1.time) < Date.parse(p1.time) && Date.parse(r2.time) < Date.parse(p2.time), 'Each agent was registered before its card was pinned'],
+        [r1.contract === r2.contract && p1.contract === p2.contract && r1.contract === p1.contract, `All four act on Concordium's testnet Agent Registry, <${r1.contract},0>`],
+      ],
+    },
+    {
       id: 'testnet', net: 'testnet', collapsed: true, title: 'Also on testnet: the first steps, and another team\'s check',
       lead: 'Where it started, and what we tried on testnet before mainnet: the first sponsored payment, x402\'s own unmodified client, a token with an allow-list that another team verified with its own verifier (10 of 10 checks), and the mandates.',
       txs: [
@@ -210,6 +226,7 @@
     agent: 'x402 Doctor: agent #5120 in the Agent Registry, badge valid',
     stellar: 'A Stellar key bound to the owner\'s account (CIS-8)',
     anchors: 'The Trust Index, anchored every day',
+    badge: 'An agent\'s own badge from a real wallet, also free (testnet)',
     testnet: 'Also on testnet: the first steps, another team\'s check',
   };
   // Who the accounts are, so the rows read as people and roles, not only as addresses.
@@ -219,6 +236,9 @@
     '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ': 'Our sponsor',
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
     [ANCHOR_ACCOUNT]: 'The anchor account',
+    [TESTNET_OWNER]: 'Fizzl\'s testnet account',
+    [FREE_OWNER]: 'The owner of agent #1518',
+    '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6': 'Our testnet sponsor',
   };
   const who = (a) => (NAMES[a] ? `${NAMES[a]} · ${short(a, 6, 4)}` : short(a, 10, 6));
   const lc = (x) => (/^(The|Our) /.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
@@ -237,6 +257,7 @@
     if (x.to) c.push(['to', t.to === x.to, 'Paid to the seller']);
     if (x.memo) c.push(['memo', typeof t.memo === 'string' && t.memo.startsWith(x.memo), `The memo starts with "${x.memo}"`]);
     if (x.sponsored) c.push(['sponsored', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by our sponsor, not the buyer` : 'The fee paid by a sponsor']);
+    if (x.ownerFree) c.push(['ownerFree', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by a sponsor, ${who(t.sponsor)}; the owner paid nothing` : 'The fee paid by a sponsor']);
     if (x.init) c.push(['contract', t.init === x.init, `Made from Concordium's ${x.init.replace(/^init_/, '')} contract`]);
     if (x.entry) c.push(['contract', t.entries.includes(x.entry) && (x.contract == null || t.contract === x.contract), `Calls ${x.entry.split('.').pop()}${x.contract != null ? ` on <${x.contract},0>` : ''}`]);
     return c;
@@ -246,6 +267,7 @@
     to: (n) => (n > 1 ? `All ${n} paid the seller` : 'Paid the seller'),
     memo: (n) => (n > 1 ? 'Each carries its x402 memo' : 'It carries its x402 memo'),
     sponsored: (n) => (n > 1 ? 'Every fee paid by our sponsor, none by the buyer' : 'The fee paid by our sponsor, not the buyer'),
+    ownerFree: (n) => (n > 1 ? 'The free route: the owner paid no fee' : 'The owner paid no fee'),
     contract: (n) => (n > 1 ? 'Each calls the contract and entrypoint the claim names' : 'It calls the contract and entrypoint the claim names'),
   };
 
