@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pay an x402 endpoint on Base with RLUSD or USDC on another chain (Fizzl Pay, November 2026)</title>
+<title>Pay any x402 endpoint on Base with the coin your agent already holds (Fizzl Pay, November 2026)</title>
 <meta name="description" content="Most x402 endpoints only take USDC on Base. An agent that holds RLUSD on the XRP Ledger, or USDC on Solana, Algorand, Stellar, Polygon or another chain, can still pay them: Fizzl Pay checks the endpoint, quotes its price plus 2%, pays it on Base and returns the answer, and charges nothing when it doesn't deliver.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/guides/pay-base-x402-other-chain/">
-<meta property="og:title" content="Pay an x402 endpoint on Base with RLUSD or USDC on another chain">
-<meta property="og:description" content="Your agent holds RLUSD or USDC on another chain; the endpoint wants USDC on Base. Fizzl Pay checks it, pays it and returns the answer, for its price plus 2%.">
+<meta property="og:title" content="Pay any x402 endpoint on Base with the coin your agent already holds">
+<meta property="og:description" content="Your agent holds USDC on Solana, Polygon, Arbitrum, Avalanche, Monad, Algorand or Stellar, or RLUSD or XRP; the endpoint wants USDC on Base. Fizzl Pay checks it, pays it and returns the answer, for its price plus 2%.">
 <meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Pay an x402 endpoint on Base with RLUSD or USDC on another chain (Fizzl Pay, November 2026)", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/pay-base-x402-other-chain/", "about": ["x402", "AI agent payments", "RLUSD", "XRP Ledger", "cross-chain payments", "Fizzl Pay"]}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Pay any x402 endpoint on Base with the coin your agent already holds (Fizzl Pay, November 2026)", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/pay-base-x402-other-chain/", "about": ["x402", "AI agent payments", "RLUSD", "XRP Ledger", "cross-chain payments", "Fizzl Pay"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an AI agent pay an x402 endpoint that only takes USDC on Base with RLUSD?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through Fizzl Pay: POST https://buy.fizzl.eu/v1/pay?url=<the endpoint>. Its 402 asks the endpoint's price plus a 2% fee (at least $0.002), payable in RLUSD or XRP on the XRP Ledger, or USDC on Solana, Algorand, Stellar, Monad, Polygon, Arbitrum or Avalanche. Fizzl pays the endpoint in USDC on Base and returns its answer."}}, {"@type": "Question", "name": "What does Fizzl Pay cost?", "acceptedAnswer": {"@type": "Answer", "text": "The endpoint's own price plus 2%, at least $0.002. An endpoint that asks $0.01 costs $0.012. Fizzl Pay pays endpoints up to $1 a call."}}, {"@type": "Question", "name": "Is the agent charged when the endpoint doesn't deliver?", "acceptedAnswer": {"@type": "Answer", "text": "No. The agent's payment is settled only when the endpoint answered with a 2xx and a body. Otherwise Fizzl Pay answers 502 and the agent's payment is never settled."}}, {"@type": "Question", "name": "Which endpoints does Fizzl Pay refuse?", "acceptedAnswer": {"@type": "Answer", "text": "Endpoints that are not https, that don't take USDC on Base, that ask more than $1, or that x402 Doctor's preflight doesn't pass: a sanctioned payee, a payout address that can't receive, a bait endpoint or a bad track record. The agent gets the reason and pays nothing."}}]}
@@ -54,7 +54,8 @@
 <main class="doc">
   <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · November 2026</div>
-  <h1>Pay an x402 endpoint on Base <span>with RLUSD or USDC on another chain.</span></h1>
+  <h1>Pay any x402 endpoint on Base <span>with the coin your agent already holds.</span></h1>
+  <p style="margin:-6px 0 18px;font-size:15px;color:var(--muted)">USDC on Solana, Polygon, Arbitrum, Avalanche, Monad, Algorand or Stellar, or RLUSD or XRP on the XRP Ledger: each of them pays every endpoint that takes USDC on Base.</p>
   <p class="meta">Frits Zwager, Fizzl · 26 November 2026 · Fizzl Pay, the service described here, is ours</p>
 
   <p>Most paid x402 endpoints answer <code>402 Payment Required</code> with one option: USDC on Base. An agent whose money sits somewhere else (RLUSD on the XRP Ledger, USDC on Solana, Algorand or Stellar) can't pay them, even though the price is a cent. Bridging first costs more than the call, takes minutes, and leaves the agent holding a second wallet.</p>
