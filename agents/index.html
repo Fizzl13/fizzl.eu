@@ -44,14 +44,14 @@
 .chips a:hover{border-color:var(--mint);color:var(--mint)}
 .stat{font-family:"Unbounded",Arial,sans-serif;font-size:clamp(56px,8vw,110px);color:var(--mint);letter-spacing:-3px;line-height:1}
 @media(max-width:900px){.cards,.versus{grid-template-columns:1fr}}
-@media(max-width:520px){.ag-hero{padding:120px 16px 40px}section{padding-left:16px;padding-right:16px}.ag-hero h1{letter-spacing:-2px}.navlinks a:not(:first-child){display:none}}
+@media(max-width:520px){.ag-hero{padding:120px 16px 40px}section{padding-left:16px;padding-right:16px}.ag-hero h1{letter-spacing:-2px}}
 </style>
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://x402-doctor.fizzl.eu/">DOCTOR</a><a href="https://fizzl.eu/gateway/">GATEWAY</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
 
 <header class="ag-hero">
   <div class="ag-pill">Fizzl Agent Wallet</div>
@@ -109,5 +109,6 @@ Array.prototype.forEach.call(document.querySelectorAll('.js-cta'), function (a) 
 </script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js"></script>
 </body>
 </html>

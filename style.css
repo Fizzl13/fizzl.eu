@@ -353,3 +353,11 @@ rect.tlv-go{fill:var(--mint)}rect.tlv-caution{fill:#fdba74}rect.tlv-nogo{fill:#f
 .tl-city{margin:0 0 22px}.tl-city-media{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#020708}.tl-city-link{position:relative;display:block;border-radius:18px;overflow:hidden;text-decoration:none}.tl-city-link:focus-visible{outline:2px solid var(--mint,#61f5c3);outline-offset:3px}.tl-city-cta{position:absolute;left:16px;bottom:16px;padding:9px 14px;border-radius:999px;background:rgba(2,7,8,.78);border:1px solid rgba(97,245,195,.45);color:#61f5c3;font-weight:600;font-size:14px;backdrop-filter:blur(6px)}.tl-city-link:hover .tl-city-cta{background:#61f5c3;color:#02100c}.tl-city figcaption{margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted);max-width:820px}
 .tl-icon{display:block;width:120px;height:120px;margin:-6px 0 6px -10px;filter:drop-shadow(0 10px 24px rgba(97,245,195,.12))}
 @media(max-width:800px){.tl-icon{width:96px;height:96px}}
+
+/* The home menu on fizzl.eu's other pages (27 Nov 2026): HOME isn't the page you're on there, so the mint and the
+   line go to the page's own section (class "on"), as on the subsites. */
+.navlinks.site-menu a:first-child{color:inherit}.navlinks.site-menu a:first-child:after{display:none}
+.navlinks.site-menu a:hover,.navlinks.site-menu a.on{color:var(--mint)}
+.navlinks.site-menu a.on:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--mint);box-shadow:0 0 12px rgba(97,245,195,.55)}
+.menu-open nav .navlinks.site-menu a.on:after{display:none}
+@media(max-width:800px){.navlinks.site-menu a[href="https://fizzl.eu/"]{display:inline}}
