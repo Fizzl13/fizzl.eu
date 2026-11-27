@@ -55,14 +55,14 @@
   <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · November 2026</div>
   <h1>Pay any x402 endpoint on Base <span>with the coin your agent already holds.</span></h1>
-  <p style="margin:-6px 0 18px;font-size:15px;color:var(--muted)">USDC on Solana, Polygon, Arbitrum, Avalanche, Monad, Algorand or Stellar, or RLUSD or XRP on the XRP Ledger: each of them pays every endpoint that takes USDC on Base.</p>
+  <p style="margin:-6px 0 18px;font-size:15px;color:var(--muted)">USDC on Solana, Polygon, Arbitrum, Avalanche, Monad, Algorand or Stellar, RLUSD or XRP on the XRP Ledger, or USDC on Base itself: each of them pays every endpoint that takes USDC on Base.</p>
   <p class="meta">Frits Zwager, Fizzl · 26 November 2026 · Fizzl Pay, the service described here, is ours</p>
 
   <p>Most paid x402 endpoints answer <code>402 Payment Required</code> with one option: USDC on Base. An agent whose money sits somewhere else (RLUSD on the XRP Ledger, USDC on Solana, Algorand or Stellar) can't pay them, even though the price is a cent. Bridging first costs more than the call, takes minutes, and leaves the agent holding a second wallet.</p>
   <p><b>Fizzl Pay</b> turns that around. The agent names the endpoint, pays Fizzl on its own chain, and Fizzl pays the endpoint on Base and hands back the answer. The fee is paid in the agent's own coin, and the endpoint is checked before anything is paid.</p>
 
   <div class="kpis">
-    <div class="kpi"><b>9</b><span>ways to pay: RLUSD and XRP on the XRP Ledger, USDC on 7 chains</span></div>
+    <div class="kpi"><b>10</b><span>ways to pay: RLUSD and XRP on the XRP Ledger, USDC on 8 chains (Base too)</span></div>
     <div class="kpi"><b>+2%</b><span>on top of the endpoint's price, at least $0.002</span></div>
     <div class="kpi"><b>$1</b><span>the most it pays an endpoint in one call</span></div>
     <div class="kpi"><b>$0</b><span>when the endpoint doesn't deliver</span></div>
@@ -88,6 +88,7 @@ x-fizzl-pay-quote: {"seller_usd":0.01,"fee_usd":0.002,"total_usd":0.012}</code><
     <tr><th>Pay with</th><th>Network</th><th class="n">Asked</th></tr>
     <tr><td>RLUSD</td><td>XRP Ledger</td><td class="n">0.012 RLUSD</td></tr>
     <tr><td>XRP</td><td>XRP Ledger, at the XRP/RLUSD pool's rate</td><td class="n">12,700 drops</td></tr>
+    <tr><td>USDC</td><td>Base (checked first, paid only on delivery)</td><td class="n">$0.012</td></tr>
     <tr><td>USDC</td><td>Solana</td><td class="n">$0.012</td></tr>
     <tr><td>USDC</td><td>Algorand</td><td class="n">$0.012</td></tr>
     <tr><td>USDC</td><td>Stellar</td><td class="n">$0.012</td></tr>
@@ -96,7 +97,7 @@ x-fizzl-pay-quote: {"seller_usd":0.01,"fee_usd":0.002,"total_usd":0.012}</code><
     <tr><td>USDC</td><td>Arbitrum</td><td class="n">$0.012</td></tr>
     <tr><td>USDC</td><td>Avalanche</td><td class="n">$0.012</td></tr>
   </table></div>
-  <p>Base itself isn't offered: an agent with USDC on Base can pay the endpoint directly.</p>
+  <p>USDC on Base is offered too (since 26 November 2026): an agent that already holds it gets the same check before paying and pays only when the endpoint delivers.</p>
 
   <h2>Pay from code</h2>
   <p>With any x402 client that knows the agent's network. For example <code>@x402/fetch</code> paying USDC on Polygon:</p>
