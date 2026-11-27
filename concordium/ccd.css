@@ -189,7 +189,6 @@
   .cc{padding:0 16px 50px}
   .cc section{margin-top:72px}
   .rec{grid-template-columns:1fr}
-  .navlinks a:not(:first-child){display:none}
   .cc th,.cc td{padding:8px 5px}
   .flow-wrap{padding:10px 8px 0}
   .flow-cap{padding:14px 6px 16px}
