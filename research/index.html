@@ -40,12 +40,12 @@
 .list a:hover{color:var(--mint)}
 .list p{color:var(--muted);font-size:15px;line-height:1.6;margin:6px 0 0}
 .none{color:var(--muted);display:none}
-@media(max-width:520px){.doc{padding:110px 16px 40px}.navlinks a:not(:first-child){display:none}.list li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.list li{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks"><a href="https://wallet.fizzl.eu/">START FREE</a><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://exam.fizzl.eu/">BENCH</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a class="on" aria-current="page" href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
 
 <main class="doc">
   <h1>Research and guides. <span>All in one place.</span></h1>
@@ -127,5 +127,6 @@
 })();
 </script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js"></script>
 </body>
 </html>
