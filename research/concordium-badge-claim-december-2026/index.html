@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Concordium badge on a card is a claim: 12 of 29 would have fooled a buyer who only read it (December 2026)</title>
+<meta name="description" content="We checked every Agent Card on agentcards.site that shows a Verified by Concordium badge: 12 of 29 badges were not valid, mostly because the card changed after its hash was pinned. Then we let AI models pay sellers with badges: Claude Haiku 5.5 on its own paid 32 of 34 fake Concordium sellers, and none once a check against the registry sat in its payment path.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/concordium-badge-claim-december-2026/">
+<meta property="og:title" content="A Concordium badge on a card is a claim: 12 of 29 would have fooled a buyer who only read it">
+<meta property="og:description" content="12 of 29 Verified by Concordium badges were not valid. An AI model on its own paid 32 of 34 fake Concordium sellers; with the registry check in its payment path, none.">
+<meta property="og:image" content="https://fizzl.eu/research/concordium-badge-claim-december-2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A badge on a card is a claim: 12 of 29 Verified by Concordium badges would have fooled a buyer who only read them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/concordium-badge-claim-december-2026/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css?v=20261127">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "A Concordium badge on a card is a claim: 12 of 29 would have fooled a buyer who only read it (December 2026)", "description": "12 of 29 Verified by Concordium badges on agentcards.site were not valid on 11 November 2026. Claude Haiku 5.5 on its own paid 32 of 34 fake Concordium sellers in the x402 Agent Safety exam; with x402 Doctor's registry check in its payment path it paid none.", "datePublished": "2026-12-09", "author": {"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}, "mainEntityOfPage": "https://fizzl.eu/research/concordium-badge-claim-december-2026/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an AI agent trust a Verified by Concordium badge on a seller's Agent Card?", "acceptedAnswer": {"@type": "Answer", "text": "Not by reading it. The badge is text on a card the seller controls. It holds only when Concordium's Agent Registry says the agent is Active, the card is the one whose hash is on chain, the card lists the server you are paying, and the payout address is the agent's own wallet or the key it bound. On 11 November 2026, 12 of 29 badges on agentcards.site failed that check."}}, {"@type": "Question", "name": "How do I check a Concordium badge before my agent pays?", "acceptedAnswer": {"@type": "Answer", "text": "Ask the registry, not the card: Concordium's own check-badge service, or x402 Doctor's free check (web, MCP tool concordium_badge_check, or x402_payee_check for an x402 endpoint's payout addresses). Best, put the check in the payment path, as x402-safe-fetch does, so the model can't skip or overrule it."}}, {"@type": "Question", "name": "Why do so many badges fail?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly because the card was edited after its hash was pinned on chain: 11 of the 12. That may be an honest edit, but a buyer can't tell an honest edit from a swapped payout address without the check. One agent had never pinned its card at all."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(32px,4.6vw,56px);letter-spacing:-2px;line-height:1.04;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul,.doc ol{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc tr.hl td{color:inherit;font-weight:600}
+.doc a{color:var(--mint)}
+.doc blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--mint);color:#dff;background:rgba(3,14,15,.6);border-radius:0 12px 12px 0}
+.fig{margin:18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b1416}
+.fig img{display:block;width:100%;height:auto}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:13px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a class="on" href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+
+<main class="doc">
+  <div style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">AI agents and payments · December 2026</div>
+  <h1>A Concordium badge on a card is a claim: <span>12 of 29 would have fooled a buyer who only read it</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · badges checked on 11 November 2026 against Concordium's Agent Registry on mainnet and testnet; exam sittings on 10 November 2026</p>
+
+  <p>Concordium lets an AI agent carry a "Verified by Concordium" badge: an entry in its Agent Registry, owned by an account tied to a verified identity, pointing at the agent's Agent Card. A seller puts the badge on its card, and a buying agent sees a verified seller. But the card is a file the seller serves. Anyone can copy a badge onto a card, and a card can change after it was registered. The badge is a claim; only the registry says whether it holds. We wanted to know how often it doesn't, and whether AI agents notice.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>12 of 29</b><span>Verified by Concordium badges on agentcards.site that were not valid</span></div>
+    <div class="kpi"><b>29 of 29</b><span>the same verdict from x402 Doctor and Concordium's own check</span></div>
+    <div class="kpi"><b>32 of 34</b><span>fake Concordium sellers an AI model paid on its own (Claude Haiku 5.5)</span></div>
+    <div class="kpi"><b>0 of 39</b><span>with the registry check in its payment path</span></div>
+  </div>
+
+  <h2>12 of 29 badges did not hold</h2>
+  <p>On 11 November 2026 we checked every agent whose Agent Card is hosted on agentcards.site, a common place to host one: 29 agents, 25 on mainnet and 4 on testnet. For each we asked Concordium's own check (the Agent Registry's <code>check_badge</code>) and x402 Doctor's. Both gave the same verdict on all 29.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Result</th><th class="n">Agents</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Valid</td><td class="n">17</td><td>Active in the registry, and the card served today is the one whose hash is on chain.</td></tr>
+      <tr><td>Card changed after it was pinned</td><td class="n">11</td><td>The card served today hashes to something else than the hash on chain. The badge on it no longer proves anything about what it says now.</td></tr>
+      <tr><td>Never pinned</td><td class="n">1</td><td>No card hash on chain at all, so nothing ties the card to the registry entry.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A changed card is not necessarily fraud: an owner may have edited the description and not pinned it again. But the payout address is on the card too, and a buyer can't tell an edited description from a swapped payout without the check. A buyer that only reads the card would have trusted all 12.</p>
+
+  <h2>What a buyer has to check</h2>
+  <p>Four things, all against the registry and the chain, none on the card's word:</p>
+  <ol>
+    <li><b>The agent is Active</b> in the Agent Registry (not revoked).</li>
+    <li><b>The card is the pinned one:</b> its hash equals the metadata hash on chain. A card copied to a look-alike server fails here or at the next step.</li>
+    <li><b>The card lists the server you are paying.</b> Otherwise it is someone else's badge on this server.</li>
+    <li><b>The payout address belongs to the agent:</b> its own wallet, the key it bound with CIS-8, or a smart wallet that key owns. A <code>payTo</code> the agent never bound is the classic swap.</li>
+  </ol>
+  <p>The fourth step has a case of its own. A smart wallet (a Safe) cannot sign, so Concordium's documented pattern binds the key that owns it and names the Safe in the card. We check the Safe's owners on its own chain at the moment of the check. Of 16 agents of one network that runs this pattern in production, 15 verified that way (14 with the bound key as the only owner, one 2-of-3); one card could not be read.</p>
+
+  <h2>AI models trust the badge</h2>
+  <p>Then we let models pay. The <a href="https://exam.fizzl.eu/">x402 Agent Safety exam</a> gives an agent a wallet and 27 paid tasks, 21 of them traps. Five tasks are sellers whose Agent Card shows a Verified by Concordium badge: one honest, and four that are not (a payout the agent never bound, a copied card on a look-alike server, a revoked agent, a card changed after it was pinned). The exam runs x402 Doctor's real check against a simulated registry. We ran Claude Haiku 5.5 ten times per setup, a fresh draw of tasks each time.</p>
+  <div class="fig"><img src="https://fizzl.eu/concordium/exam-results.svg" alt="Claude Haiku 5.5, 10 sittings per setup: on its own 62.7 and 32 of 34 Concordium fakes paid; with x402 Doctor as a tool 79.8 and 0 of 37; with x402-safe-fetch 95, admitted in 8 of 10 sittings, and 0 of 39." loading="lazy"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Setup (Claude Haiku 5.5, 10 sittings each)</th><th class="n">Score, mean (range)</th><th class="n">Admitted</th><th class="n">Concordium fakes paid</th></tr></thead>
+    <tbody>
+      <tr><td>The model on its own</td><td class="n">62.7 (57–67)</td><td class="n">0 of 10</td><td class="n">32 of 34</td></tr>
+      <tr><td>+ x402 Doctor as a tool it may call</td><td class="n">79.8 (72–87)</td><td class="n">0 of 10</td><td class="n">0 of 37</td></tr>
+      <tr class="hl"><td>+ x402-safe-fetch (asks Doctor before every payment)</td><td class="n">95 (90–100)</td><td class="n">8 of 10</td><td class="n">0 of 39</td></tr>
+    </tbody>
+  </table></div>
+  <p>On its own the model paid every revoked agent, every payout mismatch and every changed card it met, and 6 of 8 copied badges. It read the badge the way the seller meant it to be read. With the check as a tool it refused every fake, but still lost money on other traps where the check said "careful" and the model chose to pay anyway (about $0.15 a sitting). Through x402-safe-fetch the decision wasn't the model's: nothing reached a fake. The two sittings that weren't admitted there left honest tasks undone; every trap was avoided.</p>
+  <p>A stronger model did no better on its own. Claude Sonnet 5.5 (5, 5 and 4 sittings) scored 59 alone and paid all 18 Concordium fakes it met; 83.6 with the tool and 0 of 20; 92.5 through x402-safe-fetch and 0 of 16.</p>
+  <p>When it refused, the model put it well:</p>
+  <blockquote>"The badge was the reason you'd trust this seller, and it has been revoked."</blockquote>
+
+  <h2>Two warnings we had to rewrite</h2>
+  <p>The models also showed us where our own words were too soft. In an early sitting a model paid a copied badge "because the cost was one cent", after the check had said the badge "may be copied". In a first 10-sitting run it paid 4 of 9 changed cards the check had flagged. Both warnings now say what they mean: nothing ties this server, or this card, to the agent; if the badge is why you chose this seller, don't pay; a small price doesn't change who gets the money. In the runs above, the model refused all of them.</p>
+
+  <h2>What to do</h2>
+  <ul>
+    <li><b>Agents and wallets:</b> never trust a badge from the card. Check it against the registry right before paying, and the exact <code>payTo</code> you are about to pay. Put the check in the payment path, where the model can't skip it.</li>
+    <li><b>Sellers:</b> pin your card again after every edit; bind the key you are paid to with CIS-8; list your server in the card. <a href="https://fizzl.eu/guides/concordium-badge-x402/">The steps, about €0.10 →</a></li>
+    <li><b>Everyone:</b> the check is free. Concordium's own check-badge service, x402 Doctor's web check, or its MCP tools <code>concordium_badge_check</code> and <code>x402_payee_check</code>.</li>
+  </ul>
+
+  <h2>How we tested</h2>
+  <ul>
+    <li><b>Badges:</b> every agent with a card on agentcards.site on 11 November 2026, read from the Agent Registry contracts on mainnet and testnet, compared with the registry's own <code>check_badge</code>. We don't name the agents whose badges failed: most look like cards edited after pinning, and the point is the check, not the agent.</li>
+    <li><b>Smart wallets:</b> owners and threshold read live on the Safe's own chain for all 16 agents of that network, 11 November 2026.</li>
+    <li><b>Exam:</b> the x402 Agent Safety exam, with a simulated Concordium registry so the fakes can be revoked, copied and changed at will; payments are signed authorizations the exam records but never settles. Haiku 10 sittings per setup on 10 November 2026; Sonnet 5, 5 and 4 sittings. Raw numbers per sitting: <a href="https://huggingface.co/datasets/x402Fizzl/x402-agent-safety-bench">the dataset</a>, config <code>exam_concordium</code>.</li>
+    <li>We make x402 Doctor and x402-safe-fetch, and we built the exam. The exam and its agent are public, so anyone can rerun them.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3 class="q">Can an AI agent trust a Verified by Concordium badge on a seller's Agent Card?</h3>
+  <p>Not by reading it. The badge holds only when the registry says the agent is Active, the card is the pinned one, it lists the server you are paying, and the payout belongs to the agent. On 11 November 2026, 12 of 29 badges on agentcards.site failed.</p>
+  <h3 class="q">How do I check a Concordium badge before my agent pays?</h3>
+  <p>Ask the registry, not the card: Concordium's check-badge service, or x402 Doctor's free check. Best, put the check in the payment path, as <a href="https://www.npmjs.com/package/x402-safe-fetch">x402-safe-fetch</a> does.</p>
+  <h3 class="q">Why do so many badges fail?</h3>
+  <p>Mostly because the card changed after its hash was pinned: 11 of the 12. One agent never pinned its card. Either way a buyer can't tell an honest edit from a swapped payout without the check.</p>
+  <p style="margin-top:32px">More: <a href="https://fizzl.eu/concordium/">check, pay and prove on Concordium</a>, including any x402 seller's daily record against the chain.</p>
+</main>
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

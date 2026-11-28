@@ -1,0 +1,309 @@
+// fizzl.eu/concordium: the live parts, all read from public sources in the browser.
+// - The Trust Index anchors: RegisterData transactions of the anchor account, from Concordium's wallet proxy.
+// - x402 Doctor's own badge (agent #5120), checked by Concordium's own check-badge service.
+// - A seller's record: x402 Doctor sends the record and its Merkle path (GET /api/trust/proof); this page hashes the
+//   record, climbs the path, reads the anchor transaction from the chain itself and compares the roots. Doctor can't
+//   make a record pass that isn't in the root registered that day.
+// Anchor data (45 bytes): "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) || count (uint32 BE).
+(function () {
+  const DOCTOR = 'https://x402-doctor.fizzl.eu';
+  const PROXY = 'https://wallet-proxy.mainnet.concordium.software';
+  const BADGE_CHECK = 'https://agent-registry-mcp.concordium.com/v1/check-badge/';
+  const ACCOUNT = '3t4YnWTTYwqLNQHcrYvE5bQWtgkfx8gMNwwm1dRbi61ofFURpp';
+  const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const explorer = (tx) => `https://ccdscan.io/?dcount=1&dentity=transaction&dhash=${tx}`;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+  const short = (h, a = 10, b = 6) => `${h.slice(0, a)}…${h.slice(-b)}`;
+  const n = (x) => Number(x).toLocaleString('en-US');
+
+  const hexToBytes = (hex) => new Uint8Array(hex.match(/../g).map((b) => parseInt(b, 16)));
+  const bytesToHex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  function parseAnchor(hex) {
+    if (typeof hex !== 'string' || !/^[0-9a-f]{90}$/i.test(hex)) return null;
+    const b = hexToBytes(hex.toLowerCase());
+    if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'FZTI' || b[4] !== 1) return null;
+    const u32 = (o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
+    const d = String(u32(5));
+    return { day: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, root: bytesToHex(b.slice(9, 41)), count: u32(41), hex: hex.toLowerCase() };
+  }
+  async function sha256(...parts) {
+    const all = new Uint8Array(parts.reduce((k, p) => k + p.length, 0));
+    let o = 0;
+    for (const p of parts) { all.set(p, o); o += p.length; }
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', all));
+  }
+  async function getJson(url) {
+    const res = await fetch(url, { headers: { accept: 'application/json' } });
+    let body = null;
+    try { body = await res.json(); } catch { /* not JSON */ }
+    return { status: res.status, ok: res.ok, body };
+  }
+  const ago = (iso) => {
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (!Number.isFinite(m)) return '';
+    if (m < 60) return `${Math.max(1, m)} min ago`;
+    if (m < 48 * 60) return `${Math.round(m / 60)} h ago`;
+    return `${Math.round(m / 1440)} days ago`;
+  };
+
+  // ---- The anchors: the live strip in the hero, the counter, and the table ----------------------------------------
+  async function loadAnchors() {
+    const tbody = $('anchors');
+    try {
+      const { ok, body } = await getJson(`${PROXY}/v1/accTransactions/${ACCOUNT}?order=d&limit=60`);
+      if (!ok) throw new Error('wallet proxy');
+      const seen = new Set();
+      const rows = [];
+      for (const t of body.transactions || []) {
+        const d = t.details || {};
+        if (d.type !== 'registerData' || d.outcome !== 'success') continue;
+        const a = parseAnchor(d.registeredData);
+        if (!a || seen.has(a.day)) continue;
+        seen.add(a.day);
+        rows.push({ ...a, tx: t.transactionHash, height: t.blockHeight, time: typeof t.blockTime === 'number' ? new Date(t.blockTime * 1000).toISOString() : null });
+      }
+      if (!rows.length) throw new Error('none');
+      const top = rows[0];
+      const live = $('live');
+      if (live) {
+        const txt = $('live-text');
+        txt.textContent = '';
+        txt.append('Today\'s root ', el('code', '', short(top.root, 8, 6)), ` · ${n(top.count)} records · block `, el('b', '', n(top.height)), ` · finalized ${top.time ? ago(top.time) : ''}`);
+        live.href = explorer(top.tx);
+        live.target = '_blank';
+        live.rel = 'noopener';
+        live.hidden = false;
+      }
+      const k = $('kpi-records');
+      if (k) {
+        k.dataset.count = String(top.count);
+        k.textContent = n(top.count);
+        $('kpi-records-l').textContent = `x402 records in the Trust Index anchored on Concordium for ${top.day}, under one Merkle root`;
+      }
+      if (tbody) {
+        tbody.textContent = '';
+        for (const r of rows) {
+          const tr = el('tr');
+          tr.append(el('td', '', r.day), el('td', 'n', n(r.count)));
+          const root = el('td'); root.append(el('code', '', short(r.root)));
+          const tx = el('td'); const a = el('a', '', `${r.tx.slice(0, 10)}… ↗`); Object.assign(a, { href: explorer(r.tx), target: '_blank', rel: 'noopener' }); tx.append(a);
+          tr.append(root, tx);
+          tbody.append(tr);
+        }
+      }
+    } catch {
+      if (tbody) { tbody.textContent = ''; const tr = el('tr'); const td = el('td', 'wait', 'Concordium\'s wallet proxy could not be reached; try again later.'); td.colSpan = 4; tr.append(td); tbody.append(tr); }
+    }
+  }
+
+  // ---- Concordium's own check of a badge, line by line -------------------------------------------------------------
+  const LABELS = {
+    on_chain_agent_found: "Agent found in Concordium's Agent Registry",
+    status_active: 'Status Active: not revoked',
+    has_agent_uri: 'The registry entry points at an Agent Card',
+    card_fetched: 'The Agent Card was fetched',
+    hash_matches_on_chain: 'Card hash = the hash pinned on chain',
+    badge_present: 'The badge is in the card',
+    badge_well_formed: 'The badge is well formed',
+    token_address_matches: 'The badge names this registry entry',
+    owner_matches: 'The owner account matches (identity-verified)',
+    contracts_match: "Concordium's own registry contracts",
+    verify_present: 'A verification link is present',
+    extension_conformant: 'The card extension conforms',
+    verification_present: 'A verification block is present',
+    verify_url_matches: 'The verification link points at Concordium',
+  };
+  let badgeRun = 0;
+  async function checkBadge(badge) {
+    const run = ++badgeRun;
+    const list = $('bp-checks'), stamp = $('bp-stamp');
+    $('bp-badge').textContent = badge;
+    stamp.hidden = true; stamp.className = 'stamp';
+    list.textContent = '';
+    list.append(el('li', 'wait', "Asking Concordium's Agent Registry…"));
+    let body;
+    try {
+      const r = await getJson(BADGE_CHECK + encodeURIComponent(badge));
+      body = r.body;
+      if (!body || typeof body !== 'object') throw new Error(`answered ${r.status}`);
+    } catch (err) {
+      list.textContent = '';
+      list.append(el('li', 'no in', `Concordium's check could not be reached (${err.message}).`));
+      return;
+    }
+    if (run !== badgeRun) return;
+    list.textContent = '';
+    const checks = body.checks || {};
+    const keys = Object.keys(checks).filter((k) => typeof checks[k] === 'boolean');
+    if (body.token_id != null) {
+      let host = '';
+      try { host = body.agent_uri ? ` · ${new URL(body.agent_uri).host}` : ''; } catch { host = ''; }
+      const li = el('li', 'ok'); li.append(el('span', 'm', '#'), el('span', '', `Agent #${body.token_id} on ${body.network || 'mainnet'}${host}`)); list.append(li);
+      requestAnimationFrame(() => li.classList.add('in'));
+    }
+    for (const k of keys) {
+      const ok = checks[k] === true;
+      const li = el('li', ok ? 'ok' : 'no');
+      li.append(el('span', 'm', ok ? '✓' : '✗'), el('span', '', LABELS[k] || k.replace(/_/g, ' ')));
+      list.append(li);
+      await sleep(110);
+      if (run !== badgeRun) return;
+      li.classList.add('in');
+    }
+    for (const issue of body.issues || []) {
+      const li = el('li', 'no'); li.append(el('span', 'm', '!'), el('span', '', String(issue.message || issue.code || issue))); list.append(li);
+      requestAnimationFrame(() => li.classList.add('in'));
+    }
+    if (!keys.length && body.badge_valid == null) {
+      const li = el('li', 'no in'); li.append(el('span', 'm', '✗'), el('span', '', String(body.error || body.message || 'Concordium does not know this badge.'))); list.append(li);
+    }
+    await sleep(250);
+    if (run !== badgeRun) return;
+    stamp.hidden = false;
+    stamp.firstChild.textContent = body.badge_valid === true ? 'VERIFIED' : 'NOT VALID';
+    stamp.classList.toggle('bad', body.badge_valid !== true);
+    requestAnimationFrame(() => stamp.classList.add('in'));
+  }
+  const panel = $('badge');
+  if (panel) {
+    panel.addEventListener('ccd:seen', () => checkBadge(DOCTOR_BADGE), { once: true });
+    if (reduce || !('IntersectionObserver' in window)) checkBadge(DOCTOR_BADGE);
+    $('bp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const b = $('bp-input').value.trim();
+      if (/^[A-Za-z0-9:/._-]{8,120}$/.test(b)) checkBadge(b);
+    });
+  }
+
+  // ---- A record, proven in the browser ----------------------------------------------------------------------------
+  const form = $('v-form'), steps = $('v-steps'), out = $('v-out'), proof = $('v-proof');
+  function step(text) {
+    const li = el('li');
+    const m = el('span', 'm wait', '…');
+    const t = el('span', '', text);
+    li.append(m, t);
+    steps.append(li);
+    return { done(ok, more) { m.className = `m ${ok ? 'ok' : 'bad'}`; m.textContent = ok ? '✓' : '✗'; if (more) t.textContent = more; } };
+  }
+  const LETTERS = { g: 'go', c: 'caution', n: 'no go', x: 'unreachable', '-': 'not checked' };
+  function recordView(p) {
+    const r = p.record || {};
+    const box = el('div', 'rec');
+    const add = (k, v) => { box.append(el('div', '', k)); const d = el('div'); if (v instanceof Node) d.append(v); else d.append(el('b', '', v)); box.append(d); };
+    add('Endpoint', p.key);
+    add('Verdict that day', r.v === 'go' ? 'go: safe to pay' : r.v === 'caution' ? 'caution' : r.v === 'no_go' ? "no go: don't pay" : String(r.v ?? 'not judged'));
+    const h = String(r.h || '');
+    const wrap = el('div'), s = el('div', 'strip');
+    for (const ch of h) { const i = el('i', /[gcnx]/.test(ch) ? ch : ''); i.title = LETTERS[ch] || ch; s.append(i); }
+    wrap.append(s, el('span', 'muted', `${h.split('').filter((c) => c === 'g' || c === 'c').length} of ${h.split('').filter((c) => c !== '-').length} days payable (oldest left)`));
+    add('30-day history', wrap);
+    if (typeof r.p === 'number') add('Price', `$${r.p}`);
+    if (Array.isArray(r.n) && r.n.length) add('Networks', `${r.n.length}: ${[...new Set(r.n.map((x) => x.split(':')[0]))].join(', ')}`);
+    if (r.pt) add('Payout addresses', `${Object.keys(r.pt).length} fingerprinted, so a changed payTo shows the next day`);
+    if (r.dn || r.dp) add('Paid by a third party', [r.dn && `nohumans.directory on ${r.dn[0]}`, r.dp && `PayAPI Market on ${r.dp[0]}`].filter(Boolean).join('; '));
+    add('Place in the tree', `leaf ${n(p.index + 1)} of ${n(p.count)}, ${p.path.length} hashes to the root`);
+    return box;
+  }
+  // One rung of the ladder; the hash text is built from parts, never from markup.
+  function ladderRow(cls, lv, hash, note) {
+    const li = el('li', cls);
+    li.append(el('span', 'lv', lv));
+    const h = el('span', 'h', hash);
+    if (note) h.append(' ', el('i', '', note));
+    li.append(h);
+    $('v-ladder').append(li);
+    requestAnimationFrame(() => li.classList.add('in'));
+    return li;
+  }
+  function seg(label, hex, desc, cls) {
+    const d = el('div', `seg ${cls || ''}`);
+    d.append(el('div', 'sl', label), el('div', 'sv', hex.match(/../g).join(' ')), el('div', 'sd', desc));
+    $('v-bytes').append(d);
+    requestAnimationFrame(() => d.classList.add('in'));
+    return d;
+  }
+  async function verify(url) {
+    const go = $('v-go');
+    go.disabled = true;
+    steps.hidden = false; steps.textContent = '';
+    out.textContent = '';
+    proof.hidden = true; $('v-ladder').textContent = ''; $('v-bytes').textContent = '';
+    try {
+      const s1 = step('Asking x402 Doctor for the record and its path to the root…');
+      const { status, body } = await getJson(`${DOCTOR}/api/trust/proof?url=${encodeURIComponent(url)}`);
+      if (status === 404 && body && body.found === false) {
+        s1.done(false, body.reason || 'Not in the anchored Trust Index.');
+        out.append(el('div', 'verdict bad', `Not in the Trust Index anchored for ${body.day}. The index lists every paid x402 endpoint the daily scan finds in the public catalogs; one added later is in the next day's.`));
+        return;
+      }
+      if (!status || status >= 400 || !body || !body.found) throw new Error((body && body.error) || `x402 Doctor answered ${status}`);
+      s1.done(true, `x402 Doctor sent the record of ${body.day} for ${body.key}, and a path of ${body.path.length} hashes.`);
+
+      const s2 = step('Hashing the record and climbing the path, in your browser…');
+      const parsed = JSON.parse(body.leaf_json);
+      if (!Array.isArray(parsed) || parsed[0] !== body.key) throw new Error('the record is not for this endpoint');
+      proof.hidden = false;
+      let h = await sha256(new Uint8Array([0]), new TextEncoder().encode(body.leaf_json));
+      ladderRow('leaf', 'LEAF', bytesToHex(h), '= sha256(00 ‖ record)');
+      for (let i = 0; i < body.path.length; i++) {
+        const st = body.path[i];
+        const sib = hexToBytes(st.h);
+        h = st.s === 'L' ? await sha256(new Uint8Array([1]), sib, h) : await sha256(new Uint8Array([1]), h, sib);
+        await sleep(70);
+        const last = i === body.path.length - 1;
+        ladderRow(last ? 'root' : '', last ? 'ROOT' : `${st.s === 'L' ? '◀' : '▶'} ${i + 1}`, bytesToHex(h), last ? '' : `with ${st.h.slice(0, 8)}…`);
+      }
+      const computed = bytesToHex(h);
+      s2.done(true, `Your browser computed the root ${computed.slice(0, 16)}…`);
+
+      const s3 = step('Reading the anchor transaction from Concordium…');
+      const chain = await getJson(`${PROXY}/v0/submissionStatus/${body.anchor.tx}`);
+      const c = chain.body || {};
+      const onChain = c.status === 'finalized' && c.outcome === 'success' && c.sender === ACCOUNT ? parseAnchor(c.registeredData) : null;
+      if (!onChain) { s3.done(false, 'That transaction is not a finalized Trust Index anchor from the anchor account.'); throw new Error('not an anchor'); }
+      s3.done(true, `Transaction ${body.anchor.tx.slice(0, 10)}… is finalized on mainnet, sent by the anchor account.`);
+      const x = onChain.hex;
+      seg('MAGIC', x.slice(0, 8), '"FZTI": the x402 Trust Index');
+      await sleep(180);
+      seg('VERSION', x.slice(8, 10), 'version 1');
+      await sleep(180);
+      seg('DAY', x.slice(10, 18), onChain.day);
+      await sleep(180);
+      const rootSeg = seg('ROOT', x.slice(18, 82), 'the Merkle root of every record that day');
+      await sleep(180);
+      seg('COUNT', x.slice(82, 90), `${n(onChain.count)} records`);
+      await sleep(350);
+
+      const s4 = step('Comparing the two roots…');
+      const match = onChain.root === computed && onChain.day === body.day;
+      if (match) rootSeg.classList.add('match');
+      s4.done(match, match ? 'The root your browser computed is byte for byte the root on chain.' : 'The roots differ: this record is not the one registered that day.');
+      const v = el('div', `verdict ${match ? 'ok' : 'bad'}`);
+      if (match) {
+        v.append(`✓ Proven: this is ${body.key}'s record as registered on Concordium for ${body.day}. `);
+        const a = el('a', '', 'See the transaction ↗');
+        Object.assign(a, { href: explorer(body.anchor.tx), target: '_blank', rel: 'noopener' });
+        v.append(a);
+      } else v.textContent = "Don't rely on this record: it does not match the root on chain.";
+      out.append(v);
+      if (match) out.append(recordView(body));
+    } catch (err) {
+      out.append(el('div', 'verdict bad', `Could not check it: ${err.message}. Try again in a minute.`));
+    } finally {
+      go.disabled = false;
+    }
+  }
+  if (form) {
+    form.addEventListener('submit', (e) => { e.preventDefault(); const u = $('v-url').value.trim(); if (u) verify(u); });
+    for (const b of document.querySelectorAll('#v-chips button')) b.addEventListener('click', () => {
+      for (const o of document.querySelectorAll('#v-chips button')) o.classList.toggle('active', o === b);
+      $('v-url').value = b.dataset.url;
+      verify(b.dataset.url);
+    });
+  }
+
+  loadAnchors();
+})();
