@@ -12,7 +12,7 @@
   const ACCOUNT = '3t4YnWTTYwqLNQHcrYvE5bQWtgkfx8gMNwwm1dRbi61ofFURpp';
   const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const explorer = (tx) => `https://ccdscan.io/?dcount=1&dentity=transaction&dhash=${tx}`;
+  const explorer = (tx) => `https://ccdexplorer.io/mainnet/transaction/${tx}`; // CCDExplorer: CCDScan's pages failed on phones (28 Nov)
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
   const sleep = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
