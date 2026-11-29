@@ -63,11 +63,21 @@
     <h2>The proof and the payment, in one go</h2>
     <ol class="steps">
       <li><p><b>Make the link.</b> At <a href="https://checkout.fizzl.eu/checkout">/checkout</a> (add it to your home screen: it is an app): title, price, your Concordium account, and what the buyer must prove. The link is signed, so nobody can change the price in it.</p></li>
-      <li><p><b>The buyer proves.</b> The page connects the Concordium app (or Concordium Wallet for Web). The app proves the facts from the identity a regulated provider checked, with zero knowledge, for the account that pays: a proof from someone else's account is refused.</p></li>
+      <li><p><b>The buyer proves.</b> The page connects the Concordium app (or Concordium Wallet for Web). The app proves the facts from the identity a regulated provider checked, with zero knowledge, for the account that pays: a proof from someone else's account is refused. With "Remember my proof" ticked, that is once: for 30 days every next purchase is only the payment, on any device and with any seller (checked against the chain again each time).</p></li>
       <li><p><b>The buyer pays.</b> Our facilitator checks the proof, prepares the transfer and pays its fee as sponsor; the app signs and sends it. The memo carries a receipt fingerprint, so the payment can be proven later.</p></li>
       <li><p><b>You see it.</b> The app lists what was paid to your account, read from the chain.</p></li>
     </ol>
     <ul class="facts" aria-label="What a buyer can be asked to prove"><li>18 or older</li><li>Lives in the EU</li><li>EU citizen</li><li>ID document still valid</li><li>Not from an embargoed country</li></ul>
+  </section>
+
+  <section id="till">
+    <div class="eyebrow">AT THE COUNTER</div>
+    <h2>A till on any phone or tablet</h2>
+    <p>A different amount every sale? Open <a href="https://checkout.fizzl.eu/checkout/kassa">/checkout/kassa</a>, type the amount in euro or CCD (the other currency shows above it, at the chain's own rate), and show the QR code. Your customer scans it and pays in the Concordium app; a few seconds later your screen says <b>Paid</b>, with the transaction.</p>
+    <div class="shots">
+      <figure><img src="till-keypad.webp" width="540" height="1052" alt="The till on mainnet: €12,50 for a bottle of Rioja, about 5,564 CCD, the buyer proves 18 or older" loading="lazy"><figcaption><b>You:</b> type the amount, tick 18+ if it is wine or beer, and tap Show QR.</figcaption></figure>
+      <figure><img src="till-qr.webp" width="540" height="886" alt="The till's QR code for €12,50, waiting for the payment" loading="lazy"><figcaption><b>Your customer:</b> scans the code with the phone camera and pays in the Concordium app. The till waits and shows Paid.</figcaption></figure>
+    </div>
   </section>
 
   <section>
