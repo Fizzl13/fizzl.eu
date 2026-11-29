@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizzl Checkout: Verify &amp; Pay in one link, on Concordium | Fizzl</title>
+<meta name="description" content="Make a pay link in a minute. Your buyer proves 18+ or living in the EU with zero knowledge in the Concordium app and pays in CCD; the network fee is sponsored. Agents pay the same link over x402.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/checkout/">
+<meta property="og:title" content="Fizzl Checkout: Verify &amp; Pay in one link">
+<meta property="og:description" content="The buyer proves what you ask with zero knowledge and pays in CCD. You learn only that it's true. The fee is on us.">
+<meta property="og:image" content="https://fizzl.eu/concordium/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/checkout/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../style.css?v=20261127">
+<link rel="stylesheet" href="../concordium/ccd.css?v=20261127">
+<style>
+.co-hero{min-height:auto;padding-bottom:40px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:12px;display:grid;gap:10px}
+.shots img{width:100%;height:auto;border-radius:12px;display:block}
+.shots figcaption{color:var(--muted);font-size:14px;line-height:1.5}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--text)}
+.steps{counter-reset:s;display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:44px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--mint);color:var(--mint);display:grid;place-items:center;font-size:14px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fizzl Checkout", "applicationCategory": "FinanceApplication", "operatingSystem": "Web (installable PWA)", "url": "https://fizzl.eu/checkout/", "description": "Verify & Pay pay links on Concordium: the buyer proves facts such as 18+ with zero knowledge and pays in CCD; the fee is sponsored; agents pay the same link over x402.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}}
+</script>
+</head>
+<body class="ccd">
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+
+<header class="hero co-hero">
+  <div class="hero-in">
+    <div class="pill"><span class="pulse" aria-hidden="true"></span>LIVE ON CONCORDIUM MAINNET</div>
+    <h1>Fizzl Checkout: Verify &amp; Pay in one link</h1>
+    <p class="lead">Make a pay link in a minute. Your buyer proves what you ask (18 or older, living in the EU, …) with zero knowledge in the Concordium app, and pays you in CCD. You learn only that it is true, never their name or birthday. The network fee is on us.</p>
+    <div class="cta"><a class="btn primary" href="https://concordium-preview-mainnet-production.up.railway.app/checkout">MAKE A PAY LINK</a><a class="btn secondary" href="#how">HOW IT WORKS</a><a class="btn secondary" href="https://ccdexplorer.io/mainnet/transaction/73bab29fef8203036157f570e1d1c8a387be7463fc5dcf9924834f53f1392062">THE FIRST PAYMENT ON CHAIN</a></div>
+  </div>
+</header>
+
+<main class="cc">
+  <section class="rv">
+    <div class="eyebrow">IN THREE SCREENS</div>
+    <h2>From link to paid</h2>
+    <div class="shots">
+      <figure><img src="seller.webp" width="540" height="1209" alt="The seller's app: what you sell, the price, your Concordium account, what the buyer proves, and the pay link with its QR code" loading="lazy"><figcaption><b>You:</b> a title, a price in euro or CCD, your account, and what the buyer must prove. You get a link and a QR code.</figcaption></figure>
+      <figure><img src="pay.webp" width="540" height="794" alt="The pay page: Bottle of Rioja 2019, €12.50, you prove 18 or older with zero knowledge, Pay with Concordium" loading="lazy"><figcaption><b>Your buyer:</b> opens the link, sees the price and what they prove, and taps Pay with Concordium.</figcaption></figure>
+      <figure><img src="paid.webp" width="540" height="577" alt="Paid: 1 CCD with the proof 18 or older, and a link to CCDExplorer" loading="lazy"><figcaption><b>Done:</b> the app proves it, pays, and the page shows the transaction. This one is the first on mainnet, 29 Nov 2026.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="how" class="rv">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2>The proof and the payment, in one go</h2>
+    <ol class="steps">
+      <li><p><b>Make the link.</b> At <a href="https://concordium-preview-mainnet-production.up.railway.app/checkout">/checkout</a> (add it to your home screen: it is an app): title, price, your Concordium account, and what the buyer must prove. The link is signed, so nobody can change the price in it.</p></li>
+      <li><p><b>The buyer proves.</b> The page connects the Concordium app (or Concordium Wallet for Web). The app proves the facts from the identity a regulated provider checked, with zero knowledge, for the account that pays: a proof from someone else's account is refused.</p></li>
+      <li><p><b>The buyer pays.</b> Our facilitator checks the proof, prepares the transfer and pays its fee as sponsor; the app signs and sends it. The memo carries a receipt fingerprint, so the payment can be proven later.</p></li>
+      <li><p><b>You see it.</b> The app lists what was paid to your account, read from the chain.</p></li>
+    </ol>
+    <ul class="facts" aria-label="What a buyer can be asked to prove"><li>18 or older</li><li>Lives in the EU</li><li>EU citizen</li><li>ID document still valid</li><li>Not from an embargoed country</li></ul>
+  </section>
+
+  <section class="rv">
+    <div class="eyebrow">FOR AGENTS TOO</div>
+    <h2>One link for people and for AI agents</h2>
+    <p>The same pay link is a plain x402 endpoint. An agent that asks for JSON gets a 402 with the price in CCD and the facts to prove (<code>extra.buyerProof</code>); it pays with its owner's proof or mandate, and the fee is sponsored the same way.</p>
+  </section>
+
+  <section class="rv">
+    <div class="eyebrow">WHAT IT COSTS</div>
+    <h2>Free to start</h2>
+    <div class="three">
+      <div class="card"><h3>The buyer</h3><p>Pays only the price. No CCD for the fee: our facilitator's sponsor pays it.</p></div>
+      <div class="card"><h3>You, the seller</h3><p>3 sponsored payments a day for free. After that the fee (about 6 CCD a payment) comes from CCD you deposit with the sponsor.</p></div>
+      <div class="card"><h3>The code</h3><p>Open source, MIT: <a href="https://github.com/Fizzl13/x402-examples/tree/main/concordium-facilitator/checkout">concordium-facilitator/checkout</a>. Run your own facilitator, or use ours.</p></div>
+    </div>
+    <p style="margin-top:22px">Want to try without real money? The same app runs on testnet: <a href="https://ccd-facilitator.fizzl.eu/checkout">ccd-facilitator.fizzl.eu/checkout</a>. Part of <a href="/concordium/">Fizzl on Concordium</a>; every on-chain claim is <a href="/concordium/proof/">checked live</a>.</p>
+  </section>
+</main>
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
