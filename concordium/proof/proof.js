@@ -65,6 +65,7 @@
         { h: 'c5984d956e46d7da4dbe10df7ec81055312f33db5fd8b9c15ef7ad9024649a5b', what: 'A real identity proof first, then paid (Concordium Wallet for Web)', expect: { ...PAY, memo: 'x402:' } },
         { h: '60d661e8538f564ed4743030176f16271b1e6b6797a924043d7ff51f84dac815', what: 'Paid from the Concordium app on an iPhone (WalletConnect)', expect: { ...PAY, from: BUYER, memo: 'x402:' } },
         { h: 'a75fee15808afc195a0cf4d448c57ce667f4b0c33dd2aeea0ee3800ecbd50a02', what: 'A provable receipt: the memo is the SHA-256 of the receipt, paid from the same iPhone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
+        { h: '73bab29fef8203036157f570e1d1c8a387be7463fc5dcf9924834f53f1392062', what: 'Fizzl Checkout (29 Nov): a zero-knowledge 18+ proof, then 1 CCD from the Concordium app on an iPhone. The app proves with its first account, so here our two accounts swap roles', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: SELLER, to: BUYER, sponsored: true, memo: 'x402r:' } },
         { h: 'b0909b0f3e421e198b97b35e65ccdfe9152da678ad1570f129eaff3b4cc25770', what: 'After the release (28 Nov): x402 Doctor\'s fix bought for 20 CCD from the Fizzl Agent Wallet, approved on a phone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
       ],
     },
