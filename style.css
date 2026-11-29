@@ -201,6 +201,11 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
 @media(min-width:801px) and (max-width:1300px){.navlinks{gap:clamp(11px,1.25vw,18px);letter-spacing:1.2px;font-size:11px}}
 @media(min-width:801px) and (max-width:1060px){.navlinks{letter-spacing:.6px;font-size:10px}.logo{font-size:22px}nav{padding:0 3%}}
 @media(min-width:801px) and (max-width:920px){.navlinks{gap:9px;letter-spacing:.2px}.cv{display:none}}
+/* 29 Nov 2026: CONCORDIUM in the menu; tighter spacing so the links stay on screen between 921px and 1600px. */
+@media(min-width:1301px) and (max-width:1600px){.navlinks{gap:clamp(16px,1.45vw,26px);letter-spacing:1.5px}}
+@media(min-width:1061px) and (max-width:1300px){.navlinks{gap:clamp(8px,.95vw,14px);letter-spacing:.9px}}
+@media(min-width:921px) and (max-width:1060px){.navlinks{gap:8px}}
+@media(min-width:801px) and (max-width:920px){.navlinks a[href="https://fizzl.eu/"]{display:none}.navlinks{gap:8px;font-size:9.5px}.lang-switch{margin-right:12px}}
 /* Phone menu (menu.js): below 800px the links fold into a menu button and open as a list. */
 .menu-toggle{display:none}
 @media(max-width:800px){
