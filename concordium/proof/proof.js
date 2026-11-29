@@ -15,7 +15,7 @@
   const ANCHOR_ACCOUNT = '3t4YnWTTYwqLNQHcrYvE5bQWtgkfx8gMNwwm1dRbi61ofFURpp';
   const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
   const SELLER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J'; // Fizzl's mainnet account: seller, owner, registrant
-  const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // the buyer's account in the Concordium app
+  const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // Fizzl's own test buyer (Frits's account in the Concordium app)
   const TESTNET_OWNER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3'; // Fizzl's testnet account (agent #1516's owner)
   const FREE_OWNER = '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ'; // the owner of agent #1518 (the free route)
 
@@ -60,11 +60,12 @@
   const CLAIMS = [
     {
       id: 'pay', net: 'mainnet', title: 'Real CCD, paid on mainnet, the fee paid by our sponsor',
-      lead: 'x402 payments to a seller, approved by a person in a real Concordium wallet. The buyer pays only the price; the transaction fee is paid by our facilitator\'s sponsor account, which the chain records.',
+      lead: 'x402 payments to a seller, approved by a person in a real Concordium wallet. The buyer pays only the price; the transaction fee is paid by our facilitator\'s sponsor account, which the chain records. These are our own payments: the buyer is Fizzl\'s test account and the seller is Fizzl. Payments by people outside Fizzl are counted separately, below.',
       txs: [
         { h: 'c5984d956e46d7da4dbe10df7ec81055312f33db5fd8b9c15ef7ad9024649a5b', what: 'A real identity proof first, then paid (Concordium Wallet for Web)', expect: { ...PAY, memo: 'x402:' } },
         { h: '60d661e8538f564ed4743030176f16271b1e6b6797a924043d7ff51f84dac815', what: 'Paid from the Concordium app on an iPhone (WalletConnect)', expect: { ...PAY, from: BUYER, memo: 'x402:' } },
         { h: 'a75fee15808afc195a0cf4d448c57ce667f4b0c33dd2aeea0ee3800ecbd50a02', what: 'A provable receipt: the memo is the SHA-256 of the receipt, paid from the same iPhone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
+        { h: 'b0909b0f3e421e198b97b35e65ccdfe9152da678ad1570f129eaff3b4cc25770', what: 'After the release (28 Nov): x402 Doctor\'s fix bought for 20 CCD from the Fizzl Agent Wallet, approved on a phone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
       ],
     },
     {
@@ -232,7 +233,7 @@
   // Who the accounts are, so the rows read as people and roles, not only as addresses.
   const NAMES = {
     [SELLER]: 'Fizzl (seller and owner)',
-    [BUYER]: 'The buyer',
+    [BUYER]: 'Fizzl\'s test buyer',
     '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ': 'Our sponsor',
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
     [ANCHOR_ACCOUNT]: 'The anchor account',
