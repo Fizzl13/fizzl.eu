@@ -2,11 +2,11 @@
 #
 # Uploads the site files over SFTP and never deletes anything on the server.
 # The SFTP user should have CV-website as its start folder, so it can't reach the
-# other sites (AI-website, cv-site, lab-website, projects-website).
+# other sites in the same web space.
 #
 # Repository secrets (Settings -> Secrets and variables -> Actions):
-#   STRATO_SFTP_HOST      e.g. 5021387248.ssh.w2.strato.hosting
-#   STRATO_SFTP_USER      the deploy user (su...)
+#   STRATO_SFTP_HOST      the SFTP host from the Strato control panel
+#   STRATO_SFTP_USER      the deploy user
 #   STRATO_SFTP_PASSWORD  its password
 #   STRATO_SITE_DIR       target folder as the deploy user sees it, usually /
 name: Deploy to Strato
