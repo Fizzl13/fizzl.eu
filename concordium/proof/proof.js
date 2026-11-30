@@ -17,7 +17,7 @@
   const SELLER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J'; // Fizzl's mainnet account: seller, owner, registrant
   const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // Fizzl's own test buyer (Frits's account in the Concordium app)
   const TESTNET_OWNER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3'; // Fizzl's testnet account (agent #1516's owner)
-  const FREE_OWNER = '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ'; // the owner of agent #1518 (the free route)
+  const FREE_OWNER = '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ'; // Fizzl's second testnet account, the owner of agent #1518 (the free route)
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
@@ -92,12 +92,16 @@
       id: 'mandate', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent paid on its own, then its owner pulled the plug from a phone',
       lead: 'An agent with its own account paid under a mandate kept in its owner\'s on-chain registry. Minutes later the owner revoked the mandate in the Concordium app; the agent\'s next payment was refused before anything was signed.',
       txs: [
+        { h: '5b52288e002f5b3b5473886f09c7820f254f6d481a7a792f86dbd617d82d3f1e', what: 'The owner\'s mandate registry is made on Concordium\'s credential_registry contract (<10110,0>), the owner named as its issuer; our sponsor sends it, since the Concordium iPhone app can\'t deploy a contract', expect: { type: 'INITIALIZE_SMART_CONTRACT_INSTANCE', init: 'init_credential_registry' } },
+        { h: '18e75886808868e5027b3c332e62d8d7c1d0361ec618f0abc66ad766ea12b403', what: 'The owner writes the agent\'s mandate into it (at most 20 CCD a payment, 50 a day), approved in the Concordium app', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10110, entry: 'credential_registry.registerCredential' } },
         { h: '3fc860fd4e4d5fed2847f5565375103e3c5b8fe198104a76c022aaf3102a00f7', what: 'The agent pays from its own account, under its owner\'s mandate', expect: { ...PAY, memo: 'x402r:', notFrom: SELLER } },
+        { h: '7f27f1e17a2f5dab3ec2dbbf7ccc940faa291722012b561ea242cb5c94879e85', what: 'The agent pays a second time, still under the mandate', expect: { ...PAY, memo: 'x402r:', notFrom: SELLER } },
         { h: 'b81efdbd186d614b7662d13c25717d731c32a319dc01953171ff786f1db567af', what: 'The owner revokes the mandate (the kill switch), approved in the Concordium app', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10110, entry: 'credential_registry.revokeCredentialIssuer' } },
       ],
-      cross: ([pay, rev]) => [
-        [pay.from !== rev.from, `The agent paid from its own account (${short(pay.from)}), not its owner's`],
-        [Date.parse(rev.time) > Date.parse(pay.time), `The revocation came ${Math.round((Date.parse(rev.time) - Date.parse(pay.time)) / 60000)} minutes after the payment`],
+      cross: ([init, reg, pay, pay2, rev]) => [
+        [pay.from !== rev.from && pay2.from === pay.from, `The agent paid from its own account (${short(pay.from)}), not its owner's`],
+        [Date.parse(init.time) < Date.parse(reg.time) && Date.parse(reg.time) < Date.parse(pay.time) && Date.parse(pay.time) < Date.parse(pay2.time) && Date.parse(pay2.time) < Date.parse(rev.time), 'In order on chain: registry made, mandate written, two payments, mandate revoked'],
+        [Date.parse(rev.time) > Date.parse(pay2.time), `The revocation came ${Math.round((Date.parse(rev.time) - Date.parse(pay2.time)) / 60000)} minutes after the last payment`],
       ],
     },
     {
@@ -239,7 +243,7 @@
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
     [ANCHOR_ACCOUNT]: 'The anchor account',
     [TESTNET_OWNER]: 'Fizzl\'s testnet account',
-    [FREE_OWNER]: 'The owner of agent #1518',
+    [FREE_OWNER]: 'Fizzl\'s second testnet account (owner of agent #1518)',
     '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6': 'Our testnet sponsor',
   };
   const who = (a) => (NAMES[a] ? `${NAMES[a]} · ${short(a, 6, 4)}` : short(a, 10, 6));
