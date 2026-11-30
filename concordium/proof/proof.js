@@ -122,7 +122,8 @@
       lead: 'Agent #5120: registered, its Agent Card pinned by hash, its Base payout key bound with CIS-8. Then Concordium\'s own check-badge service is asked, live, whether the badge is valid.',
       txs: [
         { h: 'e86da1f3f49daf1898a488b7f2532b00793b5990f3b6bc826f339959015234d6', what: 'Registered in the Agent Registry (CIS-8004)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
-        { h: 'c900d51b95be9808466009462462558218f3468d17f536b4b0a57f5750b4ee00', what: 'Its Agent Card pinned', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'c900d51b95be9808466009462462558218f3468d17f536b4b0a57f5750b4ee00', what: 'Its Agent Card pinned (4 Nov)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'dd44ccdd8ab64668bd6a7533577dbab0a38ecdb276772e863409d4c6d65e1a8e', what: 'Its Agent Card pinned again (18 Nov): the card served today, the one Concordium\'s badge check compares', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
         { h: '6ba997caf1691b4511d254cead6461f2fae5f011f93155315ae8758052ea4ae3', what: 'Its Base payout key bound (CIS-8)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setExternalReference' } },
       ],
       badge: true,
