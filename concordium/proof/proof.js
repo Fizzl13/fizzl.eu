@@ -105,6 +105,19 @@
       ],
     },
     {
+      id: 'procure', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent bought a service on its own, under a mandate',
+      lead: 'On 1 Dec our procurement agent bought an Ichimoku signal through Fizzl Pay: 20 CCD from its own account, with no person approving the payment. Its owner\'s mandate allows at most 25 CCD a payment and 50 a day. The agent checked the transaction before it signed it, and the facilitator checked the mandate again at settle. In the same run the agent tried 25.000001 CCD, one micro-CCD over the limit, and refused itself; that attempt never reached the chain, so it is not a row here.',
+      txs: [
+        { h: '893ad031cdaf884011deee4a021bc28cc033cc12884039387112d0766ab24856', what: 'The owner writes the agent\'s mandate (at most 25 CCD a payment, 50 a day, until 31 Jan 2027) into the owner\'s registry on Concordium\'s credential_registry contract', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10114, entry: 'credential_registry.registerCredential', sponsored: true } },
+        { h: '9d4d19e95f36e846b48ff9b6baac99ce0cda8f4da46eba2ac2917e20d95b33f2', what: 'The agent pays 20 CCD from its own account for the signal, through Fizzl Pay; no person approved it', expect: { ...PAY, memo: 'x402r:', from: '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G' } },
+      ],
+      cross: ([reg, pay]) => [
+        [Date.parse(reg.time) < Date.parse(pay.time), 'In order on chain: the mandate was written before the agent paid'],
+        [pay.from !== reg.from, `The agent paid from its own account (${short(pay.from)}), not its owner's`],
+        [Number(pay.amount) <= 25e6, `Within the mandate: ${ccd(pay.amount)}, at most 25 CCD a payment`],
+      ],
+    },
+    {
       id: 'registry', net: 'mainnet', summary: ['chain', 'contract'], title: 'The owner\'s mandate registry, made with Concordium\'s own contract',
       lead: 'A registry of the owner\'s mandates on Concordium\'s credential_registry contract: made from a Concordium wallet, a mandate written into it, and the mandate revoked from a phone with the fee sponsored, so revoking cost the owner nothing.',
       txs: [
@@ -229,6 +242,7 @@
     pay: 'Real CCD on mainnet, the fee paid by our sponsor',
     refund: 'A refund, matched to its payment by the memo',
     mandate: 'An agent paid on its own; its owner stopped it from a phone',
+    procure: 'An agent bought a service on its own, under a mandate (1 Dec)',
     registry: 'The owner\'s mandate registry on Concordium\'s own contract',
     agent: 'x402 Doctor: agent #5120 in the Agent Registry, badge valid',
     stellar: 'A Stellar key bound to the owner\'s account (CIS-8)',
