@@ -2,7 +2,7 @@
 // Sources, all Concordium's own public services (no Fizzl server is asked anything):
 // - CCDScan's GraphQL API (mainnet and testnet): each transaction, its block, sender, sponsor, events and memo.
 // - Concordium's wallet proxy: the anchor account's RegisterData transactions (the daily Trust Index roots).
-// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge (agent #5120), and agent #1692's (the ccd-agent-kit run).
+// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge (agent #5120), and agents #5695 and #1692's (the ccd-agent-kit runs, mainnet and testnet).
 // - Concordium's Agent Registry service (owner_of_key, MCP): who owns the Stellar key bound with CIS-8.
 // The page holds only what each claim says (hash, network, expected sender, receiver, contract, entrypoint, memo);
 // the chain answers. A claim that the chain doesn't back shows a red cross.
@@ -136,7 +136,8 @@
       txs: [
         { h: 'e86da1f3f49daf1898a488b7f2532b00793b5990f3b6bc826f339959015234d6', what: 'Registered in the Agent Registry (CIS-8004)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
         { h: 'c900d51b95be9808466009462462558218f3468d17f536b4b0a57f5750b4ee00', what: 'Its Agent Card pinned (4 Nov)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
-        { h: 'dd44ccdd8ab64668bd6a7533577dbab0a38ecdb276772e863409d4c6d65e1a8e', what: 'Its Agent Card pinned again (18 Nov): the card served today, the one Concordium\'s badge check compares', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'dd44ccdd8ab64668bd6a7533577dbab0a38ecdb276772e863409d4c6d65e1a8e', what: 'Its Agent Card pinned again (18 Nov)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'a4e17dbf944cfe857650951254724c3f07a5401c28803eadef517a374663ea52', what: 'Its Agent Card pinned again (3 Dec, now with A2A): the card served today, the one Concordium\'s badge check compares', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
         { h: '6ba997caf1691b4511d254cead6461f2fae5f011f93155315ae8758052ea4ae3', what: 'Its Base payout key bound (CIS-8)', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setExternalReference' } },
       ],
       badge: true,
@@ -162,6 +163,20 @@
         [Date.parse(r1.time) < Date.parse(p1.time) && Date.parse(r2.time) < Date.parse(p2.time), 'Each agent was registered before its card was pinned'],
         [r1.contract === r2.contract && p1.contract === p2.contract && r1.contract === p1.contract, `All four act on Concordium's testnet Agent Registry, <${r1.contract},0>`],
       ],
+    },
+    {
+      id: 'kitmain', net: 'mainnet', summary: ['chain', 'contract'], title: 'The same on mainnet, with real CCD: ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
+      lead: 'The same run on mainnet, also on 3 Dec. The owner registered the agent as #5695 and pinned its Agent Card with the same rules: CCD only, at most 0.01 CCD a payment and 0.05 a day, the owner\'s own account as the one payee. The agent paid from its own account with ccd-agent-kit, the signer unlocked for the whole run and Fizzl\'s pay guard in front of it. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      txs: [
+        { h: '223db953b1f02a0c7be5efc395ab3e278a695ee43fae0775f82354c1245fa346', what: 'Agent #5695 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
+        { h: '8256a54a0b9b08ce34eb623be6cbdd581367abf911dbbf7571f7ba5dd55692a9', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'e406bc469a619fccb4974e3cc1697def8e9503b5066b056c7b812337f182fa6c', what: 'The agent pays 0.001 CCD from its own account, signed by ccd-signer and submitted by ccd-chain-client', expect: { type: 'SIMPLE_TRANSFER', from: '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', to: SELLER, toLabel: 'Paid to the owner\'s account, the one payee the owner pinned' } },
+      ],
+      cross: ([reg, pin, pay]) => [
+        [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
+        [Number(pay.amount) <= 10000, `Within the pinned limit: ${ccd(pay.amount)}, at most 0.01 CCD a payment`],
+      ],
+      badge: 'Mf22pgqSM47Jik9LCEXJi', agentId: 5695,
     },
     {
       id: 'kit', net: 'testnet', summary: ['chain', 'contract'], title: 'Concordium\'s own ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
@@ -262,7 +277,8 @@
     stellar: 'A Stellar key bound to the owner\'s account (CIS-8)',
     anchors: 'The Trust Index, anchored every day',
     badge: 'An agent\'s own badge from a real wallet, also free (testnet)',
-    kit: 'Concordium\'s ccd-agent-kit within the owner\'s pinned limit (testnet, 3 Dec)',
+    kitmain: 'Concordium\'s ccd-agent-kit within the owner\'s pinned limit (mainnet, 3 Dec)',
+    kit: 'The same ccd-agent-kit run on testnet (3 Dec)',
     testnet: 'Also on testnet: the first steps, another team\'s check',
   };
   // Who the accounts are, so the rows read as people and roles, not only as addresses.
