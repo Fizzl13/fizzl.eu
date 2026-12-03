@@ -2,7 +2,7 @@
 // Sources, all Concordium's own public services (no Fizzl server is asked anything):
 // - CCDScan's GraphQL API (mainnet and testnet): each transaction, its block, sender, sponsor, events and memo.
 // - Concordium's wallet proxy: the anchor account's RegisterData transactions (the daily Trust Index roots).
-// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge, agent #5120.
+// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge (agent #5120), and agent #1692's (the ccd-agent-kit run).
 // - Concordium's Agent Registry service (owner_of_key, MCP): who owns the Stellar key bound with CIS-8.
 // The page holds only what each claim says (hash, network, expected sender, receiver, contract, entrypoint, memo);
 // the chain answers. A claim that the chain doesn't back shows a red cross.
@@ -164,6 +164,20 @@
       ],
     },
     {
+      id: 'kit', net: 'testnet', summary: ['chain', 'contract'], title: 'Concordium\'s own ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
+      lead: 'On 3 Dec an agent paid with ccd-agent-kit itself: ccd-chain-client built and submitted, ccd-signer signed, and the signer stayed unlocked for the whole run. Its owner registered it as agent #1692 and pinned its Agent Card, with the rules in it: CCD only, at most 0.01 CCD a payment and 0.05 a day, one payee. Fizzl\'s pay guard sits in front of the signer. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      txs: [
+        { h: '11e43e6ec4295636bcf236a6965b0fcf03a06ee151a0f1fbee897c46eceaaaf9', what: 'Agent #1692 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.register' } },
+        { h: '6439b6a1750a43bc51847f6fa702c83460a64301909d047aba27d627bbfe3b20', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'f96cd3481e9ef2c6de7da3090a6593e502f77d130f95bef74892a972811e010a', what: 'The agent pays 0.001 CCD, signed by ccd-signer and submitted by ccd-chain-client', expect: { type: 'SIMPLE_TRANSFER', from: FREE_OWNER, to: TESTNET_OWNER, toLabel: 'Paid to the testnet demo seller, the one payee the owner pinned' } },
+      ],
+      cross: ([reg, pin, pay]) => [
+        [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
+        [Number(pay.amount) <= 10000, `Within the pinned limit: ${ccd(pay.amount)}, at most 0.01 CCD a payment`],
+      ],
+      badge: 'JyP9WqAoeSHhTfNZRW9EL', agentId: 1692,
+    },
+    {
       id: 'testnet', net: 'testnet', collapsed: true, title: 'Also on testnet: the first steps, and another team\'s check',
       lead: 'Where it started, and what we tried on testnet before mainnet: the first sponsored payment, x402\'s own unmodified client, a token with an allow-list that another team verified with its own verifier (10 of 10 checks), and the mandates.',
       txs: [
@@ -248,6 +262,7 @@
     stellar: 'A Stellar key bound to the owner\'s account (CIS-8)',
     anchors: 'The Trust Index, anchored every day',
     badge: 'An agent\'s own badge from a real wallet, also free (testnet)',
+    kit: 'Concordium\'s ccd-agent-kit within the owner\'s pinned limit (testnet, 3 Dec)',
     testnet: 'Also on testnet: the first steps, another team\'s check',
   };
   // Who the accounts are, so the rows read as people and roles, not only as addresses.
@@ -258,7 +273,7 @@
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
     [ANCHOR_ACCOUNT]: 'The anchor account',
     [TESTNET_OWNER]: 'Fizzl\'s testnet account',
-    [FREE_OWNER]: 'Fizzl\'s second testnet account (owner of agent #1518)',
+    [FREE_OWNER]: 'Fizzl\'s second testnet account (owner of agents #1518 and #1692)',
     '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6': 'Our testnet sponsor',
   };
   const who = (a) => (NAMES[a] ? `${NAMES[a]} · ${short(a, 6, 4)}` : short(a, 10, 6));
@@ -379,20 +394,20 @@
     return { card, checks };
   }
 
-  async function badgeChecks(registrant, proves, grid, bucket) {
+  async function badgeChecks(registrant, proves, grid, bucket, badge = DOCTOR_BADGE, agentId = 5120) {
     const card = el('article', 'tx live-card');
     const head = el('div', 'tx-h');
-    head.append(el('h3', '', 'Asked just now: Concordium\'s own check of the badge'), link('check-badge', BADGE_CHECK + DOCTOR_BADGE, 'hash'));
+    head.append(el('h3', '', 'Asked just now: Concordium\'s own check of the badge'), link('check-badge', BADGE_CHECK + badge, 'hash'));
     const list = el('ul', 'ticks');
     card.append(head, list);
     grid.append(card);
     const both = (ok, text) => { tick(proves, ok, text, bucket); tick(list, ok, text); tally.pass -= ok ? 1 : 0; tally.fail -= ok ? 0 : 1; };
     try {
-      const res = await fetch(BADGE_CHECK + DOCTOR_BADGE, { headers: { accept: 'application/json' } });
+      const res = await fetch(BADGE_CHECK + badge, { headers: { accept: 'application/json' } });
       const b = await res.json();
       const oc = b.on_chain || {};
       const ch = b.checks || {};
-      both(b.badge_valid === true && b.token_id === 5120, `Concordium's own badge check, asked just now: agent #${b.token_id} is valid`);
+      both(b.badge_valid === true && b.token_id === agentId, `Concordium's own badge check, asked just now: agent #${b.token_id} is valid`);
       both(oc.status === 'Active', `Status in the registry: ${oc.status || 'unknown'}`);
       both(ch.hash_matches_on_chain === true, 'The Agent Card it serves today matches the hash pinned on chain');
       both(!!registrant && oc.owner_account === registrant, 'Its owner is the account that registered it');
@@ -539,7 +554,7 @@
       proves.append(li);
     }
     if (c.cross && flat.every(Boolean)) for (const [ok, text] of c.cross(flat)) tick(proves, ok, text, c.bucket);
-    if (c.badge) await badgeChecks(flat[0] && flat[0].from, proves, grid, c.bucket);
+    if (c.badge) await badgeChecks(flat[0] && flat[0].from, proves, grid, c.bucket, c.badge === true ? DOCTOR_BADGE : c.badge, c.agentId ?? 5120);
     if (c.cis8) await cis8Checks(c, flat[0] && flat[0].from, proves, grid, c.bucket);
     if (c.anchors) await anchorChecks(proves, grid, c.bucket);
     c.bucket.done = true;
