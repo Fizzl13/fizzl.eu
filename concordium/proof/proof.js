@@ -16,6 +16,8 @@
   const DOCTOR_BADGE = 'Mf22oVsbu3vf4Jb1cga49';
   const SELLER = '45R4vB9JnXDUkYVNBrQE8yyg6o2qH32g7fX5N7i9yWxHxnFP7J'; // Fizzl's mainnet account: seller, owner, registrant
   const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // Fizzl's own test buyer (Frits's account in the Concordium app)
+  const AGENT = '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G'; // the procurement agent's own account (agents #5695, #5696)
+  const FIZZL_PAY = '3h5FxEBUs4x14GbB7MJDyQ1An12Lr7d74EkqAGsnUmpkh2vcaG'; // Fizzl Pay's account (paid into; sends refunds)
   const TESTNET_OWNER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3'; // Fizzl's testnet account (agent #1516's owner)
   const FREE_OWNER = '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ'; // Fizzl's second testnet account, the owner of agent #1518 (the free route)
   const MAINSMARKER = '4J2SFgeVrLHVqPkb3dczpYKP99wFMm7FDFp3fEPwXMff3ieLi2'; // MainsMarker, agent #990 (another team)
@@ -167,6 +169,20 @@
       ],
     },
     {
+      id: 'kitbuy', net: 'mainnet', summary: ['chain', 'contract', 'sponsored'], title: 'On mainnet our agent found a seller outside Fizzl by itself and paid it in CCD, within the owner\'s pinned limit',
+      lead: 'On 3 Dec Fizzl\'s daily buyer (agent #5696) was not told what to buy. It looked through Concordium\'s Agent Registry and x402 Doctor\'s Trust Index (60,419 x402 endpoints on Base, 15,950 of them payable on each of the last 30 days), asked a handful of them their price without paying, and picked a crypto price service of another team (vending-machine-seven.vercel.app, $0.005). It paid 20 CCD from its own account through Fizzl Pay: ccd-agent-kit signed after Fizzl\'s pay guard checked the payment against the rules the owner pinned (CCD only, at most 30 CCD a payment and 150 a day), our sponsor paid the fee, and Fizzl Pay paid the seller in USDC on Base (0x1219b594\u2026). The answer came back: Bitcoin and Ether prices. Asked to pay 100 CCD the same way, the guard refused ("above the 30 CCD per payment the owner pinned"): nothing was signed, so it is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      txs: [
+        { h: '59d1e7d1758c77e0e7c0ce1de5a5581fad417124174a7b82686b59d0f5b41e04', what: 'Agent #5696 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
+        { h: 'ccb7897ed3a9307e7d61be44b82908902937c7dacf44d89748aee8b3c5f6058b', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: '21225a509aae23efdad4d82aaedf57683fb48e0cb31e02c33c0e1f7270acb0a5', what: 'The agent pays 20 CCD for a seller it found itself, through Fizzl Pay; signed by ccd-signer, the fee on our sponsor', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: AGENT, to: FIZZL_PAY, toLabel: 'Paid to Fizzl Pay, which paid the seller on Base', sponsored: true, memo: 'x402r:' } },
+      ],
+      cross: ([reg, pin, pay]) => [
+        [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
+        [Number(pay.amount) <= 30000000, `Within the pinned limit: ${ccd(pay.amount)}, at most 30 CCD a payment`],
+      ],
+      badge: 'Mf22phvvH5cEYsP691C2H', agentId: 5696,
+    },
+    {
       id: 'kitmain', net: 'mainnet', summary: ['chain', 'contract'], title: 'The same on mainnet, with real CCD: ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
       lead: 'The same run on mainnet, also on 3 Dec. The owner registered the agent as #5695 and pinned its Agent Card with the same rules: CCD only, at most 0.01 CCD a payment and 0.05 a day, the owner\'s own account as the one payee. The agent paid from its own account with ccd-agent-kit, the signer unlocked for the whole run and Fizzl\'s pay guard in front of it. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
       txs: [
@@ -304,6 +320,7 @@
     [BUYER]: 'Fizzl\'s test buyer',
     '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ': 'Our sponsor',
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
+    [FIZZL_PAY]: 'Fizzl Pay (pays sellers on Base; sends refunds)',
     [ANCHOR_ACCOUNT]: 'The anchor account',
     [TESTNET_OWNER]: 'Fizzl\'s testnet account',
     [MAINSMARKER]: 'MainsMarker, agent #990 (another team\'s agent)',
@@ -604,6 +621,7 @@
   const OWN = new Set([SELLER, BUYER, ANCHOR_ACCOUNT,
     '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ', // our sponsor
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', // our agent's own account
+    FIZZL_PAY,
   ]);
   const ACCOUNT_Q = `query($a: String!) { accountByAddress(accountAddress: $a) { transactions(first: 100) { nodes { transaction {
     transactionHash block { blockSlotTime } senderAccountAddress { asString } sponsorAccountAddress { asString }
