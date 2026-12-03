@@ -2,7 +2,7 @@
 // Sources, all Concordium's own public services (no Fizzl server is asked anything):
 // - CCDScan's GraphQL API (mainnet and testnet): each transaction, its block, sender, sponsor, events and memo.
 // - Concordium's wallet proxy: the anchor account's RegisterData transactions (the daily Trust Index roots).
-// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge (agent #5120), and agent #1692's (the ccd-agent-kit run).
+// - Concordium's check-badge service (Agent Registry): x402 Doctor's Verified by Concordium badge (agent #5120), and agents #5695 and #1692's (the ccd-agent-kit runs, mainnet and testnet).
 // - Concordium's Agent Registry service (owner_of_key, MCP): who owns the Stellar key bound with CIS-8.
 // The page holds only what each claim says (hash, network, expected sender, receiver, contract, entrypoint, memo);
 // the chain answers. A claim that the chain doesn't back shows a red cross.
@@ -164,6 +164,20 @@
       ],
     },
     {
+      id: 'kitmain', net: 'mainnet', summary: ['chain', 'contract'], title: 'The same on mainnet, with real CCD: ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
+      lead: 'The same run on mainnet, also on 3 Dec. The owner registered the agent as #5695 and pinned its Agent Card with the same rules: CCD only, at most 0.01 CCD a payment and 0.05 a day, the owner\'s own account as the one payee. The agent paid from its own account with ccd-agent-kit, the signer unlocked for the whole run and Fizzl\'s pay guard in front of it. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      txs: [
+        { h: '223db953b1f02a0c7be5efc395ab3e278a695ee43fae0775f82354c1245fa346', what: 'Agent #5695 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
+        { h: '8256a54a0b9b08ce34eb623be6cbdd581367abf911dbbf7571f7ba5dd55692a9', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'e406bc469a619fccb4974e3cc1697def8e9503b5066b056c7b812337f182fa6c', what: 'The agent pays 0.001 CCD from its own account, signed by ccd-signer and submitted by ccd-chain-client', expect: { type: 'SIMPLE_TRANSFER', from: '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', to: SELLER, toLabel: 'Paid to the owner\'s account, the one payee the owner pinned' } },
+      ],
+      cross: ([reg, pin, pay]) => [
+        [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
+        [Number(pay.amount) <= 10000, `Within the pinned limit: ${ccd(pay.amount)}, at most 0.01 CCD a payment`],
+      ],
+      badge: 'Mf22pgqSM47Jik9LCEXJi', agentId: 5695,
+    },
+    {
       id: 'kit', net: 'testnet', summary: ['chain', 'contract'], title: 'Concordium\'s own ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
       lead: 'On 3 Dec an agent paid with ccd-agent-kit itself: ccd-chain-client built and submitted, ccd-signer signed, and the signer stayed unlocked for the whole run. Its owner registered it as agent #1692 and pinned its Agent Card, with the rules in it: CCD only, at most 0.01 CCD a payment and 0.05 a day, one payee. Fizzl\'s pay guard sits in front of the signer. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
       txs: [
@@ -262,7 +276,8 @@
     stellar: 'A Stellar key bound to the owner\'s account (CIS-8)',
     anchors: 'The Trust Index, anchored every day',
     badge: 'An agent\'s own badge from a real wallet, also free (testnet)',
-    kit: 'Concordium\'s ccd-agent-kit within the owner\'s pinned limit (testnet, 3 Dec)',
+    kitmain: 'Concordium\'s ccd-agent-kit within the owner\'s pinned limit (mainnet, 3 Dec)',
+    kit: 'The same ccd-agent-kit run on testnet (3 Dec)',
     testnet: 'Also on testnet: the first steps, another team\'s check',
   };
   // Who the accounts are, so the rows read as people and roles, not only as addresses.
