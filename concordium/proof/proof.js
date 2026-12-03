@@ -18,6 +18,8 @@
   const BUYER = '4qqrSf3Ca8SnbsxGDQSVritpBULxGPPRzB6bVFB3KNzLkeoVoq'; // Fizzl's own test buyer (Frits's account in the Concordium app)
   const TESTNET_OWNER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3'; // Fizzl's testnet account (agent #1516's owner)
   const FREE_OWNER = '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ'; // Fizzl's second testnet account, the owner of agent #1518 (the free route)
+  const MAINSMARKER = '4J2SFgeVrLHVqPkb3dczpYKP99wFMm7FDFp3fEPwXMff3ieLi2'; // MainsMarker, agent #990 (another team)
+  const MAINSMARKER_SPONSOR = '3p6DTnSwRwczJL5JxmB89jveUFJq6x6npc1azREG7bzXvQiP6c'; // its independent facilitator's sponsor account
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text ?? '' });
@@ -179,6 +181,21 @@
       badge: 'Mf22pgqSM47Jik9LCEXJi', agentId: 5695,
     },
     {
+      id: 'kitfind', net: 'testnet', summary: ['chain', 'contract'], title: 'Our agent found another team\'s agent in Concordium\'s Agent Registry and paid it, within the owner\'s pinned limit',
+      lead: 'On 3 Dec our agent was not told what to buy. It read Concordium\'s Agent Registry (1699 agents on testnet), the cards they pin and the services those cards name, and asked each, without paying, what it costs. One service of another team took testnet CCD within its owner\'s limit: MainsMarker (agent #990), which reviews an exam answer for 0.5 CCD. The agent filled in the input MainsMarker describes and paid it in the x402 exact scheme: ccd-agent-kit signed as the sender, with Fizzl\'s pay guard in front of the signer, and MainsMarker\'s own facilitator added its signature as sponsor and submitted the payment. The review came back (7 of 10). Its owner had registered it as agent #1698 and pinned its Agent Card with the rules: CCD only, at most 1 CCD a payment and 5 a day. Asked to pay 2 CCD, the guard refused ("above the 1 CCD per payment the owner pinned"): nothing was signed, so it is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      txs: [
+        { h: '20776300f36ba3c02c7021f4c01d1d62740511edb83f538e1aa9f5b242401c09', what: 'Agent #1698 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.register' } },
+        { h: 'f48345fb9b045926ce14a90bf562f4a0f305b1590c1defa8981db73fada10f3d', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.setAgentURI' } },
+        { h: 'd62c0656f6b372939d43eebd17a1ec6ace4759ed0a924c7d2dca01d9bca3ab92', what: 'The agent pays MainsMarker 0.5 CCD for a review: signed by ccd-signer, sponsored and submitted by MainsMarker\'s own facilitator', expect: { type: 'SIMPLE_TRANSFER', from: FREE_OWNER, to: MAINSMARKER, toLabel: 'Paid to MainsMarker (agent #990), another team\'s agent the buyer found in the registry' } },
+      ],
+      cross: ([reg, pin, pay]) => [
+        [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
+        [Number(pay.amount) <= 1000000, `Within the pinned limit: ${ccd(pay.amount)}, at most 1 CCD a payment`],
+        [pay.sponsor === MAINSMARKER_SPONSOR, 'The fee paid by MainsMarker\'s own facilitator (3p6D…), not by us or the buyer'],
+      ],
+      badge: 'JyP9WwjhEbHGSQoD13Voc', agentId: 1698,
+    },
+    {
       id: 'kit', net: 'testnet', summary: ['chain', 'contract'], title: 'Concordium\'s own ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
       lead: 'On 3 Dec an agent paid with ccd-agent-kit itself: ccd-chain-client built and submitted, ccd-signer signed, and the signer stayed unlocked for the whole run. Its owner registered it as agent #1692 and pinned its Agent Card, with the rules in it: CCD only, at most 0.01 CCD a payment and 0.05 a day, one payee. Fizzl\'s pay guard sits in front of the signer. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
       txs: [
@@ -289,7 +306,9 @@
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
     [ANCHOR_ACCOUNT]: 'The anchor account',
     [TESTNET_OWNER]: 'Fizzl\'s testnet account',
-    [FREE_OWNER]: 'Fizzl\'s second testnet account (owner of agents #1518 and #1692)',
+    [MAINSMARKER]: 'MainsMarker, agent #990 (another team\'s agent)',
+    [MAINSMARKER_SPONSOR]: 'MainsMarker\'s own facilitator (its fee sponsor)',
+    [FREE_OWNER]: 'Fizzl\'s second testnet account (owner of agents #1518, #1692 and #1698)',
     '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6': 'Our testnet sponsor',
   };
   const who = (a) => (NAMES[a] ? `${NAMES[a]} · ${short(a, 6, 4)}` : short(a, 10, 6));
