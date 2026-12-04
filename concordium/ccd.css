@@ -18,7 +18,7 @@
 .hero-in{position:relative;z-index:2;max-width:820px}
 .ccd .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:11px;letter-spacing:2.5px;color:var(--mint);margin-bottom:26px;background:rgba(2,7,8,.6)}
 .hero h1{font-size:clamp(34px,4.7vw,66px);letter-spacing:-2.5px;line-height:1.02;text-transform:none;margin:0 0 18px}
-.claim{font-family:"Unbounded",Arial,sans-serif;font-weight:700;font-size:clamp(17px,2.1vw,26px);letter-spacing:-.5px;line-height:1.35;margin:0 0 22px;color:var(--text)}
+.claim{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-weight:700;font-size:clamp(17px,2.1vw,26px);letter-spacing:-.5px;line-height:1.35;margin:0 0 22px;color:var(--text)}
 .claim span{display:inline-block;opacity:0;transform:translateY(10px);animation:ccdIn .7s forwards}
 .claim span:nth-child(1){animation-delay:.25s}.claim span:nth-child(2){animation-delay:.65s;color:var(--mint)}.claim span:nth-child(3){animation-delay:1.05s}
 @keyframes ccdIn{to{opacity:1;transform:none}}
@@ -47,7 +47,7 @@
 
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:0!important}
 .kpi{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel)}
-.kpi b{display:block;font-family:"Unbounded",Arial,sans-serif;font-size:clamp(26px,2.6vw,34px);color:var(--mint);letter-spacing:-1px;line-height:1.1;margin-bottom:6px}
+.kpi b{display:block;font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:clamp(26px,2.6vw,34px);color:var(--mint);letter-spacing:-1px;line-height:1.1;margin-bottom:6px}
 .kpi>span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
 
 /* Flow */
@@ -55,16 +55,16 @@
 #flow-svg{display:block;width:100%;height:auto}
 #flow-svg .node rect{fill:#071416;stroke:rgba(97,245,195,.28);stroke-width:1.5;transition:stroke .3s,fill .3s}
 #flow-svg .node.on rect{stroke:var(--mint);fill:#0b2420}
-#flow-svg .node .t{fill:var(--text);font:600 19px "Lexend",Arial,sans-serif}
-#flow-svg .node .s{fill:var(--muted);font:400 14px "Lexend",Arial,sans-serif}
-#flow-svg .node .k{fill:var(--mint);font:600 11px "Lexend",Arial,sans-serif;letter-spacing:2px}
+#flow-svg .node .t{fill:var(--text);font:600 19px "IBM Plex Sans",Arial,sans-serif}
+#flow-svg .node .s{fill:var(--muted);font:400 14px "IBM Plex Sans",Arial,sans-serif}
+#flow-svg .node .k{fill:var(--mint);font:600 11px "IBM Plex Sans",Arial,sans-serif;letter-spacing:2px}
 #flow-svg .edge{stroke:rgba(97,245,195,.14);stroke-width:2;fill:none}
 #flow-svg .edge.on{stroke:var(--mint);stroke-width:2.5;stroke-dasharray:6 6;animation:ccdDash .6s linear infinite}
 #flow-svg .edge.done{stroke:rgba(97,245,195,.38)}
 @keyframes ccdDash{to{stroke-dashoffset:-12}}
 #flow-svg .packet{fill:var(--mint);filter:drop-shadow(0 0 8px rgba(97,245,195,.95))}
 #flow-svg .tag rect{fill:#020708;stroke:var(--mint);stroke-width:1}
-#flow-svg .tag text{fill:var(--text);font:500 13px "Lexend",Arial,sans-serif}
+#flow-svg .tag text{fill:var(--text);font:500 13px "IBM Plex Sans",Arial,sans-serif}
 .flow-cap{display:flex;gap:14px;align-items:center;padding:16px 4px 18px;border-top:1px solid rgba(97,245,195,.12);margin-top:8px;min-height:74px}
 .flow-cap .phase{flex:none;font-size:11px;letter-spacing:3px;font-weight:700;color:#02100c;background:var(--mint);border-radius:999px;padding:6px 12px}
 .flow-cap .phase.pay{background:#7cc4ff}.flow-cap .phase.prove{background:#f2c14e}
@@ -82,8 +82,8 @@
 .bp-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .bp-k{font-size:11px;letter-spacing:3px;color:var(--muted)}
 .bp-v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;color:var(--text);overflow-wrap:anywhere}
-.stamp{font-family:"Unbounded",Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:2px;color:var(--mint);border:3px solid var(--mint);border-radius:12px;padding:8px 16px 6px;transform:rotate(-4deg) scale(1.6);opacity:0;text-align:center;line-height:1.05;box-shadow:var(--glow);transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s}
-.stamp small{display:block;font:500 10px "Lexend",Arial,sans-serif;letter-spacing:1.5px;color:var(--muted);margin-top:4px}
+.stamp{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:2px;color:var(--mint);border:3px solid var(--mint);border-radius:12px;padding:8px 16px 6px;transform:rotate(-4deg) scale(1.6);opacity:0;text-align:center;line-height:1.05;box-shadow:var(--glow);transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+.stamp small{display:block;font:500 10px "IBM Plex Sans",Arial,sans-serif;letter-spacing:1.5px;color:var(--muted);margin-top:4px}
 .stamp.in{transform:rotate(-4deg) scale(1);opacity:1}
 .stamp.bad{color:var(--bad);border-color:var(--bad);box-shadow:none}
 .checks{list-style:none;padding:0;margin:8px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px 22px}
@@ -155,7 +155,7 @@
 .bar-row:not(.hl) .bt i{background:linear-gradient(90deg,rgba(124,196,255,.25),rgba(124,196,255,.75))}
 .bt em{position:absolute;right:10px;top:0;line-height:30px;font-style:normal;font-weight:700;color:var(--text);font-size:14px}
 .bf{font-size:14px;color:var(--muted)}
-.bf b{font-family:"Unbounded",Arial,sans-serif;font-size:24px;margin-right:4px}
+.bf b{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:24px;margin-right:4px}
 .bf.bad b{color:var(--bad)}.bf.ok b{color:var(--ok)}
 
 /* Timeline */
