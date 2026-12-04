@@ -15,7 +15,7 @@ Plain static files, no build step:
 | `menu.js` | the phone menu: below 800px the links (marked `data-menu`) fold into a menu button |
 | `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
 | `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
-| `fonts/` | Lexend (text) and Unbounded (headings, static weights with merged contours for clean outlines), served from fizzl.eu itself (no Google Fonts request), OFL; see fonts/README.md |
+| `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |
 
 The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.jpg`; both are rendered from `video/` (see its README).
 

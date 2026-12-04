@@ -10,4 +10,4 @@ every AI site). Static latin files from `@fontsource/ibm-plex-sans`, `@fontsourc
 - **IBM Plex Sans Condensed** (headings, logo, numbers): `ibm-plex-sans-condensed-latin-<600|700>-normal.woff2`
 - **IBM Plex Mono** (kickers and buttons): `ibm-plex-mono-latin-<400|600>-normal.woff2`
 
-The Lexend and Unbounded files (`lexend-*`, `unbounded-*`, their `OFL-*.txt`) are no longer used by any page.
+The old Lexend and Unbounded files were removed on 4 Dec 2026.
