@@ -88,7 +88,7 @@ ac2 pair</code></pre>
   "mcpServers": {
     "wallet": {
       "command": "npx",
-      "args": ["-y", "presign-guard-wallet-mcp@0.20.0"],
+      "args": ["-y", "presign-guard-wallet-mcp@0.34.3"],
       "env": {
         "AGENT_KEY": "0x…the agent wallet's private key…",
         "LIMIT_USDC_PER_TX": "5",
@@ -102,7 +102,7 @@ ac2 pair</code></pre>
   <p>Rather keep the key out of that file? Put it in a file only you can read and use <code>"AGENT_KEY_FILE": "/full/path/to/that/file"</code> instead of <code>AGENT_KEY</code>. For Claude Code, the key goes into such a file at a prompt (not shown, and not kept in your shell history or Claude's config):</p>
 <pre><code>mkdir -p ~/.fizzl &amp;&amp; (umask 077; printf 'Agent wallet key: '; stty -echo; read -r k; stty echo; echo; printf '%s\n' "$k" &gt; ~/.fizzl/agent-key)
 claude mcp add wallet -e AGENT_KEY_FILE=$HOME/.fizzl/agent-key -e LIMIT_USDC_PER_TX=5 \
-  -e LIMIT_USDC_PER_DAY=20 -e AC2_OWNER=YOUR…ADDRESS -- npx -y presign-guard-wallet-mcp@0.20.0</code></pre>
+  -e LIMIT_USDC_PER_DAY=20 -e AC2_OWNER=YOUR…ADDRESS -- npx -y presign-guard-wallet-mcp@0.34.3</code></pre>
   <p>The version is pinned on purpose: without one, <code>npx</code> fetches the newest release on every start. Your limits are checked on your own computer, not on the blockchain, so give the agent its own wallet with only a few dollars.</p>
   <p>Then ask your agent <i>"what is my wallet status?"</i>: under approvals it should say <i>signed in the owner's own wallet over AC2</i>, with your address.</p>
 
