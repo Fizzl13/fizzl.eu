@@ -29,6 +29,10 @@
   const out = $('census-live');
   const btn = $('census-run');
   const status = $('census-status');
+  // Folded by default; a link to #census opens it.
+  const openIfLinked = () => { if (location.hash === '#census') sec.open = true; };
+  openIfLinked();
+  window.addEventListener('hashchange', openIfLinked);
 
   async function agents() {
     const all = [];
@@ -163,6 +167,7 @@
       const box = el('div', 'txs');
       box.append(card);
       out.append(box);
+      $('census-line').textContent = `${fmt(list.length)} agents from ${fmt(owners.size)} owners. In the last 30 days ${groups.none.length} owners made no transaction at all, and ${groups.sent.length} sent CCD. Counted just now.`;
       status.textContent = `Counted just now in ${(Math.round((performance.now() - t0) / 100) / 10).toFixed(1)} s, from Concordium's registry indexer and wallet proxy.`;
     } catch (e) {
       status.textContent = '';
