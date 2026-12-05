@@ -298,7 +298,7 @@
   CLAIMS.splice(CLAIMS.length - 1, 0, {
     id: 'anchors', net: 'mainnet', anchors: true, txs: [],
     title: 'The x402 Trust Index, anchored on Concordium every day',
-    lead: 'Every day x402 Doctor checks every x402 resource it can find and writes the Merkle root of that day\'s records to Concordium mainnet, 45 bytes in one transaction. Anyone can check one seller\'s record against it on the Concordium page.',
+    lead: 'Every day x402 Doctor checks every x402 resource it can find and writes the Merkle root of that day\'s records to Concordium mainnet in one transaction, as one line of text an explorer shows. Anyone can check one seller\'s record against it on the Concordium page.',
   });
   const NAV = {
     pay: 'Real CCD on mainnet, the fee paid by our sponsor',
@@ -508,16 +508,27 @@
     }
   }
 
-  // The Trust Index: one RegisterData a day from the anchor account, 45 bytes:
-  // "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) || count (uint32 BE).
+  // The Trust Index: one RegisterData a day from the anchor account.
+  // Anchor data, version 1 (until 5 Dec 2026): 45 bytes, "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) ||
+  // count (uint32 BE). Version 2 (from 6 Dec 2026): a CBOR text string (0x78, length, UTF-8) holding exactly
+  // "FZTI/2 x402 Trust Index <day>: <count> records, root <root>. Verify: fizzl.eu/concordium", which explorers show as text.
   function parseAnchor(hex) {
-    if (typeof hex !== 'string' || !/^[0-9a-f]{90}$/i.test(hex)) return null;
+    if (typeof hex !== 'string' || !/^([0-9a-f]{2})+$/i.test(hex)) return null;
     const b = hexToBytes(hex.toLowerCase());
-    if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'FZTI' || b[4] !== 1) return null;
-    const u32 = (o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
-    const d = String(u32(5));
-    return { day: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, root: bytesToHex(b.slice(9, 41)), count: u32(41) };
+    if (b.length === 45 && String.fromCharCode(b[0], b[1], b[2], b[3]) === 'FZTI' && b[4] === 1) {
+      const u32 = (o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
+      const d = String(u32(5));
+      return { version: 1, day: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, root: bytesToHex(b.slice(9, 41)), count: u32(41) };
+    }
+    if (b.length > 2 && b[0] === 0x78 && b[1] === b.length - 2) {
+      let text = '';
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(b.slice(2)); } catch { return null; }
+      const m = /^FZTI\/2 x402 Trust Index (\d{4}-\d{2}-\d{2}): (\d{1,9}) records, root ([0-9a-f]{64})\. Verify: fizzl\.eu\/concordium$/.exec(text);
+      return m ? { version: 2, day: m[1], root: m[3], count: Number(m[2]), text } : null;
+    }
+    return null;
   }
+
   async function anchorChecks(proves, grid, bucket) {
     const card = el('article', 'tx live-card wide');
     const head = el('div', 'tx-h');
@@ -553,7 +564,7 @@
         fact('Transaction', short(top.tx, 8, 4), scanTx('mainnet', top.tx));
       }
       tick(proves, span > 0 && days.length === span, `${days.length} days in a row, ${first} to ${last}`, bucket);
-      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is 45 bytes in the "FZTI" format, version 1', bucket);
+      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is in the "FZTI" format (version 1: 45 bytes; version 2, from 6 Dec: one line explorers show as text)', bucket);
       const ageH = top ? (Date.now() - top.time * 1000) / 3600000 : Infinity;
       tick(proves, ageH < 26, `The latest was written ${ageH < 1 ? 'less than an hour' : `${Math.round(ageH)} hours`} ago`, bucket);
       $('anchor-days').textContent = String(days.length);

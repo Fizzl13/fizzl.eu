@@ -4,7 +4,9 @@
 // - A seller's record: x402 Doctor sends the record and its Merkle path (GET /api/trust/proof); this page hashes the
 //   record, climbs the path, reads the anchor transaction from the chain itself and compares the roots. Doctor can't
 //   make a record pass that isn't in the root registered that day.
-// Anchor data (45 bytes): "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) || count (uint32 BE).
+// Anchor data, version 1 (until 5 Dec 2026): 45 bytes, "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) ||
+// count (uint32 BE). Version 2 (from 6 Dec 2026): a CBOR text string (0x78, length, UTF-8) holding exactly
+// "FZTI/2 x402 Trust Index <day>: <count> records, root <root>. Verify: fizzl.eu/concordium", which explorers show as text.
 (function () {
   const DOCTOR = 'https://x402-doctor.fizzl.eu';
   const PROXY = 'https://wallet-proxy.mainnet.concordium.software';
@@ -22,13 +24,22 @@
   const hexToBytes = (hex) => new Uint8Array(hex.match(/../g).map((b) => parseInt(b, 16)));
   const bytesToHex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
   function parseAnchor(hex) {
-    if (typeof hex !== 'string' || !/^[0-9a-f]{90}$/i.test(hex)) return null;
+    if (typeof hex !== 'string' || !/^([0-9a-f]{2})+$/i.test(hex)) return null;
     const b = hexToBytes(hex.toLowerCase());
-    if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'FZTI' || b[4] !== 1) return null;
-    const u32 = (o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
-    const d = String(u32(5));
-    return { day: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, root: bytesToHex(b.slice(9, 41)), count: u32(41), hex: hex.toLowerCase() };
+    if (b.length === 45 && String.fromCharCode(b[0], b[1], b[2], b[3]) === 'FZTI' && b[4] === 1) {
+      const u32 = (o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
+      const d = String(u32(5));
+      return { version: 1, day: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, root: bytesToHex(b.slice(9, 41)), count: u32(41), hex: hex.toLowerCase() };
+    }
+    if (b.length > 2 && b[0] === 0x78 && b[1] === b.length - 2) {
+      let text = '';
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(b.slice(2)); } catch { return null; }
+      const m = /^FZTI\/2 x402 Trust Index (\d{4}-\d{2}-\d{2}): (\d{1,9}) records, root ([0-9a-f]{64})\. Verify: fizzl\.eu\/concordium$/.exec(text);
+      return m ? { version: 2, day: m[1], root: m[3], count: Number(m[2]), text, hex: hex.toLowerCase() } : null;
+    }
+    return null;
   }
+
   async function sha256(...parts) {
     const all = new Uint8Array(parts.reduce((k, p) => k + p.length, 0));
     let o = 0;
@@ -218,9 +229,10 @@
     requestAnimationFrame(() => li.classList.add('in'));
     return li;
   }
-  function seg(label, hex, desc, cls) {
+  // hex: the bytes, shown in pairs; text (version 2): shown as it is.
+  function seg(label, hex, desc, cls, text) {
     const d = el('div', `seg ${cls || ''}`);
-    d.append(el('div', 'sl', label), el('div', 'sv', hex.match(/../g).join(' ')), el('div', 'sd', desc));
+    d.append(el('div', 'sl', label), el('div', 'sv', text ?? hex.match(/../g).join(' ')), el('div', 'sd', desc));
     $('v-bytes').append(d);
     requestAnimationFrame(() => d.classList.add('in'));
     return d;
@@ -266,15 +278,32 @@
       if (!onChain) { s3.done(false, 'That transaction is not a finalized Trust Index anchor from the anchor account.'); throw new Error('not an anchor'); }
       s3.done(true, `Transaction ${body.anchor.tx.slice(0, 10)}… is finalized on mainnet, sent by the anchor account.`);
       const x = onChain.hex;
-      seg('MAGIC', x.slice(0, 8), '"FZTI": the x402 Trust Index');
-      await sleep(180);
-      seg('VERSION', x.slice(8, 10), 'version 1');
-      await sleep(180);
-      seg('DAY', x.slice(10, 18), onChain.day);
-      await sleep(180);
-      const rootSeg = seg('ROOT', x.slice(18, 82), 'the Merkle root of every record that day');
-      await sleep(180);
-      seg('COUNT', x.slice(82, 90), `${n(onChain.count)} records`);
+      let rootSeg;
+      if (onChain.version === 2) {
+        $('v-bytes-h').textContent = `ON CHAIN: THE ANCHOR TRANSACTION, ONE LINE OF TEXT (${x.length / 2} BYTES)`;
+        seg('CBOR', x.slice(0, 4), `a text string of ${parseInt(x.slice(2, 4), 16)} bytes`);
+        await sleep(180);
+        seg('FORMAT', '', 'the x402 Trust Index, version 2', '', 'FZTI/2 x402 Trust Index');
+        await sleep(180);
+        seg('DAY', '', 'the day', '', onChain.day);
+        await sleep(180);
+        seg('COUNT', '', 'records under the root', '', `${onChain.count} records`);
+        await sleep(180);
+        rootSeg = seg('ROOT', '', 'the Merkle root of every record that day', '', onChain.root);
+        await sleep(180);
+        seg('VERIFY', '', 'where to check it', '', 'fizzl.eu/concordium');
+      } else {
+        $('v-bytes-h').textContent = 'ON CHAIN: THE 45 BYTES OF THE ANCHOR TRANSACTION (VERSION 1)';
+        seg('MAGIC', x.slice(0, 8), '"FZTI": the x402 Trust Index');
+        await sleep(180);
+        seg('VERSION', x.slice(8, 10), 'version 1');
+        await sleep(180);
+        seg('DAY', x.slice(10, 18), onChain.day);
+        await sleep(180);
+        rootSeg = seg('ROOT', x.slice(18, 82), 'the Merkle root of every record that day');
+        await sleep(180);
+        seg('COUNT', x.slice(82, 90), `${n(onChain.count)} records`);
+      }
       await sleep(350);
 
       const s4 = step('Comparing the two roots…');
