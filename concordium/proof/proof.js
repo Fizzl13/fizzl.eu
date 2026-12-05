@@ -733,14 +733,36 @@
       const card = el('article', 'tx wide');
       card.append(el('div', 'tx-h', ''));
       card.firstChild.append(el('h3', '', `${rows.length} payment${rows.length > 1 ? 's' : ''} from ${teams} account${teams > 1 ? 's' : ''} that aren't ours, every fee paid by our sponsor`));
+      const toWho = (r) => (r.to === TESTNET_SELLER ? 'our demo seller' : `their seller ${short(r.to, 6, 4)}`);
+      const day = (r) => when(r.t.block.blockSlotTime).replace(/ \d{4},.*$/, '');
+      // One line per buyer and seller (rows are newest first): how many payments, from when to when, the latest linked.
+      const pairs = new Map();
+      for (const r of rows) {
+        const k = `${r.from}>${r.to}`;
+        if (!pairs.has(k)) pairs.set(k, { latest: r, first: r, n: 0 });
+        const g = pairs.get(k);
+        g.n += 1;
+        g.first = r;
+      }
+      const sum = el('dl', 'facts');
+      for (const g of pairs.values()) {
+        const dd = el('dd');
+        const span = day(g.first) === day(g.latest) ? day(g.latest) : `${day(g.first)}–${day(g.latest)}`;
+        dd.append(document.createTextNode(`${short(g.latest.from, 6, 4)} to ${toWho(g.latest)}, ${span} · latest `));
+        dd.append(link(short(g.latest.t.transactionHash, 8, 4), scanTx('testnet', g.latest.t.transactionHash)));
+        sum.append(el('dt', '', `${g.n}×`), dd);
+      }
+      card.append(sum);
+      const all = el('details', 'more');
+      all.append(el('summary', '', `Show all ${rows.length} payments`));
       const facts = el('dl', 'facts');
       for (const r of rows) {
         const dd = el('dd');
-        const toWho = r.to === TESTNET_SELLER ? 'our demo seller' : `their seller ${short(r.to, 6, 4)}`;
-        dd.append(link(`${r.amount} from ${short(r.from, 6, 4)} to ${toWho}`, scanTx('testnet', r.t.transactionHash)));
+        dd.append(link(`${r.amount} from ${short(r.from, 6, 4)} to ${toWho(r)}`, scanTx('testnet', r.t.transactionHash)));
         facts.append(el('dt', '', when(r.t.block.blockSlotTime)), dd);
       }
-      card.append(facts);
+      all.append(facts);
+      card.append(all);
       box.append(card);
     } catch (e) {
       n.textContent = '?';
