@@ -81,7 +81,7 @@
         { h: 'd402cd484c183f16bf761e62e643008847b115460092eeba3740e6eb3c78d052', what: 'The refund, with the same fingerprint (x402refund:…)', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: SELLER, memo: 'x402refund:' } },
       ],
       cross: ([pay, ref]) => {
-        const fp = (t, p) => { const m = t.memo || ''; return m.startsWith(p) ? m.slice(p.length) : null; };
+        const fp = (t, p) => { const m = new RegExp(`${p}([0-9a-f]{64})`).exec(t.memo || ''); return m ? m[1] : null; }; // in an old memo or a readable line
         const a = fp(pay, 'x402r:'), b = fp(ref, 'x402refund:');
         return [
           [!!a && a === b, `Same receipt fingerprint in both memos (${(a || '?').slice(0, 12)}…)`],
@@ -343,7 +343,7 @@
     if (x.from) c.push(['from', t.from === x.from, `Sent by ${NAMES[x.from] ? lc(NAMES[x.from]) : short(x.from)}`]);
     if (x.notFrom) c.push(['notFrom', !!t.from && t.from !== x.notFrom, 'Not sent by the owner\'s account']);
     if (x.to) c.push(['to', t.to === x.to, x.toLabel || 'Paid to the seller']);
-    if (x.memo) c.push(['memo', typeof t.memo === 'string' && t.memo.startsWith(x.memo), `The memo starts with "${x.memo}"`]);
+    if (x.memo) c.push(['memo', typeof t.memo === 'string' && t.memo.includes(x.memo), `The memo holds "${x.memo}"`]);
     if (x.sponsored) c.push(['sponsored', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by our sponsor, not the buyer` : 'The fee paid by a sponsor']);
     if (x.ownerFree) c.push(['ownerFree', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by a sponsor, ${who(t.sponsor)}; the owner paid nothing` : 'The fee paid by a sponsor']);
     if (x.init) c.push(['contract', t.init === x.init, `Made from Concordium's ${x.init.replace(/^init_/, '')} contract`]);
@@ -644,13 +644,31 @@
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', // our agent's own account
     FIZZL_PAY,
   ]);
-  const ACCOUNT_Q = `query($a: String!) { accountByAddress(accountAddress: $a) { transactions(first: 100) { nodes { transaction {
+  // Every transaction of an account, page by page (6 Dec 2026: a single page of 100 had already dropped the oldest
+  // other-team payments once our testnet sponsor passed 100 transactions).
+  const ACCOUNT_Q = `query($a: String!, $after: String) { accountByAddress(accountAddress: $a) { transactions(first: 50, after: $after) { pageInfo { hasNextPage endCursor } nodes { transaction {
     transactionHash block { blockSlotTime } senderAccountAddress { asString } sponsorAccountAddress { asString }
     result { __typename ... on Success { events(first: 6) { nodes { __typename
       ... on Transferred { amount to { ... on AccountAddress { asString } } }
       ... on TransferMemo { decoded { text decodeType } }
       ... on TokenUpdate { tokenId event { __typename ... on TokenTransferEvent { amount { value decimals }
         from { address { asString } } to { address { asString } } } } } } } } } } } } } }`;
+  async function accountTxs(net, address, maxPages = 40) {
+    const out = [];
+    let after = null;
+    for (let page = 0; page < maxPages; page++) {
+      const res = await fetch(API[net], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: ACCOUNT_Q, variables: { a: address, after } }) });
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body || !body.data || !body.data.accountByAddress) throw new Error(`answered ${res.status}`);
+      const tx = body.data.accountByAddress.transactions;
+      out.push(...tx.nodes);
+      if (!tx.pageInfo || !tx.pageInfo.hasNextPage) return out;
+      after = tx.pageInfo.endCursor;
+    }
+    throw new Error(`more than ${maxPages * 50} transactions`);
+  }
+  // A memo with a receipt fingerprint: the fingerprint alone (before 6 Dec 2026) or a readable line around it.
+  const X402_MEMO = /x402(?:refund|r)?:/;
   function tokenAmount(a) {
     const d = Number(a.decimals) || 0;
     const v = String(a.value).padStart(d + 1, '0');
@@ -667,18 +685,16 @@
     root.append(sec);
     const n = $('outside-n');
     try {
-      const res = await fetch(API.mainnet, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: ACCOUNT_Q, variables: { a: SELLER } }) });
-      const body = await res.json();
-      if (!res.ok || !body.data) throw new Error(`answered ${res.status}`);
+      const nodes = await accountTxs('mainnet', SELLER);
       const rows = [];
-      for (const node of body.data.accountByAddress.transactions.nodes) {
+      for (const node of nodes) {
         const t = node.transaction;
         if (!t.result || t.result.__typename !== 'Success') continue;
         const ev = t.result.events.nodes;
         const tr = ev.find((e) => e.__typename === 'Transferred' && e.to && e.to.asString === SELLER);
         const memo = memoText(ev.find((e) => e.__typename === 'TransferMemo'));
         const from = t.senderAccountAddress && t.senderAccountAddress.asString;
-        if (tr && from && !OWN.has(from) && typeof memo === 'string' && memo.startsWith('x402')) rows.push({ t, from, amount: ccd(tr.amount) });
+        if (tr && from && !OWN.has(from) && typeof memo === 'string' && X402_MEMO.test(memo)) rows.push({ t, from, amount: ccd(tr.amount) });
         for (const e of ev) {
           const te = e.__typename === 'TokenUpdate' && e.event && e.event.__typename === 'TokenTransferEvent' ? e.event : null;
           const tf = te && te.from && te.from.address && te.from.address.asString;
@@ -722,11 +738,9 @@
     root.append(sec);
     const n = $('facil-n');
     try {
-      const res = await fetch(API.testnet, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: ACCOUNT_Q, variables: { a: TESTNET_SPONSOR } }) });
-      const body = await res.json();
-      if (!res.ok || !body.data) throw new Error(`answered ${res.status}`);
+      const nodes = await accountTxs('testnet', TESTNET_SPONSOR);
       const rows = [];
-      for (const node of body.data.accountByAddress.transactions.nodes) {
+      for (const node of nodes) {
         const t = node.transaction;
         const from = t.senderAccountAddress && t.senderAccountAddress.asString;
         const sp = t.sponsorAccountAddress && t.sponsorAccountAddress.asString;
