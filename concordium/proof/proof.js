@@ -511,7 +511,9 @@
   // The Trust Index: one RegisterData a day from the anchor account.
   // Anchor data, version 1 (until 5 Dec 2026): 45 bytes, "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) ||
   // count (uint32 BE). Version 2 (from 6 Dec 2026): a CBOR text string (0x78, length, UTF-8) holding exactly
-  // "FZTI/2 x402 Trust Index <day>: <count> records, root <root>. Verify: fizzl.eu/concordium", which explorers show as text.
+  // "FZTI/2 x402 Trust Index <day>: <count> records, root <root>. Verify: fizzl.eu/concordium". Version 3 (from 7 Dec 2026): the same
+  // CBOR text string holding {"FZTI":3,"index":"x402 Trust Index","day","records","root","verify":"fizzl.eu/concordium"},
+  // which CCDScan's site shows as JSON (it showed the version 2 line as "(unrecognized CBOR format: ...)").
   function parseAnchor(hex) {
     if (typeof hex !== 'string' || !/^([0-9a-f]{2})+$/i.test(hex)) return null;
     const b = hexToBytes(hex.toLowerCase());
@@ -524,7 +526,15 @@
       let text = '';
       try { text = new TextDecoder('utf-8', { fatal: true }).decode(b.slice(2)); } catch { return null; }
       const m = /^FZTI\/2 x402 Trust Index (\d{4}-\d{2}-\d{2}): (\d{1,9}) records, root ([0-9a-f]{64})\. Verify: fizzl\.eu\/concordium$/.exec(text);
-      return m ? { version: 2, day: m[1], root: m[3], count: Number(m[2]), text } : null;
+      if (m) return { version: 2, day: m[1], root: m[3], count: Number(m[2]), text };
+      // Version 3 (from 7 Dec 2026): the same CBOR text string holding exactly this compact JSON object.
+      let o = null;
+      try { o = JSON.parse(text); } catch { return null; }
+      if (!o || typeof o !== 'object' || Array.isArray(o) || o.FZTI !== 3) return null;
+      if (typeof o.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.day) || typeof o.root !== 'string' || !/^[0-9a-f]{64}$/.test(o.root)) return null;
+      if (!Number.isInteger(o.records) || o.records < 0 || o.records > 999999999) return null;
+      if (JSON.stringify({ FZTI: 3, index: 'x402 Trust Index', day: o.day, records: o.records, root: o.root, verify: 'fizzl.eu/concordium' }) !== text) return null;
+      return { version: 3, day: o.day, root: o.root, count: o.records, text };
     }
     return null;
   }
@@ -564,7 +574,7 @@
         fact('Transaction', short(top.tx, 8, 4), scanTx('mainnet', top.tx));
       }
       tick(proves, span > 0 && days.length === span, `${days.length} days in a row, ${first} to ${last}`, bucket);
-      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is in the "FZTI" format (version 1: 45 bytes; version 2, from 6 Dec: one line explorers show as text)', bucket);
+      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is in the "FZTI" format (version 1: 45 bytes; version 2, 6 Dec: one text line; version 3, from 7 Dec: a JSON text CCDScan shows)', bucket);
       const ageH = top ? (Date.now() - top.time * 1000) / 3600000 : Infinity;
       tick(proves, ageH < 26, `The latest was written ${ageH < 1 ? 'less than an hour' : `${Math.round(ageH)} hours`} ago`, bucket);
       $('anchor-days').textContent = String(days.length);
