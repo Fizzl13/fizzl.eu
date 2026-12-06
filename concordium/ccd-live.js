@@ -6,7 +6,9 @@
 //   make a record pass that isn't in the root registered that day.
 // Anchor data, version 1 (until 5 Dec 2026): 45 bytes, "FZTI" || 0x01 || day (uint32 BE, YYYYMMDD) || root (32) ||
 // count (uint32 BE). Version 2 (from 6 Dec 2026): a CBOR text string (0x78, length, UTF-8) holding exactly
-// "FZTI/2 x402 Trust Index <day>: <count> records, root <root>. Verify: fizzl.eu/concordium", which explorers show as text.
+// "FZTI/2 x402 Trust Index <day>: <count> records, root <root>. Verify: fizzl.eu/concordium". Version 3 (from 7 Dec 2026): the same
+// CBOR text string holding {"FZTI":3,"index":"x402 Trust Index","day","records","root","verify":"fizzl.eu/concordium"},
+// which CCDScan's site shows as JSON (it showed the version 2 line as "(unrecognized CBOR format: ...)").
 (function () {
   const DOCTOR = 'https://x402-doctor.fizzl.eu';
   const PROXY = 'https://wallet-proxy.mainnet.concordium.software';
@@ -35,7 +37,15 @@
       let text = '';
       try { text = new TextDecoder('utf-8', { fatal: true }).decode(b.slice(2)); } catch { return null; }
       const m = /^FZTI\/2 x402 Trust Index (\d{4}-\d{2}-\d{2}): (\d{1,9}) records, root ([0-9a-f]{64})\. Verify: fizzl\.eu\/concordium$/.exec(text);
-      return m ? { version: 2, day: m[1], root: m[3], count: Number(m[2]), text, hex: hex.toLowerCase() } : null;
+      if (m) return { version: 2, day: m[1], root: m[3], count: Number(m[2]), text, hex: hex.toLowerCase() };
+      // Version 3 (from 7 Dec 2026): the same CBOR text string holding exactly this compact JSON object.
+      let o = null;
+      try { o = JSON.parse(text); } catch { return null; }
+      if (!o || typeof o !== 'object' || Array.isArray(o) || o.FZTI !== 3) return null;
+      if (typeof o.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.day) || typeof o.root !== 'string' || !/^[0-9a-f]{64}$/.test(o.root)) return null;
+      if (!Number.isInteger(o.records) || o.records < 0 || o.records > 999999999) return null;
+      if (JSON.stringify({ FZTI: 3, index: 'x402 Trust Index', day: o.day, records: o.records, root: o.root, verify: 'fizzl.eu/concordium' }) !== text) return null;
+      return { version: 3, day: o.day, root: o.root, count: o.records, text, hex: hex.toLowerCase() };
     }
     return null;
   }
@@ -279,11 +289,11 @@
       s3.done(true, `Transaction ${body.anchor.tx.slice(0, 10)}… is finalized on mainnet, sent by the anchor account.`);
       const x = onChain.hex;
       let rootSeg;
-      if (onChain.version === 2) {
-        $('v-bytes-h').textContent = `ON CHAIN: THE ANCHOR TRANSACTION, ONE LINE OF TEXT (${x.length / 2} BYTES)`;
+      if (onChain.version >= 2) {
+        $('v-bytes-h').textContent = onChain.version === 3 ? `ON CHAIN: THE ANCHOR TRANSACTION, ONE JSON TEXT (${x.length / 2} BYTES)` : `ON CHAIN: THE ANCHOR TRANSACTION, ONE LINE OF TEXT (${x.length / 2} BYTES)`;
         seg('CBOR', x.slice(0, 4), `a text string of ${parseInt(x.slice(2, 4), 16)} bytes`);
         await sleep(180);
-        seg('FORMAT', '', 'the x402 Trust Index, version 2', '', 'FZTI/2 x402 Trust Index');
+        seg('FORMAT', '', `the x402 Trust Index, version ${onChain.version}`, '', onChain.version === 3 ? '"FZTI": 3, "index": "x402 Trust Index"' : 'FZTI/2 x402 Trust Index');
         await sleep(180);
         seg('DAY', '', 'the day', '', onChain.day);
         await sleep(180);
