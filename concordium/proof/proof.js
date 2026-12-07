@@ -183,6 +183,29 @@
       badge: 'Mf22phvvH5cEYsP691C2H', agentId: 5696,
     },
     {
+      id: 'autorefund', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'Twice a seller took our agent\'s payment and sent nothing back; Fizzl Pay refunded it within seconds',
+      lead: 'Our daily buyer (agent #5696) pays sellers it finds itself, through Fizzl Pay. Twice the seller took the payment on Base and answered nothing usable: x402-trust.com on 4 Dec and x402-factory.com on 7 Dec. Each time Fizzl Pay sent the full amount back to the agent\'s own account, on its own, about ten seconds later, with the payment\'s receipt fingerprint in the memo. Since 7 Dec the agent also skips such a seller for 7 days.',
+      txs: [
+        { h: '3b3f001f76c84868351f82fbe7d49d6cfc2fd11f3ce34c7da7245041d9c63f7d', what: '4 Dec: the agent pays 20 CCD for x402-trust.com\'s answer, through Fizzl Pay', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: AGENT, to: FIZZL_PAY, toLabel: 'Paid to Fizzl Pay, which paid the seller on Base', sponsored: true, memo: 'x402r:' } },
+        { h: '771c65ef18d2e42fc53e6fea27b2032f403ce62eaa190c930b59a20fd632828c', what: 'The seller brought nothing back: Fizzl Pay refunds it, with the same fingerprint (x402refund:…)', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: FIZZL_PAY, to: AGENT, memo: 'x402refund:' } },
+        { h: '0e06168bc138687efa9133734552234f6e0795e03d10111ffca78f9e0b5e11b7', what: '7 Dec: the agent pays 24 CCD for x402-factory.com\'s fire-weather alert, through Fizzl Pay', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: AGENT, to: FIZZL_PAY, toLabel: 'Paid to Fizzl Pay, which paid the seller on Base', sponsored: true, memo: 'x402r:' } },
+        { h: '0ffd3e046fa2e3f84c5940b661c091f6b662db5480880abdd62b6eea97091a39', what: 'Again nothing came back: refunded with the same fingerprint, the memo reads "the paid call brought nothing back"', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: FIZZL_PAY, to: AGENT, memo: 'x402refund:' } },
+      ],
+      cross: ([p1, r1, p2, r2]) => {
+        const fp = (t, p) => { const m = new RegExp(`${p}([0-9a-f]{64})`).exec(t.memo || ''); return m ? m[1] : null; };
+        const pair = ([pay, ref], day) => {
+          const a = fp(pay, 'x402r:'), b = fp(ref, 'x402refund:');
+          const secs = Math.round((Date.parse(ref.time) - Date.parse(pay.time)) / 1000);
+          return [
+            [!!a && a === b, `${day}: the same receipt fingerprint in both memos (${(a || '?').slice(0, 12)}…)`],
+            [ref.amount === pay.amount, `${day}: the full amount went back (${ccd(pay.amount)})`],
+            [secs > 0 && secs <= 600, `${day}: refunded ${secs} seconds after the payment`],
+          ];
+        };
+        return [...pair([p1, r1], '4 Dec'), ...pair([p2, r2], '7 Dec')];
+      },
+    },
+    {
       id: 'kitmain', net: 'mainnet', summary: ['chain', 'contract'], title: 'The same on mainnet, with real CCD: ccd-agent-kit paid within the owner\'s pinned limit; above it, nothing was signed',
       lead: 'The same run on mainnet, also on 3 Dec. The owner registered the agent as #5695 and pinned its Agent Card with the same rules: CCD only, at most 0.01 CCD a payment and 0.05 a day, the owner\'s own account as the one payee. The agent paid from its own account with ccd-agent-kit, the signer unlocked for the whole run and Fizzl\'s pay guard in front of it. 0.001 CCD was signed and is below. Asked to pay 0.02 CCD the same way, the guard stopped sign_transaction ("above the 0.01 CCD per payment the owner pinned"): nothing was signed, so that attempt never reached the chain and is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
       txs: [
@@ -313,6 +336,7 @@
     anchors: 'The Trust Index, anchored every day',
     badge: 'An agent\'s own badge from a real wallet, also free (testnet)',
     kitmain: 'Concordium\'s ccd-agent-kit within the owner\'s pinned limit (mainnet, 3 Dec)',
+    autorefund: 'Paid, nothing came back: refunded on its own, twice',
     kit: 'The same ccd-agent-kit run on testnet (3 Dec)',
     testnet: 'Also on testnet: the first steps, another team\'s check, VCHF',
   };
