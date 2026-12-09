@@ -122,6 +122,24 @@
       ],
     },
     {
+      id: 'approval', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent paid one payment its owner approved in the Concordium app',
+      lead: 'On 9 Dec the owner approved exactly one payment in the Concordium app on an iPhone: an Agent OS DecisionReceipt (Open Protocol v1.0) signed by the owner\'s Concordium account, naming the paying account, the payee, the amount and a one-time ticket. The agent then paid it from its own account; our facilitator checked the approval\'s terms, its signature against the owner\'s keys on chain, its age and the owner\'s adult proof before sponsoring. Below, your browser recomputes the approval\'s digests and checks that the payment on chain is the one the owner signed for. (The signature itself was checked by the facilitator; this page does not read account keys.)',
+      txs: [
+        { h: '88dd2f68f212f6b3d2146553ba51fc4330892540d45f5f4b5c619d603c9f8956', what: 'The agent pays 0.001 CCD from its own account, with the owner\'s approval of this one payment', expect: { ...PAY, memo: 'x402r:', from: AGENT } },
+      ],
+      // The owner's signed approval, exactly as the approval page handed it over (x402-examples concordium-facilitator
+      // mandate/approve.html; the facilitator's check is src/approval.js).
+      approval: {
+        network: 'ccd:9dd9ca4d19e9393877d2c44b70f89acb', payer: AGENT, payTo: SELLER, amount: '1000', asset: 'CCD', ticket: 'elUl4qmusrwRzHSJZCVELeMc62z8jYLf',
+        receipt: {
+          payload: { version: 1, request_id: 'req-elUl4qmu', lobby_id: 'fizzl-approve', decision: 'approved', agent_id: AGENT, terms_digest: '3f504d4b08358b6b95db20126ae7b8bfbfb86f0bee0a399a183f60b760411f4f', decided_by: `did:ccd:mainnet:acc:${SELLER}`, decided_at: '2026-12-09T17:46:40.217Z' },
+          payload_digest: 'ea13b605714990bd229e1d888f44b4570bef08d70a35a6bc9ca99e3b44134193',
+          signer: { scheme: 'concordium-account', id: SELLER },
+          signature: '{"0":{"0":"afda076fcb394185380163385d8cede280cb688ef5519c8d3d993d047872e6d30ce66384ee3421856fce538edf568a8bbe5bc6d1a0f345f0428d210ca4ab0609"}}',
+        },
+      },
+    },
+    {
       id: 'registry', net: 'mainnet', summary: ['chain', 'contract'], title: 'The owner\'s mandate registry, made with Concordium\'s own contract',
       lead: 'A registry of the owner\'s mandates on Concordium\'s credential_registry contract: made from a Concordium wallet, a mandate written into it, and the mandate revoked from a phone with the fee sponsored, so revoking cost the owner nothing.',
       txs: [
@@ -631,6 +649,24 @@
     return { sec, proves, grid };
   }
 
+  // The owner's approval of one payment (claim 'approval'): recomputed here with the browser's own SHA-256, the way
+  // Agent OS Open Protocol v1.0 and our facilitator compute them, and tied to the payment on chain by its memo.
+  const sha256hex = async (text) => bytesToHex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))));
+  const canonical = (v) => (v === null || typeof v !== 'object' ? JSON.stringify(v) : Array.isArray(v) ? `[${v.map((x) => (x === undefined ? 'null' : canonical(x))).join(',')}]` : `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`);
+  async function approvalChecks(a, t, proves, bucket) {
+    const p = a.receipt.payload;
+    const memoFp = ((t.memo || '').match(/x402r:([0-9a-f]{64})/) || [])[1];
+    // The memo is "x402r:" + SHA-256 of the payment's receipt (network, asset, amount, payTo, resource, ticket).
+    const receipt = JSON.stringify({ kind: 'x402-concordium-receipt', v: 1, network: a.network, asset: a.asset, amount: a.amount, payTo: a.payTo, resource: null, ticket: a.ticket });
+    tick(proves, memoFp === await sha256hex(receipt), `The payment's memo commits to the ticket the owner approved (${a.ticket.slice(0, 8)}…)`, bucket);
+    const terms = { mode: 'structured-terms', title: 'x402 payment', category: 'payment', terms: { network: a.network, payer: a.payer, payTo: a.payTo, asset: a.asset, amount: a.amount, ticket: a.ticket } };
+    tick(proves, p.terms_digest === await sha256hex(`agent-os-decision-terms-v1:${canonical(terms)}`), 'The approval was signed for exactly these terms: network, paying account, payee, amount and ticket', bucket);
+    tick(proves, a.receipt.payload_digest === await sha256hex(`agent-os-decision-receipt-v1:${canonical(p)}`), 'The approval\'s payload digest matches its contents (Agent OS DecisionReceipt v1)', bucket);
+    tick(proves, p.decision === 'approved' && p.agent_id === t.from && a.payTo === t.to && String(t.amount) === a.amount, `Approved for the account that paid (${short(t.from)}), the payee and the amount on chain`, bucket);
+    const lag = Date.parse(t.time) - Date.parse(p.decided_at);
+    tick(proves, lag > 0 && lag <= 15 * 60000, `Paid ${Math.round(lag / 1000)} s after the owner approved it, within the approval's 15 minutes`, bucket);
+  }
+
   async function fillClaim(c, parts, data) {
     const { proves, grid } = parts;
     const flat = [];
@@ -656,6 +692,7 @@
     if (c.badge) await badgeChecks(flat[0] && flat[0].from, proves, grid, c.bucket, c.badge === true ? DOCTOR_BADGE : c.badge, c.agentId ?? 5120);
     if (c.cis8) await cis8Checks(c, flat[0] && flat[0].from, proves, grid, c.bucket);
     if (c.anchors) await anchorChecks(proves, grid, c.bucket);
+    if (c.approval && flat[0]) await approvalChecks(c.approval, flat[0], proves, c.bucket);
     c.bucket.done = true;
     verdict(c);
     renderNav();
