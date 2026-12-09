@@ -21,7 +21,7 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "Give a Claude Managed Agent a check before it pays", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}, "image": "https://fizzl.eu/og-image.jpg?v=4", "mainEntityOfPage": "https://fizzl.eu/guides/claude-managed-agents-payments/"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a Claude Managed Agent use an MCP server that needs no key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Declare it in the agent's mcp_servers with type url, a name and the URL, and add an mcp_toolset for it. Without a matching vault credential the connection is made unauthenticated, which is all presign-guard's and x402 Doctor's free endpoints need."}}, {"@type": "Question", "name": "How does a Managed Agent pay for a paid MCP tool?", "acceptedAnswer": {"@type": "Answer", "text": "Not inside the tool call: the agent can't sign an x402 payment there. Buy a prepaid credit pack once, put the credit key in a vault as a static_bearer credential for the server's URL, and attach the vault to the session. The key is sent as Authorization: Bearer and each paid tool call is paid from the credits."}}, {"@type": "Question", "name": "Should the check tools run without asking?", "acceptedAnswer": {"@type": "Answer", "text": "The free checks only read and cost nothing, so always_allow is reasonable for them. Keep the payment itself behind approval: always_ask on an MCP payment tool, or a custom tool your own application runs and can refuse."}}, {"@type": "Question", "name": "Does this replace Anthropic's own session review and risk detection?", "acceptedAnswer": {"@type": "Answer", "text": "No, it sits before it. Session review looks at what the agent did; a pre-pay check looks at the seller and the transaction before the agent signs, while it can still say no."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a Claude Managed Agent use an MCP server that needs no key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Declare it in the agent's mcp_servers with type url, a name and the URL, and add an mcp_toolset for it. Without a matching vault credential the connection is made unauthenticated, which is all presign-guard's and x402 Doctor's free endpoints need."}}, {"@type": "Question", "name": "How does a Managed Agent pay for a paid MCP tool?", "acceptedAnswer": {"@type": "Answer", "text": "Not inside the tool call: the agent can't sign an x402 payment there. Buy a prepaid credit pack once, put the credit key in a vault as a static_bearer credential for the server's URL, and attach the vault to the session. The key is sent as Authorization: Bearer and each paid tool call is paid from the credits."}}, {"@type": "Question", "name": "Should the check tools run without asking?", "acceptedAnswer": {"@type": "Answer", "text": "The free checks only read and cost nothing, so always_allow is reasonable for them. Keep the payment itself behind approval: always_ask on an MCP payment tool, or a custom tool your own application runs and can refuse."}}, {"@type": "Question", "name": "Does this replace Anthropic's own session review and risk detection?", "acceptedAnswer": {"@type": "Answer", "text": "No, it sits before it. Session review looks at what the agent did; a pre-pay check looks at the seller and the transaction before the agent signs, while it can still say no."}}, {"@type": "Question", "name": "Can a Managed Agent keep working while a payment waits for the owner's approval?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with async tools switched on for the session (async_tools enabled). Make the payment tool safe to call twice: one payment key per purchase, never a second payment with the same key, and the approval enforced in your own code, because Claude can in rare cases call the same tool again."}}]}
 </script>
 <style>
 .doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
@@ -55,7 +55,7 @@
   <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent guide · December 2026</div>
   <h1>Give a Claude Managed Agent <span>a check before it pays.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 9 December 2026 · presign-guard and x402 Doctor, named below, are ours</p>
+  <p class="meta">Frits Zwager, Fizzl · 9 December 2026 · presign-guard, x402 Doctor and the Agent Wallet, named below, are ours</p>
 
   <p>Claude Managed Agents run the agent loop for you, in Anthropic's cloud or in a sandbox you host. They now come with vaults for credentials, a pause switch and a daily review of sessions for risk. That review looks back at what an agent did. When the agent can pay, you also want a check <i>before</i> it signs: is this seller who it says it is, is the price what it advertised, does this transaction do what the agent thinks?</p>
   <p>This guide adds two MCP servers that do that: <a href="https://presign-guard.fizzl.eu">presign-guard</a> (what is about to be signed) and <a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (the x402 endpoint about to be paid). The free tools need no key. The full checks are paid from a prepaid credit pack that sits in a vault.</p>
@@ -92,8 +92,9 @@
     { &quot;type&quot;: &quot;custom&quot;, &quot;name&quot;: &quot;pay_x402&quot;,
       &quot;description&quot;: &quot;Pay an x402 endpoint from the owner&#x27;s wallet. Only after both checks; the owner&#x27;s application decides.&quot;,
       &quot;input_schema&quot;: { &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: { &quot;url&quot;: { &quot;type&quot;: &quot;string&quot; }, &quot;max_usd&quot;: { &quot;type&quot;: &quot;number&quot; } },
-        &quot;required&quot;: [&quot;url&quot;, &quot;max_usd&quot;] } }
+        &quot;properties&quot;: { &quot;url&quot;: { &quot;type&quot;: &quot;string&quot; }, &quot;max_usd&quot;: { &quot;type&quot;: &quot;number&quot; },
+          &quot;payment_key&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;One key per purchase; a repeat call with the same key never pays twice&quot; } },
+        &quot;required&quot;: [&quot;url&quot;, &quot;max_usd&quot;, &quot;payment_key&quot;] } }
   ]
 }</pre></div>
   <ul>
@@ -126,7 +127,23 @@
   </ol>
   <p>The key is sent as <code>Authorization: Bearer</code>, and each paid tool call is paid from the credits: no x402 payment, and the result shows <code>_meta["fizzl/credits"]</code> with what is left. A call that fails gives its credits back. When the credits run out, the tool says so and charges nothing. The pack is the spending cap, so <code>always_allow</code> on these check tools costs at most what you prepaid.</p>
 
-  <h2>4. What each part catches</h2>
+  <h2>4. Async tools: while the owner decides</h2>
+  <p>Since 9 December 2026 a Managed Agents session can run tools asynchronously: the agent keeps working, or answers you, while a built-in, MCP or custom tool runs. You switch it on when you create the session; it can't be changed later.</p>
+  <div class="tbl"><pre>{
+  &quot;agent&quot;: &quot;agent_…&quot;,
+  &quot;environment_id&quot;: &quot;env_…&quot;,
+  &quot;vault_ids&quot;: [&quot;vlt_…&quot;],
+  &quot;async_tools&quot;: { &quot;type&quot;: &quot;enabled&quot; }
+}</pre></div>
+  <p>That suits a payment that waits for its owner: approving on a phone can take minutes, and the agent doesn't have to sit still meanwhile. Anthropic's docs also name the risk: <i>"In rare cases, Claude calls the same tool again and doesn't use the late result. If a second run would cost money or change something, make a repeat call safe."</i> For a payment tool that means three rules, all in your code, not in the prompt:</p>
+  <ol>
+    <li><b>One key per payment.</b> <code>pay_x402</code> takes a <code>payment_key</code> (for example the task id plus the URL). A second call with the same key returns the first call's status and never pays again. Our own Agent Wallet already refuses a second payment while an earlier one has had no answer; a payment tool of your own needs the same rule.</li>
+    <li><b>The seller's answer only after the real result.</b> A <code>running</code> result means "not paid yet". The docs: <i>"Don't rely on Claude's reading of a tool result to hold the step back."</i> Enforce the approval where the money moves.</li>
+    <li><b>An end to the wait.</b> If the owner hasn't approved within your limit, send a <code>failed</code> result and cancel the payment in your own code: <i>"A failed result only tells Claude that the call has ended. It doesn't stop the work itself, so stop that in your own code."</i></li>
+  </ol>
+  <p>The check tools need no such care: a repeated <code>presign_check</code> or <code>x402_preflight</code> costs $0.001 to $0.03 from the credits and changes nothing. Keep in mind that a session's runtime is billed while it is running, including time spent waiting on a tool.</p>
+
+  <h2>5. What each part catches</h2>
   <div class="tbl"><table>
     <tr><th>Before the agent…</th><th>Tool</th><th>Catches</th></tr>
     <tr><td>pays an x402 URL</td><td><code>x402_quick_check</code> / <code>x402_preflight</code></td><td>price above what was advertised, a payout address that can't receive or is sanctioned, testnet-only, a seller that took money without delivering</td></tr>
@@ -145,8 +162,11 @@
   <h3>Does this replace Anthropic&#x27;s own session review and risk detection?</h3>
   <p>No, it sits before it. Session review looks at what the agent did; a pre-pay check looks at the seller and the transaction before the agent signs, while it can still say no.</p>
 
+  <h3>Can a Managed Agent keep working while a payment waits for the owner&#x27;s approval?</h3>
+  <p>Yes, with async tools switched on for the session (async_tools enabled). Make the payment tool safe to call twice: one payment key per purchase, never a second payment with the same key, and the approval enforced in your own code, because Claude can in rare cases call the same tool again.</p>
+
   <h2>Sources</h2>
-  <p>Agent, vault and permission-policy fields from Anthropic's Claude Managed Agents documentation (beta, December 2026). Tool names and prices from <a href="https://presign-guard.fizzl.eu/llms.txt">presign-guard's llms.txt</a> and <a href="https://x402-doctor.fizzl.eu/llms.txt">x402 Doctor's llms.txt</a> on 9 December 2026.</p>
+  <p>Agent, vault and permission-policy fields from Anthropic's Claude Managed Agents documentation (beta, December 2026). Async tools and the quoted sentences from Anthropic's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">async tools documentation</a> (9 December 2026). Tool names and prices from <a href="https://presign-guard.fizzl.eu/llms.txt">presign-guard's llms.txt</a> and <a href="https://x402-doctor.fizzl.eu/llms.txt">x402 Doctor's llms.txt</a> on 9 December 2026.</p>
   <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 
