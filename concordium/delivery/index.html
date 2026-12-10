@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check a delivery proof | Fizzl</title>
+<meta name="description" content="Paste a Fizzl Pay reply and check, in your browser, that the answer you hold is the one delivered: its hash, its Merkle path, the day's root and that root on Concordium mainnet, with TypeSafe Jev's verdict.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/concordium/delivery/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css?v=20261204">
+<link rel="stylesheet" href="../ccd.css?v=20261127">
+<style>
+.pf{max-width:980px;margin:0 auto;padding:120px max(5%,16px) 70px;position:relative;z-index:2}
+.pf h1{font-size:clamp(30px,4.2vw,52px);letter-spacing:-2px;line-height:1.05;text-transform:none;margin:0 0 16px;text-wrap:balance}
+.pf .lead{color:var(--muted);font-size:16px;line-height:1.7;max-width:740px;margin:0 0 18px}
+.pf a{color:var(--mint)}
+.pf code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#dff;overflow-wrap:anywhere}
+.pf textarea{width:100%;min-height:180px;box-sizing:border-box;background:rgba(3,14,15,.72);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.pf textarea:focus{outline:none;border-color:var(--mint)}
+.pf .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 24px}
+.pf button{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 18px;font:inherit;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.pf button.go{border-color:var(--mint);color:var(--mint)}
+.pf button:disabled{opacity:.5;cursor:default}
+.dchecks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dchecks li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(3,14,15,.5)}
+.dchecks .m{font-weight:700;font-size:18px;line-height:1.2}
+.dchecks .ok .m{color:var(--mint)}.dchecks .bad{border-color:#ff6b6b}.dchecks .bad .m{color:#ff6b6b}.dchecks .wait .m{color:var(--muted)}
+.dchecks .t{font-size:15px;line-height:1.5}.dchecks .d{color:var(--muted);font-size:13px;line-height:1.6;margin-top:4px}
+.verdict{margin:22px 0 0;border:1px solid var(--mint);border-radius:18px;padding:18px 22px;font-size:17px;line-height:1.5}
+.verdict.bad{border-color:#ff6b6b}
+.how{margin-top:34px;color:var(--muted);font-size:14px;line-height:1.7}
+</style>
+</head>
+<body class="ccd">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+<main class="pf">
+  <div class="pill"><span class="pulse" aria-hidden="true"></span>CHECKED IN YOUR BROWSER</div>
+  <h1>Was the answer you paid for the one delivered?</h1>
+  <p class="lead">Paste the reply Fizzl Pay gave your agent. This page hashes the answer you hold, asks Fizzl Pay for the proof of that payment, follows the Merkle path to the day's root, and reads that root on Concordium mainnet. Nothing you paste leaves your browser; only the payment's key goes to Fizzl Pay.</p>
+  <label for="reply" class="lead" style="display:block;margin:0 0 6px">Fizzl Pay reply (JSON, with <code>answer</code> and <code>delivery</code>)</label>
+  <textarea id="reply" spellcheck="false" placeholder='{"delivered":true,"answer":{…},"delivery":{"key":"fzp:…","day":"2026-12-12","body_sha256":"…"}}'></textarea>
+  <div class="row"><button class="go" id="check" type="button">Check</button></div>
+  <ol class="dchecks" id="checks" aria-live="polite"></ol>
+  <div id="verdict" hidden></div>
+  <div class="how">
+    <p><b>How it is checked.</b> The answer's hash is SHA-256 of the <code>answer</code> field: the string itself, or <code>JSON.stringify(answer)</code>. Each record is a leaf <code>sha256(0x00 || JSON [key, record])</code>; nodes are <code>sha256(0x01 || left || right)</code>, records sorted by key, an odd node moves up. The day's root is registered on Concordium mainnet by the account <code>3t4YnWTT…</code> as <code>{"FZDL":1,…}</code>, the morning after, next to the Trust Index line. The record also holds TypeSafe Jev's verdict on whether the answer is what was paid for; it is inside the leaf, so it can't be changed later without breaking the proof.</p>
+  </div>
+</main>
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="../">Concordium</a> &nbsp; <a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a></div></footer>
+<script src="delivery.js?v=20261210"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
