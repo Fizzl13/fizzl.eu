@@ -92,7 +92,10 @@
       const p = await res.json().catch(() => null);
       if (!res.ok || !p || !p.record) { item('bad', 'Fizzl Pay has no proof for this payment', (p && p.error) || `HTTP ${res.status}`); return done(false, 'Not proven.'); }
       const inRecord = p.record.body_sha256 === mine;
-      item(inRecord ? 'ok' : 'bad', inRecord ? 'The record holds the hash of your answer' : 'The record holds another answer\'s hash', `record ${short(p.record.body_sha256)} · ${p.record.resource || ''} · HTTP ${p.record.status}`);
+      // The record names what was bought only as a hash of its URL (a record can be read by its public payment tx).
+      const url = reply.endpoint && typeof reply.endpoint.url === 'string' ? reply.endpoint.url : null;
+      const urlOk = url ? hex(await sha(enc.encode(url))) === p.record.resource_sha256 : null;
+      item(inRecord && urlOk !== false ? 'ok' : 'bad', !inRecord ? 'The record holds another answer\'s hash' : urlOk === false ? 'The record is for another endpoint' : 'The record holds the hash of your answer', `record ${short(p.record.body_sha256)} · ${url ? `${url} ${urlOk ? '(its hash matches)' : '(its hash does not match)'}` : 'endpoint hash ' + short(p.record.resource_sha256)} · HTTP ${p.record.status}`);
       // 3. Leaf and path to the day's root.
       let h = await sha(new Uint8Array([0]), enc.encode(JSON.stringify([p.key, p.record])));
       for (const step of p.path || []) {
@@ -118,7 +121,7 @@
           item(onChain ? 'ok' : 'bad', onChain ? 'Concordium mainnet holds this root for that day' : 'Concordium holds another root for that day', d);
         }
       }
-      const ok = sameAsReply && inRecord && inTree;
+      const ok = sameAsReply && inRecord && urlOk !== false && inTree;
       done(ok, ok ? (onChain ? 'Proven: this exact answer was delivered for this payment, and the day\'s root is on Concordium.' : 'Proven against Fizzl Pay\'s day root; the Concordium anchor follows the morning after.') : 'Not proven: see the red lines above.');
     } catch (err) {
       item('bad', 'The check could not finish', String(err && err.message || err));
