@@ -94,7 +94,9 @@
       const inRecord = p.record.body_sha256 === mine;
       // The record names what was bought only as a hash of its URL (a record can be read by its public payment tx).
       const url = reply.endpoint && typeof reply.endpoint.url === 'string' ? reply.endpoint.url : null;
-      const urlOk = url ? hex(await sha(enc.encode(url))) === p.record.resource_sha256 : null;
+      // Salted with resource_salt, which only the buyer got in its reply: sha256(salt ":" url).
+      const salt = typeof del.resource_salt === 'string' && /^[0-9a-f]{32}$/.test(del.resource_salt) ? del.resource_salt : null;
+      const urlOk = url ? hex(await sha(enc.encode(salt ? `${salt}:${url}` : url))) === p.record.resource_sha256 : null;
       item(inRecord && urlOk !== false ? 'ok' : 'bad', !inRecord ? 'The record holds another answer\'s hash' : urlOk === false ? 'The record is for another endpoint' : 'The record holds the hash of your answer', `record ${short(p.record.body_sha256)} · ${url ? `${url} ${urlOk ? '(its hash matches)' : '(its hash does not match)'}` : 'endpoint hash ' + short(p.record.resource_sha256)} · HTTP ${p.record.status}`);
       // 3. Leaf and path to the day's root.
       let h = await sha(new Uint8Array([0]), enc.encode(JSON.stringify([p.key, p.record])));
