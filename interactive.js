@@ -200,9 +200,9 @@
     { k: "cv resume experience ervaring", en: "CV and experience", nl: "Cv en ervaring", run: go("https://cv.fizzl.eu/") },
     { k: "lab experiments experimenten", en: "AI Lab", nl: "AI Lab", run: go("https://lab.fizzl.eu/") },
     { k: "atlas x402 map kaart galaxy sterren stars market markt", en: "x402 Atlas: the market as a galaxy", nl: "x402 Atlas: de markt als sterrenstelsel", hint: "live", run: go("https://atlas.fizzl.eu/") },
-    { k: "demo twin digital ask vraag", en: "Demo: Digital Twin", nl: "Demo: Digital Twin", hint: "live", run: go("https://digital-twin-ztpp.onrender.com/") },
-    { k: "demo replydesk mail email customer service klantenservice", en: "Demo: ReplyDesk", nl: "Demo: ReplyDesk", hint: "live", run: go("https://replydesk-kvu8.onrender.com/") },
-    { k: "demo process agent automation", en: "Demo: AI Process Agent", nl: "Demo: AI Process Agent", hint: "live", run: go("https://process-agent.onrender.com/") },
+    { k: "demo twin digital code", en: "Code: Digital Twin", nl: "Code: Digital Twin", hint: "↗", run: go("https://github.com/Fizzl13/digital-twin") },
+    { k: "demo replydesk mail email customer service klantenservice code", en: "Code: ReplyDesk", nl: "Code: ReplyDesk", hint: "↗", run: go("https://github.com/Fizzl13/replydesk") },
+    { k: "demo process agent automation code", en: "Code: AI Process Agent", nl: "Code: AI Process Agent", hint: "↗", run: go("https://github.com/Fizzl13/process-agent") },
     { k: "ichimoku signal trading btc crypto", en: "Ichimoku Signal", nl: "Ichimoku Signal", hint: "x402", run: go("https://ichimoku-signal.fizzl.eu/") },
     { k: "doctor x402 check endpoint", en: "x402 Doctor", nl: "x402 Doctor", hint: "x402", run: go("https://x402-doctor.fizzl.eu/") },
     { k: "presign guard wallet safety token", en: "presign-guard", nl: "presign-guard", hint: "x402", run: go("https://presign-guard.fizzl.eu/") },
@@ -249,7 +249,6 @@
       const q = input.value.trim().toLowerCase();
       const words = q.split(/\s+/).filter(Boolean);
       items = COMMANDS.filter((c) => !words.length || words.every((w) => (c.k + " " + c.en + " " + c.nl).toLowerCase().includes(w)));
-      if (q) items.push({ en: `Ask the Digital Twin: “${input.value.trim()}”`, nl: `Vraag de Digital Twin: “${input.value.trim()}”`, hint: "AI", run: () => askTwin(input.value.trim()) });
       if (q && items.length > 1 && words.length > 2) items.unshift(items.pop()); // a sentence: asking comes first
       sel = Math.min(sel, items.length - 1);
       list.replaceChildren(...items.map((c, i) => {
