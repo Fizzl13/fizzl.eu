@@ -367,3 +367,4 @@ rect.tlv-go{fill:var(--mint)}rect.tlv-caution{fill:#fdba74}rect.tlv-nogo{fill:#f
 /* IBM Plex (4 Dec 2026, Frits chose option B): condensed headings, mono labels */
 h1,h2,h3,.logo,.stat strong,.featured-copy h3,.tl-copy h3,.tl-stats strong{letter-spacing:-.5px}h1{font-weight:700;letter-spacing:-2px}
 .kicker,.eyebrow,.project-number,.btn{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px}
+.projects-note{color:var(--muted);max-width:720px;margin:-14px 0 28px;line-height:1.6}

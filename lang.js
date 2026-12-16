@@ -71,7 +71,7 @@
     "MORE FROM FIZZL": "MEER VAN FIZZL",
     "For sellers": "Voor verkopers",
     "Research": "Onderzoek",
-    "All 34 articles and guides, with search →": "Alle 34 artikelen en gidsen, met zoeken →",
+    "All 38 articles and guides, with search →": "Alle 38 artikelen en gidsen, met zoeken →",
     "START WITH THE WALLET →": "BEGIN MET DE WALLET →",
     "TRY THE TOOLS →": "PROBEER DE TOOLS →",
     "FOR SELLERS →": "VOOR VERKOPERS →",
@@ -174,6 +174,11 @@
     "A collection of AI, automation and digital projects and experiments.": "Een verzameling AI-, automatiserings- en digitale projecten en experimenten.",
     "VIEW PROJECT →": "BEKIJK PROJECT →",
 
+    // Projects on the homepage (15 Dec 2026: the live demos are offline)
+    "Before Fizzl I built AI workflows around customer service. Their live demos are offline for now; the source code of each is on GitHub.": "Voor Fizzl bouwde ik AI-workflows rond klantenservice. Hun live demo's staan nu uit; de broncode van elk staat op GitHub.",
+    "An AI version of my CV that answers questions about my work, by typing or by voice, only from what I wrote myself.": "Een AI-versie van mijn cv die vragen over mijn werk beantwoordt, getypt of met je stem, alleen vanuit wat ik zelf schreef.",
+    "Turns an incoming customer message into a professional draft reply, with the case type detected and a list of things to check before sending.": "Maakt van een binnenkomend klantbericht een professioneel conceptantwoord, met het type vraag herkend en een lijstje om te controleren voor het verzenden.",
+    "Analyses a customer request and proposes the next actions; fixed rules decide what runs, what needs approval and what waits for a person.": "Analyseert een klantverzoek en stelt de volgende stappen voor; vaste regels bepalen wat doorgaat, wat goedkeuring nodig heeft en wat op een mens wacht.",
     // Digital Twin widget
     "02 / LIVE AI DEMO": "02 / LIVE AI-DEMO", "Talk to the Digital Twin.": "Praat met de Digital Twin.", "FULL VERSION ↗": "VOLLEDIGE VERSIE ↗",
     "Customer retention": "Klantbehoud", "Skills": "Vaardigheden",
