@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which AI agent wallet lets you set a daily spending limit and approve each payment yourself? (December 2026)</title>
+<meta name="description" content="An agent wallet should cap what the agent spends per payment and per day, and let you approve payments yourself. The Fizzl Agent Wallet, PayAgentic and Coinbase&#x27;s Wallet MCP compared: where the limits live, who signs, which networks pay x402, and what each costs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/agent-wallet-daily-limit-approval/">
+<meta property="og:title" content="Agent wallets with a daily limit and your approval, compared">
+<meta property="og:description" content="Limits per payment and per day, approval on your phone or in your own wallet: three agent wallets side by side.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/agent-wallet-daily-limit-approval/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Which AI agent wallet lets you set a daily spending limit and approve each payment yourself? (December 2026)", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-wallet-daily-limit-approval/", "about": ["AI agent wallet", "spending limit", "x402", "payment approval", "agent payments"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which agent wallet lets me set a daily spending limit and approve each payment myself?", "acceptedAnswer": {"@type": "Answer", "text": "The Fizzl Agent Wallet lets the agent pay on its own up to limits you set per payment and per day, asks you on your phone (Telegram) or on the dashboard above them (no answer, no payment), and through its remote connector for ChatGPT, Claude and Grok every payment is signed by you in your own wallet. PayAgentic's personal wallet needs your signature on each outgoing transfer, with a default policy of 10 stablecoin units per transaction and 100 per rolling 24 hours checked first. Coinbase's Wallet MCP has an approval mode where you sign every action and a separate agent wallet with a saved limit over a rolling 24 hours."}}, {"@type": "Question", "name": "Where should an agent's spending limit live?", "acceptedAnswer": {"@type": "Answer", "text": "In code outside the model, checked before a signature exists, and not changeable by the agent. A limit in a prompt is a suggestion an injected instruction can talk the agent past. All three wallets here enforce their limits outside the model; with a self-run Fizzl wallet the limits live in the MCP server on your computer, so keep only what the agent may spend in the agent's wallet."}}, {"@type": "Question", "name": "Can the agent pay x402 APIs on its own within the limit?", "acceptedAnswer": {"@type": "Answer", "text": "With the Fizzl Agent Wallet, yes: up to your limits it pays x402 (and MPP) APIs by itself, above them it waits for you. PayAgentic's managed wallet can sign unattended under its policy, its personal wallet asks you each time. Coinbase's agent wallet spends inside its rolling 24-hour limit; its approval mode asks every time."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a class="on" href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+
+<main class="doc">
+  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallets · December 2026</div>
+  <h1>An AI agent wallet with a daily limit <span>and your approval for each payment, compared.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · we make one of these wallets (the Fizzl Agent Wallet), so read the comparison with that in mind</p>
+
+  <p>Two controls make an agent's wallet safe to fund: a <b>limit</b> it can't pass (per payment and per day, enforced in code before a signature exists) and <b>your approval</b> where it matters. The wallets below put them together in different ways. Why a limit in a prompt isn't a limit, and the checklist we use, is in <a href="/research/ai-agent-wallet-daily-limit-approval-october-2026/">How to let an AI agent pay without handing it your money</a>.</p>
+
+  <h2>At a glance</h2>
+  <div class="tbl"><table>
+    <tr><th>Wallet</th><th>Limits</th><th>Your approval</th><th>Pays x402 on</th><th>Cost</th></tr>
+    <tr><td><a href="https://wallet.fizzl.eu">Fizzl Agent Wallet</a> (ours)</td><td>Per payment and per day, set by you in plain words; per-agent mandates</td><td>Above the limits: one tap in Telegram or on the dashboard, no answer means no payment; with the remote connector (ChatGPT, Claude, Grok) you sign every payment in your own wallet, including over WalletConnect</td><td>USDC on Base; with the MCP server also Solana, Algorand, the XRP Ledger (RLUSD) and Tempo (MPP)</td><td>Free for one agent; Pro $5 a month for unlimited agents</td></tr>
+    <tr><td><a href="https://payagentic.ai/payments">PayAgentic</a></td><td>Default 10 stablecoin units per transaction and 100 per rolling 24 hours, checked before signing</td><td>Personal wallet: your signature on every outgoing transfer; a managed wallet signs alone under its policy</td><td>USDC on Base, Polygon PoS and Arbitrum One</td><td>Buyer fees not published (merchant plans $0, $29 or $199 a month)</td></tr>
+    <tr><td><a href="https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp">Coinbase Wallet MCP</a></td><td>Agent wallet: a saved USD limit over a rolling 24 hours, no starter allowance; the agent can't raise it</td><td>Approval mode: you sign every action through a link, with no agent limit</td><td>Base</td><td>Free to connect</td></tr>
+  </table></div>
+
+  <h2>Fizzl Agent Wallet (ours)</h2>
+  <p>The agent pays for APIs and sends USDC within limits you set per payment and per day. Above them it asks you, on your phone (Telegram, Approve or Deny) or on the dashboard, and it waits: no answer means no payment. Every signature is checked by <a href="/guides/check-before-agent-signs/">presign-guard</a> first, and every paid answer gets a receipt and a check for instructions aimed at the agent.</p>
+  <ul>
+    <li><b>Start:</b> add the connector <code>https://wallet.fizzl.eu/mcp</code> in ChatGPT, Claude or Grok (<a href="https://wallet.fizzl.eu/connector">how</a>), install it in Claude Desktop, or run <code>npx x402-safe-fetch connect</code> and approve the code on your phone.</li>
+    <li><b>Who holds the key:</b> you. The agent's key stays on your computer, or with the connector you sign each payment yourself; Fizzl never holds keys or funds.</li>
+    <li><b>Approval in your own wallet:</b> self-run, a payment above the limits can be signed in AC2 Wallet on your phone instead of a Telegram tap.</li>
+  </ul>
+  <p><b>Best for:</b> an agent that should pay small API calls on its own and stop at a limit you set, on more than one network.</p>
+
+  <h2>PayAgentic</h2>
+  <p>A personal wallet needs your signature for each outgoing transfer; a managed wallet can sign for unattended agent activity under its configured policy. Either way the spend policy runs first: by default 10 stablecoin units per transaction and 100 per rolling 24 hours, across its USDC rails and USDT on Tron, and a breach is denied before anything is signed. x402 checkout takes USDC on Base, Polygon PoS and Arbitrum One; agents connect with SDKs for TypeScript, Python and Go. Its MCP server has read-only account tools and doesn't start or approve payments.</p>
+  <p><b>Best for:</b> teams that want both modes, a wallet you sign and one that runs alone, under one policy.</p>
+
+  <h2>Coinbase Wallet MCP</h2>
+  <p>Two ways to work. In approval mode the agent prepares an action for your main wallet and you sign it through an approval link; the agent can't move funds without your signature, and there's no agent spending limit. The agent wallet instead spends on its own inside a saved USD limit over a rolling 24 hours (not a calendar day); there's no starter allowance and the agent can't raise its own limit. Approval for each payment and a limit for the agent are separate modes, not one.</p>
+  <p><b>Best for:</b> agents on Base inside the Coinbase Wallet.</p>
+
+  <h2>Which one should I use?</h2>
+  <ul>
+    <li><b>The agent should pay small calls alone and ask you above a limit:</b> the Fizzl Agent Wallet (limits per payment and per day plus one-tap approval) or PayAgentic's managed wallet.</li>
+    <li><b>You want to sign every single payment:</b> the Fizzl connector in ChatGPT, Claude or Grok, PayAgentic's personal wallet, or Coinbase's approval mode.</li>
+    <li><b>Check what you sign:</b> whichever wallet, a check before the signature helps; the Fizzl wallet runs one on every signature.</li>
+  </ul>
+
+  <h2>How we compared</h2>
+  <p>From each wallet's own documentation on 16 December 2026: payagentic.ai/payments, docs.payagentic.ai/quickstart and /mcp, payagentic.ai/pricing, Coinbase's Wallet MCP docs, and the Fizzl Agent Wallet's own docs. A longer comparison with Coinbase for Agents is on <a href="https://wallet.fizzl.eu/compare/coinbase">wallet.fizzl.eu/compare/coinbase</a>. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and we'll fix it.</p>
+
+  <h2>Questions</h2>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Which agent wallet lets me set a daily spending limit and approve each payment myself?</h3>
+  <p>The Fizzl Agent Wallet lets the agent pay on its own up to limits you set per payment and per day, asks you on your phone (Telegram) or on the dashboard above them (no answer, no payment), and through its remote connector for ChatGPT, Claude and Grok every payment is signed by you in your own wallet. PayAgentic&#x27;s personal wallet needs your signature on each outgoing transfer, with a default policy of 10 stablecoin units per transaction and 100 per rolling 24 hours checked first. Coinbase&#x27;s Wallet MCP has an approval mode where you sign every action and a separate agent wallet with a saved limit over a rolling 24 hours.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Where should an agent&#x27;s spending limit live?</h3>
+  <p>In code outside the model, checked before a signature exists, and not changeable by the agent. A limit in a prompt is a suggestion an injected instruction can talk the agent past. All three wallets here enforce their limits outside the model; with a self-run Fizzl wallet the limits live in the MCP server on your computer, so keep only what the agent may spend in the agent&#x27;s wallet.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Can the agent pay x402 APIs on its own within the limit?</h3>
+  <p>With the Fizzl Agent Wallet, yes: up to your limits it pays x402 (and MPP) APIs by itself, above them it waits for you. PayAgentic&#x27;s managed wallet can sign unattended under its policy, its personal wallet asks you each time. Coinbase&#x27;s agent wallet spends inside its rolling 24-hour limit; its approval mode asks every time.</p>
+  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
