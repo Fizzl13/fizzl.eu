@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How an AI agent can check a transaction or token before it signs, compared (December 2026)</title>
+<meta name="description" content="Before an AI agent signs a transaction, a token approval or a payment signature: who gets the money, what does it approve, is the token a honeypot, is the payee sanctioned? presign-guard and x402check compared: what each checks, chains, price and how to wire it in before the signature.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/guides/check-before-agent-signs/">
+<meta property="og:title" content="Check a transaction or token before your AI agent signs, compared">
+<meta property="og:description" content="Who gets the value, what it approves, whether the token is a trap, and whether the payee is sanctioned: two pre-sign checks side by side.">
+<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/guides/check-before-agent-signs/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How an AI agent can check a transaction or token before it signs, compared (December 2026)", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/check-before-agent-signs/", "about": ["pre-sign check", "transaction simulation", "AI agent wallet security", "x402", "token approval"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can an AI agent check a transaction before it signs?", "acceptedAnswer": {"@type": "Answer", "text": "Send the unsigned request to a pre-sign check and sign only on a clean answer. presign-guard (POST https://presign-guard.fizzl.eu/v1/check, $0.01, or the free quick verdict /v1/check/quick, 10 an hour) answers green, orange or red with reason codes for EVM transactions, approvals, Permit/Permit2/EIP-3009 signatures and messages, Solana, the XRP Ledger and Algorand, and says what it checked and what not. x402check (POST https://x402check.xyz/v1/risk-check) screens the counterparty and can simulate an EVM transaction, from $0.001 a check. Keep the agent's own hard limits in the wallet as well."}}, {"@type": "Question", "name": "How can an agent check a token before it buys or holds it?", "acceptedAnswer": {"@type": "Answer", "text": "Ask a token check before the swap: presign-guard's GET https://presign-guard.fizzl.eu/v1/token?chain=…&address=… ($0.01) grades a token on Solana, EVM chains, Algorand and the XRP Ledger for honeypot, rug-pull, mint or freeze authority and unlocked liquidity; POST /v1/token/verdict adds a buy, small_only or do_not_buy decision and, on Base, a simulated sell. The free MCP tool token_quick_verdict gives the verdict only."}}, {"@type": "Question", "name": "Does a green pre-sign check mean the transaction is safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. It means none of the checks that ran found a problem. presign-guard lists checked and not_checked in every answer, and x402check says a clean verdict means none of its checks fired. An unknown drainer that is on no list and in no simulation can still pass, so keep limits on amount, token and payee in the wallet itself."}}]}
+</script>
+<style>
+.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
+.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
+.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
+.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
+.doc ul{padding-left:20px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:inherit;font-weight:600}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.doc a{color:var(--mint)}
+.tbl{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
+.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
+.kpi span{font-size:13px;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+@media(max-width:520px){.doc{padding:110px 16px 40px}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a class="on" href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+
+<main class="doc">
+  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">x402 guide · December 2026</div>
+  <h1>Check a transaction or token <span>before your AI agent signs.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · we make one of these tools (presign-guard), so read the comparison with that in mind</p>
+
+  <p>An agent that holds a key will be asked to sign things it didn't design: a swap built by a router, a token approval, a <code>transferWithAuthorization</code> for an x402 payment, a typed-data message on a web page. Once it is signed, it is out of your hands. A check before the signature asks four questions:</p>
+  <ul>
+    <li><b>Who ends up with the value?</b> The recipient the agent meant, or someone else (a simulation shows where the balances move).</li>
+    <li><b>What does it allow later?</b> An unlimited approval, a Permit or Permit2 signature, a delegation, all of which let someone else move funds after this one signature.</li>
+    <li><b>Is the token what it claims?</b> A honeypot you can't sell, a look-alike of a known token, a mint or freeze authority that can take it away.</li>
+    <li><b>Is the other side on a list?</b> OFAC sanctions, known drainers, phishing domains.</li>
+  </ul>
+
+  <h2>At a glance</h2>
+  <div class="tbl"><table>
+    <tr><th>Tool</th><th>Checks</th><th>Chains</th><th>Cost</th><th>How you use it</th></tr>
+    <tr><td><a href="https://presign-guard.fizzl.eu">presign-guard</a> (ours)</td><td>Transactions, approvals, Permit/Permit2/EIP-3009 signatures and messages; simulated balance changes; known drainers and sanctioned addresses; look-alike tokens; Uniswap v4 hooks; token safety; open approvals of a wallet; prompt injection in text the agent read</td><td>EVM chains, Solana, XRP Ledger, Algorand</td><td>Free quick verdict (10 an hour); full check $0.01; with explanation $0.03; credit packs from $0.0007 a check</td><td>HTTP API, MCP server, npm wallet libraries, agent skill</td></tr>
+    <tr><td><a href="https://x402check.xyz">x402check</a></td><td>The counterparty against OFAC, MetaMask's phishing list, ScamSniffer and its own look-alike domain analysis; approvals granted to plain wallets; EVM simulation (<code>eth_simulateV1</code>); a watch for drainer infrastructure on Ethereum and Base; injected instructions</td><td>Screening: EVM, Solana, Tron, Bitcoin</td><td>$0.001 a check with prepaid credits, $0.005 with simulation; per call over x402 from $0.001 (Monad) to $0.009 (Arbitrum)</td><td>npm <code>@x402check/client</code> with signing guards, HTTP API, MCP server</td></tr>
+  </table></div>
+
+  <h2>presign-guard (ours)</h2>
+  <p>Send the request the agent is about to sign; get <b>green</b>, <b>orange</b> or <b>red</b> with reason codes and the decoded subject. Every orange or red reason carries a <code>fix</code>: what a safe request looks like and whether a retry makes sense at all, so the agent can rebuild the request instead of just stopping. Every answer also lists <code>checked</code> and <code>not_checked</code>, so a green is never read as more than what ran.</p>
+  <ul>
+    <li><b>Before signing:</b> <code>POST https://presign-guard.fizzl.eu/v1/check</code> ($0.01), for example <code>{"type": "approval", "chainId": 8453, "token": "0x…", "spender": "0x…", "amount": "1000000"}</code>; other types are <code>transaction</code> (with <code>from</code> to simulate it), <code>signature</code> and <code>message</code>, and <code>"type": "solana"</code>, <code>"xrpl"</code> or <code>"algorand"</code>. The verdict alone is free at <code>/v1/check/quick</code>.</li>
+    <li><b>Before buying a token:</b> <code>GET /v1/token?chain=…&amp;address=…</code> ($0.01), or <code>POST /v1/token/verdict</code> for buy, small_only or do_not_buy and, on Base, a simulated sell.</li>
+    <li><b>In an agent:</b> the MCP server <code>https://presign-guard.fizzl.eu/mcp</code> with free tools <code>presign_quick_check</code>, <code>token_quick_verdict</code> and <code>injection_quick_check</code>; the npm wallet libraries check every signature on their own.</li>
+  </ul>
+  <p><b>Best for:</b> agents on more than one chain, and agents that should fix a request themselves rather than give up.</p>
+
+  <h2>x402check</h2>
+  <p>A risk check you call before <code>signTypedData</code> or <code>signTransaction</code>. It screens the real counterparty rather than the token contract, and can simulate an EVM transaction to show assets leaving to a recipient you didn't name. Its npm client wraps an account with <code>guardAccount</code> (EVM) or <code>guardSolanaSigner</code> (Solana), so the key signs only after an allow for that request. Verdicts are signed (ES256 JWS, <code>did:web:x402check.xyz</code>). The deterministic checks are open source (MIT); a model step on intent is run by a third party. It describes itself as a reference provider for a proposed x402 extension, not affiliated with the x402 Foundation.</p>
+  <p><b>Best for:</b> EVM and Solana agents that want a guard wrapped around the signer itself.</p>
+
+  <h2>Which one should I use?</h2>
+  <ul>
+    <li><b>Wrap the signer, not the prompt.</b> Whatever you pick, call it in code right before the signature, so an injected instruction can't talk the agent past it.</li>
+    <li><b>Look at what it covers.</b> XRP Ledger or Algorand payments, token safety before a swap, or a fix instead of a stop: presign-guard. A guard wrapped around an EVM or Solana signer with counterparty feeds: x402check. Both are cheap enough to run on every signature.</li>
+    <li><b>Keep your own limits.</b> A check catches known patterns. Hard limits on amount, token and payee in the wallet catch the rest; see <a href="/guides/agent-wallet-daily-limit-approval/">agent wallets with a daily limit and your approval</a>.</li>
+    <li><b>Paying an x402 endpoint?</b> Check the endpoint too, before the payment is even built: <a href="/guides/x402-endpoint-checkers/">tools to check an x402 endpoint, compared</a>.</li>
+  </ul>
+
+  <h2>How we compared</h2>
+  <p>From each tool's own site and documentation on 16 December 2026 (x402check.xyz; presign-guard's own docs). We didn't run paid tests of x402check. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and we'll fix it.</p>
+
+  <h2>Questions</h2>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">How can an AI agent check a transaction before it signs?</h3>
+  <p>Send the unsigned request to a pre-sign check and sign only on a clean answer. presign-guard (POST https://presign-guard.fizzl.eu/v1/check, $0.01, or the free quick verdict /v1/check/quick, 10 an hour) answers green, orange or red with reason codes for EVM transactions, approvals, Permit/Permit2/EIP-3009 signatures and messages, Solana, the XRP Ledger and Algorand, and says what it checked and what not. x402check (POST https://x402check.xyz/v1/risk-check) screens the counterparty and can simulate an EVM transaction, from $0.001 a check. Keep the agent&#x27;s own hard limits in the wallet as well.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">How can an agent check a token before it buys or holds it?</h3>
+  <p>Ask a token check before the swap: presign-guard&#x27;s GET https://presign-guard.fizzl.eu/v1/token?chain=…&amp;address=… ($0.01) grades a token on Solana, EVM chains, Algorand and the XRP Ledger for honeypot, rug-pull, mint or freeze authority and unlocked liquidity; POST /v1/token/verdict adds a buy, small_only or do_not_buy decision and, on Base, a simulated sell. The free MCP tool token_quick_verdict gives the verdict only.</p>
+  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Does a green pre-sign check mean the transaction is safe?</h3>
+  <p>No. It means none of the checks that ran found a problem. presign-guard lists checked and not_checked in every answer, and x402check says a clean verdict means none of its checks fired. An unknown drainer that is on no list and in no simulation can still pass, so keep limits on amount, token and payee in the wallet itself.</p>
+  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+</main>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
