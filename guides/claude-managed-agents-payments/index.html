@@ -58,7 +58,7 @@
   <p class="meta">Frits Zwager, Fizzl · 9 December 2026 · presign-guard, x402 Doctor and the Agent Wallet, named below, are ours</p>
 
   <p>Claude Managed Agents run the agent loop for you, in Anthropic's cloud or in a sandbox you host. They now come with vaults for credentials, a pause switch and a daily review of sessions for risk. That review looks back at what an agent did. When the agent can pay, you also want a check <i>before</i> it signs: is this seller who it says it is, is the price what it advertised, does this transaction do what the agent thinks?</p>
-  <p>This guide adds two MCP servers that do that: <a href="https://presign-guard.fizzl.eu">presign-guard</a> (what is about to be signed) and <a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (the x402 endpoint about to be paid). The free tools need no key. The full checks are paid from a prepaid credit pack that sits in a vault.</p>
+  <p>This guide adds two MCP servers that do that: <a href="https://presign-guard.fizzl.eu">presign-guard</a> (what is about to be signed) and <a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (the x402 endpoint about to be paid). The free tools need no key and allow 10 calls an hour. The full checks are paid from a prepaid credit pack that sits in a vault.</p>
 
   <h2>1. How a Managed Agent reaches an MCP server</h2>
   <ul>
@@ -69,7 +69,7 @@
   </ul>
 
   <h2>2. The free version: no key</h2>
-  <p>Both services have a free endpoint with only the quick checks. presign-guard <code>/mcp/free</code>: <code>presign_quick_check</code>, <code>token_quick_verdict</code>, <code>injection_quick_check</code>. x402 Doctor <code>/mcp/free</code>: <code>x402_quick_check</code>, <code>x402_payee_check</code>, <code>x402_facilitator_status</code> and a few lookups. They answer green/orange/red (Doctor: go/caution/no_go), with a limit on calls per hour.</p>
+  <p>Both services have a free endpoint with only the quick checks, 10 calls an hour per caller (calls from Claude share a pool of 300 an hour). presign-guard <code>/mcp/free</code>: <code>presign_quick_check</code>, <code>token_quick_verdict</code>, <code>injection_quick_check</code>. x402 Doctor <code>/mcp/free</code>: <code>x402_quick_check</code>, <code>x402_payee_check</code>, <code>x402_facilitator_status</code> and a few lookups. They answer green/orange/red (Doctor: go/caution/no_go), with a limit on calls per hour.</p>
   <p>The agent definition, as you would send it to <code>POST /v1/agents</code>:</p>
   <div class="tbl"><pre>{
   &quot;name&quot;: &quot;Paying agent with checks&quot;,
