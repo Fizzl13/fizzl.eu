@@ -41,9 +41,16 @@
       // Version 3 (from 7 Dec 2026): the same CBOR text string holding exactly this compact JSON object.
       let o = null;
       try { o = JSON.parse(text); } catch { return null; }
-      if (!o || typeof o !== 'object' || Array.isArray(o) || o.FZTI !== 3) return null;
+      if (!o || typeof o !== 'object' || Array.isArray(o) || (o.FZTI !== 3 && o.FZTI !== 4)) return null;
       if (typeof o.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.day) || typeof o.root !== 'string' || !/^[0-9a-f]{64}$/.test(o.root)) return null;
       if (!Number.isInteger(o.records) || o.records < 0 || o.records > 999999999) return null;
+      // Version 4 (PQ step 2b): version 3 plus "pq" = sha256(root (32 bytes) || ML-DSA-65 signature bytes), so the
+      // line commits to the day's post-quantum cosignature.
+      if (o.FZTI === 4) {
+        if (typeof o.pq !== 'string' || !/^[0-9a-f]{64}$/.test(o.pq)) return null;
+        if (JSON.stringify({ FZTI: 4, index: 'x402 Trust Index', day: o.day, records: o.records, root: o.root, pq: o.pq, verify: 'fizzl.eu/concordium' }) !== text) return null;
+        return { version: 4, day: o.day, root: o.root, count: o.records, pq: o.pq, text, hex: hex.toLowerCase() };
+      }
       if (JSON.stringify({ FZTI: 3, index: 'x402 Trust Index', day: o.day, records: o.records, root: o.root, verify: 'fizzl.eu/concordium' }) !== text) return null;
       return { version: 3, day: o.day, root: o.root, count: o.records, text, hex: hex.toLowerCase() };
     }
@@ -290,10 +297,10 @@
       const x = onChain.hex;
       let rootSeg;
       if (onChain.version >= 2) {
-        $('v-bytes-h').textContent = onChain.version === 3 ? `ON CHAIN: THE ANCHOR TRANSACTION, ONE JSON TEXT (${x.length / 2} BYTES)` : `ON CHAIN: THE ANCHOR TRANSACTION, ONE LINE OF TEXT (${x.length / 2} BYTES)`;
+        $('v-bytes-h').textContent = onChain.version >= 3 ? `ON CHAIN: THE ANCHOR TRANSACTION, ONE JSON TEXT (${x.length / 2} BYTES)` : `ON CHAIN: THE ANCHOR TRANSACTION, ONE LINE OF TEXT (${x.length / 2} BYTES)`;
         seg('CBOR', x.slice(0, 4), `a text string of ${parseInt(x.slice(2, 4), 16)} bytes`);
         await sleep(180);
-        seg('FORMAT', '', `the x402 Trust Index, version ${onChain.version}`, '', onChain.version === 3 ? '"FZTI": 3, "index": "x402 Trust Index"' : 'FZTI/2 x402 Trust Index');
+        seg('FORMAT', '', `the x402 Trust Index, version ${onChain.version}`, '', onChain.version >= 3 ? `"FZTI": ${onChain.version}, "index": "x402 Trust Index"` : 'FZTI/2 x402 Trust Index');
         await sleep(180);
         seg('DAY', '', 'the day', '', onChain.day);
         await sleep(180);
@@ -301,6 +308,10 @@
         await sleep(180);
         rootSeg = seg('ROOT', '', 'the Merkle root of every record that day', '', onChain.root);
         await sleep(180);
+        if (onChain.pq) {
+          seg('PQ', '', 'sha256(root + the ML-DSA-65 signature): the post-quantum cosignature, committed on chain', '', onChain.pq);
+          await sleep(180);
+        }
         seg('VERIFY', '', 'where to check it', '', 'fizzl.eu/concordium');
       } else {
         $('v-bytes-h').textContent = 'ON CHAIN: THE 45 BYTES OF THE ANCHOR TRANSACTION (VERSION 1)';

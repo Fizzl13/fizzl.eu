@@ -62,10 +62,14 @@
       if (b[1] !== b.length - 2) continue;
       let o;
       try { o = JSON.parse(new TextDecoder().decode(b.subarray(2))); } catch { continue; }
-      if (!o || o.FZDL !== 1 || out.has(o.day)) continue;
-      const exact = JSON.stringify({ FZDL: 1, index: 'Fizzl deliveries', day: o.day, records: o.records, root: o.root, verify: 'fizzl.eu/concordium' });
+      if (!o || (o.FZDL !== 1 && o.FZDL !== 2) || out.has(o.day)) continue;
+      // Version 2 (PQ step 2b) adds "pq" = sha256(root (32 bytes) || ML-DSA-65 signature bytes) before "verify".
+      if (o.FZDL === 2 && !/^[0-9a-f]{64}$/.test(String(o.pq))) continue;
+      const exact = o.FZDL === 2
+        ? JSON.stringify({ FZDL: 2, index: 'Fizzl deliveries', day: o.day, records: o.records, root: o.root, pq: o.pq, verify: 'fizzl.eu/concordium' })
+        : JSON.stringify({ FZDL: 1, index: 'Fizzl deliveries', day: o.day, records: o.records, root: o.root, verify: 'fizzl.eu/concordium' });
       if (exact !== new TextDecoder().decode(b.subarray(2))) continue;
-      out.set(o.day, { root: o.root, count: o.records, tx: t.transactionHash });
+      out.set(o.day, { root: o.root, count: o.records, tx: t.transactionHash, pq: o.FZDL === 2 ? o.pq : null });
     }
     return out;
   }
