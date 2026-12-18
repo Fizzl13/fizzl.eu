@@ -574,9 +574,16 @@
       // Version 3 (from 7 Dec 2026): the same CBOR text string holding exactly this compact JSON object.
       let o = null;
       try { o = JSON.parse(text); } catch { return null; }
-      if (!o || typeof o !== 'object' || Array.isArray(o) || o.FZTI !== 3) return null;
+      if (!o || typeof o !== 'object' || Array.isArray(o) || (o.FZTI !== 3 && o.FZTI !== 4)) return null;
       if (typeof o.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.day) || typeof o.root !== 'string' || !/^[0-9a-f]{64}$/.test(o.root)) return null;
       if (!Number.isInteger(o.records) || o.records < 0 || o.records > 999999999) return null;
+      // Version 4 (PQ step 2b): version 3 plus "pq" = sha256(root (32 bytes) || ML-DSA-65 signature bytes), so the
+      // line commits to the day's post-quantum cosignature.
+      if (o.FZTI === 4) {
+        if (typeof o.pq !== 'string' || !/^[0-9a-f]{64}$/.test(o.pq)) return null;
+        if (JSON.stringify({ FZTI: 4, index: 'x402 Trust Index', day: o.day, records: o.records, root: o.root, pq: o.pq, verify: 'fizzl.eu/concordium' }) !== text) return null;
+        return { version: 4, day: o.day, root: o.root, count: o.records, pq: o.pq, text };
+      }
       if (JSON.stringify({ FZTI: 3, index: 'x402 Trust Index', day: o.day, records: o.records, root: o.root, verify: 'fizzl.eu/concordium' }) !== text) return null;
       return { version: 3, day: o.day, root: o.root, count: o.records, text };
     }
@@ -618,7 +625,7 @@
         fact('Transaction', short(top.tx, 8, 4), scanTx('mainnet', top.tx));
       }
       tick(proves, span > 0 && days.length === span, `${days.length} days in a row, ${first} to ${last}`, bucket);
-      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is in the "FZTI" format (version 1: 45 bytes; version 2, 6 Dec: one text line; version 3, from 7 Dec: a JSON text CCDScan shows)', bucket);
+      tick(proves, good.length > 0 && good.length === parsed.length, 'Every anchor is in the "FZTI" format (version 1: 45 bytes; version 2, 6 Dec: one text line; version 3, from 7 Dec: a JSON text CCDScan shows; version 4 adds the post-quantum commitment pq)', bucket);
       const ageH = top ? (Date.now() - top.time * 1000) / 3600000 : Infinity;
       tick(proves, ageH < 26, `The latest was written ${ageH < 1 ? 'less than an hour' : `${Math.round(ageH)} hours`} ago`, bucket);
       $('anchor-days').textContent = String(days.length);
