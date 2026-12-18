@@ -214,7 +214,8 @@
     const t = el('span', '', text);
     li.append(m, t);
     steps.append(li);
-    return { done(ok, more) { m.className = `m ${ok ? 'ok' : 'bad'}`; m.textContent = ok ? '✓' : '✗'; if (more) t.textContent = more; } };
+    // ok: true ✓, false ✗, null – (does not apply, e.g. a day before the post-quantum cosignature).
+    return { done(ok, more) { m.className = `m ${ok === null ? 'na' : ok ? 'ok' : 'bad'}`; m.textContent = ok === null ? '–' : ok ? '✓' : '✗'; if (more) t.textContent = more; } };
   }
   const LETTERS = { g: 'go', c: 'caution', n: 'no go', x: 'unreachable', '-': 'not checked' };
   function recordView(p) {
@@ -254,6 +255,54 @@
     requestAnimationFrame(() => d.classList.add('in'));
     return d;
   }
+  // ---- PQ step 3: the day's ML-DSA-65 cosignature, checked in the browser ------------------------------------------
+  // From 18 Dec 2026 each anchored root is also signed with ML-DSA-65 (NIST FIPS 204) over the UTF-8 bytes
+  // "agent-os-pq-attestation-v1:<root>" (Agent OS pq-hybrid-v1). x402-doctor serves the signature and public key
+  // (/api/v1/anchor-pq); the page trusts neither blindly: the key must hash to Fizzl's anchor key id pinned here, the
+  // signature is checked over the root read from the chain, and from FZTI 4 the line on chain must commit to it
+  // (pq = sha256(root || signature)). The library (verify only) loads from this site, only when the check runs.
+  const PQ_ANCHOR_KEY_ID = '4ea8590d7bd6192ef58fac7a5e530639bb090e63d125aa44572df98ed2d7965a';
+  const PQ_PREFIX = 'agent-os-pq-attestation-v1:';
+  let mlDsa = null;
+  function loadMlDsa() {
+    if (!mlDsa) mlDsa = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/concordium/vendor/ml-dsa65-0.7.1.min.js';
+      s.integrity = 'sha256-GIeNLe/atSq1VdgUIMcbccxrJ8QH41k+l6LZUf06+4I=';
+      s.onload = () => (window.FizzlMlDsa65 ? resolve(window.FizzlMlDsa65) : reject(new Error('the ML-DSA library did not start')));
+      s.onerror = () => { mlDsa = null; reject(new Error('the ML-DSA library did not load')); };
+      document.head.append(s);
+    });
+    return mlDsa;
+  }
+  const b64uToBytes = (s) => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(s).length + 3) % 4)), (c) => c.charCodeAt(0));
+  async function checkPq(day, onChain) {
+    const s5 = step('Checking the post-quantum cosignature (ML-DSA-65, NIST FIPS 204), in your browser…');
+    try {
+      const r = await getJson(`${DOCTOR}/api/v1/anchor-pq?day=${encodeURIComponent(day)}`);
+      const env = r.body && r.body.pq_cosignature;
+      if (r.status === 404 || (r.ok && !env)) { s5.done(null, 'This day was anchored before the post-quantum cosignature (they start on 18 Dec 2026).'); return; }
+      if (!r.ok || !env || typeof env.publicKeyBase64Url !== 'string' || typeof env.signatureBase64Url !== 'string') { s5.done(false, 'x402 Doctor did not send the cosignature right now; try again later.'); return; }
+      if (env.algorithm !== 'ML-DSA-65' || env.domainPrefix !== PQ_PREFIX) { s5.done(false, 'The cosignature is not an ML-DSA-65 attestation in the expected format.'); return; }
+      const pub = b64uToBytes(env.publicKeyBase64Url), sig = b64uToBytes(env.signatureBase64Url);
+      if (bytesToHex(await sha256(pub)) !== PQ_ANCHOR_KEY_ID) { s5.done(false, "Signed by a key that is not Fizzl's anchor key: don't rely on it."); return; }
+      const lib = await loadMlDsa();
+      const ok = lib.verify(sig, new TextEncoder().encode(PQ_PREFIX + onChain.root), pub);
+      if (!ok) { s5.done(false, 'The ML-DSA-65 signature does not verify over the root on chain.'); return; }
+      const keyNote = `Fizzl's anchor key ${PQ_ANCHOR_KEY_ID.slice(0, 8)}…`;
+      if (onChain.pq) {
+        const binds = bytesToHex(await sha256(hexToBytes(onChain.root), sig)) === onChain.pq;
+        s5.done(binds, binds
+          ? `The ML-DSA-65 signature over this root verifies with ${keyNote}, and the line on chain commits to exactly this signature.`
+          : 'The signature verifies, but the line on chain commits to a different signature.');
+      } else {
+        s5.done(true, `The ML-DSA-65 signature over this root verifies with ${keyNote}. (This day's line on chain predates the on-chain commitment to the signature.)`);
+      }
+    } catch (err) {
+      s5.done(false, `Could not check the post-quantum cosignature: ${err.message}.`);
+    }
+  }
+
   async function verify(url) {
     const go = $('v-go');
     go.disabled = true;
@@ -340,6 +389,7 @@
       } else v.textContent = "Don't rely on this record: it does not match the root on chain.";
       out.append(v);
       if (match) out.append(recordView(body));
+      if (match) await checkPq(body.day, onChain);
     } catch (err) {
       out.append(el('div', 'verdict bad', `Could not check it: ${err.message}. Try again in a minute.`));
     } finally {
