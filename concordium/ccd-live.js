@@ -208,6 +208,9 @@
 
   // ---- A record, proven in the browser ----------------------------------------------------------------------------
   const form = $('v-form'), steps = $('v-steps'), out = $('v-out'), proof = $('v-proof');
+  // The proof (path + bytes) folds: closed by default, the steps above already say what was checked.
+  const proofLabel = () => { $('v-proof-s').textContent = proof.open ? 'Hide the proof' : 'Show the proof: the path to the root and the bytes on chain'; };
+  proof.addEventListener('toggle', proofLabel);
   function step(text) {
     const li = el('li');
     const m = el('span', 'm wait', '…');
@@ -308,7 +311,7 @@
     go.disabled = true;
     steps.hidden = false; steps.textContent = '';
     out.textContent = '';
-    proof.hidden = true; $('v-ladder').textContent = ''; $('v-bytes').textContent = '';
+    proof.hidden = true; proof.open = false; proofLabel(); $('v-ladder').textContent = ''; $('v-bytes').textContent = '';
     try {
       const s1 = step('Asking x402 Doctor for the record and its path to the root…');
       const { status, body } = await getJson(`${DOCTOR}/api/trust/proof?url=${encodeURIComponent(url)}`);
