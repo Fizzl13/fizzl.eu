@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../style.css?v=20261204">
-<link rel="stylesheet" href="ccd.css?v=20261127">
+<link rel="stylesheet" href="ccd.css?v=20261219">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "name": "Trusted payments for AI agents on Concordium", "url": "https://fizzl.eu/concordium/", "description": "Check the seller's Verified by Concordium badge before an AI agent pays, pay without holding CCD for the fee, and check any x402 seller's daily record against the root registered on Concordium mainnet.", "image": "https://fizzl.eu/concordium/og.png", "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}}
 </script>
@@ -112,10 +112,13 @@
         <button type="submit" id="v-go">CHECK ON CHAIN →</button>
       </form>
       <ol class="steps" id="v-steps" hidden></ol>
-      <div class="proof" id="v-proof" hidden>
-        <div class="ladder-wrap"><div class="pk">THE PATH, COMPUTED IN YOUR BROWSER</div><ol class="ladder" id="v-ladder"></ol></div>
-        <div class="bytes-wrap"><div class="pk" id="v-bytes-h">ON CHAIN: THE ANCHOR TRANSACTION</div><div class="bytes" id="v-bytes"></div></div>
-      </div>
+      <details class="proof-d" id="v-proof" hidden>
+        <summary id="v-proof-s">Show the proof: the path to the root and the bytes on chain</summary>
+        <div class="proof">
+          <div class="ladder-wrap"><div class="pk">THE PATH, COMPUTED IN YOUR BROWSER</div><ol class="ladder" id="v-ladder"></ol></div>
+          <div class="bytes-wrap"><div class="pk" id="v-bytes-h">ON CHAIN: THE ANCHOR TRANSACTION</div><div class="bytes" id="v-bytes"></div></div>
+        </div>
+      </details>
       <div id="v-out"></div>
     </div>
 
@@ -210,7 +213,7 @@
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
 <script src="ccd-motion.js?v=20261112"></script>
-<script src="ccd-live.js?v=20261218"></script>
+<script src="ccd-live.js?v=20261219"></script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js"></script>
 </body>
