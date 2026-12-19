@@ -25,7 +25,7 @@
 .hero .lead{color:var(--muted);font-size:clamp(16px,1.4vw,18px);line-height:1.7;max-width:680px;margin:0 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .live{display:inline-flex;align-items:center;gap:10px;max-width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin:0 0 24px;background:rgba(2,12,13,.78);color:var(--text);font-size:13px;line-height:1.5;text-decoration:none;box-shadow:var(--glow);opacity:0;animation:ccdIn .7s .4s forwards}
-.live[hidden]{display:none}
+[hidden]{display:none!important} /* a class's display (e.g. .proof grid) must not show an element marked hidden */
 .live b{color:var(--mint);font-weight:600}
 .live code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#dff}
 
