@@ -113,13 +113,27 @@
       }
       if (tbody) {
         tbody.textContent = '';
-        for (const r of rows) {
+        // The table folds: the latest SHOWN anchors, the rest behind "Show all".
+        const SHOWN = 3, more = $('anchors-more');
+        for (const [i, r] of rows.entries()) {
           const tr = el('tr');
+          if (i >= SHOWN) { tr.className = 'more'; tr.hidden = true; }
           tr.append(el('td', '', r.day), el('td', 'n', n(r.count)));
           const root = el('td'); root.append(el('code', '', short(r.root)));
           const tx = el('td'); const a = el('a', '', `${r.tx.slice(0, 10)}… ↗`); Object.assign(a, { href: explorer(r.tx), target: '_blank', rel: 'noopener' }); tx.append(a);
           tr.append(root, tx);
           tbody.append(tr);
+        }
+        if (more && rows.length > SHOWN) {
+          const label = () => { more.textContent = more.getAttribute('aria-expanded') === 'true' ? `Show only the latest ${SHOWN}` : `Show all ${rows.length} anchors`; };
+          more.onclick = () => {
+            const open = more.getAttribute('aria-expanded') !== 'true';
+            more.setAttribute('aria-expanded', String(open));
+            for (const tr of tbody.querySelectorAll('tr.more')) tr.hidden = !open;
+            label();
+          };
+          label();
+          more.hidden = false;
         }
       }
     } catch {
