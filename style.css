@@ -368,3 +368,4 @@ rect.tlv-go{fill:var(--mint)}rect.tlv-caution{fill:#fdba74}rect.tlv-nogo{fill:#f
 h1,h2,h3,.logo,.stat strong,.featured-copy h3,.tl-copy h3,.tl-stats strong{letter-spacing:-.5px}h1{font-weight:700;letter-spacing:-2px}
 .kicker,.eyebrow,.project-number,.btn{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px}
 .projects-note{color:var(--muted);max-width:720px;margin:-14px 0 28px;line-height:1.6}
+.tl-city-more{margin:-8px 0 22px;font-size:14px}.tl-city-more a{color:var(--mint,#61f5c3);text-decoration:none;font-weight:600}.tl-city-more a:hover{text-decoration:underline}
