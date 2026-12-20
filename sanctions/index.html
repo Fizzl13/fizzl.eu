@@ -85,7 +85,7 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
   </ul>
   <p><a href="https://www.npmjs.com/package/presign-guard-payer-screen" target="_blank" rel="noopener">npm: presign-guard-payer-screen</a> · <a href="https://github.com/Fizzl13/x402-examples/tree/main/payer-screen" target="_blank" rel="noopener">source on GitHub</a></p>
 
-  <p>One payer to look at by hand? The free <a href="https://x402-doctor.fizzl.eu/payer-check">payer check</a> on x402 Doctor follows its USDC back to the wallet that funded it, counts how many other wallets checked there came from the same funder, and screens both against this list (Base only, a few free checks a day).</p>
+  <p>One payer to look at by hand? The free <a href="https://x402-doctor.fizzl.eu/payer-check">payer check</a> on x402 Doctor follows its USDC back to whoever funded it, counts how many wallets checked there share that funder, and screens both against this list (Base only, a few free checks a day).</p>
 
   <h2 id="agents">For agents that pay: never pay a sanctioned seller</h2>
   <ul>
