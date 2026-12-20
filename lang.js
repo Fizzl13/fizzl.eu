@@ -94,6 +94,8 @@
     "New: pay in USDC on NEAR →": "Nieuw: betaal in USDC op NEAR →",
     "Open models with a wallet →": "Open modellen met een wallet →",
     "FACILITATOR FOR SELLERS ↗": "FACILITATOR VOOR VERKOPERS ↗",
+    "PAYER CHECK: WHO FUNDED THIS WALLET? ↗": "PAYER CHECK: WIE VULDE DEZE WALLET? ↗",
+    "Another 3D view: who funded the wallet that pays you? Open the payer check →": "Nog een 3D-weergave: wie vulde de wallet die jou betaalt? Open de payer check →",
     "VIEW MY WORK →": "BEKIJK MIJN WERK →",
     "LIKE": "VIND IK LEUK", "LIKED": "GELIKET",
     "Years Experience": "Jaar ervaring", "Focus Area": "Focusgebied", "Learning Mindset": "Leergierig",

@@ -85,6 +85,8 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
   </ul>
   <p><a href="https://www.npmjs.com/package/presign-guard-payer-screen" target="_blank" rel="noopener">npm: presign-guard-payer-screen</a> · <a href="https://github.com/Fizzl13/x402-examples/tree/main/payer-screen" target="_blank" rel="noopener">source on GitHub</a></p>
 
+  <p>One payer to look at by hand? The free <a href="https://x402-doctor.fizzl.eu/payer-check">payer check</a> on x402 Doctor follows its USDC back to the wallet that funded it, shows whether other payers share that funder, and screens both against this list (Base only, 3 free checks a day).</p>
+
   <h2 id="agents">For agents that pay: never pay a sanctioned seller</h2>
   <ul>
     <li><b><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> preflight</b> ($0.001, also an MCP tool): before your agent pays an x402 or MPP endpoint, it screens the seller's payout address (<code>payTo</code>, or the MPP recipient). A listed address answers <code>no_go</code> with reason <code>payto_sanctioned</code> and the SDN entry. <a href="https://www.npmjs.com/package/x402-safe-fetch" target="_blank" rel="noopener">x402-safe-fetch</a> runs it before every payment and never pays a <code>no_go</code>.</li>
@@ -135,6 +137,7 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
   <ul>
     <li><a href="https://presign-guard.fizzl.eu/">presign-guard</a>: safety checks for agents that pay and sign</li>
     <li><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>: is this x402 API safe to pay, and why is my 402 broken</li>
+    <li><a href="https://x402-doctor.fizzl.eu/payer-check">Payer check</a>: who funded the wallet that pays you, and do many payers share one funder</li>
     <li><a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a>: spending limits your agent can't talk its way past</li>
   </ul>
 </main>
