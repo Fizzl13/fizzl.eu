@@ -1,7 +1,8 @@
 // Fizzl brain: the anonymous shape of the private memory repository every agent session starts with, as a 3D brain.
 // graph.json (made by fizzl-brain/scripts/public-graph.py) holds per file only a category, its length in lines, how
 // many days ago it changed and which files it points to. No names, no text.
-// The cortex is a procedural point cloud (folds from layered sine noise, a midline fissure, cerebellum and stem);
+// The cortex is procedural (folds from layered sine noise, a midline fissure, cerebellum and stem): a thin glass
+// surface that catches the light on its folds, with a dust of points on it;
 // the files are neurons placed in a region per category; links are curved axons with impulses running along them.
 (function () {
   'use strict';
@@ -50,6 +51,17 @@
 
   // ---------- the cortex: a procedural brain surface as points ----------
   var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(20261118);
+  // The grooves of the cerebrum (0 none, 1 deepest): narrow winding lines where a warped wave crosses zero, as real sulci
+  // wander, and the two large ones every brain has (the lateral fissure along the side and the central sulcus).
+  function groove(x, y, z) {
+    var u = x + 0.13 * Math.sin(5.1 * y + 2.0 * z + 0.6) + 0.05 * Math.sin(11.0 * z + 4.0 * x), v = y + 0.13 * Math.sin(4.7 * z + 2.3 * x + 1.9) + 0.05 * Math.sin(12.0 * x + 3.0 * y), w = z + 0.13 * Math.sin(5.6 * x + 1.6 * y + 3.1);
+    var a = Math.sin(9.4 * u) * Math.cos(8.8 * v) + Math.sin(9.1 * v) * Math.cos(8.6 * w) + Math.sin(8.9 * w) * Math.cos(9.4 * u);
+    var g = Math.exp(-Math.pow(a / 0.28, 2));
+    var side = Math.min(1, Math.max(0, (Math.abs(z) - 0.3) * 4));
+    var lat = Math.exp(-Math.pow((y + 0.07 + 0.30 * x + 0.03 * Math.sin(9 * x)) / 0.05, 2)) * side * Math.min(1, Math.max(0, (x + 0.55) * 4)) * Math.min(1, Math.max(0, (0.95 - x) * 4));
+    var cen = Math.exp(-Math.pow((x - 0.16 + 0.34 * y + 0.05 * Math.sin(8 * y + 1)) / 0.045, 2)) * Math.min(1, Math.max(0, (y - 0.02) * 5));
+    return Math.min(1, Math.max(g, lat * 1.0, cen * 0.9));
+  }
   function folds(x, y, z) {
     // Layered warped sines: ridges (gyri) and grooves (sulci) that wander like real ones.
     var a = Math.sin(8.5 * x + 2.6 * Math.sin(5.3 * y + 1.7)) + Math.sin(8.5 * y + 2.6 * Math.sin(5.3 * z + 0.4)) + Math.sin(8.5 * z + 2.6 * Math.sin(5.3 * x + 2.2));
@@ -65,8 +77,8 @@
     var fiss = Math.exp(-Math.pow(z / 0.11, 2)) * Math.max(0, dy + 0.1); // midline fissure
     y -= 0.16 * fiss;
     z += (z >= 0 ? 1 : -1) * 0.035;                                       // the two hemispheres stand apart
-    var f = folds(x, y, z);
-    var k = 1 + 0.042 * f;
+    var d = groove(x, y, z), f = 0.62 - 1.35 * d + 0.12 * folds(x, y, z);
+    var k = 1.012 - 0.062 * d;
     return { p: [x * k, y * k, z * k], f: f, fiss: fiss };
   }
   function cerebellum(dx, dy, dz) {
@@ -113,9 +125,52 @@
       '}'].join('\n'),
     fragmentShader: [
       'uniform sampler2D uTex; uniform float uDim; uniform vec3 uDeep; uniform vec3 uRidge; varying float vA; varying float vS;',
-      'void main(){ vec4 t = texture2D(uTex, gl_PointCoord); vec3 c = mix(uDeep, uRidge, clamp(vS,0.0,1.0)); gl_FragColor = vec4(c, t.a * vA * 0.8 * uDim); }'].join('\n')
+      'void main(){ vec4 t = texture2D(uTex, gl_PointCoord); vec3 c = mix(uDeep, uRidge, clamp(vS,0.0,1.0)); gl_FragColor = vec4(c, t.a * vA * 0.5 * uDim); }'].join('\n')
   });
   brain.add(new THREE.Points(cortexGeo, cortexMat));
+
+  // The same surface as thin glass: the folds catch a light from above, the edge glows, the middle stays clear enough to
+  // look inside. Two passes, the far side first, so the back of the brain shows faintly through the front.
+  var glassU = { uDim: cortexMat.uniforms.uDim, uLight: { value: new THREE.Vector3(-0.45, 0.8, 0.4).normalize() } };
+  function glassMat(side, strength) {
+    return new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: side,
+      uniforms: Object.assign({ uK: { value: strength } }, glassU),
+      vertexShader: 'attribute float shade; varying vec3 vN; varying vec3 vV; varying float vS; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalMatrix * normal; vV = -mv.xyz; vS = shade; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: [
+        'uniform vec3 uLight; uniform float uDim; uniform float uK; varying vec3 vN; varying vec3 vV; varying float vS;',
+        'void main(){',
+        '  vec3 n = normalize(vN), v = normalize(vV); if (dot(n, v) < 0.0) n = -n;',
+        '  float f = clamp(1.0 - dot(n, v), 0.0, 1.0);',
+        '  float lit = max(0.0, dot(n, uLight));',
+        '  float spec = pow(max(0.0, dot(reflect(-uLight, n), v)), 26.0);',
+        '  float ridge = smoothstep(0.25, 1.0, vS);',
+        '  vec3 c = vec3(0.03, 0.21, 0.17) * (0.25 + 1.05 * lit) * ridge + vec3(0.16, 0.78, 0.60) * pow(f, 2.6) * (0.25 + 0.75 * ridge) + vec3(0.60, 1.0, 0.86) * spec * 0.30 * ridge;',
+        '  c *= uK * uDim; float a = max(c.r, max(c.g, c.b));',                // light only: the page behind stays visible
+        '  gl_FragColor = vec4(c / max(a, 1e-4), a);',
+        '}'].join('\n')
+    });
+  }
+  function shell(fn, cols, rows) {
+    var g = new THREE.SphereGeometry(1, cols, rows), p = g.attributes.position, sh = [], k;
+    for (k = 0; k < p.count; k++) {
+      var l = Math.hypot(p.getX(k), p.getY(k), p.getZ(k)), z = p.getZ(k) / l, q = fn(p.getX(k) / l, p.getY(k) / l, Math.abs(z) < 1e-9 ? 0 : z); // the seam falls in one half
+      p.setXYZ(k, q.p[0], q.p[1], q.p[2]); sh.push(Math.max(0.06, 0.5 + 0.62 * q.f - 0.55 * q.fiss));
+    }
+    g.setAttribute('shade', new THREE.Float32BufferAttribute(sh, 1));
+    g.computeVertexNormals();
+    var N = g.attributes.normal, w = cols + 1;                              // one normal where the sphere's first and last column meet
+    for (k = 0; k <= rows; k++) {
+      var a = k * w, b = a + cols, nx = N.getX(a) + N.getX(b), ny = N.getY(a) + N.getY(b), nz = N.getZ(a) + N.getZ(b), m = Math.hypot(nx, ny, nz) || 1;
+      N.setXYZ(a, nx / m, ny / m, nz / m); N.setXYZ(b, nx / m, ny / m, nz / m);
+    }
+    return g;
+  }
+  [shell(cerebrum, small ? 200 : 320, small ? 130 : 210), shell(cerebellum, small ? 72 : 120, small ? 60 : 110)].forEach(function (g) {
+    var back = new THREE.Mesh(g, glassMat(THREE.BackSide, 0.16)), front = new THREE.Mesh(g, glassMat(THREE.FrontSide, 0.6));
+    back.renderOrder = -2; front.renderOrder = -1;                      // before the neurons, so those keep their colour
+    brain.add(back); brain.add(front);
+  });
 
   // Faint dust inside the skull, drifting, and a deep glow at the centre.
   var dustPos = [];
@@ -134,7 +189,7 @@
 
   // ---------- the files: neurons ----------
   var nodes = [], edges = [], groupCount = {}, hitMeshes = [], tags = [];
-  var neuronGeo = new THREE.SphereGeometry(1, 20, 14);
+  var neuronGeo = new THREE.SphereGeometry(1, 24, 18);
   var hitGeo = new THREE.SphereGeometry(1, 8, 6);
   var tip = document.getElementById('tip'), card = document.getElementById('card'), legend = document.getElementById('legend');
 
@@ -143,6 +198,25 @@
     if (e > 1) p.multiplyScalar(1 / Math.sqrt(e));
     if (p.y < -0.42 && p.x > -0.6) p.y = -0.42;
   }
+
+  // A neuron: a small lit cell with a bright nucleus and a coloured rim, darker when it lies deeper in the brain.
+  function cellMat(col) {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: { uCol: { value: col }, uOp: { value: 1 }, uFlash: { value: 0 }, uNear: cellDepth.uNear, uLight: glassU.uLight },
+      vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vD; uniform float uNear; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalMatrix * normal; vV = -mv.xyz; vD = clamp((-mv.z - uNear) / 2.4, 0.0, 1.0); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: [
+        'uniform vec3 uCol; uniform vec3 uLight; uniform float uOp; uniform float uFlash; varying vec3 vN; varying vec3 vV; varying float vD;',
+        'void main(){',
+        '  vec3 n = normalize(vN), v = normalize(vV); float face = clamp(dot(n, v), 0.0, 1.0), lit = max(0.0, dot(n, uLight));',
+        '  float rim = pow(1.0 - face, 2.2), spec = pow(max(0.0, dot(reflect(-uLight, n), v)), 34.0), nucleus = smoothstep(0.80, 1.0, face);',
+        '  vec3 c = uCol * (0.24 + 0.72 * lit) + uCol * rim * 0.8 + vec3(1.0) * spec * 0.75;',
+        '  c += mix(uCol, vec3(1.0), 0.45) * nucleus * (0.22 + 1.1 * uFlash);',
+        '  gl_FragColor = vec4(c * mix(1.12, 0.42, vD), uOp);',
+        '}'].join('\n')
+    });
+  }
+  var cellDepth = { uNear: { value: 3.4 } };
 
   function build(data) {
     var byGroup = {};
@@ -159,7 +233,7 @@
         if (!G.sides && g !== 'craft' && g !== 'core' && Math.abs(p.z) < 0.08) p.z += (k % 2 ? -1 : 1) * 0.12;
         if (n.label === 'The map') p.set(1.08, 0.36, 0);
         inside(p);
-        var size = 0.022 + 0.014 * Math.sqrt(Math.min(n.lines, 600) / 60);
+        var size = 0.019 + 0.0115 * Math.sqrt(Math.min(n.lines, 600) / 60);
         if (n.label === 'The map') size *= 1.4;
         nodes.push({ d: n, g: g, G: G, p: p, size: size, flash: 0, links: [], fresh: n.age != null && n.age < 1 ? 1 : n.age != null && n.age < 7 ? 0.5 : 0 });
       });
@@ -173,7 +247,7 @@
 
     nodes.forEach(function (n) {
       var col = new THREE.Color(n.G.color);
-      var body = new THREE.Mesh(neuronGeo, new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color('#ffffff'), 0.55), transparent: true, opacity: 1 }));
+      var body = new THREE.Mesh(neuronGeo, cellMat(col));
       body.scale.setScalar(n.size); body.position.copy(n.p); brain.add(body);
       var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
       glow.position.copy(n.p); brain.add(glow);
@@ -192,7 +266,7 @@
       pts.forEach(function (_, k) { var c = a.col.clone().lerp(b.col, k / (pts.length - 1)); cols.push(c.r, c.g, c.b); });
       var geo = new THREE.BufferGeometry().setFromPoints(pts);
       geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-      var base = kind === 'link' ? 0.42 : 0.12;
+      var base = kind === 'link' ? 0.2 : 0.07;
       var line = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: base, depthWrite: false, blending: THREE.AdditiveBlending }));
       brain.add(line);
       var e = { a: a, b: b, curve: curve, line: line, base: base, kind: kind };
@@ -215,7 +289,7 @@
     Object.keys(byGroup).forEach(function (g) {
       var G = GROUPS[g] || GROUPS.core, members = nodes.filter(function (n) { return n.g === g; });
       var c = new THREE.Vector3(); members.forEach(function (n) { c.add(n.p); }); c.multiplyScalar(1 / members.length);
-      c.y += g === 'routines' ? -0.3 : g === 'contacts' ? -0.28 : 0.3;
+      c.y += g === 'routines' ? -0.36 : g === 'contacts' ? -0.36 : 0.36;
       if (g !== 'core') addTag(G.name, c, G.color, false);
     });
     nodes.forEach(function (n) { if (n.d.label && n.d.label !== 'Readme' && n.d.label !== 'Index') addTag(n.d.label, n.p.clone().add(new THREE.Vector3(0, n.size + 0.06, 0)), '#eafff7', true); });
@@ -244,7 +318,7 @@
 
   function addTag(text, pos, color, root) {
     var el = document.createElement('div'); el.className = 'btag' + (root ? ' root' : ''); el.textContent = text; el.style.setProperty('--c', color);
-    document.body.appendChild(el); tags.push({ el: el, p: pos, root: root });
+    document.body.appendChild(el); tags.push({ el: el, p: pos, root: root, w: 0, h: 0, o: 0 });
   }
 
   // ---------- impulses: signals running along the axons ----------
@@ -274,7 +348,7 @@
     nodes.forEach(function (n) { n.dim = on(n) ? 1 : 0.12; });
     edges.forEach(function (e) {
       var lit = !n0 && !g0 ? 1 : n0 ? (e.a === n0 || e.b === n0 ? 2.2 : 0.06) : (e.a.g === g0 && e.b.g === g0 ? 2 : e.a.g === g0 || e.b.g === g0 ? 1.2 : 0.06);
-      e.line.material.opacity = Math.min(0.95, e.base * lit);
+      e.line.material.opacity = Math.min(0.95, e.base * lit * (lit > 1 ? 1.7 : 1));
     });
     cortexMat.uniforms.uDim.value = n0 || g0 ? 0.65 : 1;
     [].forEach.call(legend.querySelectorAll('.chip'), function (b) { b.classList.toggle('on', b.dataset.g === (g0 || (n0 && n0.g))); });
@@ -463,20 +537,22 @@
     var w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     // On wide screens the brain sits right of the text; on phones it is centred and a bit further away.
-    camera.setViewOffset(w, h, w > 900 ? -w * 0.12 : 0, w > 900 ? 0 : -h * 0.115, w, h);
-    // Far enough that the whole brain (about 3.1 units long) fits the width, at least 4.6.
-    var fit = Math.max(4.6, 1.5 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect));
+    camera.setViewOffset(w, h, w > 900 ? -w * 0.14 : 0, w > 900 ? 0 : -h * 0.115, w, h);
+    // Far enough that the whole brain (about 3.1 units long) fits the width, at least 4.9.
+    var fit = Math.max(4.9, 1.5 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect));
     distTo = Math.max(2.4, Math.min(fit * 1.8, distTo * fit / fitDist)); fitDist = fit;
     scene.fog.density = 0.055 * 4.6 / fit;
     camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tags.forEach(function (t) { t.w = 0; }); });
+  addEventListener('resize', function () { tags.forEach(function (t) { t.w = 0; }); });
 
-  var clock = new THREE.Clock(), running = true, tmp = new THREE.Vector3();
-  document.addEventListener('visibilitychange', function () { running = !document.hidden; sound.pause(document.hidden); if (running) { clock.getDelta(); loop(); } });
+  var clock = new THREE.Clock(), running = true, raf = 0, tmp = new THREE.Vector3();
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; sound.pause(document.hidden); cancelAnimationFrame(raf); if (running) { clock.getDelta(); loop(); } });
   function loop() {
     if (!running) return;
-    requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
     var dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
     idle += dt;
     if (yawTo != null) { yaw += (yawTo - yaw) * Math.min(1, dt * 3.2); pitch += (pitchTo - pitch) * Math.min(1, dt * 3.2); if (Math.abs(yawTo - yaw) < 0.002) yawTo = pitchTo = null; }
@@ -485,17 +561,18 @@
     dist += (distTo - dist) * Math.min(1, dt * 6);
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 0.05, Math.cos(yaw) * Math.cos(pitch) * dist);
     camera.lookAt(0, -0.05, 0);
-    cortexMat.uniforms.uTime.value = time;
+    cortexMat.uniforms.uTime.value = time; cellDepth.uNear.value = dist - 1.2;
     dust.rotation.y = time * 0.02;
     core.material.opacity = 0.18 + 0.05 * Math.sin(time * 0.8);
 
     nodes.forEach(function (n) {
       var breathe = n.fresh ? 1 + 0.18 * n.fresh * Math.sin(time * 2.4 + n.d.id) : 1;
       n.flash *= Math.pow(0.04, dt);
-      var g = n.size * (5.6 + 3 * n.fresh) * breathe * (1 + n.flash * 0.9) * (focus.node === n ? 1.5 : 1);
+      var g = n.size * (4.2 + 2 * n.fresh) * breathe * (1 + n.flash * 0.9) * (focus.node === n ? 1.5 : 1);
       n.glow.scale.set(g, g, 1);
-      n.glow.material.opacity = (0.55 + 0.35 * n.fresh + 0.3 * n.flash) * (n.dim == null ? 1 : n.dim);
-      n.body.material.opacity = n.dim == null ? 1 : Math.max(0.1, n.dim);
+      n.glow.material.opacity = (0.16 + 0.2 * n.fresh + 0.4 * n.flash) * (n.dim == null ? 1 : n.dim);
+      n.body.material.uniforms.uOp.value = n.dim == null ? 1 : Math.max(0.1, n.dim);
+      n.body.material.uniforms.uFlash.value = n.flash;
     });
 
     for (var k = 0; k < IMAX; k++) {
@@ -512,16 +589,22 @@
     // Floating labels: projected each frame, faded when they are on the far side of the brain.
     var w = innerWidth, h = innerHeight;
     brain.updateMatrixWorld();
-    tags.forEach(function (t) {
+    var placed = [], own = function (t) { return !!focus.group && t.el.textContent === GROUPS[focus.group].name; };
+    (focus.group ? tags.slice().sort(function (a, b) { return own(b) - own(a); }) : tags).forEach(function (t) { // the chosen region's label first
       tmp.copy(t.p).applyMatrix4(brain.matrixWorld);
       var depth = tmp.clone().sub(camera.position).length();
       tmp.project(camera);
       var x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
       var far = Math.max(0, Math.min(1, (depth - (dist - 0.6)) / 1.4));
-      var o = (1 - far * 0.85) * (t.root ? 0.9 : 0.8);
-      if (focus.group && !t.root) o *= t.el.textContent === GROUPS[focus.group].name ? 1.2 : 0.3;
-      t.el.style.opacity = tmp.z < 1 ? o.toFixed(2) : 0;
-      t.el.style.transform = 'translate(' + (x - t.el.offsetWidth / 2).toFixed(1) + 'px,' + (y - 6).toFixed(1) + 'px)';
+      var o = (1 - far * 0.5) * (t.root ? 0.95 : 1);
+      if (focus.group && !t.root) o *= own(t) ? 1.2 : 0.3;
+      if (!t.w) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
+      // A label that would cover an earlier one fades out (region names come first).
+      var bx = x - t.w / 2, by = y - t.h / 2, hit = placed.some(function (q) { return bx < q[0] + q[2] + 6 && bx + t.w + 6 > q[0] && by < q[1] + q[3] + 4 && by + t.h + 4 > q[1]; });
+      if (!hit) placed.push([bx, by, t.w, t.h]);
+      t.o += ((hit || tmp.z >= 1 ? 0 : o) - t.o) * Math.min(1, dt * 8);
+      t.el.style.opacity = t.o.toFixed(2);
+      t.el.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px)';
     });
     if (hover && !pointers.size) pickHover();
 

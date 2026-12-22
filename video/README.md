@@ -8,10 +8,13 @@ To change it, edit `globe.html` (colours, globe position `cx`/`cy`/`R`, number o
 cd video
 npm i playwright            # once; uses its Chromium
 node render.mjs             # writes ../bg-video.mp4 and poster.png (frame 0)
-ffmpeg -i poster.png -q:v 4 ../globe-poster.jpg
 ```
 
 `render.mjs` needs `ffmpeg` on the PATH (or `FFMPEG=/path/to/ffmpeg`).
+
+## Hero globe and its still
+
+The home page draws the globe live (`../globe.js`). Its still, `globe-poster.jpg`, now comes from that same script: `node video/poster.mjs`; raise the `?v=` in `style.css` after making a new one. Which dots are land is worked out by `globe-mask.mjs` from Natural Earth coastlines (public domain) and pasted into `globe.js`.
 
 ## Link preview image
 
