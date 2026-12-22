@@ -140,20 +140,21 @@
       fragmentShader: [
         'uniform vec3 uLight; uniform float uDim; uniform float uK; varying vec3 vN; varying vec3 vV; varying float vS;',
         'void main(){',
-        '  vec3 n = normalize(vN), v = normalize(vV); if (!gl_FrontFacing) n = -n;',
-        '  float f = 1.0 - max(0.0, dot(n, v));',
+        '  vec3 n = normalize(vN), v = normalize(vV); if (dot(n, v) < 0.0) n = -n;',
+        '  float f = clamp(1.0 - dot(n, v), 0.0, 1.0);',
         '  float lit = max(0.0, dot(n, uLight));',
         '  float spec = pow(max(0.0, dot(reflect(-uLight, n), v)), 26.0);',
         '  float ridge = smoothstep(0.25, 1.0, vS);',
         '  vec3 c = vec3(0.03, 0.21, 0.17) * (0.25 + 1.05 * lit) * ridge + vec3(0.16, 0.78, 0.60) * pow(f, 2.6) * (0.25 + 0.75 * ridge) + vec3(0.60, 1.0, 0.86) * spec * 0.30 * ridge;',
-        '  gl_FragColor = vec4(c * uK * uDim, 1.0);',
+        '  c *= uK * uDim; float a = max(c.r, max(c.g, c.b));',                // light only: the page behind stays visible
+        '  gl_FragColor = vec4(c / max(a, 1e-4), a);',
         '}'].join('\n')
     });
   }
   function shell(fn, cols, rows) {
     var g = new THREE.SphereGeometry(1, cols, rows), p = g.attributes.position, sh = [], k;
     for (k = 0; k < p.count; k++) {
-      var l = Math.hypot(p.getX(k), p.getY(k), p.getZ(k)), q = fn(p.getX(k) / l, p.getY(k) / l, p.getZ(k) / l);
+      var l = Math.hypot(p.getX(k), p.getY(k), p.getZ(k)), z = p.getZ(k) / l, q = fn(p.getX(k) / l, p.getY(k) / l, Math.abs(z) < 1e-9 ? 0 : z); // the seam falls in one half
       p.setXYZ(k, q.p[0], q.p[1], q.p[2]); sh.push(Math.max(0.06, 0.5 + 0.62 * q.f - 0.55 * q.fiss));
     }
     g.setAttribute('shade', new THREE.Float32BufferAttribute(sh, 1));
@@ -207,7 +208,7 @@
       fragmentShader: [
         'uniform vec3 uCol; uniform vec3 uLight; uniform float uOp; uniform float uFlash; varying vec3 vN; varying vec3 vV; varying float vD;',
         'void main(){',
-        '  vec3 n = normalize(vN), v = normalize(vV); float face = max(0.0, dot(n, v)), lit = max(0.0, dot(n, uLight));',
+        '  vec3 n = normalize(vN), v = normalize(vV); float face = clamp(dot(n, v), 0.0, 1.0), lit = max(0.0, dot(n, uLight));',
         '  float rim = pow(1.0 - face, 2.2), spec = pow(max(0.0, dot(reflect(-uLight, n), v)), 34.0), nucleus = smoothstep(0.80, 1.0, face);',
         '  vec3 c = uCol * (0.24 + 0.72 * lit) + uCol * rim * 0.8 + vec3(1.0) * spec * 0.75;',
         '  c += mix(uCol, vec3(1.0), 0.45) * nucleus * (0.22 + 1.1 * uFlash);',
@@ -547,11 +548,11 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tags.forEach(function (t) { t.w = 0; }); });
   addEventListener('resize', function () { tags.forEach(function (t) { t.w = 0; }); });
 
-  var clock = new THREE.Clock(), running = true, tmp = new THREE.Vector3();
-  document.addEventListener('visibilitychange', function () { running = !document.hidden; sound.pause(document.hidden); if (running) { clock.getDelta(); loop(); } });
+  var clock = new THREE.Clock(), running = true, raf = 0, tmp = new THREE.Vector3();
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; sound.pause(document.hidden); cancelAnimationFrame(raf); if (running) { clock.getDelta(); loop(); } });
   function loop() {
     if (!running) return;
-    requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
     var dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
     idle += dt;
     if (yawTo != null) { yaw += (yawTo - yaw) * Math.min(1, dt * 3.2); pitch += (pitchTo - pitch) * Math.min(1, dt * 3.2); if (Math.abs(yawTo - yaw) < 0.002) yawTo = pitchTo = null; }
@@ -588,15 +589,15 @@
     // Floating labels: projected each frame, faded when they are on the far side of the brain.
     var w = innerWidth, h = innerHeight;
     brain.updateMatrixWorld();
-    var placed = [];
-    tags.forEach(function (t) {
+    var placed = [], own = function (t) { return !!focus.group && t.el.textContent === GROUPS[focus.group].name; };
+    (focus.group ? tags.slice().sort(function (a, b) { return own(b) - own(a); }) : tags).forEach(function (t) { // the chosen region's label first
       tmp.copy(t.p).applyMatrix4(brain.matrixWorld);
       var depth = tmp.clone().sub(camera.position).length();
       tmp.project(camera);
       var x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
       var far = Math.max(0, Math.min(1, (depth - (dist - 0.6)) / 1.4));
       var o = (1 - far * 0.5) * (t.root ? 0.95 : 1);
-      if (focus.group && !t.root) o *= t.el.textContent === GROUPS[focus.group].name ? 1.2 : 0.3;
+      if (focus.group && !t.root) o *= own(t) ? 1.2 : 0.3;
       if (!t.w) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
       // A label that would cover an earlier one fades out (region names come first).
       var bx = x - t.w / 2, by = y - t.h / 2, hit = placed.some(function (q) { return bx < q[0] + q[2] + 6 && bx + t.w + 6 > q[0] && by < q[1] + q[3] + 4 && by + t.h + 4 > q[1]; });

@@ -65,6 +65,7 @@
         '  gl_FragColor = vec4(c, 0.93);',
         '}'].join('\n')
     }));
+    sea.material.depthWrite = true; // the Earth hides the payments on its far side
     globe.add(sea);
 
     // The land: one flat disc of light a point, lying on the sphere (so it narrows towards the edge).
@@ -127,7 +128,7 @@
       '  float a = (line + tail * 0.9 + tip) * uFade;',
       '  gl_FragColor = vec4(mix(vec3(0.30, 0.95, 0.72), vec3(0.90, 1.0, 0.96), clamp(tail * tail + tip, 0.0, 1.0)), min(1.0, a));',
       '}'].join('\n');
-    var RING_F = 'uniform float uAge; varying vec2 vP; void main(){ float d = length(vP); float r = uAge; float ring = exp(-pow((d - r) * 14.0, 2.0)) * (1.0 - uAge); float core = exp(-d * d * 90.0) * 0.95; gl_FragColor = vec4(vec3(0.55, 1.0, 0.85), clamp(ring + core, 0.0, 1.0)); }';
+    var RING_F = 'uniform float uAge; varying vec2 vP; void main(){ float d = length(vP); float r = uAge; float q = (d - r) * 14.0; float ring = exp(-q * q) * (1.0 - uAge); float core = exp(-d * d * 90.0) * 0.95; gl_FragColor = vec4(vec3(0.55, 1.0, 0.85), clamp(ring + core, 0.0, 1.0)); }';
     var ringGeo = new THREE.PlaneGeometry(0.2, 0.2);
     function pin(p) {
       var m = new THREE.Mesh(ringGeo, mat({ uniforms: { uAge: { value: 1 } }, blending: ADD, vertexShader: 'varying vec2 vP; void main(){ vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }', fragmentShader: RING_F }));
@@ -178,24 +179,24 @@
       renderer.render(scene, camera);
     }
 
-    var running = true, onScreen = true, last = performance.now(), t = 0, shown = false;
+    var running = true, onScreen = true, last = performance.now(), t = 0, shown = false, raf = 0;
     function frame(now) {
       if (!running) return;
       var dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
       lean.x += (lean.tx - lean.x) * dt * 2.5; lean.y += (lean.ty - lean.y) * dt * 2.5;
       draw(t);
       if (!shown) { shown = true; canvas.classList.add('on'); }
-      requestAnimationFrame(frame);
+      raf = requestAnimationFrame(frame);
     }
     function setRunning() {
       var want = onScreen && !document.hidden;
-      if (want && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
-      else if (!want) running = false;
+      if (want && !running) { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+      else if (!want) { running = false; cancelAnimationFrame(raf); }
     }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; setRunning(); }).observe(hero);
     document.addEventListener('visibilitychange', setRunning);
     if (window.GLOBE_POSTER) { window.GLOBE_POSTER(draw); return; } // video/poster.mjs draws one frame
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
 
   function load() {
