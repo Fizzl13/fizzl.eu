@@ -18,4 +18,4 @@ The home page draws the globe live (`../globe.js`). Its still, `globe-poster.jpg
 
 ## Link preview image
 
-`og-image.jpg` (1200×630) is the picture LinkedIn, X and WhatsApp show when fizzl.eu is shared. It comes from `og/og.html`: open it in a browser at 1200×630 and take a screenshot. It shows Fizzl, not a person (since 23 Oct 2026); after changing it, raise the `?v=` on every page that links it (fizzl.eu, gateway, and ai, lab and projects in fizzl-subsites), or X and LinkedIn keep the old one. It uses the site's fonts from jsDelivr and the globe poster as background.
+`og-image.jpg` (1200×630) is the picture LinkedIn, X and WhatsApp show when fizzl.eu is shared. It shows FIZZL.EU, the line "Checked payments for AI agents" and part of the home page's globe (since 22 Dec 2026): a frame of the real globe (`globe.js`), zoomed in, with the site's fonts on top. Keep the lower left corner free, because X puts the page title there. After changing it, raise the `?v=` on every page that links it (fizzl.eu, gateway, and ai, lab and projects in fizzl-subsites), or X and LinkedIn keep the old one.
