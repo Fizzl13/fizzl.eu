@@ -218,10 +218,13 @@
 
   function load() {
     if (window.THREE) return start();
-    var s = document.createElement('script');
+    var s = document.querySelector('script[src*="three.min.js"]'); // on its way for the logo
+    if (s) return s.addEventListener('load', start);
+    s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
     s.async = true;
     s.onload = start;
+    s.onerror = function () { s.remove(); }; // so the logo can try again
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') setTimeout(load, 0);
