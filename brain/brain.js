@@ -15,6 +15,7 @@
   var THREE = window.THREE;
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = Math.min(innerWidth, innerHeight) < 700;
+  var LOW = matchMedia('(min-width:560px) and (max-height:500px) and (pointer:coarse)'); // a phone on its side, as in the CSS
 
   var GROUPS = {
     core:     { name: 'Core',      one: 'Core file', color: '#61f5c3', at: [1.02, 0.28, 0.0],   spread: 0.20, about: 'The map every session reads first, the standing rules, decisions and lessons learned.' },
@@ -365,7 +366,7 @@
   function title(n) { return n.d.label && n.d.label !== 'Readme' && n.d.label !== 'Index' ? n.d.label : n.d.label === 'Index' ? n.G.name + ' index' : n.G.one; }
   function focusNode(n) {
     focus.node = n; focus.group = null; applyFocus();
-    if (!n) { card.hidden = true; return; }
+    if (!n) { card.hidden = true; place(); return; }
     // Turn the brain so the chosen neuron faces the viewer, clear of the card.
     var want = Math.atan2(n.p.x, n.p.z); want += Math.round((yaw - want) / (Math.PI * 2)) * Math.PI * 2;
     sound.select(n); yawTo = want; pitchTo = Math.max(-0.5, Math.min(0.6, Math.atan2(n.p.y, 3) + 0.15)); vYaw = vPitch = 0;
@@ -376,10 +377,11 @@
       '<p>' + n.G.about + ' Its name and text stay private.</p>';
     card.hidden = false;
     card.querySelector('button').onclick = function () { focusNode(null); };
+    place();
   }
   function focusGroup(g) {
     focus.group = g; focus.node = null; applyFocus();
-    if (!g) { card.hidden = true; return; }
+    if (!g) { card.hidden = true; place(); return; }
     sound.region(g);
     var G = GROUPS[g], members = nodes.filter(function (n) { return n.g === g; });
     var lines = members.reduce(function (s, n) { return s + n.d.lines; }, 0);
@@ -390,6 +392,7 @@
       '<p>' + G.about + '</p>';
     card.hidden = false;
     card.querySelector('button').onclick = function () { focusGroup(null); };
+    place();
   }
   addEventListener('keydown', function (e) { if (e.key === 'Escape') { focusNode(null); } });
 
@@ -420,7 +423,8 @@
     pointers.delete(e.pointerId); if (pointers.size < 2) pinch0 = 0;
     if (!pointers.size) {
       canvas.classList.remove('dragging');
-      if (downAt && moved < 7) { var n = pick(e.clientX, e.clientY); if (n) focusNode(focus.node === n ? null : n); else if (focus.node || focus.group) focusNode(null); }
+      var finger = e.pointerType !== 'mouse';
+      if (downAt && e.type === 'pointerup' && moved < (finger ? 12 : 7)) { var n = pick(e.clientX, e.clientY) || (finger ? near(e.clientX, e.clientY, 26) : null); if (n) focusNode(focus.node === n ? null : n); else if (focus.node || focus.group) focusNode(null); }
       downAt = null;
     }
   }
@@ -432,6 +436,17 @@
   function pick(x, y) {
     ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
     var hits = ray.intersectObjects(hitMeshes, false); return hits.length ? hits[0].object.userData.node : null;
+  }
+  // A fingertip is bigger than a neuron: the nearest one within r pixels, on the side that faces the viewer.
+  function near(x, y, r) {
+    var best = null, w = innerWidth, h = innerHeight, q = new THREE.Vector3();
+    nodes.forEach(function (n) {
+      n.body.getWorldPosition(q); if (q.distanceTo(camera.position) > dist + 0.35) return;
+      q.project(camera);
+      var d = Math.hypot((q.x * 0.5 + 0.5) * w - x, (-q.y * 0.5 + 0.5) * h - y);
+      if (d < r) { r = d; best = n; }
+    });
+    return best;
   }
   function pickHover() {
     var n = pick(mouse.x, mouse.y);
@@ -518,7 +533,7 @@
   function fitIntro() {
     var root = document.documentElement;
     root.classList.remove('fit-1', 'fit-2', 'fit-3');
-    if (innerWidth <= 800 || statsEl.hidden) return;
+    if (innerWidth <= 800 || LOW.matches || statsEl.hidden) return;
     for (var s = 1; s <= 4 && introEl.getBoundingClientRect().bottom > statsEl.getBoundingClientRect().top - 16; s++) root.classList.add('fit-' + s);
   }
   addEventListener('resize', fitIntro);
@@ -533,19 +548,42 @@
   if (location.hash === '#about') showAbout(true);
 
   // ---------- frame loop ----------
+  // Where the brain sits. Wide screens: right of the text. Phones: in the free part of the screen, between the title and the
+  // numbers, or above the card when one is open (the title and the numbers then step aside). Phones on their side: between
+  // the title and the regions, or the open card.
+  var offX = 0, offXTo = 0, offY = 0, offYTo = 0;
+  function place() {
+    var w = stage.clientWidth, h = stage.clientHeight, low = LOW.matches, phone = low || w <= 800, picked = phone && !card.hidden, tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    document.documentElement.classList.toggle('picked', picked);
+    // Far enough that the whole brain (about 3.1 units long) fits the width, at least 4.9.
+    var fit = Math.max(4.9, 1.5 / (tan * (w / h)));
+    if (low) {
+      var l = introEl.getBoundingClientRect().right + 6, r = (picked ? card : legend).getBoundingClientRect().left - 6;
+      if (!(r - l > 120)) r = w - 16;
+      fit = Math.max(1.6 * w / ((r - l) * tan * (w / h)), 1.22 * h / (tan * (h - 90)));
+      offXTo = w / 2 - (l + r) / 2; offYTo = h / 2 - (82 + h - 8) / 2;
+    } else if (phone) {
+      var introB = introEl.getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--intro-b', introB + 'px');
+      var top = picked ? 84 : introB + 8, bottom = picked ? card.getBoundingClientRect().top - 8 : statsEl.hidden ? h - 100 : statsEl.getBoundingClientRect().top - 8;
+      fit = Math.max(1.6 / (tan * (w / h)), 1.22 * h / (tan * Math.max(120, bottom - top))); // and its 2.4 units of height fit the gap
+      offXTo = 0; offYTo = h / 2 - (top + bottom) / 2;
+    } else { offXTo = w > 900 ? -w * 0.14 : 0; offYTo = w > 900 ? 0 : -h * 0.115; }
+    distTo = Math.max(2.4, Math.min(fit * 1.8, distTo * fit / fitDist)); fitDist = fit;
+    scene.fog.density = 0.055 * 4.6 / fit;
+  }
+  function look(k) { // moves the picture k of the way to its place
+    var w = stage.clientWidth, h = stage.clientHeight;
+    offX += (offXTo - offX) * k; offY += (offYTo - offY) * k;
+    camera.setViewOffset(w, h, offX, offY, w, h);
+  }
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    // On wide screens the brain sits right of the text; on phones it is centred and a bit further away.
-    camera.setViewOffset(w, h, w > 900 ? -w * 0.14 : 0, w > 900 ? 0 : -h * 0.115, w, h);
-    // Far enough that the whole brain (about 3.1 units long) fits the width, at least 4.9.
-    var fit = Math.max(4.9, 1.5 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect));
-    distTo = Math.max(2.4, Math.min(fit * 1.8, distTo * fit / fitDist)); fitDist = fit;
-    scene.fog.density = 0.055 * 4.6 / fit;
-    camera.updateProjectionMatrix();
+    place(); look(1);
   }
   addEventListener('resize', resize); resize();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tags.forEach(function (t) { t.w = 0; }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tags.forEach(function (t) { t.w = 0; }); resize(); });
   addEventListener('resize', function () { tags.forEach(function (t) { t.w = 0; }); });
 
   var clock = new THREE.Clock(), running = true, raf = 0, tmp = new THREE.Vector3();
@@ -559,6 +597,7 @@
     if (!pointers.size) { yaw += vYaw; pitch = Math.max(-1.1, Math.min(1.1, pitch + vPitch)); vYaw *= 0.93; vPitch *= 0.9; }
     if (!reduced && idle > 2.5 && !focus.node) yaw += dt * 0.09 * Math.min(1, (idle - 2.5) / 2);
     dist += (distTo - dist) * Math.min(1, dt * 6);
+    if (Math.abs(offYTo - offY) > 0.2 || Math.abs(offXTo - offX) > 0.2) look(Math.min(1, dt * 6));
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 0.05, Math.cos(yaw) * Math.cos(pitch) * dist);
     camera.lookAt(0, -0.05, 0);
     cortexMat.uniforms.uTime.value = time; cellDepth.uNear.value = dist - 1.2;
@@ -612,6 +651,6 @@
   }
 
   fetch('graph.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
-    build(data); applyFocus(); fitIntro(); loop();
+    build(data); applyFocus(); fitIntro(); resize(); loop();
   }).catch(function () { document.getElementById('fallback').hidden = false; loop(); });
 })();
