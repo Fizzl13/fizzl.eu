@@ -99,7 +99,7 @@
     const url = $('tl-url').value.trim();
     const btn = $('tl-diagnose');
     if (!url) return;
-    btn.disabled = true; btn.textContent = 'CHECKING…';
+    btn.disabled = true; btn.textContent = 'Checking…';
     $('tl-doctor-out').hidden = false;
     $('tl-doctor-overall').replaceChildren(muted('Calling the endpoint the way a paying agent would…'));
     $('tl-doctor-checks').replaceChildren();
@@ -117,7 +117,7 @@
       }));
     } catch (err) {
       $('tl-doctor-overall').replaceChildren(muted(err.message));
-    } finally { btn.disabled = false; btn.textContent = 'CHECK ENDPOINT →'; }
+    } finally { btn.disabled = false; btn.textContent = 'Check endpoint'; }
   });
 
   // presign-guard: free quick token verdict.
@@ -174,6 +174,6 @@
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!opened) openTab('presign'); }
     }, { rootMargin: '300px' }) : null;
-    if (io) io.observe($('tools')); else openTab('presign');
+    if (io) io.observe(document.querySelector('.tl-tabs') || $('tools')); else openTab('presign');
   }
 })();

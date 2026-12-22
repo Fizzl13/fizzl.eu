@@ -182,13 +182,13 @@
   if (svg) {
     const NS = 'http://www.w3.org/2000/svg';
     const NODES = {
-      agent: { t: 'AI agent', s: 'wants an answer', k: 'BUYER' },
-      seller: { t: 'Seller', s: 'x402, badge in its card', k: 'SELLER' },
-      doctor: { t: 'x402 Doctor', s: 'checks the seller', k: 'CHECK' },
-      registry: { t: 'Agent Registry', s: 'Concordium mainnet', k: 'IDENTITY' },
-      phone: { t: "Owner's phone", s: 'Concordium app', k: 'APPROVE' },
-      facilitator: { t: 'Facilitator', s: 'sponsors the fee', k: 'PAY' },
-      chain: { t: 'Concordium', s: 'memo = receipt', k: 'PROVE' },
+      agent: { t: 'AI agent', s: 'wants an answer', k: 'Buyer' },
+      seller: { t: 'Paid API', s: 'x402, badge in its card', k: 'Seller' },
+      doctor: { t: 'x402 Doctor', s: 'checks the seller', k: 'Check' },
+      registry: { t: 'Agent Registry', s: 'Concordium mainnet', k: 'Identity' },
+      phone: { t: "Owner's phone", s: 'Concordium app', k: 'Approve' },
+      facilitator: { t: 'Facilitator', s: 'sponsors the fee', k: 'Pay' },
+      chain: { t: 'Concordium', s: 'memo = receipt', k: 'Prove' },
     };
     const LAYOUTS = {
       wide: { w: 1010, h: 520, bw: 180, bh: 104, at: { doctor: [300, 30], registry: [580, 30], agent: [30, 208], seller: [800, 208], phone: [300, 386], facilitator: [580, 386], chain: [800, 386] } },
@@ -206,7 +206,7 @@
       { a: 'chain', b: 'seller', p: 'prove', tag: 'paid · memo = receipt', text: "The seller is paid. The memo is the fingerprint of the receipt: what was bought, for how much, from whom." },
       { a: 'seller', b: 'agent', p: 'prove', tag: 'answer + receipt', text: "The answer arrives with a receipt the chain can prove. A complaint about this seller now counts only from people who really paid it." },
     ];
-    const PHASES = { check: 'CHECK', pay: 'PAY', prove: 'PROVE' };
+    const PHASES = { check: 'Check', pay: 'Pay', prove: 'Prove' };
     let L, rects, edges, packet, tag, tagText, tagBox, step = -1, running = false, timer = 0, raf2 = 0;
     const el = (n, attrs, parent) => { const e = document.createElementNS(NS, n); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
     function build() {

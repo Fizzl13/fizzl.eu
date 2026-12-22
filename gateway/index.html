@@ -16,16 +16,16 @@
 <link rel="canonical" href="https://fizzl.eu/gateway/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=30">
 <style>
 .gw-hero{padding:150px 5% 70px;position:relative;z-index:2}
 .gw-hero h1{font-size:clamp(48px,6.5vw,92px);letter-spacing:-4px;line-height:.92;text-transform:none;max-width:900px}
 .gw-hero h1 span{color:var(--mint);-webkit-text-stroke:0}
-.gw-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase}
+.gw-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px}
 .gw-rails{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;max-width:900px}
 .gw-rail{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(3,14,15,.7)}
 .gw-rail strong{display:block;font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:18px}
-.gw-rail small{color:var(--muted);font-size:12px}
+.gw-rail small{color:var(--muted);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(145deg,rgba(8,25,25,.72),rgba(2,7,8,.72))}
 .step:before{counter-increment:s;content:"0" counter(s);display:block;color:var(--mint);font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:26px;margin-bottom:26px}
@@ -43,15 +43,15 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more on"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a class="on" aria-current="page" href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
 <header class="gw-hero">
   <div class="gw-pill">Pilot · first sellers</div>
   <h1>Get paid by <span>every</span> AI agent.</h1>
   <p class="lead">Put Fizzl Gateway in front of your API. Agents that pay with x402 and agents that pay with MPP can then all buy from you, and every payment goes straight to your own wallet.</p>
   <div class="actions">
-    <a class="btn primary js-interest" href="#interest">GET EARLY ACCESS →</a>
-    <a class="btn secondary" href="https://x402-doctor.fizzl.eu/" target="_blank" rel="noopener">CHECK YOUR ENDPOINT FREE →</a>
+    <a class="btn primary js-interest" href="#interest">Get early access →</a>
+    <a class="btn secondary" href="https://x402-doctor.fizzl.eu/" target="_blank" rel="noopener">Check your endpoint free →</a>
   </div>
   <div class="gw-rails">
     <div class="gw-rail"><strong>x402 · Base</strong><small>USDC, Coinbase CDP</small></div>
@@ -103,8 +103,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
   <h2 style="margin-bottom:18px">Want x402 and MPP on your API?</h2>
   <p class="lead" style="max-width:760px">Send the URL of your paid endpoint (or the API you'd like to charge for). We'll run a free Doctor check and tell you what it takes.</p>
   <div class="actions">
-    <a class="btn primary js-interest" id="mailInterest" href="mailto:frits@fizzl.eu?subject=Fizzl%20Gateway%20early%20access">EMAIL US →</a>
-    <a class="btn secondary js-interest" href="https://x.com/x402fizzl" target="_blank" rel="noopener">DM ON X →</a>
+    <a class="btn primary js-interest" id="mailInterest" href="mailto:frits@fizzl.eu?subject=Fizzl%20Gateway%20early%20access">Email me →</a>
+    <a class="btn secondary js-interest" href="https://x.com/x402fizzl" target="_blank" rel="noopener">Message me on X →</a>
   </div>
 </section>
 
@@ -126,6 +126,6 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--mint)}
   });
 })();
 </script>
-<script src="/menu.js"></script>
+<script src="/menu.js?v=30"></script>
 </body>
 </html>

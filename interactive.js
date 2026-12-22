@@ -50,7 +50,7 @@
   document.head.append(css);
 
   /* ---------- 1a. Light network in the hero ---------- */
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".hero:not(.hero-globe)"); // the globe is enough
   if (hero) {
     const canvas = document.createElement("canvas");
     canvas.className = "fx-net";
@@ -312,6 +312,9 @@
   function renderLive() {
     if (!stats || !stats.today) return;
     const n = stats.today.requests, trend = stats.btc && stats.btc.signal;
+    // A page with its own place for the number ([data-live-requests], under the globe on fizzl.eu) needs no pill.
+    const place = document.querySelector("[data-live-requests]");
+    if (place) { place.hidden = false; count(place.querySelector("b"), n); return; }
     const word = { bullish: T("bullish", "stijgend"), bearish: T("bearish", "dalend"), neutral: T("neutral", "neutraal") }[trend];
     live.replaceChildren();
     const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; live.append(el); return el; };
@@ -327,7 +330,10 @@
     }
     live.title = T("API requests from AI agents to my four x402 services today (UTC), and the daily BTC trend from Ichimoku Signal", "API-verzoeken van AI-agents aan mijn vier x402-services vandaag (UTC), en de dagelijkse BTC-trend van Ichimoku Signal");
     live.hidden = false;
-    const from = shown, to = n, t0 = performance.now();
+    count(num, n);
+  }
+  function count(num, to) {
+    const from = shown, t0 = performance.now();
     if (reduce || from === to) { shown = to; num.textContent = fmt(to); return; }
     const step = (t) => { const k = Math.min(1, (t - t0) / 1400); shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); num.textContent = fmt(shown); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);

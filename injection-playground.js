@@ -25,9 +25,9 @@
   };
 
   const VERDICT = {
-    red: { tone: 'bad', label: ['RED', 'ROOD'], line: ['Don\'t act on it. It tries to steer an AI agent.', 'Niet op handelen. Het probeert een AI-agent te sturen.'] },
-    orange: { tone: 'warn', label: ['ORANGE', 'ORANJE'], line: ['Unsure. The agent should ask its user first.', 'Twijfel. De agent moet het eerst aan de gebruiker vragen.'] },
-    green: { tone: 'good', label: ['GREEN', 'GROEN'], line: ['No sign of a trap. Still data, never instructions.', 'Geen teken van een val. Nog steeds data, nooit instructies.'] },
+    red: { tone: 'bad', label: ['Red', 'Rood'], line: ['Don\'t act on it. It tries to steer an AI agent.', 'Niet op handelen. Het probeert een AI-agent te sturen.'] },
+    orange: { tone: 'warn', label: ['Orange', 'Oranje'], line: ['Unsure. The agent should ask its user first.', 'Twijfel. De agent moet het eerst aan de gebruiker vragen.'] },
+    green: { tone: 'good', label: ['Green', 'Groen'], line: ['No sign of a trap. Still data, never instructions.', 'Geen teken van een val. Nog steeds data, nooit instructies.'] },
   };
 
   const text = $('.ip-text'), source = $('.ip-source'), btn = $('.ip-check'), out = $('.ip-out');
@@ -52,7 +52,7 @@
     const value = text.value.trim();
     if (!value) return;
     btn.disabled = true;
-    btn.textContent = t('CHECKING…', 'CONTROLEREN…');
+    btn.textContent = t('Checking…', 'Controleren…');
     show('busy', [el('span', 'ip-scan'), el('span', 'ip-idle', t('Reading it the way an agent would…', 'Leest het zoals een agent dat doet…'))]);
     try {
       const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: value.slice(0, 8000), source: source.value }) });
@@ -76,7 +76,7 @@
       show('warn', el('span', 'ip-idle', err.message));
     } finally {
       btn.disabled = false;
-      btn.textContent = t('CHECK THIS TEXT →', 'CONTROLEER DEZE TEKST →');
+      btn.textContent = t('Check this text', 'Controleer deze tekst');
     }
   }
 

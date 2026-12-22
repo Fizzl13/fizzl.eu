@@ -23,17 +23,17 @@
 <link rel="canonical" href="https://fizzl.eu/agents/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=30">
 <style>
 .ag-hero{padding:150px 5% 60px;position:relative;z-index:2}
 .ag-hero h1{font-size:clamp(46px,6.5vw,92px);letter-spacing:-4px;line-height:.92;text-transform:none;max-width:950px}
 .ag-hero h1 span{color:var(--mint);-webkit-text-stroke:0}
-.ag-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase}
+.ag-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px}
 .ag-video{max-width:1100px;margin:0 auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000}
 .ag-video video{display:block;width:100%;height:auto}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:1100px}
 .card2{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(145deg,rgba(8,25,25,.72),rgba(2,7,8,.72))}
-.card2 .k{color:var(--mint);font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.card2 .k{color:var(--mint);font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:15px;margin-bottom:14px}
 .card2 h3{font-size:22px;margin-bottom:10px;text-transform:none}.card2 p{color:var(--muted);font-size:15px;line-height:1.65}
 .versus{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px}
 .versus div{border-radius:18px;padding:26px}.versus .plain{border:1px solid #2a3735;color:var(--muted)}.versus .fz{border:1px solid var(--mint);background:rgba(3,20,18,.7)}
@@ -51,15 +51,15 @@
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a class="on" aria-current="page" href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
 <header class="ag-hero">
   <div class="ag-pill">Fizzl Agent Wallet</div>
   <h1>Checked payments for <span>AI agents</span>.</h1>
   <p class="lead">AI agents now pay for things on their own. Fizzl checks every payment before your agent signs it, and every paid answer before your agent reads it. Your rules, your approvals, your keys.</p>
   <div class="actions">
-    <a class="btn primary js-cta" href="https://wallet.fizzl.eu/?ref=agents">START FREE →</a>
-    <a class="btn secondary" href="#video">WATCH 35 SECONDS ↓</a>
+    <a class="btn primary js-cta" href="https://wallet.fizzl.eu/?ref=agents">Start free →</a>
+    <a class="btn secondary" href="#video">Watch 35 seconds ↓</a>
   </div>
 </header>
 
@@ -95,8 +95,8 @@
   <div class="stat">35,000+</div>
   <p class="lead" style="margin-top:12px">paid APIs checked every day by <a href="https://x402-doctor.fizzl.eu/" target="_blank" rel="noopener">x402 Doctor</a>, so your agent knows which ones really work.</p>
   <div class="actions" style="margin-top:28px">
-    <a class="btn primary js-cta" href="https://wallet.fizzl.eu/?ref=agents">START FREE →</a>
-    <a class="btn secondary" href="https://wallet.fizzl.eu/demo" target="_blank" rel="noopener">SEE THE DEMO →</a>
+    <a class="btn primary js-cta" href="https://wallet.fizzl.eu/?ref=agents">Start free →</a>
+    <a class="btn secondary" href="https://wallet.fizzl.eu/demo" target="_blank" rel="noopener">See the demo →</a>
   </div>
 </section>
 
@@ -109,6 +109,6 @@ Array.prototype.forEach.call(document.querySelectorAll('.js-cta'), function (a) 
 </script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
-<script src="/menu.js"></script>
+<script src="/menu.js?v=30"></script>
 </body>
 </html>

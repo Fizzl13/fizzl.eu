@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://fizzl.eu/guides/privy-xrpl-agent-policies/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Privy XRPL wallets for AI agents: what the policy checks, and what it lets through (October 2026)", "description": "Privy now signs XRP Ledger transactions for apps and agents, with a policy engine that reads four transaction types. Until 22 October 2026, Privy's own sanctions denylist example ended with an unconditional ALLOW, so a Check, Escrow, payment channel or Batch to the same address went through, and so did SetRegularKey, SignerListSet, AccountDelete and DelegateSet. Privy fixed the example after our report; policies copied from the old one still have the gap. A tighter policy for x402 payments in RLUSD, and how to check the rest before signing.", "datePublished": "2026-10-21", "dateModified": "2026-10-22", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/privy-xrpl-agent-policies/", "about": ["Privy", "XRP Ledger", "RLUSD", "policy engine", "OFAC sanctions", "x402", "AI agent wallets", "pre-sign checks"], "isBasedOn": ["https://docs.privy.io/wallets/using-wallets/xrpl/overview", "https://docs.privy.io/controls/policies/example-policies/xrpl", "https://github.com/Fizzl13/x402-examples/tree/main/privy-sanctions-sync", "https://github.com/Fizzl13/presign-guard"]}
 </script>
@@ -41,17 +41,17 @@
 .doc th{color:var(--text,#f4f8f7);font-weight:600}
 .doc td.ok{color:var(--mint)}
 .doc td.no{color:#ff9d8a}
-.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
 @media(max-width:520px){.doc{padding:110px 16px 40px}}
 </style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a class="on" href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallet guide · October 2026</div>
+  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent wallet guide · October 2026</div>
   <h1>Privy XRPL wallets for AI agents: <span>what the policy checks, and what it lets through.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 21 October 2026, updated 22 October · Based on Privy's XRPL documentation; verdicts from presign-guard against the XRP Ledger mainnet</p>
 
@@ -176,6 +176,6 @@ const { data } = await privy.wallets().rpc(walletId, {
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
-<script src="/menu.js"></script>
+<script src="/menu.js?v=30"></script>
 </body>
 </html>

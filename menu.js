@@ -21,5 +21,17 @@
   btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
   links.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  // More (wide screens): opens on a click or tap as well as under the mouse, closes on Escape or a click elsewhere.
+  const more = links.querySelector(".nav-more > button");
+  if (more) {
+    const show = (on) => more.setAttribute("aria-expanded", String(on));
+    more.addEventListener("click", () => show(more.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("click", (e) => { if (!more.parentElement.contains(e.target)) show(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || more.getAttribute("aria-expanded") !== "true") return;
+      show(false); more.focus();
+    });
+    more.parentElement.addEventListener("focusout", (e) => { if (e.relatedTarget && !more.parentElement.contains(e.relatedTarget)) show(false); });
+  }
   addEventListener("resize", () => { if (getComputedStyle(btn).display === "none") set(false); });
 })();

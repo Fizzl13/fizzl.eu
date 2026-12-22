@@ -17,14 +17,6 @@ a{color:inherit;text-decoration:none}
 .page{min-height:100vh;position:relative;overflow:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.10;background-image:linear-gradient(rgba(97,245,195,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(97,245,195,.18) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(#000,transparent 88%)}
 
-nav{height:86px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(2,7,8,.78);backdrop-filter:blur(16px)}
-.logo{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:27px;font-weight:700;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--mint)}
-.navlinks{display:flex;align-items:center;gap:30px;font-size:12px;letter-spacing:2px;color:#c8d2d0;text-transform:uppercase}
-.navlinks a{position:relative;padding:8px 0;white-space:nowrap}.navlinks a:hover,.navlinks a:first-child{color:var(--mint)}
-.navlinks a:first-child:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--mint);box-shadow:0 0 12px rgba(97,245,195,.55)}
-/* A small "new" tag, tilted across the end of a nav link (Atlas). */
-.cv{display:none}
-
 .hero{min-height:790px;position:relative;padding:150px 5% 90px;overflow:hidden;display:flex;align-items:center;background:#020708 url('globe-poster.jpg?v=20261222') center/cover no-repeat}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,7,8,.78) 0%,rgba(2,7,8,.52) 38%,rgba(2,7,8,.15) 72%,rgba(2,7,8,.48) 100%),linear-gradient(180deg,rgba(2,7,8,.42),rgba(2,7,8,.12) 45%,rgba(2,7,8,.72) 100%);z-index:1}
 .globe-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.72;mix-blend-mode:screen;filter:saturate(1.08) contrast(1.05);z-index:0;pointer-events:none}
@@ -58,17 +50,16 @@ section{padding:105px 5%;position:relative;z-index:2}.kicker{color:var(--mint);f
 footer{padding:32px 5%;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;color:#82918f;font-size:11px;letter-spacing:1px;position:relative;z-index:2}footer strong{color:#fff}
 
 @media(max-width:1000px){
-.navlinks{gap:19px;font-size:11px}.hero-content{width:min(660px,70%)}.featured-project{grid-template-columns:1fr}.demo-window{max-width:760px}.cards{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.contact .btn{justify-self:start}
+.hero-content{width:min(660px,70%)}.featured-project{grid-template-columns:1fr}.demo-window{max-width:760px}.cards{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.contact .btn{justify-self:start}
 }
 
 @media(max-width:800px){
-nav{height:72px;padding:0 20px}.logo{font-size:22px}.navlinks{display:flex;gap:17px;font-size:10px;letter-spacing:1.4px}.navlinks a{padding:6px 0}.navlinks a:first-child:after{bottom:-8px}.cv{display:none}
 .hero{min-height:760px;padding:115px 22px 55px;align-items:flex-start;background-position:center top}.hero:before{background:linear-gradient(180deg,rgba(2,7,8,.76),rgba(2,7,8,.32) 38%,rgba(2,7,8,.30) 62%,rgba(2,7,8,.84) 100%)}.globe-video{opacity:.68;object-position:center center}.globe-canvas.on{opacity:.6}.hero-content{width:100%;max-width:620px;margin:0 auto;text-align:center}.eyebrow{justify-content:center;font-size:9px;letter-spacing:2.8px;margin-bottom:20px}.dot{width:9px;height:9px;margin-right:10px}.lead{font-size:17px;line-height:1.55;margin:23px auto;max-width:600px}.actions{flex-direction:column;align-items:stretch;gap:11px;max-width:390px;margin:0 auto}.btn{width:100%;min-height:52px}
 .stats{margin:0 20px;grid-template-columns:repeat(2,1fr);border-radius:16px}.stat{padding:20px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat:nth-child(3){border-right:1px solid var(--line)}.stat:nth-child(4){border:0}.stat strong{font-size:27px}
 section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap:27px}.about p{font-size:17px;line-height:1.7}.cards{grid-template-columns:1fr}.card{min-height:0;padding:25px}.icon{margin-bottom:28px}.projects-intro{display:block;margin-bottom:26px}.projects-cta{display:inline-flex;margin-top:18px;width:auto}.featured-project{grid-template-columns:1fr;gap:24px}.featured-copy{padding:0}.featured-copy h3{font-size:29px}.featured-copy>p{font-size:15px}.demo-window{padding:19px;border-radius:16px}.demo-top{font-size:9px}.secondary-projects{margin-top:24px}.tags{gap:8px}.tag{font-size:11px;padding:9px 13px}.contact{grid-template-columns:1fr;padding:28px;gap:22px}.contact-actions{align-items:stretch}.contact h2{font-size:31px}.contact .btn{justify-self:stretch}footer{padding:27px 20px;flex-direction:column;gap:13px}
 }
 
-@media(max-width:390px){.navlinks{gap:13px;font-size:9px;letter-spacing:1px}.logo{font-size:20px}.hero{padding-left:16px;padding-right:16px}.eyebrow{font-size:8px}.lead{font-size:16px}.stats{margin:0 16px}.stat{padding:17px 14px}.stat strong{font-size:24px}}
+@media(max-width:390px){.hero{padding-left:16px;padding-right:16px}.eyebrow{font-size:8px}.lead{font-size:16px}.stats{margin:0 16px}.stat{padding:17px 14px}.stat strong{font-size:24px}}
 
 @media(min-width:801px) and (max-width:1230px){.contact{grid-template-columns:1fr 1fr}.logo3d{margin:-30px 0 -20px}}@media(max-width:800px){.logo3d{order:-1;height:250px;margin:-14px 0 -10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.globe-video{display:none}}
@@ -155,9 +146,6 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 @media(max-width:1000px){.tl-panel{grid-template-columns:minmax(0,1fr)}.tl-stats{grid-template-columns:1fr 1fr}.tl-stats>div:nth-child(2){border-right:0}.tl-stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:800px){.tl-copy{padding:0}.tl-copy h3{font-size:28px}.tl-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tl-tab{flex:0 0 auto}.tl-stats>div{padding:18px}.tl-stats strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.tl-flow i{animation:none}.tl-panel{animation:none}}
-/* Room for TOOLS in the phone menu: the logo already links home. */
-@media(max-width:800px){.navlinks a[href="https://fizzl.eu/"]{display:none}}
-
 /* Digital Twin voice (twin-voice.js) */
 .dt-mic{flex-shrink:0;width:46px;padding:0!important;display:grid;place-items:center;background:transparent!important;color:var(--mint)!important;border:1px solid rgba(97,245,195,.35)!important}.dt-mic svg{width:18px;height:18px}
 .dt-mic[aria-pressed="true"]{background:#ff9d8a!important;color:#1a0602!important;border-color:#ff9d8a!important;animation:dtPulse 1.2s ease-in-out infinite}
@@ -171,7 +159,7 @@ section{padding:72px 20px}h2{font-size:36px}.about{grid-template-columns:1fr;gap
 
 /* NL | EN switch (lang.js) */
 .lang-switch{display:inline-flex;align-items:center;height:28px;padding:2px;border:1px solid rgba(97,245,195,.35);border-radius:999px;background:rgba(2,7,8,.55);flex-shrink:0;margin-left:16px;margin-right:auto}.lang-switch button{all:unset;cursor:pointer;height:22px;padding:0 8px;border-radius:999px;font:700 10px/22px "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:1px;color:#9aa7a4}.lang-switch button[aria-pressed="true"]{background:#61f5c3;color:#02100c}.lang-switch button:focus-visible{outline:2px solid #61f5c3;outline-offset:2px}
-@media(max-width:800px){.lang-switch{margin-left:10px;margin-right:10px}nav .navlinks{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}nav .navlinks>:first-child{margin-left:auto}nav .navlinks::-webkit-scrollbar{display:none}}
+@media(max-width:800px){.lang-switch{margin-left:10px;margin-right:10px}}
 
 .demo-result .demo-subject{color:#eaf1ef;font-weight:700}.demo-result .demo-text{white-space:pre-wrap}.demo-checks-label{margin-top:16px}.demo-checks{margin:8px 0 0 18px;color:#c6d2d0;font-size:13px;line-height:1.6}
 footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
@@ -200,31 +188,6 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
 .like-btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 @keyframes likepop{50%{transform:scale(1.45)}}
 @media(prefers-reduced-motion:reduce){.like-btn .heart{transition:none;animation:none!important}}
-
-/* Between phone and wide screens the twelve nav links need tighter spacing to stay on screen. */
-@media(min-width:801px) and (max-width:1300px){.navlinks{gap:clamp(11px,1.25vw,18px);letter-spacing:1.2px;font-size:11px}}
-@media(min-width:801px) and (max-width:1060px){.navlinks{letter-spacing:.6px;font-size:10px}.logo{font-size:22px}nav{padding:0 3%}}
-@media(min-width:801px) and (max-width:920px){.navlinks{gap:9px;letter-spacing:.2px}.cv{display:none}}
-/* 29 Nov 2026: CONCORDIUM in the menu; tighter spacing so the links stay on screen between 921px and 1600px. */
-@media(min-width:1301px) and (max-width:1600px){.navlinks{gap:clamp(16px,1.45vw,26px);letter-spacing:1.5px}}
-@media(min-width:1061px) and (max-width:1300px){.navlinks{gap:clamp(8px,.95vw,14px);letter-spacing:.9px}}
-@media(min-width:921px) and (max-width:1060px){.navlinks{gap:8px}}
-@media(min-width:801px) and (max-width:920px){.navlinks a[href="https://fizzl.eu/"]{display:none}.navlinks{gap:7px;font-size:9.5px;letter-spacing:.1px}.lang-switch{margin-right:10px}}
-/* Phone menu (menu.js): below 800px the links fold into a menu button and open as a list. */
-.menu-toggle{display:none}
-@media(max-width:800px){
-nav .navlinks[data-menu]{display:none}
-.menu-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;flex:0 0 auto;width:42px;height:42px;padding:0 10px;margin-left:auto;border:1px solid rgba(97,245,195,.28);border-radius:10px;background:rgba(2,7,8,.6);cursor:pointer}
-.menu-toggle span{display:block;height:2px;border-radius:2px;background:var(--mint);transition:transform .2s,opacity .2s}
-.menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.menu-open .menu-toggle span:nth-child(2){opacity:0}
-.menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.menu-open nav .navlinks[data-menu]{display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;gap:0;padding:6px 20px 18px;background:#020708;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:2px;max-height:calc(100vh - 72px);overflow-y:auto}
-.menu-open nav .navlinks[data-menu]>:first-child{margin-left:0}
-.menu-open nav .navlinks[data-menu] a{padding:15px 0;border-bottom:1px solid rgba(97,245,195,.1)}
-.menu-open nav .navlinks[data-menu] a:after{display:none}
-}
-@media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
 
 /* Watch an agent pay (agent-pays.js) */
 #agent-pays{padding-bottom:40px}
@@ -363,45 +326,52 @@ rect.tlv-go{fill:var(--mint)}rect.tlv-caution{fill:#fdba74}rect.tlv-nogo{fill:#f
 .tl-icon{display:block;width:120px;height:120px;margin:-6px 0 6px -10px;filter:drop-shadow(0 10px 24px rgba(97,245,195,.12))}
 @media(max-width:800px){.tl-icon{width:96px;height:96px}}
 
-/* The home menu on fizzl.eu's other pages (27 Nov 2026): HOME isn't the page you're on there, so the mint and the
-   line go to the page's own section (class "on"), as on the subsites. */
-.navlinks.site-menu a:first-child{color:inherit}.navlinks.site-menu a:first-child:after{display:none}
-.navlinks.site-menu a:hover,.navlinks.site-menu a.on{color:var(--mint)}
-.navlinks.site-menu a.on:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--mint);box-shadow:0 0 12px rgba(97,245,195,.55)}
-.menu-open nav .navlinks.site-menu a.on:after{display:none}
-@media(max-width:800px){.navlinks.site-menu a[href="https://fizzl.eu/"]{display:inline}}
 /* IBM Plex (4 Dec 2026, Frits chose option B): condensed headings, mono labels */
 h1,h2,h3,.logo,.stat strong,.featured-copy h3,.tl-copy h3,.tl-stats strong{letter-spacing:-.5px}h1{font-weight:700;letter-spacing:-2px}
 .kicker,.eyebrow,.project-number,.btn{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px}
 .projects-note{color:var(--muted);max-width:720px;margin:-14px 0 28px;line-height:1.6}
 .tl-city-more{margin:-8px 0 22px;font-size:14px}.tl-city-more a{color:var(--mint,#61f5c3);text-decoration:none;font-weight:600}.tl-city-more a:hover{text-decoration:underline}
 
-/* Phones: the globe has its own place under the buttons instead of behind the text. Drag it sideways to turn it; up and
-   down still scrolls the page. --globe is the height of that place (globe.js reads it from .globe-touch). */
-.globe-touch{display:none}
-@media(max-width:800px){
-.hero-globe{--globe:min(94vw,440px);min-height:0;padding-top:98px;padding-bottom:calc(var(--globe) + 18px);background-size:auto calc(var(--globe)*1.24);background-position:calc(50vw - var(--globe)*1.41) calc(100% + var(--globe)*.12 - 9px)}
-.hero-globe:before{background:linear-gradient(180deg,rgba(2,7,8,.5),transparent 45%)}
-.hero-globe .globe-canvas.on{opacity:1}
-.hero-globe .eyebrow{margin-bottom:12px}
-.hero-globe .lead{margin:14px auto 18px}
-.hero-globe .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hero-globe .actions .primary,.hero-globe .actions .like-btn{grid-column:1/-1}
-.hero-globe .actions .secondary{min-height:46px;padding:0 6px;font-size:11px;letter-spacing:.6px;white-space:nowrap}
-.hero-globe .actions .like-btn{min-height:44px;width:auto;justify-self:center;padding:0 26px}
-.globe-touch{display:block;position:absolute;z-index:2;left:0;right:0;bottom:9px;height:var(--globe);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+/* The menu (fizzl brand v3, 22 Dec 2026): six links, the rest under More, Start as the one button. The same block on
+   fizzl.eu and its subsites; the markup comes with it, menu.js opens it. */
+nav{height:72px;padding:0 max(20px,calc((100vw - 1240px)/2),env(safe-area-inset-right,0px)) 0 max(20px,calc((100vw - 1240px)/2),env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(2,7,8,.86);border-bottom:1px solid rgba(97,245,195,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{font:700 25px/1 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap}.logo span{color:var(--mint)}
+.navlinks{display:flex;align-items:center;gap:2px;margin-left:auto}
+.navlinks a,.nav-more>button{padding:9px 12px;border-radius:10px;color:#a9b8b4;font:400 15px/1.4 "IBM Plex Sans",system-ui,sans-serif;white-space:nowrap;text-decoration:none}
+.navlinks a:hover,.nav-more>button:hover{color:#f4f8f7;background:rgba(97,245,195,.1)}
+.navlinks a.on,.nav-more.on>button{color:var(--mint)}
+.nav-more{position:relative}
+.nav-more>button{border:0;background:none;cursor:pointer}.nav-more>button:after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.nav-group{position:absolute;right:0;top:calc(100% + 10px);display:none;grid-template-columns:repeat(2,214px);gap:2px;padding:10px;border:1px solid rgba(97,245,195,.2);border-radius:18px;background:#061413;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.nav-group:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-more>button[aria-expanded="true"]+.nav-group{display:grid}
+@media(hover:hover) and (min-width:961px){.nav-more:hover .nav-group{display:grid}}
+.nav-group a{color:#f4f8f7;padding:10px 12px;font-weight:500}.nav-group small{display:block;color:#a9b8b4;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:0}
+.nav-cta{flex:none;padding:9px 18px;border-radius:999px;background:var(--mint);color:#020708;font:600 15px/1.4 "IBM Plex Sans",system-ui,sans-serif;text-decoration:none}.nav-cta:hover{background:#8bf9d5}
+nav :focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.menu-toggle{display:none}
+@media(max-width:960px){
+nav{gap:8px}
+nav .navlinks[data-menu]{display:none}
+.nav-cta{margin-left:auto;padding:8px 16px}
+.menu-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;flex:0 0 auto;width:42px;height:42px;padding:0 10px;border:1px solid rgba(97,245,195,.38);border-radius:12px;background:none;cursor:pointer}
+.menu-toggle span{display:block;height:2px;border-radius:2px;background:var(--mint);transition:transform .2s,opacity .2s}
+.menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-toggle span:nth-child(2){opacity:0}
+.menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-open nav .navlinks[data-menu]{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;position:fixed;top:72px;left:0;right:0;margin:0;padding:8px 20px 20px;background:#020708;border-bottom:1px solid rgba(97,245,195,.2);max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto}
+.menu-open .navlinks a{padding:13px 0;border-radius:0;border-bottom:1px solid rgba(97,245,195,.1);color:#f4f8f7;font-size:17px;font-weight:500}
+.menu-open .navlinks a.on{color:var(--mint)}
+.nav-more,.nav-group{display:contents}.nav-more>button,.nav-group small{display:none}
 }
-@media(max-width:340px){.hero-globe .actions{grid-template-columns:1fr}}
-/* A phone on its side: the text on the left, the globe in its own place on the right. */
-@media(min-width:560px) and (max-width:960px) and (max-height:500px){
-.hero-globe{--globe:min(40vw,330px,100vh - 104px);min-height:calc(98px + var(--globe) + 56px);padding-top:98px;padding-bottom:56px;background-size:auto calc(var(--globe)*1.24);background-position:calc(100vw - 12px - var(--globe)*1.91) calc(98px - var(--globe)*.12)}
-.hero-globe:before{background:none}
-.hero-globe .globe-canvas.on{opacity:1}
-.hero-globe .hero-content{width:auto;max-width:none;margin:0;padding:0 calc(var(--globe) + 28px) 0 max(20px,env(safe-area-inset-left,0px));text-align:left;box-sizing:border-box}
-.hero-globe .eyebrow{margin-bottom:10px;justify-content:flex-start}
-.hero-globe .lead{margin:10px 0 16px;font-size:17px;line-height:1.5}
-.hero-globe .actions{display:flex;flex-flow:row wrap;gap:10px;justify-content:flex-start;max-width:none;margin:0}
-.hero-globe .actions>*{flex:none}
-.hero-globe .actions .btn,.hero-globe .actions .like-btn{min-height:44px;width:auto;padding:0 16px;font-size:11px;letter-spacing:.8px}
-.globe-touch{display:block;position:absolute;z-index:2;left:auto;right:12px;top:98px;bottom:auto;width:var(--globe);height:var(--globe);touch-action:pan-y;-webkit-user-select:none;user-select:none}
-}
+@media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
+
+/* Buttons, labels and headings, readable (brand v3, 22 Dec 2026): sentence case, no wide letterspacing, no outline text. */
+h1{text-transform:none;letter-spacing:-.02em;line-height:1}h1 span{color:var(--mint);-webkit-text-stroke:0}
+.btn{gap:8px;letter-spacing:0;font:600 16px/1.2 "IBM Plex Sans",system-ui,sans-serif;text-transform:none}.btn.primary:hover{background:#8bf9d5;box-shadow:none}.btn.secondary:hover{border-color:#8bf9d5;box-shadow:none}
+.kicker,.eyebrow,.project-number{font:500 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.project-link,.card a{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}
+.card p{font-size:16px}
+footer{font-size:15px;letter-spacing:0}.foot-more span{letter-spacing:0}
+.lang-switch{height:32px;margin:0 0 0 14px}.lang-switch button{height:26px;padding:0 9px;font:600 13px/26px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0}
+@media(max-width:800px){.lang-switch{margin:0 0 0 8px}}
