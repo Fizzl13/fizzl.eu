@@ -158,25 +158,26 @@
       globe.position.set(wide ? visibleW * 0.14 : 0, wide ? 0 : -visibleH * 0.1, 0);
       if (place && place.offsetHeight) {
         var unit = visibleH / h; // world units a pixel
-        scale = Math.min(w, place.offsetHeight) * 0.455 * unit;
+        scale = Math.min(place.offsetWidth, place.offsetHeight) * 0.455 * unit;
         globe.scale.setScalar(scale);
-        globe.position.set(0, (h / 2 - (place.offsetTop + place.offsetHeight / 2)) * unit, 0);
+        globe.position.set((place.offsetLeft + place.offsetWidth / 2 - w / 2) * unit, (h / 2 - (place.offsetTop + place.offsetHeight / 2)) * unit, 0);
       }
       shared.uPx.value = (h * pr * scale) / (2 * Math.tan((camera.fov * Math.PI) / 360));
     }
     layout();
     window.addEventListener('resize', layout, { passive: true });
+    if ('ResizeObserver' in window) { var tall = hero.clientHeight; new ResizeObserver(function () { if (hero.clientHeight !== tall) { tall = hero.clientHeight; layout(); } }).observe(hero); } // another language: another height
 
     // The globe leans a little towards the pointer (mouse only).
     var lean = { x: 0, y: 0, tx: 0, ty: 0 };
     hero.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; lean.tx = (e.clientY / window.innerHeight - 0.5) * 0.22; lean.ty = (e.clientX / window.innerWidth - 0.5) * 0.34; }, { passive: true });
 
     // Drag the globe on a phone: it follows the finger and rolls on a little. Up and down is left to the page.
-    var turn = 0, roll = 0, finger = null, fingerX = 0;
+    var turn = 0, roll = 0, finger = null, fingerX = 0, moved = 0;
     if (place) {
       place.addEventListener('pointerdown', function (e) { if (finger !== null) return; finger = e.pointerId; fingerX = e.clientX; roll = 0; if (place.setPointerCapture) place.setPointerCapture(e.pointerId); });
-      place.addEventListener('pointermove', function (e) { if (e.pointerId !== finger) return; roll = (e.clientX - fingerX) * 0.0075; fingerX = e.clientX; turn += roll; });
-      ['pointerup', 'pointercancel'].forEach(function (k) { place.addEventListener(k, function (e) { if (e.pointerId === finger) finger = null; }); });
+      place.addEventListener('pointermove', function (e) { if (e.pointerId !== finger) return; roll = (e.clientX - fingerX) * 0.0075; fingerX = e.clientX; turn += roll; moved = performance.now(); });
+      ['pointerup', 'pointercancel'].forEach(function (k) { place.addEventListener(k, function (e) { if (e.pointerId !== finger) return; finger = null; if (k === 'pointercancel' || performance.now() - moved > 80) roll = 0; }); }); // held still, or the page scrolls: no rolling on
     }
 
     // Draws the globe t seconds after the start; also used to make the poster.
