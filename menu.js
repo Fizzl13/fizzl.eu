@@ -21,17 +21,27 @@
   btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
   links.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-  // More (wide screens): opens on a click or tap as well as under the mouse, closes on Escape or a click elsewhere.
+  // More (wide screens): opens under the mouse, on a click or tap and from the keyboard. A click keeps it open when the
+  // mouse leaves. Closes on Escape, on a link in it and on a click elsewhere.
   const more = links.querySelector(".nav-more > button");
   if (more) {
-    const show = (on) => more.setAttribute("aria-expanded", String(on));
-    more.addEventListener("click", () => show(more.getAttribute("aria-expanded") !== "true"));
-    document.addEventListener("click", (e) => { if (!more.parentElement.contains(e.target)) show(false); });
+    const box = more.parentElement;
+    const wide = () => getComputedStyle(btn).display === "none";
+    let kept = false;
+    const isOpen = () => more.getAttribute("aria-expanded") === "true";
+    const show = (on) => { more.setAttribute("aria-expanded", String(on)); if (!on) kept = false; };
+    more.addEventListener("click", () => { if (isOpen() && kept) show(false); else { show(true); kept = true; } });
+    box.addEventListener("mouseenter", () => { if (wide() && matchMedia("(hover:hover)").matches) show(true); });
+    box.addEventListener("mouseleave", () => { if (!kept) show(false); });
+    box.addEventListener("click", (e) => { if (e.target.closest("a")) show(false); });
+    box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) show(false); });
+    document.addEventListener("click", (e) => { if (!box.contains(e.target)) show(false); });
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || more.getAttribute("aria-expanded") !== "true") return;
-      show(false); more.focus();
+      if (e.key !== "Escape" || !isOpen()) return;
+      const inside = box.contains(document.activeElement);
+      show(false);
+      if (inside) more.focus();
     });
-    more.parentElement.addEventListener("focusout", (e) => { if (e.relatedTarget && !more.parentElement.contains(e.relatedTarget)) show(false); });
   }
   addEventListener("resize", () => { if (getComputedStyle(btn).display === "none") set(false); });
 })();

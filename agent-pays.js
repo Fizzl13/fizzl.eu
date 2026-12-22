@@ -35,7 +35,11 @@
   const hostOf = (u) => { try { return new URL(u).host; } catch { return u; } };
   const usd = (atomic, decimals = 6) => Number(atomic) / 10 ** decimals;
   // Cents, or tenths of a cent when the amount has them ($0.001, $0.121).
-  const money = (n) => `$${Math.abs(n * 100 - Math.round(n * 100)) > 1e-9 ? n.toFixed(3) : n.toFixed(2)}`;
+  const money = (n) => {
+    const s = `$${Math.abs(n * 100 - Math.round(n * 100)) > 1e-9 ? n.toFixed(3) : n.toFixed(2)}`;
+    return nl() ? s.replace('.', ',') : s;
+  };
+  const word = (v) => t(v, { green: 'groen', orange: 'oranje', red: 'rood' }[v] || v);
 
   async function getJson(url, init) {
     const res = await fetch(url, init);
@@ -183,7 +187,7 @@
         post(`${API.presign}/v1/check/quick`, { type: 'signature', chainId: 8453, typedData, x402: { scheme: 'exact', network: 'eip155:8453', amount: option.amount, asset: option.asset, payTo: option.payTo } }),
         wait(pace(900)),
       ]);
-      logLine(verdict.verdict === 'red' ? 'bad' : 'in', `200 verdict ${verdict.verdict}`);
+      logLine(verdict.verdict === 'red' ? 'bad' : 'in', `200 verdict ${word(verdict.verdict)}`);
       progress(4);
       if (verdict.verdict === 'red') {
         const why = trap === 'amount'
@@ -192,7 +196,7 @@
         const saw = trap === 'amount'
           ? t('presign-guard saw that the signature pays more than the seller\'s 402 asks. The agent does not sign, and the owner gets a warning instead of a loss.', 'presign-guard zag dat de handtekening meer betaalt dan de 402 van de verkoper vraagt. De agent tekent niet, en de eigenaar krijgt een waarschuwing in plaats van een verlies.')
           : t('presign-guard saw that the signature pays another address than the seller asked. The agent does not sign, and the owner gets a warning instead of a loss.', 'presign-guard zag dat de handtekening een ander adres betaalt dan de verkoper vroeg. De agent tekent niet, en de eigenaar krijgt een waarschuwing in plaats van een verlies.');
-        setStep(3, 'bad', facts(chip('bad', 'red'), why));
+        setStep(3, 'bad', facts(chip('bad', word('red')), why));
         finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), saw, [link('https://presign-guard.fizzl.eu', t('Open presign-guard ↗', 'Open presign-guard ↗'))]);
         return;
       }
@@ -206,11 +210,11 @@
           : (du ? `Een vaste grens alleen had dit niet gevangen: ${money(n)} zit onder de $0,01 van Fizzl Buy.` : `A fixed cap alone would not have caught this: ${money(n)} is under Fizzl Buy's $0.01.`));
         await wait(pace(700));
         logLine('bad', t(`own check: the 402 asks ${money(paying)}, the seller was chosen at ${money(quoted)} → ${DRIP}× the listed price, not signing`, `eigen check: de 402 vraagt ${money(paying)}, de verkoper werd gekozen voor ${money(quoted)} → ${DRIP}× de vermelde prijs, niet tekenen`));
-        setStep(3, 'bad', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', `presign-guard ${verdict.verdict}`), t('the payment matches the 402…', 'de betaling klopt met de 402…'), chip('bad', t(`…but the 402 asks ${DRIP}× the listed ${money(quoted)}`, `…maar de 402 vraagt ${DRIP}× de vermelde ${money(quoted)}`))));
-        finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), t(`The seller listed ${money(quoted)}, and at checkout its 402 asked ${money(paying)}. The agent built the payment from that 402, so presign-guard passed it (${verdict.verdict}): the signature pays exactly what the 402 asks, to the seller. What stopped it is the agent's own check: the 402 against the price it chose the seller for. ${capText(paying, false)} x402 Doctor warns too when a seller asks more than in its last daily scan.`, `De verkoper vermeldde ${money(quoted)}, en bij het afrekenen vroeg zijn 402 ${money(paying)}. De agent bouwde de betaling uit die 402, dus presign-guard keurde hem goed (${verdict.verdict}): de handtekening betaalt precies wat de 402 vraagt, aan de verkoper. Wat hem tegenhield is de eigen check van de agent: de 402 tegen de prijs waarvoor hij de verkoper koos. ${capText(paying, true)} x402 Doctor waarschuwt ook als een verkoper meer vraagt dan in de laatste dagelijkse scan.`), [link('https://buy.fizzl.eu', t('Open Fizzl Buy ↗', 'Open Fizzl Buy ↗'))]);
+        setStep(3, 'bad', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', `presign-guard ${word(verdict.verdict)}`), t('the payment matches the 402…', 'de betaling klopt met de 402…'), chip('bad', t(`…but the 402 asks ${DRIP}× the listed ${money(quoted)}`, `…maar de 402 vraagt ${DRIP}× de vermelde ${money(quoted)}`))));
+        finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), t(`The seller listed ${money(quoted)}, and at checkout its 402 asked ${money(paying)}. The agent built the payment from that 402, so presign-guard passed it (${word(verdict.verdict)}): the signature pays exactly what the 402 asks, to the seller. What stopped it is the agent's own check: the 402 against the price it chose the seller for. ${capText(paying, false)} x402 Doctor warns too when a seller asks more than in its last daily scan.`, `De verkoper vermeldde ${money(quoted)}, en bij het afrekenen vroeg zijn 402 ${money(paying)}. De agent bouwde de betaling uit die 402, dus presign-guard keurde hem goed (${word(verdict.verdict)}): de handtekening betaalt precies wat de 402 vraagt, aan de verkoper. Wat hem tegenhield is de eigen check van de agent: de 402 tegen de prijs waarvoor hij de verkoper koos. ${capText(paying, true)} x402 Doctor waarschuwt ook als een verkoper meer vraagt dan in de laatste dagelijkse scan.`), [link('https://buy.fizzl.eu', t('Open Fizzl Buy ↗', 'Open Fizzl Buy ↗'))]);
         return;
       }
-      setStep(3, verdict.verdict === 'green' ? 'ok' : 'warn', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', verdict.verdict), verdict.verdict === 'green' ? t('pays exactly what the seller asked, to the seller', 'betaalt precies wat de verkoper vroeg, aan de verkoper') : t('the agent asks its owner first', 'de agent vraagt het eerst aan de eigenaar')));
+      setStep(3, verdict.verdict === 'green' ? 'ok' : 'warn', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', word(verdict.verdict)), verdict.verdict === 'green' ? t('pays exactly what the seller asked, to the seller', 'betaalt precies wat de verkoper vroeg, aan de verkoper') : t('the agent asks its owner first', 'de agent vraagt het eerst aan de eigenaar')));
 
       // 5. Within the wallet's limit (an example wallet).
       setStep(4, 'active', el('span', 'ap-wait', t('Checking the daily limit…', 'Controleert de daglimiet…')));
@@ -258,7 +262,7 @@
         logLine('in', t(`200 verdict ${second.verdict}: a valid new payment`, `200 verdict ${second.verdict}: een geldige nieuwe betaling`));
         await wait(pace(700));
         logLine('in', t(`already bought for this task: ${hostOf(seller.url)} · same request · same payout address → reuse the answer, no new payment`, `al gekocht voor deze taak: ${hostOf(seller.url)} · zelfde vraag · zelfde betaaladres → antwoord hergebruiken, geen nieuwe betaling`));
-        setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t(`the second payment passed every check (${second.verdict}), but was never signed`, `de tweede betaling kwam door elke check (${second.verdict}), maar werd nooit getekend`), chip('ok', t('bought once', 'één keer gekocht'))));
+        setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t(`the second payment passed every check (${word(second.verdict)}), but was never signed`, `de tweede betaling kwam door elke check (${word(second.verdict)}), maar werd nooit getekend`), chip('ok', t('bought once', 'één keer gekocht'))));
         finish('ok', t('Bought once, not twice.', 'Eén keer gekocht, niet twee keer.'), t(`A minute later the agent's loop wanted the same data again and built a fresh payment: a new nonce, the same seller, the same price. presign-guard passed it, because it is a valid payment, and x402's payment identifier only stops a payment that is sent again. What stops this one is a check on the buyer's side: a record of what was already bought for the task (seller, request, payout address). The agent reused the answer, and the daily limit counts ${money(price)} once.`, `Een minuut later wilde de lus van de agent dezelfde data nog eens en bouwde een nieuwe betaling: een nieuwe nonce, dezelfde verkoper, dezelfde prijs. presign-guard keurde die goed, want het is een geldige betaling, en x402's payment identifier houdt alleen een opnieuw verstuurde betaling tegen. Wat deze tegenhoudt is een check aan de kant van de koper: een lijst van wat er voor de taak al gekocht is (verkoper, vraag, betaaladres). De agent hergebruikte het antwoord, en de daglimiet telt ${money(price)} één keer.`));
         return;
       }

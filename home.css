@@ -64,7 +64,7 @@
 .home .result-label{color:var(--soft-text);font-size:15px;letter-spacing:0;text-transform:none}
 .home .ap-grid,.home .ip-grid{margin-top:18px;gap:0 48px}.home .ip-grid{gap:32px 48px}
 .home #agent-pays,.home #inj-play,.home #trust-live{padding-top:clamp(76px,8.5vw,124px);padding-bottom:0}
-.home .ap-step{opacity:.72}.home .ap-step[class*="is-"]{opacity:1}
+.home .ap-step{opacity:.9}.home .ap-step[class*="is-"]{opacity:1}
 .home .ap-copy .ap-label:first-of-type{margin-top:28px}.home .ap-run{width:auto;margin-top:26px;padding:0 34px}
 .home .ap-title{font-size:17px}.home .ap-title em{color:var(--soft-text);font-size:15px;letter-spacing:0}
 .home .ap-detail{font-size:15px}.home .ap-node{font-size:15px}
@@ -106,7 +106,7 @@
 .extra{padding:28px;border:1px solid rgba(97,245,195,.15);border-radius:22px;background:var(--panel)}
 .extra h3{display:flex;align-items:center;gap:10px;font-size:26px;line-height:1.1}.extra h3 .afuel-logo{width:22px;height:28px}
 .extra p{margin-top:12px;color:var(--soft-text);font-size:16px;line-height:1.6}
-.extra code{font:14px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:#f4f8f7}.extra pre{margin-top:14px;padding:14px 16px;border-radius:12px;background:#020708;overflow-x:auto}
+.extra code{font:14px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:#f4f8f7}.extra pre{margin-top:14px;padding:14px 16px;border-radius:12px;background:#020708;white-space:pre-wrap;overflow-wrap:anywhere}
 .home .afuel-mint{border-color:rgba(97,245,195,.18);background:#020708}.home .afuel-mint small{font-size:14px}.home .afuel-copy{min-height:40px;padding:0 16px;border-color:var(--mint);font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0}
 
 .home .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 72px}

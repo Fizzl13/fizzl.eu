@@ -51,10 +51,25 @@
     const name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^tl-/, '');
     if (!TABS.includes(name)) return false;
     openTab(name);
-    // Straight to the tabs, below the fixed menu bar.
     const tabs = document.querySelector('.tl-tabs') || $('tools');
+    // Straight to the tabs, below the fixed menu bar (offsetTop: the reveal effect moves the box while it runs). The page
+    // above still changes height after that (the demo, the language, the live number), so keep to the tabs until the
+    // visitor moves, four seconds at most.
     const nav = document.querySelector('nav');
-    window.scrollTo(0, tabs.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12);
+    const toTabs = () => {
+      let top = 0;
+      for (let e = tabs; e; e = e.offsetParent) top += e.offsetTop;
+      window.scrollTo({ top: top - (nav ? nav.offsetHeight : 0) - 12, behavior: 'instant' });
+    };
+    toTabs();
+    if ('ResizeObserver' in window) {
+      const grows = new ResizeObserver(toTabs);
+      const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const stop = () => { grows.disconnect(); moves.forEach((e) => removeEventListener(e, stop)); };
+      moves.forEach((e) => addEventListener(e, stop, { passive: true }));
+      grows.observe(document.body);
+      setTimeout(stop, 4000);
+    }
     // On a phone the tab row scrolls sideways: bring the opened tab into view.
     const tab = document.querySelector(`.tl-tab[data-tab="${name}"]`);
     if (tab && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - 20;

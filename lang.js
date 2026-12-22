@@ -41,9 +41,9 @@
     "from $0.001": "vanaf $0,001",
     "Which API should I buy?": "Welke API moet ik kopen?",
     "Say what your agent needs. Fizzl Buy picks a seller that works, pays it and checks the answer.": "Zeg wat je agent nodig heeft. Fizzl Buy kiest een verkoper die werkt, betaalt hem en controleert het antwoord.",
-    "$0.02 a purchase": "$0,02 per aankoop",
-    "Is this coin bullish or bearish?": "Is deze munt bullish of bearish?",
-    "Ichimoku Cloud signals and price levels, and a Telegram message when your coin turns.": "Ichimoku Cloud-signalen en koersniveaus, en een Telegram-bericht als je munt draait.",
+    "$0.02 a purchase": "$0,02 per aankoop", "$0.001": "$0,001", "pass": "goed", "warn": "let op", "fail": "fout",
+    "Is this coin bullish or bearish?": "Staat deze coin op stijgen of dalen?",
+    "Ichimoku Cloud signals and price levels, and a Telegram message when your coin turns.": "Ichimoku Cloud-signalen en koersniveaus, en een Telegram-bericht als je coin draait.",
     "I need a tool of my own": "Ik heb een eigen tool nodig",
     "Buy a ready-made x402 tool and run it as your own, or describe one in a sentence and have it built.": "Koop een kant-en-klare x402-tool en draai hem als je eigen tool, of beschrijf er een in één zin en laat hem bouwen.",
     "$1.00 a tool": "$1,00 per tool",
@@ -58,8 +58,8 @@
     "Agent payment, x402 on Base": "Agentbetaling, x402 op Base",
     "Agent log": "Agent-log",
     "Take a payment apart in 3D →": "Haal een betaling uit elkaar in 3D →",
-    "Try four of them here, free": "Probeer er hier vier, gratis",
-    "Live demos, no account. Pick a tool.": "Live demo's, zonder account. Kies een tool.",
+    "Try four of them here": "Probeer er hier vier",
+    "Live demos without an account. Each tool gives you at least 10 free checks an hour.": "Live demo's zonder account. Elke tool geeft je minstens 10 gratis checks per uur.",
     "A green, orange or red verdict before your agent signs a transaction, an approval or a signature, or buys a token. On EVM chains, Solana, the XRP Ledger, Algorand, Stellar and NEAR. The paid answer adds the reasons, what to change to get green, and a signed receipt.": "Een groen, oranje of rood oordeel voordat je agent een transactie, een toestemming of een handtekening tekent, of een token koopt. Op EVM-chains, Solana, de XRP Ledger, Algorand, Stellar en NEAR. Het betaalde antwoord geeft ook de redenen, wat je moet veranderen voor groen, en een getekend bonnetje.",
     "Token check": "Tokencheck",
     "Or paste a token address": "Of plak een tokenadres",
@@ -243,6 +243,9 @@
 
   // Texts with a number in them.
   const PATTERNS = [
+    [/^(\S+) · daily chart · (.+)$/, (m) => `${m[1]} · dagkoers · ${NL[m[2]] || m[2]}`],
+    [/^(\S+) (long|short): entry (\S+), stop (\S+), target (\S+) \(risk\/reward (\S+)\)\.(?: Since then: (.+))?$/, (m) => `${m[1]} ${m[2]}: instap ${m[3]}, stop ${m[4]}, doel ${m[5]} (risico/rendement ${m[6]}).${m[7] ? ` Sindsdien: ${m[7].replace("still open", "loopt nog").replace("target", "doel").replace("stopped", "gestopt")}` : ""}`],
+    [/^(\d+) fail · (\d+) warn · (\d+) pass$/, (m) => `${m[1]} fout · ${m[2]} let op · ${m[3]} goed`],
     [/^(\S*) · (\w+) · the reasons and market data are in the paid check \(\$0\.01\)$/, (m) => `${m[1]} · ${m[2]} · de redenen en marktdata staan in de betaalde check ($0,01)`],
     [/^The service answered (\d+)\. Try again in a minute\.$/, (m) => `De service antwoordde ${m[1]}. Probeer het over een minuut nog eens.`],
     [/^\$([\d.]+) · paid out on (\d+) of the last (\d+) days$/, (m) => `$${m[1]} · uitbetaald op ${m[2]} van de laatste ${m[3]} dagen`],
