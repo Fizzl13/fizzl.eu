@@ -57,7 +57,7 @@
       vertexShader: SPHERE_V,
       fragmentShader: HEAD + [
         'void main(){',
-        '  float f = 1.0 - max(0.0, dot(vN, vV));',
+        '  float f = clamp(1.0 - dot(vN, vV), 0.0, 1.0);',
         '  float day = smoothstep(-0.55, 1.0, dot(vN, uSun));',
         '  vec3 c = mix(vec3(0.004, 0.022, 0.022), vec3(0.018, 0.115, 0.098), day);',
         '  c += vec3(0.22, 1.0, 0.76) * pow(f, 3.4) * (0.16 + 0.75 * day);',
