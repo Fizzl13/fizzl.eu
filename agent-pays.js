@@ -36,7 +36,8 @@
   const usd = (atomic, decimals = 6) => Number(atomic) / 10 ** decimals;
   // Cents, or tenths of a cent when the amount has them ($0.001, $0.121).
   const money = (n) => {
-    const s = `$${Math.abs(n * 100 - Math.round(n * 100)) > 1e-9 ? n.toFixed(3) : n.toFixed(2)}`;
+    const places = [2, 3, 4, 5].find((d) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-6) || 6;
+    const s = `$${n.toFixed(places)}`;
     return nl() ? s.replace('.', ',') : s;
   };
   const word = (v) => t(v, { green: 'groen', orange: 'oranje', red: 'rood' }[v] || v);
