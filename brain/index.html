@@ -70,8 +70,8 @@ body{overflow:hidden}
 .card button{position:absolute;top:12px;right:12px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .card button:hover{color:var(--text);background:rgba(255,255,255,.06)}
 
-.btag{position:fixed;z-index:2;left:0;top:0;pointer-events:none;font:600 10px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--c);text-shadow:0 0 12px rgba(2,7,8,1),0 0 4px rgba(2,7,8,1);white-space:nowrap;will-change:transform,opacity}
-.btag.root{color:#eafff7;letter-spacing:1.4px;font-size:11px;font-weight:500}
+.btag{position:fixed;z-index:2;left:0;top:0;pointer-events:none;font:600 10px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--c);text-shadow:0 0 12px rgba(2,7,8,1),0 0 4px rgba(2,7,8,1);white-space:nowrap;will-change:transform,opacity;padding:6px 10px 6px 11px;border-radius:99px;background:rgba(2,9,9,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.btag.root{color:#eafff7;letter-spacing:1.2px;font-size:10px;font-weight:500;background:rgba(2,9,9,.55);box-shadow:none;padding:4px 8px}
 
 .fallback{position:fixed;inset:auto 5vw 120px;z-index:3;color:var(--muted);font-size:14px}
 
@@ -200,7 +200,7 @@ body{overflow:hidden}
 <p class="fallback" id="fallback" hidden>This view needs WebGL. The brain holds one file per project, contact, routine and session, plus the map and the rules every session reads first.</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="brain.js?v=20261118b"></script>
+<script src="brain.js?v=20261222"></script>
 <script src="/menu.js"></script>
 </body>
 </html>
