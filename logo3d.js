@@ -9,6 +9,9 @@
   if (!root || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
+  var probe = document.createElement('canvas'), gl = probe.getContext('webgl') || probe.getContext('experimental-webgl');
+  if (!gl) return;
+  var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); // a browser keeps only so many of them
 
   var near = new IntersectionObserver(function (e) {
     if (!e[e.length - 1].isIntersecting) return;
@@ -20,6 +23,7 @@
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
     s.async = true;
     s.onload = start;
+    s.onerror = function () { s.remove(); };
     document.head.appendChild(s);
   }, { rootMargin: '500px 0px' });
   near.observe(root);
@@ -122,7 +126,7 @@
     }
 
     // By itself it lingers where a side faces you. `at` is the angle before that.
-    var at = -0.5, spin = 0, tilt = 0, aim = 0, drag = null, seen = false, raf = 0, last = 0, shown = false, slow = 0, count = 0, sharp = 2;
+    var at = -0.5, spin = 0, tilt = 0, aim = 0, drag = null, seen = false, dead = false, raf = 0, last = 0, shown = false, slow = 0, count = 0, sharp = 2;
     function step(dt) {
       if (!drag) { at += dt * 0.42 + spin * dt; spin *= Math.exp(-dt * 1.7); }
       rush *= Math.exp(-dt * 1.1); tilt += (aim - tilt) * (1 - Math.exp(-dt * 5));
@@ -132,25 +136,27 @@
       bubbles(dt);
     }
     function size() {
+      if (dead) return;
       var w = root.clientWidth || 1, h = root.clientHeight || 1;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, sharp)); renderer.setSize(w, h, false);
       camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.render(scene, camera);
     }
     function draw(now) {
-      raf = 0; if (!seen || document.hidden) return;
+      raf = 0; if (dead || !seen || document.hidden) return;
       var real = last ? (now - last) / 1000 : 0.016; last = now;
       step(Math.min(0.05, real)); renderer.render(scene, camera);
       if (!shown) { shown = true; root.classList.add('on'); }
-      // Below 25 pictures a second for a while: less sharp, once.
-      count++; slow += (Math.min(real, 0.5) - slow) * 0.06;
+      // Below 25 pictures a second for a while: less sharp, once. One long pause doesn't count as slow.
+      count++; slow += (Math.min(real, 0.1) - slow) * 0.06;
       if (count > 40 && slow > 0.04 && sharp > 1) { sharp = 1; size(); }
       go();
     }
-    function go() { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(draw); }
+    function go() { if (!raf && !dead && seen && !document.hidden) raf = requestAnimationFrame(draw); }
     new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; last = 0; go(); }).observe(root);
     document.addEventListener('visibilitychange', function () { last = 0; go(); });
-    if (window.ResizeObserver) new ResizeObserver(size).observe(root); else window.addEventListener('resize', size);
-    canvas.addEventListener('webglcontextlost', function () { seen = false; root.classList.remove('on'); canvas.remove(); });
+    if (window.ResizeObserver) new ResizeObserver(size).observe(root);
+    window.addEventListener('resize', size); // also a zoom, or another screen: the same box, other device pixels
+    canvas.addEventListener('webglcontextlost', function () { dead = true; root.classList.remove('on'); canvas.remove(); });
 
     canvas.addEventListener('pointerdown', function (e) {
       if (!e.isPrimary) { drag = null; return; } // a second finger zooms the page
@@ -159,6 +165,7 @@
     });
     window.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
+      if (e.pointerType === 'mouse' && !e.buttons) { drag = null; return; } // released where the page didn't hear it
       var dx = e.clientX - drag.x, dt = Math.max(1, e.timeStamp - drag.t);
       at += dx * 0.011; drag.v = drag.v * 0.6 + (dx * 11 / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp;
       drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
