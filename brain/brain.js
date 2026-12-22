@@ -15,6 +15,7 @@
   var THREE = window.THREE;
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = Math.min(innerWidth, innerHeight) < 700;
+  var LOW = matchMedia('(min-width:560px) and (max-height:500px) and (pointer:coarse)'); // a phone on its side, as in the CSS
 
   var GROUPS = {
     core:     { name: 'Core',      one: 'Core file', color: '#61f5c3', at: [1.02, 0.28, 0.0],   spread: 0.20, about: 'The map every session reads first, the standing rules, decisions and lessons learned.' },
@@ -532,7 +533,7 @@
   function fitIntro() {
     var root = document.documentElement;
     root.classList.remove('fit-1', 'fit-2', 'fit-3');
-    if (innerWidth <= 800 || innerHeight <= 500 || statsEl.hidden) return;
+    if (innerWidth <= 800 || LOW.matches || statsEl.hidden) return;
     for (var s = 1; s <= 4 && introEl.getBoundingClientRect().bottom > statsEl.getBoundingClientRect().top - 16; s++) root.classList.add('fit-' + s);
   }
   addEventListener('resize', fitIntro);
@@ -552,7 +553,7 @@
   // the title and the regions, or the open card.
   var offX = 0, offXTo = 0, offY = 0, offYTo = 0;
   function place() {
-    var w = stage.clientWidth, h = stage.clientHeight, low = w >= 560 && h <= 500, phone = low || w <= 800, picked = phone && !card.hidden, tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    var w = stage.clientWidth, h = stage.clientHeight, low = LOW.matches, phone = low || w <= 800, picked = phone && !card.hidden, tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     document.documentElement.classList.toggle('picked', picked);
     // Far enough that the whole brain (about 3.1 units long) fits the width, at least 4.9.
     var fit = Math.max(4.9, 1.5 / (tan * (w / h)));
