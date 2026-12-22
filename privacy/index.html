@@ -37,7 +37,7 @@
 
 <main class="doc">
   <h1>Privacy <span>statement</span></h1>
-  <p>Fizzl's x402 services · last updated 8 December 2026</p>
+  <p>Fizzl's x402 services · last updated 22 December 2026</p>
   <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a> and <a href="https://buy.fizzl.eu/">Fizzl Buy</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
   <p>These services have no accounts. An agent or a person sends a request, pays for it per call (or not, for the free checks) and gets an answer. We keep little, and nothing that needs a name or an e-mail address.</p>
 
@@ -68,7 +68,7 @@
   <ul>
     <li><strong>Render</strong>: hosting. Render may keep server logs, including IP addresses, for a limited time.</li>
     <li><strong>GitHub</strong>: a private repository holds the usage records. Public repositories hold the open data: the Trust Index, the weekly spot-buy and delivery-check results.</li>
-    <li><strong>Upstash</strong>: credit pack balances and paid-session state.</li>
+    <li><strong>Upstash</strong>: credit pack balances, paid-session state and, encrypted, the Fizzl Buy answers kept for a payment id.</li>
     <li><strong>Payment facilitators</strong>, which verify and settle the payment you sign: Coinbase (CDP) for Base, PayAI for Solana, GoPlausible for Algorand. XRP Ledger payments are settled by our own server, or by t54 for clients built on t54. MPP payments on Tempo go through the Tempo network.</li>
     <li><strong>Data sources</strong> that receive only what one check needs, never who asked: GoPlus and PG1 (token and address risk), MetaMask's site scanner (the <code>origin</code> you send), public blockchain RPC providers (reading and simulating transactions), and the US Treasury (we download its sanctions list).</li>
     <li><strong>TypeSafe</strong> (AI checks): the intent sentence with what the transaction would do, listing descriptions in the Trust Index, news headlines for Ichimoku, and for Fizzl Buy what your agent needs (to rank paid APIs by it) and the answer a seller gave (to check it). TypeSafe doesn't train on it.</li>
@@ -83,7 +83,7 @@
   <h2>7. How long we keep it</h2>
   <div class="tbl"><table>
     <tr><th>Data</th><th>Kept</th></tr>
-    <tr><td>Your request and the answer</td><td>Only while answering, plus at most 10 minutes in a memory cache</td></tr>
+    <tr><td>Your request and the answer</td><td>Only while answering, plus at most 10 minutes in a memory cache. If your payment carries a payment id (x402's <code>payment-identifier</code>), the answer is kept for up to 24 hours, so you can fetch it again when it got lost. Fizzl Buy also stores it outside its memory, encrypted with a key made from that id; we don't store the id with it</td></tr>
     <tr><td>Usage records (including payments and feedback summaries)</td><td>At most 2 years</td></tr>
     <tr><td>Credit packs</td><td>The key and its balance until the credits expire (one year after purchase)</td></tr>
     <tr><td>Outcome reports</td><td>Counted for 30 days; the record itself with the usage records</td></tr>
