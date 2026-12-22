@@ -64,7 +64,7 @@
     toTabs();
     if ('ResizeObserver' in window) {
       const grows = new ResizeObserver(toTabs);
-      const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const moves = ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'];
       const stop = () => { grows.disconnect(); moves.forEach((e) => removeEventListener(e, stop)); };
       moves.forEach((e) => addEventListener(e, stop, { passive: true }));
       grows.observe(document.body);

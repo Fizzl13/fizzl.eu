@@ -243,14 +243,15 @@
 
   // Texts with a number in them.
   const PATTERNS = [
+    [/^(bullish|bearish|neutral)$/i, (m) => ({ bullish: "Stijgend", bearish: "Dalend", neutral: "Neutraal" })[m[1].toLowerCase()]],
     [/^(\S+) · daily chart · (.+)$/, (m) => `${m[1]} · dagkoers · ${NL[m[2]] || m[2]}`],
-    [/^(\S+) (long|short): entry (\S+), stop (\S+), target (\S+) \(risk\/reward (\S+)\)\.(?: Since then: (.+))?$/, (m) => `${m[1]} ${m[2]}: instap ${m[3]}, stop ${m[4]}, doel ${m[5]} (risico/rendement ${m[6]}).${m[7] ? ` Sindsdien: ${m[7].replace("still open", "loopt nog").replace("target", "doel").replace("stopped", "gestopt")}` : ""}`],
+    [/^(\S+) (long|short): entry (\S+), stop (\S+), target (\S+) \(risk\/reward (\S+)\)\.(?: Since then: (.+))?$/, (m) => `${m[1]} ${m[2]}: instap ${m[3]}, stop ${m[4]}, doel ${m[5]} (risico/rendement ${m[6]}).${m[7] ? ` Sindsdien: ${m[7].replace("still open", "loopt nog").replace("stop hit", "stop geraakt").replace(/target (\d) hit/, "doel $1 geraakt")}` : ""}`],
     [/^(\d+) fail · (\d+) warn · (\d+) pass$/, (m) => `${m[1]} fout · ${m[2]} let op · ${m[3]} goed`],
     [/^(\S*) · (\w+) · the reasons and market data are in the paid check \(\$0\.01\)$/, (m) => `${m[1]} · ${m[2]} · de redenen en marktdata staan in de betaalde check ($0,01)`],
     [/^The service answered (\d+)\. Try again in a minute\.$/, (m) => `De service antwoordde ${m[1]}. Probeer het over een minuut nog eens.`],
     [/^\$([\d.]+) · paid out on (\d+) of the last (\d+) days$/, (m) => `$${m[1]} · uitbetaald op ${m[2]} van de laatste ${m[3]} dagen`],
     [/^Next if it doesn't deliver: (\S+) \(\$([\d.]+)\)$/, (m) => `Volgende als die niet levert: ${m[1]} ($${m[2]})`],
-    [/^Free limit reached \((\d+) an hour\)\./, (m) => `Gratis limiet bereikt (${m[1]} per uur). Probeer het later nog eens.`],
+    [/^Free limit reached \((\d+)(?: an hour| per hour|\/hour)/, (m) => `Gratis limiet bereikt (${m[1]} per uur). Probeer het later nog eens.`],
   ];
   const lookup = (key) => {
     if (NL[key]) return NL[key];

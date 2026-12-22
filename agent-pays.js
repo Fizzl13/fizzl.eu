@@ -121,8 +121,8 @@
       const candidates = [pick.pick, ...(pick.alternatives || [])].slice(0, 3);
       let seller = candidates[0];
       const rec = seller.record || {};
-      logLine('in', `200 pick ${hostOf(seller.url)} · $${seller.price_usd} · ${rec.payableDays}/${rec.days} ${t('days paid out', 'dagen uitbetaald')}${candidates.length > 1 ? ` · +${candidates.length - 1} ${t('backup', 'reserve')}` : ''}`);
-      setStep(0, 'ok', facts(chip('ok', hostOf(seller.url)), `$${seller.price_usd}`, t(`paid out ${rec.payableDays} of ${rec.days} days`, `${rec.payableDays} van ${rec.days} dagen uitbetaald`)));
+      logLine('in', `200 pick ${hostOf(seller.url)} · ${money(Number(seller.price_usd))} · ${rec.payableDays}/${rec.days} ${t('days paid out', 'dagen uitbetaald')}${candidates.length > 1 ? ` · +${candidates.length - 1} ${t('backup', 'reserve')}` : ''}`);
+      setStep(0, 'ok', facts(chip('ok', hostOf(seller.url)), money(Number(seller.price_usd)), t(`paid out ${rec.payableDays} of ${rec.days} days`, `${rec.payableDays} van ${rec.days} dagen uitbetaald`)));
       progress(1);
 
       // 2. Check the seller, and the next one if it fails.
@@ -259,7 +259,7 @@
           post(`${API.presign}/v1/check/quick`, { type: 'signature', chainId: 8453, typedData: again, x402: { scheme: 'exact', network: 'eip155:8453', amount: option.amount, asset: option.asset, payTo: option.payTo } }),
           wait(pace(900)),
         ]);
-        logLine('in', t(`200 verdict ${second.verdict}: a valid new payment`, `200 verdict ${second.verdict}: een geldige nieuwe betaling`));
+        logLine('in', t(`200 verdict ${second.verdict}: a valid new payment`, `200 verdict ${word(second.verdict)}: een geldige nieuwe betaling`));
         await wait(pace(700));
         logLine('in', t(`already bought for this task: ${hostOf(seller.url)} · same request · same payout address → reuse the answer, no new payment`, `al gekocht voor deze taak: ${hostOf(seller.url)} · zelfde vraag · zelfde betaaladres → antwoord hergebruiken, geen nieuwe betaling`));
         setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t(`the second payment passed every check (${word(second.verdict)}), but was never signed`, `de tweede betaling kwam door elke check (${word(second.verdict)}), maar werd nooit getekend`), chip('ok', t('bought once', 'één keer gekocht'))));

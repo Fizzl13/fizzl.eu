@@ -32,7 +32,7 @@
     const show = (on) => { more.setAttribute("aria-expanded", String(on)); if (!on) kept = false; };
     more.addEventListener("click", () => { if (isOpen() && kept) show(false); else { show(true); kept = true; } });
     box.addEventListener("mouseenter", () => { if (wide() && matchMedia("(hover:hover)").matches) show(true); });
-    box.addEventListener("mouseleave", () => { if (!kept) show(false); });
+    box.addEventListener("mouseleave", () => { if (!kept && !box.contains(document.activeElement)) show(false); });
     box.addEventListener("click", (e) => { if (e.target.closest("a")) show(false); });
     box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) show(false); });
     document.addEventListener("click", (e) => { if (!box.contains(e.target)) show(false); });
