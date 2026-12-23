@@ -205,7 +205,7 @@
     await sleep(250);
     if (run !== badgeRun) return;
     stamp.hidden = false;
-    stamp.firstChild.textContent = body.badge_valid === true ? 'VERIFIED' : 'NOT VALID';
+    stamp.firstChild.textContent = body.badge_valid === true ? 'Verified' : 'Not valid';
     stamp.classList.toggle('bad', body.badge_valid !== true);
     requestAnimationFrame(() => stamp.classList.add('in'));
   }

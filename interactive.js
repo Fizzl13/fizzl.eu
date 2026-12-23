@@ -25,14 +25,14 @@
 .fx-tilt:hover>.fx-glow{opacity:1}
 .fx-reveal{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
 .fx-reveal.fx-in{opacity:1;translate:0 0}
-.fx-dock{position:fixed;left:16px;bottom:16px;z-index:9990;display:flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
+.fx-dock{position:fixed;right:16px;bottom:16px;z-index:9990;display:flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
 .fx-live,.fx-cmd-btn{display:flex;align-items:center;gap:8px;height:34px;padding:0 13px;border:1px solid color-mix(in srgb,${mint} 38%,transparent);border-radius:999px;background:rgba(2,9,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dfe9e6;text-decoration:none;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .fx-cmd-btn{padding:0 12px;color:${mint};font:inherit}
 .fx-live[hidden]{display:none}
 .fx-live:hover,.fx-cmd-btn:hover{border-color:${mint}}
 .fx-live i{width:7px;height:7px;border-radius:50%;background:${mint};box-shadow:0 0 0 0 ${mint};animation:fxPulse 2s infinite}
 .fx-live b{color:#fff;font-weight:700}.fx-live .fx-sep{opacity:.35}
-.fx-short{display:none}.fx-spacer{display:none}.fx-up{color:${mint}}.fx-down{color:#ff7a7a}
+.fx-short{display:none}.fx-up{color:${mint}}.fx-down{color:#ff7a7a}
 @keyframes fxPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,${mint} 60%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
 .fx-pal-wrap{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(1,5,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .fx-pal{width:min(620px,100%);border:1px solid color-mix(in srgb,${mint} 40%,transparent);border-radius:16px;background:#050d0e;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e8f0ee}
@@ -45,12 +45,13 @@
 .fx-pal li[aria-selected=true]{background:color-mix(in srgb,${mint} 13%,transparent);color:#fff}
 .fx-pal li[aria-selected=true] small{color:${mint}}
 .fx-pal-foot{display:flex;gap:14px;padding:9px 18px;border-top:1px solid rgba(255,255,255,.07);color:#6f7f7b;font-size:11px}
-@media (max-width:600px){.fx-dock{left:50%;translate:-50% 0;bottom:12px;max-width:calc(100vw - 24px)}.fx-live .fx-long{display:none}.fx-live .fx-short{display:inline}.fx-spacer{display:block;height:64px}.fx-pal-wrap{padding-top:8vh}}
+@media (max-width:600px){.fx-live .fx-long{display:none}.fx-live .fx-short{display:inline}.fx-pal-wrap{padding-top:8vh}}
+@media (max-width:600px),(max-height:480px),(hover:none){.fx-dock{display:none}}
 @media (prefers-reduced-motion: reduce){.fx-live i{animation:none}.fx-reveal{translate:none;transition:opacity .01s}}`;
   document.head.append(css);
 
   /* ---------- 1a. Light network in the hero ---------- */
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".hero:not(.hero-globe)"); // the globe is enough
   if (hero) {
     const canvas = document.createElement("canvas");
     canvas.className = "fx-net";
@@ -299,11 +300,6 @@
   cmdBtn.addEventListener("click", openPalette);
   dock.append(live, cmdBtn);
   document.body.append(dock);
-  // Phones: room at the bottom of the page so the bar never covers the last links.
-  const spacer = document.createElement("div");
-  spacer.className = "fx-spacer";
-  spacer.setAttribute("aria-hidden", "true");
-  document.body.append(spacer);
   const setCmdLabel = () => { cmdBtn.title = T("Command bar (/ or Ctrl+K)", "Commandobalk (/ of Ctrl+K)"); cmdBtn.setAttribute("aria-label", cmdBtn.title); };
   setCmdLabel();
 
@@ -312,6 +308,9 @@
   function renderLive() {
     if (!stats || !stats.today) return;
     const n = stats.today.requests, trend = stats.btc && stats.btc.signal;
+    // A page with its own place for the number ([data-live-requests], under the globe on fizzl.eu) needs no pill.
+    const place = document.querySelector("[data-live-requests]");
+    if (place) { place.hidden = false; count(place.querySelector("b"), n); return; }
     const word = { bullish: T("bullish", "stijgend"), bearish: T("bearish", "dalend"), neutral: T("neutral", "neutraal") }[trend];
     live.replaceChildren();
     const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; live.append(el); return el; };
@@ -327,7 +326,10 @@
     }
     live.title = T("API requests from AI agents to my four x402 services today (UTC), and the daily BTC trend from Ichimoku Signal", "API-verzoeken van AI-agents aan mijn vier x402-services vandaag (UTC), en de dagelijkse BTC-trend van Ichimoku Signal");
     live.hidden = false;
-    const from = shown, to = n, t0 = performance.now();
+    count(num, n);
+  }
+  function count(num, to) {
+    const from = shown, t0 = performance.now();
     if (reduce || from === to) { shown = to; num.textContent = fmt(to); return; }
     const step = (t) => { const k = Math.min(1, (t - t0) / 1400); shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); num.textContent = fmt(shown); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);

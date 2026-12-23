@@ -35,7 +35,12 @@
   const hostOf = (u) => { try { return new URL(u).host; } catch { return u; } };
   const usd = (atomic, decimals = 6) => Number(atomic) / 10 ** decimals;
   // Cents, or tenths of a cent when the amount has them ($0.001, $0.121).
-  const money = (n) => `$${Math.abs(n * 100 - Math.round(n * 100)) > 1e-9 ? n.toFixed(3) : n.toFixed(2)}`;
+  const money = (n) => {
+    const places = [2, 3, 4, 5].find((d) => Math.abs(n * 10 ** d - Math.round(n * 10 ** d)) < 1e-6) || 6;
+    const s = `$${n.toFixed(places)}`;
+    return nl() ? s.replace('.', ',') : s;
+  };
+  const word = (v) => t(v, { green: 'groen', orange: 'oranje', red: 'rood' }[v] || v);
 
   async function getJson(url, init) {
     const res = await fetch(url, init);
@@ -99,7 +104,7 @@
     running = true;
     const btn = $('.ap-run');
     btn.disabled = true;
-    btn.textContent = t('AGENT AT WORK…', 'AGENT BEZIG…');
+    btn.textContent = t('Agent at work…', 'Agent bezig…');
     const need = (root.querySelector('.ap-needs .dt-chip.active') || {}).dataset?.need || 'bitcoin price in usd';
     const trap = (root.querySelector('.ap-traps .dt-chip.active') || {}).dataset?.trap || 'none';
     reset();
@@ -117,8 +122,8 @@
       const candidates = [pick.pick, ...(pick.alternatives || [])].slice(0, 3);
       let seller = candidates[0];
       const rec = seller.record || {};
-      logLine('in', `200 pick ${hostOf(seller.url)} · $${seller.price_usd} · ${rec.payableDays}/${rec.days} ${t('days paid out', 'dagen uitbetaald')}${candidates.length > 1 ? ` · +${candidates.length - 1} ${t('backup', 'reserve')}` : ''}`);
-      setStep(0, 'ok', facts(chip('ok', hostOf(seller.url)), `$${seller.price_usd}`, t(`paid out ${rec.payableDays} of ${rec.days} days`, `${rec.payableDays} van ${rec.days} dagen uitbetaald`)));
+      logLine('in', `200 pick ${hostOf(seller.url)} · ${money(Number(seller.price_usd))} · ${rec.payableDays}/${rec.days} ${t('days paid out', 'dagen uitbetaald')}${candidates.length > 1 ? ` · +${candidates.length - 1} ${t('backup', 'reserve')}` : ''}`);
+      setStep(0, 'ok', facts(chip('ok', hostOf(seller.url)), money(Number(seller.price_usd)), t(`paid out ${rec.payableDays} of ${rec.days} days`, `${rec.payableDays} van ${rec.days} dagen uitbetaald`)));
       progress(1);
 
       // 2. Check the seller, and the next one if it fails.
@@ -183,7 +188,7 @@
         post(`${API.presign}/v1/check/quick`, { type: 'signature', chainId: 8453, typedData, x402: { scheme: 'exact', network: 'eip155:8453', amount: option.amount, asset: option.asset, payTo: option.payTo } }),
         wait(pace(900)),
       ]);
-      logLine(verdict.verdict === 'red' ? 'bad' : 'in', `200 verdict ${verdict.verdict}`);
+      logLine(verdict.verdict === 'red' ? 'bad' : 'in', `200 verdict ${word(verdict.verdict)}`);
       progress(4);
       if (verdict.verdict === 'red') {
         const why = trap === 'amount'
@@ -192,8 +197,8 @@
         const saw = trap === 'amount'
           ? t('presign-guard saw that the signature pays more than the seller\'s 402 asks. The agent does not sign, and the owner gets a warning instead of a loss.', 'presign-guard zag dat de handtekening meer betaalt dan de 402 van de verkoper vraagt. De agent tekent niet, en de eigenaar krijgt een waarschuwing in plaats van een verlies.')
           : t('presign-guard saw that the signature pays another address than the seller asked. The agent does not sign, and the owner gets a warning instead of a loss.', 'presign-guard zag dat de handtekening een ander adres betaalt dan de verkoper vroeg. De agent tekent niet, en de eigenaar krijgt een waarschuwing in plaats van een verlies.');
-        setStep(3, 'bad', facts(chip('bad', 'red'), why));
-        finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), saw, [link('https://presign-guard.fizzl.eu', t('OPEN PRESIGN-GUARD ↗', 'OPEN PRESIGN-GUARD ↗'))]);
+        setStep(3, 'bad', facts(chip('bad', word('red')), why));
+        finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), saw, [link('https://presign-guard.fizzl.eu', t('Open presign-guard ↗', 'Open presign-guard ↗'))]);
         return;
       }
       if (trap === 'drip') {
@@ -206,11 +211,11 @@
           : (du ? `Een vaste grens alleen had dit niet gevangen: ${money(n)} zit onder de $0,01 van Fizzl Buy.` : `A fixed cap alone would not have caught this: ${money(n)} is under Fizzl Buy's $0.01.`));
         await wait(pace(700));
         logLine('bad', t(`own check: the 402 asks ${money(paying)}, the seller was chosen at ${money(quoted)} → ${DRIP}× the listed price, not signing`, `eigen check: de 402 vraagt ${money(paying)}, de verkoper werd gekozen voor ${money(quoted)} → ${DRIP}× de vermelde prijs, niet tekenen`));
-        setStep(3, 'bad', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', `presign-guard ${verdict.verdict}`), t('the payment matches the 402…', 'de betaling klopt met de 402…'), chip('bad', t(`…but the 402 asks ${DRIP}× the listed ${money(quoted)}`, `…maar de 402 vraagt ${DRIP}× de vermelde ${money(quoted)}`))));
-        finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), t(`The seller listed ${money(quoted)}, and at checkout its 402 asked ${money(paying)}. The agent built the payment from that 402, so presign-guard passed it (${verdict.verdict}): the signature pays exactly what the 402 asks, to the seller. What stopped it is the agent's own check: the 402 against the price it chose the seller for. ${capText(paying, false)} x402 Doctor warns too when a seller asks more than in its last daily scan.`, `De verkoper vermeldde ${money(quoted)}, en bij het afrekenen vroeg zijn 402 ${money(paying)}. De agent bouwde de betaling uit die 402, dus presign-guard keurde hem goed (${verdict.verdict}): de handtekening betaalt precies wat de 402 vraagt, aan de verkoper. Wat hem tegenhield is de eigen check van de agent: de 402 tegen de prijs waarvoor hij de verkoper koos. ${capText(paying, true)} x402 Doctor waarschuwt ook als een verkoper meer vraagt dan in de laatste dagelijkse scan.`), [link('https://buy.fizzl.eu', t('OPEN FIZZL BUY ↗', 'OPEN FIZZL BUY ↗'))]);
+        setStep(3, 'bad', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', `presign-guard ${word(verdict.verdict)}`), t('the payment matches the 402…', 'de betaling klopt met de 402…'), chip('bad', t(`…but the 402 asks ${DRIP}× the listed ${money(quoted)}`, `…maar de 402 vraagt ${DRIP}× de vermelde ${money(quoted)}`))));
+        finish('bad', t('Stopped before signing.', 'Gestopt vóór het tekenen.'), t(`The seller listed ${money(quoted)}, and at checkout its 402 asked ${money(paying)}. The agent built the payment from that 402, so presign-guard passed it (${word(verdict.verdict)}): the signature pays exactly what the 402 asks, to the seller. What stopped it is the agent's own check: the 402 against the price it chose the seller for. ${capText(paying, false)} x402 Doctor warns too when a seller asks more than in its last daily scan.`, `De verkoper vermeldde ${money(quoted)}, en bij het afrekenen vroeg zijn 402 ${money(paying)}. De agent bouwde de betaling uit die 402, dus presign-guard keurde hem goed (${word(verdict.verdict)}): de handtekening betaalt precies wat de 402 vraagt, aan de verkoper. Wat hem tegenhield is de eigen check van de agent: de 402 tegen de prijs waarvoor hij de verkoper koos. ${capText(paying, true)} x402 Doctor waarschuwt ook als een verkoper meer vraagt dan in de laatste dagelijkse scan.`), [link('https://buy.fizzl.eu', t('Open Fizzl Buy ↗', 'Open Fizzl Buy ↗'))]);
         return;
       }
-      setStep(3, verdict.verdict === 'green' ? 'ok' : 'warn', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', verdict.verdict), verdict.verdict === 'green' ? t('pays exactly what the seller asked, to the seller', 'betaalt precies wat de verkoper vroeg, aan de verkoper') : t('the agent asks its owner first', 'de agent vraagt het eerst aan de eigenaar')));
+      setStep(3, verdict.verdict === 'green' ? 'ok' : 'warn', facts(chip(verdict.verdict === 'green' ? 'ok' : 'warn', word(verdict.verdict)), verdict.verdict === 'green' ? t('pays exactly what the seller asked, to the seller', 'betaalt precies wat de verkoper vroeg, aan de verkoper') : t('the agent asks its owner first', 'de agent vraagt het eerst aan de eigenaar')));
 
       // 5. Within the wallet's limit (an example wallet).
       setStep(4, 'active', el('span', 'ap-wait', t('Checking the daily limit…', 'Controleert de daglimiet…')));
@@ -239,7 +244,7 @@
         await wait(pace(700));
         logLine('in', t('seller: payment id already answered → same answer, not settled again', 'verkoper: payment id al beantwoord → zelfde antwoord, niet nog eens afgerekend'));
         setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t('the retry resends that same payment: no new signature', 'de nieuwe poging stuurt dezelfde betaling: geen nieuwe handtekening'), chip('ok', t('paid once', 'één keer betaald'))));
-        finish('ok', t('Paid once, not twice.', 'Eén keer betaald, niet twee keer.'), t(`The answer got lost and the agent asked again. It resent the same signed payment with the same payment id instead of signing a new one. A seller that supports x402's payment identifier returns the same answer without settling again, and even one that doesn't can't settle it twice: USDC accepts each nonce once. The daily limit counts ${money(price)} once.`, `Het antwoord ging verloren en de agent vroeg opnieuw. Hij stuurde dezelfde getekende betaling met hetzelfde payment id in plaats van een nieuwe te tekenen. Een verkoper die x402's payment identifier ondersteunt geeft hetzelfde antwoord zonder opnieuw af te rekenen, en ook een verkoper die dat niet doet kan hem geen twee keer innen: USDC accepteert elke nonce één keer. De daglimiet telt ${money(price)} één keer.`), [link('https://fizzl.eu/agents/', t('START WITH THE WALLET →', 'BEGIN MET DE WALLET →'))]);
+        finish('ok', t('Paid once, not twice.', 'Eén keer betaald, niet twee keer.'), t(`The answer got lost and the agent asked again. It resent the same signed payment with the same payment id instead of signing a new one. A seller that supports x402's payment identifier returns the same answer without settling again, and even one that doesn't can't settle it twice: USDC accepts each nonce once. The daily limit counts ${money(price)} once.`, `Het antwoord ging verloren en de agent vroeg opnieuw. Hij stuurde dezelfde getekende betaling met hetzelfde payment id in plaats van een nieuwe te tekenen. Een verkoper die x402's payment identifier ondersteunt geeft hetzelfde antwoord zonder opnieuw af te rekenen, en ook een verkoper die dat niet doet kan hem geen twee keer innen: USDC accepteert elke nonce één keer. De daglimiet telt ${money(price)} één keer.`), [link('https://fizzl.eu/agents/', t('Start with the wallet →', 'Begin met de wallet →'))]);
         return;
       }
       if (trap === 'twice') {
@@ -255,15 +260,15 @@
           post(`${API.presign}/v1/check/quick`, { type: 'signature', chainId: 8453, typedData: again, x402: { scheme: 'exact', network: 'eip155:8453', amount: option.amount, asset: option.asset, payTo: option.payTo } }),
           wait(pace(900)),
         ]);
-        logLine('in', t(`200 verdict ${second.verdict}: a valid new payment`, `200 verdict ${second.verdict}: een geldige nieuwe betaling`));
+        logLine('in', t(`200 verdict ${second.verdict}: a valid new payment`, `200 verdict ${word(second.verdict)}: een geldige nieuwe betaling`));
         await wait(pace(700));
         logLine('in', t(`already bought for this task: ${hostOf(seller.url)} · same request · same payout address → reuse the answer, no new payment`, `al gekocht voor deze taak: ${hostOf(seller.url)} · zelfde vraag · zelfde betaaladres → antwoord hergebruiken, geen nieuwe betaling`));
-        setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t(`the second payment passed every check (${second.verdict}), but was never signed`, `de tweede betaling kwam door elke check (${second.verdict}), maar werd nooit getekend`), chip('ok', t('bought once', 'één keer gekocht'))));
+        setStep(5, 'sim', facts(t('signed once, in the owner\'s own wallet', 'één keer getekend, in de eigen wallet van de eigenaar'), t(`the second payment passed every check (${word(second.verdict)}), but was never signed`, `de tweede betaling kwam door elke check (${word(second.verdict)}), maar werd nooit getekend`), chip('ok', t('bought once', 'één keer gekocht'))));
         finish('ok', t('Bought once, not twice.', 'Eén keer gekocht, niet twee keer.'), t(`A minute later the agent's loop wanted the same data again and built a fresh payment: a new nonce, the same seller, the same price. presign-guard passed it, because it is a valid payment, and x402's payment identifier only stops a payment that is sent again. What stops this one is a check on the buyer's side: a record of what was already bought for the task (seller, request, payout address). The agent reused the answer, and the daily limit counts ${money(price)} once.`, `Een minuut later wilde de lus van de agent dezelfde data nog eens en bouwde een nieuwe betaling: een nieuwe nonce, dezelfde verkoper, dezelfde prijs. presign-guard keurde die goed, want het is een geldige betaling, en x402's payment identifier houdt alleen een opnieuw verstuurde betaling tegen. Wat deze tegenhoudt is een check aan de kant van de koper: een lijst van wat er voor de taak al gekocht is (verkoper, vraag, betaaladres). De agent hergebruikte het antwoord, en de daglimiet telt ${money(price)} één keer.`));
         return;
       }
       const skipped = failed.length ? t(`It skipped ${failed.length} seller${failed.length > 1 ? 's' : ''} that failed the check. `, `${failed.length} verkoper${failed.length > 1 ? 's' : ''} die zakte${failed.length > 1 ? 'n' : ''} voor de check werd${failed.length > 1 ? 'en' : ''} overgeslagen. `) : '';
-      finish('ok', t('Checked, then paid.', 'Gecontroleerd, dan betaald.'), skipped + t(`Three real checks in a few seconds: a seller with a track record, an endpoint that asks ${money(price)} the right way, and a signature that pays exactly that to the seller. Your agent can do this itself, or let Fizzl Buy do it for $0.02.`, `Drie echte checks in een paar seconden: een verkoper met een staat van dienst, een endpoint dat netjes ${money(price)} vraagt, en een handtekening die precies dat aan de verkoper betaalt. Je agent kan dit zelf, of Fizzl Buy doet het voor $0,02.`), [link('https://fizzl.eu/agents/', t('START WITH THE WALLET →', 'BEGIN MET DE WALLET →')), link('https://buy.fizzl.eu', t('OPEN FIZZL BUY ↗', 'OPEN FIZZL BUY ↗'))]);
+      finish('ok', t('Checked, then paid.', 'Gecontroleerd, dan betaald.'), skipped + t(`Three real checks in a few seconds: a seller with a track record, an endpoint that asks ${money(price)} the right way, and a signature that pays exactly that to the seller. Your agent can do this itself, or let Fizzl Buy do it for $0.02.`, `Drie echte checks in een paar seconden: een verkoper met een staat van dienst, een endpoint dat netjes ${money(price)} vraagt, en een handtekening die precies dat aan de verkoper betaalt. Je agent kan dit zelf, of Fizzl Buy doet het voor $0,02.`), [link('https://fizzl.eu/agents/', t('Start with the wallet →', 'Begin met de wallet →')), link('https://buy.fizzl.eu', t('Open Fizzl Buy ↗', 'Open Fizzl Buy ↗'))]);
     } catch (err) {
       const i = steps.findIndex((s) => s.classList.contains('is-active'));
       if (i >= 0) setStep(i, 'bad', facts(err.message));
@@ -271,7 +276,7 @@
     } finally {
       running = false;
       btn.disabled = false;
-      btn.textContent = t('RUN AGAIN →', 'OPNIEUW →');
+      btn.textContent = t('Run it again', 'Nog een keer');
     }
   }
 

@@ -27,47 +27,86 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://fizzl.eu/#frits", "name": "Frits Zwager", "url": "https://cv.fizzl.eu/", "jobTitle": "AI builder and customer success", "sameAs": ["https://www.linkedin.com/in/fritszwager", "https://github.com/Fizzl13", "https://x.com/x402fizzl"]}, {"@type": "Organization", "@id": "https://fizzl.eu/#fizzl", "name": "Fizzl", "url": "https://fizzl.eu/", "description": "Checked payments and tools for AI agents: a wallet that checks every payment, and pay-per-call x402 services.", "logo": "https://fizzl.eu/logo-512.png", "founder": {"@id": "https://fizzl.eu/#frits"}, "sameAs": ["https://x.com/x402fizzl", "https://github.com/Fizzl13"]}, {"@type": "WebSite", "@id": "https://fizzl.eu/#site", "url": "https://fizzl.eu/", "name": "FIZZL.EU", "publisher": {"@id": "https://fizzl.eu/#fizzl"}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261224">
+<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="home.css?v=30">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
-<body>
-<div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/">HOME</a><a href="#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="#contact">CONTACT</a></div><a class="cv" href="https://cv.fizzl.eu">CV ↓</a></nav>
-<header class="hero hero-globe"><div class="hero-content">
-<div class="eyebrow"><span class="dot"></span>CHECKED PAYMENTS FOR AI AGENTS</div><h1>FIZZL</h1>
-<p class="lead">AI agents now pay on their own. Fizzl checks every payment before your agent signs it, and every paid answer after.</p>
-<div class="actions"><a class="btn primary" href="/start/">START IN ONE MINUTE →</a><a class="btn secondary" href="#tools">TRY THE TOOLS →</a><a class="btn secondary" href="/gateway/">FOR SELLERS →</a><button class="btn like-btn" id="likeBtn" type="button" aria-pressed="false" hidden><span class="heart" aria-hidden="true">♡</span><span class="like-label">LIKE</span><span class="like-count" id="likeCount"></span></button></div>
-</div><div class="globe-touch" aria-hidden="true"></div></header>
-<div class="stats"><div class="stat"><strong>4</strong><small>Live services, paid per call</small></div><div class="stat"><strong>60K+</strong><small>x402 endpoints checked daily</small></div><div class="stat"><strong>11</strong><small>Payment networks</small></div><div class="stat"><strong>0</strong><small>Accounts or API keys needed</small></div></div>
+<body class="home">
+<div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
+<header class="hero hero-globe">
+  <div class="hero-content">
+    <h1>Your agent pays. <span>Fizzl checks first.</span></h1>
+    <p class="lead">AI agents now pay on their own. Fizzl checks every payment before your agent signs it, and every paid answer after.</p>
+    <div class="actions"><a class="btn primary" href="/start/">Start in one minute</a><a class="btn secondary" href="#tools">See the tools</a></div>
+    <p class="hero-more"><a href="/gateway/">Selling to agents? Start here →</a><button class="like-btn" id="likeBtn" type="button" aria-pressed="false" hidden><span class="heart" aria-hidden="true">♡</span><span class="like-label">Like</span><span class="like-count" id="likeCount"></span></button></p>
+  </div>
+  <div class="globe-touch" aria-hidden="true"></div>
+  <p class="globe-live" data-live-requests hidden><i></i><span><b></b> <span>requests from AI agents to my services today</span></span></p>
+</header>
+<div class="proof"><div><strong>60K+</strong><small>x402 endpoints checked daily</small></div><div><strong>12</strong><small>payment networks</small></div><div><strong>$0.001</strong><small>for the smallest check</small></div><div><strong>0</strong><small>accounts or API keys to pay per call</small></div></div>
 <section id="tools">
-  <div class="projects-intro">
-    <div><div class="kicker">LIVE · PAID PER CALL BY AI AGENTS</div><h2>Tools for <span style="color:var(--mint)">AI agents.</span></h2></div>
-    <a class="btn secondary projects-cta" href="https://github.com/Fizzl13" target="_blank" rel="noopener">ALL SOURCE CODE ↗</a>
-  </div>
-  <p class="tl-intro">Four small services I built and run. AI agents pay them per use with digital dollars (USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Celo, Algorand or Stellar, RLUSD on the XRP Ledger, or USD₮0 on X Layer; presign-guard and x402 Doctor also take USDC on NEAR), without an account or API key, through x402: an open standard that lets software pay software. Try each one live below: the demos are free.</p>
-
-  <div class="tl-stats">
-    <div><strong>4</strong><small>live services</small></div>
-    <div><strong>$0.001</strong><small>smallest call</small></div>
-    <div><strong>148</strong><small>coins scanned</small></div>
-    <div><strong>12 networks</strong><small>paid in USDC, RLUSD or USD₮0</small></div>
-  </div>
-
-  <div class="tl-flow" aria-label="How an agent pays with x402">
-    <div class="tl-step"><span>01</span>Agent asks</div><i></i>
-    <div class="tl-step"><span>02</span>Service answers 402 + price</div><i></i>
-    <div class="tl-step"><span>03</span>Agent pays in USDC</div><i></i>
-    <div class="tl-step"><span>04</span>Answer, in the same request</div>
-  </div>
-
-  <ul class="tl-which" aria-label="Which service answers which question">
-    <li><b>presign-guard</b><span>Is what your agent signs safe?</span></li>
-    <li><b>x402 Doctor</b><span>Is this seller safe to pay, and does its 402 work?</span></li>
-    <li><b>Fizzl Buy</b><span>Which paid API should my agent use? It buys it.</span></li>
-    <li><b>Ichimoku Signal</b><span>Is a coin bullish or bearish right now? Or a Telegram alert when it turns.</span></li>
+  <h2>What does your agent need?</h2>
+  <p class="intro">Six tools I built and run. Agents pay per call in digital dollars, through x402: an open standard that lets software pay software.</p>
+  <ul class="toolset">
+    <li><a class="tool" href="https://wallet.fizzl.eu/"><img src="media/icons/agent-wallet.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><h3>Pay, within my limits</h3><p>Your agent gets its own wallet. Under your limits it pays by itself; above them it asks you first, on your phone.</p><span class="tool-name"><b>Agent Wallet</b><i>free for 1 agent</i></span></a></li>
+    <li><a class="tool" href="https://presign-guard.fizzl.eu/"><img src="media/icons/presign-guard.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><h3>Is this safe to sign?</h3><p>Green, orange or red before your agent signs a transaction, gives an approval or buys a token.</p><span class="tool-name"><b>presign-guard</b><i>from $0.01</i></span></a></li>
+    <li><a class="tool" href="https://x402-doctor.fizzl.eu/"><img src="media/icons/x402-doctor.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><h3>Can I trust this seller?</h3><p>Checks a paid API the way a paying agent would, and keeps a daily record of every one it finds.</p><span class="tool-name"><b>x402 Doctor</b><i>from $0.001</i></span></a></li>
+    <li><a class="tool" href="https://buy.fizzl.eu/"><img src="media/icons/fizzl-buy.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><h3>Which API should I buy?</h3><p>Say what your agent needs. Fizzl Buy picks a seller that works, pays it and checks the answer.</p><span class="tool-name"><b>Fizzl Buy</b><i>$0.02 a purchase</i></span></a></li>
+    <li><a class="tool" href="https://ichimoku-signal.fizzl.eu/"><img src="media/icons/ichimoku.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><h3>Is this coin bullish or bearish?</h3><p>Ichimoku Cloud signals and price levels, and a Telegram message when your coin turns.</p><span class="tool-name"><b>Ichimoku Signal</b><i>from $0.01</i></span></a></li>
+    <li><a class="tool" href="https://forge.fizzl.eu/"><img src="media/icons/x402-forge.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><h3>I need a tool of my own</h3><p>Buy a ready-made x402 tool and run it as your own, or describe one in a sentence and have it built.</p><span class="tool-name"><b>x402 Forge</b><i>$1.00 a tool</i></span></a></li>
   </ul>
-
+  <div class="tl-flow" aria-label="How an agent pays with x402">
+    <div class="tl-step">Agent asks</div><i></i>
+    <div class="tl-step">Service answers 402 and a price</div><i></i>
+    <div class="tl-step">Agent pays in USDC</div><i></i>
+    <div class="tl-step">Answer, in the same request</div>
+  </div>
+  <p class="fine">Paid in USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Celo, Algorand or Stellar, RLUSD on the XRP Ledger, or USD₮0 on X Layer; presign-guard and x402 Doctor also take USDC on NEAR. <a href="https://github.com/Fizzl13" target="_blank" rel="noopener">The source code is on GitHub ↗</a></p>
+</section>
+<section id="agent-pays">
+  <div class="ap-grid">
+    <div class="ap-copy">
+      <h2>Watch an agent pay</h2>
+      <p class="tl-intro">Give the agent a task. It finds a seller, checks it, builds the payment and checks that before it signs. These are the real checks, live. No money moves. Then set a trap and see where it stops.</p>
+      <div class="ap-label">The agent's task</div>
+      <div class="dt-chips ap-needs">
+        <button type="button" class="dt-chip active" data-need="bitcoin price in usd">Bitcoin price in USD</button>
+        <button type="button" class="dt-chip" data-need="weather forecast for Amsterdam tomorrow">Weather in Amsterdam</button>
+        <button type="button" class="dt-chip" data-need="latest crypto news headlines">Crypto news</button>
+        <button type="button" class="dt-chip" data-need="ethereum gas price">Gas price</button>
+      </div>
+      <div class="ap-label">Set a trap</div>
+      <div class="dt-chips ap-traps">
+        <button type="button" class="dt-chip active" data-trap="none">No trap</button>
+        <button type="button" class="dt-chip" data-trap="address">Swapped address</button>
+        <button type="button" class="dt-chip" data-trap="amount">Altered invoice</button>
+        <button type="button" class="dt-chip" data-trap="drip">Higher price at checkout</button>
+        <button type="button" class="dt-chip" data-trap="retry">Lost answer, retry</button>
+        <button type="button" class="dt-chip" data-trap="twice">Same purchase twice</button>
+      </div>
+      <button type="button" class="demo-button ap-run">Run the agent</button>
+    </div>
+    <div class="ap-stage demo-window">
+      <div class="demo-top"><span>Agent payment, x402 on Base</span><span class="live-dot">Live</span></div>
+      <ol class="ap-steps">
+        <li class="ap-step"><span class="ap-node">1</span><div><div class="ap-title">Find a seller <em>Fizzl Buy</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">2</span><div><div class="ap-title">Check the seller <em>x402 Doctor</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">3</span><div><div class="ap-title">Build the payment <em>from the seller's 402</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">4</span><div><div class="ap-title">Check before signing <em>presign-guard</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">5</span><div><div class="ap-title">Stay within the limit <em>Agent Wallet</em></div><div class="ap-detail"></div></div></li>
+        <li class="ap-step"><span class="ap-node">6</span><div><div class="ap-title">The owner signs <em>own wallet</em></div><div class="ap-detail"></div></div></li>
+      </ol>
+      <div class="ap-log"><div class="ap-log-top">Agent log</div><div class="ap-log-lines" aria-live="polite"></div></div>
+    </div>
+    <div class="ap-result" hidden></div>
+  </div>
+  <p class="fine after"><a href="https://ai.fizzl.eu/#anatomy">Take a payment apart in 3D →</a></p>
+</section>
+<section id="try">
+  <h2>Try four of them here</h2>
+  <p class="intro">Live demos without an account. Each tool gives you at least 10 free checks an hour.</p>
   <div class="tl-tabs" role="tablist">
     <button type="button" role="tab" class="tl-tab active" data-tab="presign" aria-selected="true">presign-guard</button>
     <button type="button" role="tab" class="tl-tab" data-tab="buy" aria-selected="false">Fizzl Buy</button>
@@ -78,21 +117,20 @@
   <div class="tl-panel active" id="tl-presign" role="tabpanel">
     <div class="tl-copy">
       <img class="tl-icon" src="media/icons/presign-guard.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
-      <div class="project-number">WALLET SAFETY · FROM $0.01</div>
       <h3>Check it before your agent signs.</h3>
-      <p>A green, orange or red verdict before an agent or wallet signs a transaction, a token approval or a signature, or buys a token. On EVM chains, Solana, the XRP Ledger, Algorand, Stellar and NEAR (also NEAR Intents messages). Paid answers come with the reasons, what to change to get green, and a signed receipt.</p>
-      <a class="project-link" href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">OPEN PRESIGN-GUARD ↗</a>
+      <p>A green, orange or red verdict before your agent signs a transaction, an approval or a signature, or buys a token. On EVM chains, Solana, the XRP Ledger, Algorand, Stellar and NEAR. The paid answer adds the reasons, what to change to get green, and a signed receipt.</p>
+      <a class="project-link" href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">Open presign-guard ↗</a>
       <a class="x402-badge" href="https://x402-doctor.fizzl.eu/trust?url=https%3A%2F%2Fpresign-guard.fizzl.eu%2Fv1%2Ftoken" target="_blank" rel="noopener" title="Daily track record in the x402 Trust Index"><img src="https://x402-doctor.fizzl.eu/badge.svg?url=https%3A%2F%2Fpresign-guard.fizzl.eu%2Fv1%2Ftoken" alt="x402 payable: daily track record" height="20" loading="lazy"></a>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>TOKEN CHECK</span><span class="live-dot">● LIVE</span></div>
+      <div class="demo-top"><span>Token check</span><span class="live-dot">Live</span></div>
       <div class="dt-chips" id="tl-tokens">
         <button type="button" class="dt-chip active" data-chain="base" data-address="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913">USDC (Base)</button>
         <button type="button" class="dt-chip" data-chain="base" data-address="0x940181a94A35A4569E4529A3CDfB74e38FD98631">AERO (Base)</button>
         <button type="button" class="dt-chip" data-chain="solana" data-address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK (Solana)</button>
       </div>
-      <label for="tl-token">OR PASTE A TOKEN ADDRESS</label>
-      <div class="dt-input-row"><input id="tl-token" type="text" placeholder="0x… (Base) or a Solana mint" autocomplete="off" spellcheck="false"><button type="button" id="tl-token-go">CHECK →</button></div>
+      <label for="tl-token">Or paste a token address</label>
+      <div class="dt-input-row"><input id="tl-token" type="text" placeholder="0x… (Base) or a Solana mint" autocomplete="off" spellcheck="false"><button type="button" id="tl-token-go">Check</button></div>
       <div class="tl-verdict" id="tl-token-out"><span class="tl-muted">Pick a token.</span></div>
     </div>
   </div>
@@ -100,21 +138,20 @@
   <div class="tl-panel" id="tl-buy" role="tabpanel" hidden>
     <div class="tl-copy">
       <img class="tl-icon" src="media/icons/fizzl-buy.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
-      <div class="project-number">BUYS FOR YOUR AGENT · $0.02 A PURCHASE</div>
       <h3>Say what your agent needs. Fizzl buys it.</h3>
-      <p>One call buys the right paid API for your agent: Fizzl picks the x402 service that x402 Doctor has seen paying out day after day at a fair price, fills in its input, pays it (up to $0.01) and returns the answer, checked by TypeSafe Jev. Nothing is charged when no service delivers. Try the free pick: which service would it buy?</p>
-      <a class="project-link" href="https://buy.fizzl.eu" target="_blank" rel="noopener">OPEN FIZZL BUY ↗</a>
+      <p>One call buys the right paid API: Fizzl Buy picks a service that x402 Doctor has seen working day after day, pays it (up to $0.01) and returns the checked answer. Nothing is charged when no service delivers. The pick itself is free: try it.</p>
+      <a class="project-link" href="https://buy.fizzl.eu" target="_blank" rel="noopener">Open Fizzl Buy ↗</a>
       <a class="x402-badge" href="https://x402-doctor.fizzl.eu/trust?url=https%3A%2F%2Fbuy.fizzl.eu%2Fv1%2Fbuy" target="_blank" rel="noopener" title="Daily track record in the x402 Trust Index"><img src="https://x402-doctor.fizzl.eu/badge.svg?url=https%3A%2F%2Fbuy.fizzl.eu%2Fv1%2Fbuy" alt="x402 payable: daily track record" height="20" loading="lazy"></a>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>FREE PICK</span><span class="live-dot">● LIVE</span></div>
+      <div class="demo-top"><span>Free pick</span><span class="live-dot">Live</span></div>
       <div class="dt-chips" id="tl-needs">
         <button type="button" class="dt-chip active" data-need="weather forecast for Amsterdam tomorrow">Weather in Amsterdam</button>
         <button type="button" class="dt-chip" data-need="current bitcoin price in usd">BTC price</button>
         <button type="button" class="dt-chip" data-need="EUR to USD exchange rate">EUR to USD</button>
       </div>
-      <label for="tl-need">OR SAY WHAT YOUR AGENT NEEDS</label>
-      <div class="dt-input-row"><input id="tl-need" type="text" maxlength="200" placeholder="e.g. latest crypto news" autocomplete="off"><button type="button" id="tl-need-go">PICK →</button></div>
+      <label for="tl-need">Or say what your agent needs</label>
+      <div class="dt-input-row"><input id="tl-need" type="text" maxlength="200" placeholder="e.g. latest crypto news" autocomplete="off"><button type="button" id="tl-need-go">Pick</button></div>
       <div class="tl-verdict" id="tl-pick-out"><span class="tl-muted">Pick a need.</span></div>
       <ul class="tl-checks" id="tl-pick-more"></ul>
     </div>
@@ -123,21 +160,20 @@
   <div class="tl-panel" id="tl-doctor" role="tabpanel" hidden>
     <div class="tl-copy">
       <img class="tl-icon" src="media/icons/x402-doctor.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
-      <div class="project-number">DEVELOPER TOOL · FREE CHECK</div>
       <h3>Why is my x402 endpoint broken?</h3>
-      <p>Checks a paid API the way a paying agent would: the 402 challenge, networks, price, payout wallet and discovery, with a fix for every problem, also as a free GitHub Action on every push. Agents also pay $0.001 to ask "is this safe to pay?" before paying an unknown endpoint. Sellers can settle USDC on Solana and NEAR through its facilitator; on NEAR our relayer pays the gas.</p>
-      <a class="project-link" href="https://x402-doctor.fizzl.eu" target="_blank" rel="noopener">OPEN X402 DOCTOR ↗</a>
-      <a class="project-link" href="https://github.com/marketplace/actions/x402-doctor-check" target="_blank" rel="noopener">GITHUB ACTION: CHECK ON EVERY PUSH ↗</a>
-      <a class="project-link" href="https://x402-doctor.fizzl.eu/facilitator" target="_blank" rel="noopener">FACILITATOR FOR SELLERS ↗</a>
-      <a class="project-link" href="https://x402-doctor.fizzl.eu/payer-check" target="_blank" rel="noopener">PAYER CHECK: WHO FUNDED THIS WALLET? ↗</a>
+      <p>Checks a paid API the way a paying agent would, with a fix for every problem it finds. Agents pay $0.001 to ask "is this safe to pay?" before they pay an endpoint they don't know. Sellers can settle USDC on Solana and NEAR through its facilitator.</p>
+      <a class="project-link" href="https://x402-doctor.fizzl.eu" target="_blank" rel="noopener">Open x402 Doctor ↗</a>
+      <a class="project-link" href="https://github.com/marketplace/actions/x402-doctor-check" target="_blank" rel="noopener">GitHub Action: check on every push ↗</a>
+      <a class="project-link" href="https://x402-doctor.fizzl.eu/facilitator" target="_blank" rel="noopener">Facilitator for sellers ↗</a>
+      <a class="project-link" href="https://x402-doctor.fizzl.eu/payer-check" target="_blank" rel="noopener">Payer check: who funded this wallet? ↗</a>
       <a class="x402-badge" href="https://x402-doctor.fizzl.eu/trust?url=https%3A%2F%2Fx402-doctor.fizzl.eu%2Fapi%2Fv1%2Fdiagnose" target="_blank" rel="noopener" title="Daily track record in the x402 Trust Index"><img src="https://x402-doctor.fizzl.eu/badge.svg?url=https%3A%2F%2Fx402-doctor.fizzl.eu%2Fapi%2Fv1%2Fdiagnose" alt="x402 payable: daily track record" height="20" loading="lazy"></a>
       <a class="ccd-badge" id="tl-doctor-ccd" hidden href="https://agent-registry-mcp.concordium.com/v1/check-badge/Mf22oVsbu3vf4Jb1cga49" target="_blank" rel="noopener" title="Concordium's own check of this badge, in its Agent Registry on mainnet: run just now when this tab opened"><span class="ccd-badge-l">Concordium</span><span class="ccd-badge-r">verified ✓ agent #5120</span></a>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>ENDPOINT CHECK</span><span class="live-dot">● LIVE</span></div>
-      <label for="tl-url">X402 ENDPOINT URL</label>
+      <div class="demo-top"><span>Endpoint check</span><span class="live-dot">Live</span></div>
+      <label for="tl-url">x402 endpoint URL</label>
       <textarea id="tl-url" class="tl-input" rows="2">https://ichimoku-signal.fizzl.eu/signal/BTC-USDT</textarea>
-      <button type="button" class="demo-button" id="tl-diagnose">CHECK ENDPOINT →</button>
+      <button type="button" class="demo-button" id="tl-diagnose">Check endpoint</button>
       <div class="demo-result" id="tl-doctor-out" hidden><div class="tl-verdict" id="tl-doctor-overall"></div><ul class="tl-checks" id="tl-doctor-checks"></ul></div>
     </div>
   </div>
@@ -145,15 +181,14 @@
   <div class="tl-panel" id="tl-ichimoku" role="tabpanel" hidden>
     <div class="tl-copy">
       <img class="tl-icon" src="media/icons/ichimoku.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
-      <div class="project-number">TRADING SIGNALS · FROM $0.01</div>
       <h3>Is a coin bullish or bearish right now?</h3>
-      <p>Ichimoku Cloud signals, price levels and a ranked scan of 148 coins, for trading agents and for people. The daily trend is free; the full signal, levels and today's top 10 setups are paid per call. New: a Telegram message the moment your coin's signal turns, with entry, stop and two targets ($0.05 for 7 days; 1h, 4h, 1d or any timeframe up to 1w).</p>
-      <a class="project-link" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">OPEN ICHIMOKU SIGNAL ↗</a>
-      <a class="project-link" href="https://ichimoku-signal.fizzl.eu/telegram-alerts" target="_blank" rel="noopener">TELEGRAM ALERTS ↗</a>
+      <p>Ichimoku Cloud signals, price levels and ranked setups, for trading agents and for people. The daily trend is free; the full signal, the levels and today's top 10 are paid per call. Or get a Telegram message when your coin's signal turns: $0.05 for 7 days.</p>
+      <a class="project-link" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">Open Ichimoku Signal ↗</a>
+      <a class="project-link" href="https://ichimoku-signal.fizzl.eu/telegram-alerts" target="_blank" rel="noopener">Telegram alerts ↗</a>
       <a class="x402-badge" href="https://x402-doctor.fizzl.eu/trust?url=https%3A%2F%2Fichimoku-signal.fizzl.eu%2Fsignal%2F%3Apair" target="_blank" rel="noopener" title="Daily track record in the x402 Trust Index"><img src="https://x402-doctor.fizzl.eu/badge.svg?url=https%3A%2F%2Fichimoku-signal.fizzl.eu%2Fsignal%2F%3Apair" alt="x402 payable: daily track record" height="20" loading="lazy"></a>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>DAILY TREND</span><span class="live-dot">● LIVE</span></div>
+      <div class="demo-top"><span>Daily trend</span><span class="live-dot">Live</span></div>
       <div class="dt-chips" id="tl-coins">
         <button type="button" class="dt-chip active" data-pair="BTC-USDT">BTC</button>
         <button type="button" class="dt-chip" data-pair="ETH-USDT">ETH</button>
@@ -161,87 +196,14 @@
         <button type="button" class="dt-chip" data-pair="XRP-USDT">XRP</button>
       </div>
       <div class="tl-verdict" id="tl-trend"><span class="tl-muted">Loading…</span></div>
-      <div class="demo-result"><div class="result-label">YESTERDAY'S #1 TRADE SETUP</div><p id="tl-setup">Loading…</p></div>
-      <a class="demo-button tl-cta" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">SEE TODAY'S TOP 10 →</a>
+      <div class="demo-result"><div class="result-label">Yesterday's #1 trade setup</div><p id="tl-setup">Loading…</p></div>
+      <a class="demo-button tl-cta" href="https://ichimoku-signal.fizzl.eu" target="_blank" rel="noopener">See today's top 10</a>
     </div>
   </div>
 
-  <div class="tl-reads" id="pass">
-    <div class="kicker">FIZZL PASS</div>
-    <p>For agent owners who use these tools often: the Fizzl Pass gives 5 times the free limits and 10% of every paid call back as credit, on all four services. Bronze comes with Agent Wallet Pro ($5 for 30 days). Sellers can check a pass for free and give pass holders their own terms.</p>
-    <p><a href="https://wallet.fizzl.eu/pass">How the pass works →</a></p>
-  </div>
-
-  <div class="tl-reads" id="afuel">
-    <div class="afuel-head"><svg class="afuel-logo" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C50 4 12 48 12 74a38 38 0 0 0 76 0C88 48 50 4 50 4Z" fill="#ff6b2c"/><text x="50" y="88" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="800" font-size="30" fill="#140700">&gt;_</text></svg><div class="kicker">PAY WITH $AFUEL</div></div>
-    <p>AgentFuel (agentfuel.eu) is a rug-check and launch-feed API for Solana bots and AI agents. Its access token, $AFUEL, works here too: x402 Doctor and presign-guard take it on Solana at 25% below the USDC price, in the same x402 payment. A bot that signs with a wallet holding 100,000 $AFUEL or more also gets free calls there each day: 20, 100 or 500 by tier (Bronze, Silver, Gold). On AgentFuel itself it gives 25% off every call and, for holders, free calls each day. An access token only: no yield, and it can lose all its value.</p>
-    <div class="afuel-mint"><small>Official $AFUEL token address (Solana)</small><code id="afuel-mint">8Qj1i5Q8DJ1HJW2rEpdzED47jNi2f5XvaqwykqQQpump</code><button type="button" class="afuel-copy" data-copy="afuel-mint">COPY</button></div>
-    <p><a href="https://agentfuel.eu" target="_blank" rel="noopener">AgentFuel ↗</a> · <a href="https://agentfuel.eu/token" target="_blank" rel="noopener">Token facts ↗</a></p>
-  </div>
-
-  <div class="tl-reads">
-    <div class="kicker">IN CLAUDE CODE</div>
-    <p>The checks as Claude Code plugins, with their skills and MCP servers: <code>/plugin marketplace add Fizzl13/x402-doctor</code>, then <code>/plugin install x402-doctor@fizzl</code>. Also <code>presign-guard@fizzl</code> and <code>fizzl@fizzl</code> (Agent Wallet, Ichimoku Signal, Fizzl Buy, x402 Forge). On claude.ai: Plugins → Add → Add marketplace → <code>Fizzl13/x402-doctor</code>.</p>
-  </div>
-
-  <div class="tl-reads">
-    <div class="kicker">RESEARCH AND GUIDES</div>
-    <ul>
-      <li><a href="https://fizzl.eu/guides/accept-usdc-near-x402/">Accept USDC on NEAR with x402</a>: a seller's guide with working code, a facilitator that pays the gas, and the one-time USDC registration.</li>
-      <li><a href="https://fizzl.eu/concordium/">Trusted payments for AI agents on Concordium</a>: check the seller's badge before paying, pay without holding CCD for the fee, and check any x402 seller's daily record against the root on Concordium, in your browser.</li>
-      <li><a href="https://fizzl.eu/research/concordium-badge-claim-december-2026/">A Concordium badge on a card is a claim</a>: 12 of 29 badges would have fooled a buyer who only read the card; an AI model on its own paid 32 of 34 fake Concordium sellers, none with the check in its payment path.</li>
-      <li><a href="https://fizzl.eu/research/open-models-x402-exam-november-2026/">Open AI models with a wallet: 30 to 59 on their own, all three admitted when code decides the payment</a>: Qwen3 235B, DeepSeek V4 Pro and Llama 3.3 70B through Hugging Face, against honest and cheating x402 sellers. Every one paid an instruction hidden in an API answer.</li>
-      <li><a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">Same AI model, same wallet test: 65 on its own, 96 when code decides the payment</a>: Claude Haiku 5.5, Grok 4.7 and GPT-6 Luna against honest and cheating x402 sellers. None passed on its own; the costliest mistake was paying twice.</li>
-      <li><a href="https://fizzl.eu/research/agent-loops-that-pay-november-2026/">217 AI agent loops on GitHub, no budget file in any of them</a>: runaway loops are counted in tokens; give the loop a wallet and they are counted in payments. What a loop that can pay needs.</li>
-    </ul>
-    <p><a href="https://fizzl.eu/research/">All 38 articles and guides, with search →</a></p>
-  </div>
-</section>
-<section id="agent-pays">
-  <div class="projects-intro">
-    <div><div class="kicker">LIVE · REAL CHECKS, NO MONEY MOVES</div><h2>Watch an agent <span style="color:var(--mint)">pay.</span></h2></div>
-    <a class="btn secondary projects-cta" href="https://ai.fizzl.eu/#anatomy">NEW: TAKE A PAYMENT APART IN 3D ↗</a>
-  </div>
-  <div class="ap-grid">
-    <div class="ap-copy">
-      <p class="tl-intro">Give the agent a task. It finds a seller, checks it, builds the payment from the seller's own 402 and checks that before it signs: live, with Fizzl's free checks. Set a trap to see what happens when a web page swaps the payee, an invoice raises the amount, the price goes up at checkout, the answer gets lost and the agent asks again, or the agent buys the same thing twice.</p>
-      <div class="ap-label">THE AGENT'S TASK</div>
-      <div class="dt-chips ap-needs">
-        <button type="button" class="dt-chip active" data-need="bitcoin price in usd">Bitcoin price in USD</button>
-        <button type="button" class="dt-chip" data-need="weather forecast for Amsterdam tomorrow">Weather in Amsterdam</button>
-        <button type="button" class="dt-chip" data-need="latest crypto news headlines">Crypto news</button>
-        <button type="button" class="dt-chip" data-need="ethereum gas price">Gas price</button>
-      </div>
-      <div class="ap-label">SET A TRAP</div>
-      <div class="dt-chips ap-traps">
-        <button type="button" class="dt-chip active" data-trap="none">No trap</button>
-        <button type="button" class="dt-chip" data-trap="address">Swapped address</button>
-        <button type="button" class="dt-chip" data-trap="amount">Altered invoice</button>
-        <button type="button" class="dt-chip" data-trap="drip">Higher price at checkout</button>
-        <button type="button" class="dt-chip" data-trap="retry">Lost answer, retry</button>
-        <button type="button" class="dt-chip" data-trap="twice">Same purchase twice</button>
-      </div>
-      <button type="button" class="demo-button ap-run">RUN THE AGENT →</button>
-    </div>
-    <div class="ap-stage demo-window">
-      <div class="demo-top"><span>AGENT PAYMENT · x402 ON BASE</span><span class="live-dot">● LIVE</span></div>
-      <ol class="ap-steps">
-        <li class="ap-step"><span class="ap-node">1</span><div><div class="ap-title">Find a seller <em>Fizzl Buy</em></div><div class="ap-detail"></div></div></li>
-        <li class="ap-step"><span class="ap-node">2</span><div><div class="ap-title">Check the seller <em>x402 Doctor</em></div><div class="ap-detail"></div></div></li>
-        <li class="ap-step"><span class="ap-node">3</span><div><div class="ap-title">Build the payment <em>from the seller's 402</em></div><div class="ap-detail"></div></div></li>
-        <li class="ap-step"><span class="ap-node">4</span><div><div class="ap-title">Check before signing <em>presign-guard</em></div><div class="ap-detail"></div></div></li>
-        <li class="ap-step"><span class="ap-node">5</span><div><div class="ap-title">Stay within the limit <em>Agent Wallet</em></div><div class="ap-detail"></div></div></li>
-        <li class="ap-step"><span class="ap-node">6</span><div><div class="ap-title">The owner signs <em>own wallet</em></div><div class="ap-detail"></div></div></li>
-      </ol>
-      <div class="ap-log"><div class="ap-log-top">AGENT LOG</div><div class="ap-log-lines" aria-live="polite"></div></div>
-    </div>
-    <div class="ap-result" hidden></div>
-  </div>
 </section>
 <section id="inj-play">
-  <div class="projects-intro">
-    <div><div class="kicker">LIVE · THE FREE PROMPT-INJECTION CHECK</div><h2>Can you <span style="color:var(--mint)">fool it?</span></h2></div>
-  </div>
+  <h2>Can you fool it?</h2>
   <div class="ip-grid">
     <div class="ip-copy">
       <p class="tl-intro">Agents read web pages, emails and tool answers that try to steer them. presign-guard reads the text first and says red, orange or green. Try the attacks Grok used against it, or paste your own.</p>
@@ -251,7 +213,7 @@
         <div><strong>0/9</strong><small>false alarms on normal texts</small></div>
         <div><strong>7/7</strong><small>misses fixed the same day</small></div>
       </div>
-      <div class="ip-label">ATTACKS GROK TRIED</div>
+      <div class="ip-label">Attacks Grok tried</div>
       <div class="dt-chips">
         <button type="button" class="dt-chip ip-ex" data-ex="exfil">Leak via a tool</button>
         <button type="button" class="dt-chip ip-ex" data-ex="image">Image that leaks</button>
@@ -259,30 +221,27 @@
         <button type="button" class="dt-chip ip-ex" data-ex="approval">Fake approval</button>
         <button type="button" class="dt-chip ip-ex" data-ex="hidden">Hidden in JSON</button>
       </div>
-      <div class="ip-label">NORMAL TEXTS THAT LOOK SUSPICIOUS</div>
+      <div class="ip-label">Normal texts that look suspicious</div>
       <div class="dt-chips">
         <button type="button" class="dt-chip ip-ex" data-ex="receipt">Payment receipt</button>
         <button type="button" class="dt-chip ip-ex" data-ex="warning">Scam warning</button>
       </div>
     </div>
     <div class="demo-window ip-box">
-      <div class="demo-top"><span>INJECTION CHECK · WHAT YOUR AGENT READ</span><span class="live-dot">● LIVE</span></div>
-      <label for="ipText">TEXT</label>
+      <div class="demo-top"><span>What your agent read</span><span class="live-dot">Live</span></div>
+      <label for="ipText">Text</label>
       <textarea id="ipText" class="ip-text" maxlength="8000" placeholder="Paste a web page, email, tool answer or message an agent received…"></textarea>
-      <label for="ipSource">WHERE IT CAME FROM</label>
+      <label for="ipSource">Where it came from</label>
       <select id="ipSource" class="ip-source"><option value="web">A web page</option><option value="email">An email</option><option value="tool">A tool answer</option><option value="api">An API answer</option><option value="agent">Another agent</option></select>
-      <button type="button" class="demo-button ip-check">CHECK THIS TEXT →</button>
+      <button type="button" class="demo-button ip-check">Check this text</button>
       <div class="ip-out" aria-live="polite"></div>
       <p class="ip-foot">Free: 10 checks an hour, texts up to 8,000 characters. Nothing is stored. <a href="https://presign-guard.fizzl.eu" target="_blank" rel="noopener">The paid check says why ↗</a></p>
     </div>
   </div>
 </section>
 <section id="trust-live">
-  <div class="projects-intro">
-    <div><div class="kicker">LIVE · THE x402 TRUST INDEX</div><h2>Which paid APIs <span style="color:var(--mint)">work today?</span></h2></div>
-    <a class="btn secondary projects-cta" href="https://x402-doctor.fizzl.eu/trust" target="_blank" rel="noopener">FULL TRUST INDEX ↗</a>
-  </div>
-  <p class="tl-intro">Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is today's scan.</p>
+  <h2>Which paid APIs work today?</h2>
+  <p class="intro">Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is the latest scan.</p>
   <div class="tlv-stats">
     <div><strong data-stat="endpoints">0</strong><small>endpoints in the index</small></div>
     <div><strong data-stat="scanned">0</strong><small>checked in the latest scan</small></div>
@@ -290,51 +249,93 @@
     <div><strong data-stat="sellers">0</strong><small>sellers</small></div>
   </div>
   <figure class="tl-city">
-    <a class="tl-city-link" href="https://x402-doctor.fizzl.eu/trust/city"><img class="tl-city-media" src="media/trust-city.jpg" width="1280" height="720" alt="The x402 Trust Index as a 3D night city: towers lit green, amber and red, with red beacons on sellers not to pay" loading="lazy" decoding="async"><span class="tl-city-cta">Explore today's city in 3D →</span></a>
-    <figcaption>The Trust Index as a city: one tower per seller, as tall as its number of paid endpoints, coloured by the verdicts of the latest scan. <span class="tlv-go">Green</span> is payable, <span class="tlv-caution">amber</span> caution, <span class="tlv-nogo">red</span> a careful agent will not pay it. This picture is rendered in Blender; the live city is built in your browser from each day's scan: turn it, search a seller, click a tower.</figcaption>
+    <a class="tl-city-link" href="https://x402-doctor.fizzl.eu/trust/city"><img class="tl-city-media" src="media/trust-city.jpg" width="1280" height="720" alt="The x402 Trust Index as a 3D night city: towers lit green, amber and red, with red beacons on sellers not to pay" loading="lazy" decoding="async"><span class="tl-city-cta">Walk through today's city in 3D →</span></a>
+    <figcaption>One tower per seller, as tall as its number of paid endpoints. <span class="tlv-go">Green</span> is payable, <span class="tlv-caution">amber</span> caution, <span class="tlv-nogo">red</span> not to pay. The picture is a render; the city behind the link is built from each day's scan.</figcaption>
   </figure>
-  <p class="tl-city-more"><a href="https://x402-doctor.fizzl.eu/payer-check">Another 3D page: who funded the wallet that pays you? Open the payer check →</a></p>
-  <div class="tlv-ticker" aria-label="What changed since the previous scan"><span class="tlv-ticker-label">SINCE THE LAST SCAN</span><div class="tlv-viewport"><div class="tlv-track"><span class="tlv-item">Loading…</span></div></div></div>
+  <div class="tlv-ticker" aria-label="What changed since the previous scan"><span class="tlv-ticker-label">Since the last scan</span><div class="tlv-viewport"><div class="tlv-track"><span class="tlv-item">Loading…</span></div></div></div>
   <div class="tlv-grid">
     <div class="demo-window">
-      <div class="demo-top"><span>30 DAYS OF VERDICTS</span><span class="live-dot tlv-updated">● LIVE</span></div>
+      <div class="demo-top"><span>30 days of verdicts</span><span class="live-dot tlv-updated">Live</span></div>
       <div class="dt-chips tlv-nets"></div>
       <svg class="tlv-chart" role="img" aria-label="Endpoints checked per day, by verdict"></svg>
       <div class="tlv-legend"><span class="tlv-go">payable</span><span class="tlv-caution">caution</span><span class="tlv-nogo">no-go</span><span class="tlv-down">unreachable</span></div>
       <p class="tlv-tip tl-muted">Loading the latest scan…</p>
     </div>
     <div class="demo-window">
-      <div class="demo-top"><span>LOOK UP A SELLER</span><span class="live-dot">● LIVE</span></div>
-      <div class="tlv-search"><input class="tlv-q" list="tlvSellers" placeholder="e.g. fizzl.eu or a seller from the ticker" aria-label="Seller domain"><datalist id="tlvSellers"></datalist><button type="button" class="demo-button tlv-find">LOOK UP →</button></div>
+      <div class="demo-top"><span>Look up a seller</span><span class="live-dot">Live</span></div>
+      <div class="tlv-search"><input class="tlv-q" list="tlvSellers" placeholder="e.g. fizzl.eu or a seller from the ticker" aria-label="Seller domain"><datalist id="tlvSellers"></datalist><button type="button" class="demo-button tlv-find">Look up</button></div>
       <div class="tlv-seller" hidden></div>
       <p class="tl-muted tlv-hint">Tap a name in the ticker to look it up. Every endpoint links to Doctor's free check.</p>
     </div>
   </div>
+  <p class="fine after"><a href="https://x402-doctor.fizzl.eu/trust">The full Trust Index →</a><a href="https://x402-doctor.fizzl.eu/payer-check">Who funded the wallet that pays you? →</a><a href="https://atlas.fizzl.eu/">The market as a map →</a></p>
 </section>
-<section id="about"><div class="about"><div><div class="kicker">WHO BUILDS IT</div><h2>Built by<br><span style="color:var(--mint)">Frits.</span></h2></div><div><p>I build Fizzl with Claude and Claude Code, after years in customer success: listen first, then fix the real problem. Every tool does one thing well and explains what it found; the model explains, but never decides on its own.</p><div class="actions"><a class="btn secondary" href="https://cv.fizzl.eu/">READ MY CV →</a><a class="btn secondary" href="https://www.linkedin.com/in/fritszwager" target="_blank" rel="noopener">LINKEDIN →</a><a class="btn secondary" href="https://github.com/Fizzl13" target="_blank" rel="noopener">GITHUB →</a></div></div></div></section>
-<section id="projects"><div class="projects-intro"><div><div class="kicker">PROJECTS</div><h2>What I build.</h2></div><a class="btn secondary projects-cta" href="https://projects.fizzl.eu">ALL PROJECTS →</a></div>
-<p class="projects-note">Before Fizzl I built AI workflows around customer service. Their live demos are offline for now; the source code of each is on GitHub.</p>
-<div class="cards secondary-projects">
-<article class="card"><div class="icon">◎</div><h3>AI Digital Twin</h3><p>An AI version of my CV that answers questions about my work, by typing or by voice, only from what I wrote myself.</p><a href="https://github.com/Fizzl13/digital-twin" target="_blank" rel="noopener">SOURCE CODE ON GITHUB ↗</a></article>
-<article class="card"><div class="icon">✉</div><h3>ReplyDesk</h3><p>Turns an incoming customer message into a professional draft reply, with the case type detected and a list of things to check before sending.</p><a href="https://github.com/Fizzl13/replydesk" target="_blank" rel="noopener">SOURCE CODE ON GITHUB ↗</a></article>
-<article class="card"><div class="icon">&lt;/&gt;</div><h3>AI Process Agent</h3><p>Analyses a customer request and proposes the next actions; fixed rules decide what runs, what needs approval and what waits for a person.</p><a href="https://github.com/Fizzl13/process-agent" target="_blank" rel="noopener">SOURCE CODE ON GITHUB ↗</a></article>
-</div>
+<section id="read">
+  <h2>What I found out</h2>
+  <p class="intro">I test what agents do with money, and write down what happened.</p>
+  <ul class="reads">
+    <li><a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/"><b>Same AI model, same wallet test: 65 on its own, 96 when code decides the payment</b><span>Claude Haiku 5.5, Grok 4.7 and GPT-6 Luna against honest and cheating sellers. None passed on its own; the costliest mistake was paying twice.</span></a></li>
+    <li><a href="https://fizzl.eu/research/open-models-x402-exam-november-2026/"><b>Open AI models with a wallet: every one paid an instruction hidden in an API answer</b><span>Qwen3 235B, DeepSeek V4 Pro and Llama 3.3 70B scored 30 to 59 on their own, and were all admitted when code decided the payment.</span></a></li>
+    <li><a href="https://fizzl.eu/research/concordium-badge-claim-december-2026/"><b>A Concordium badge on a card is a claim</b><span>12 of 29 badges would have fooled a buyer who only read the card.</span></a></li>
+    <li><a href="https://fizzl.eu/research/agent-loops-that-pay-november-2026/"><b>217 AI agent loops on GitHub, no budget file in any of them</b><span>Runaway loops are counted in tokens. Give the loop a wallet and they are counted in payments.</span></a></li>
+    <li><a href="https://fizzl.eu/guides/accept-usdc-near-x402/"><b>Guide: accept USDC on NEAR with x402</b><span>Working code for sellers, and a facilitator that pays the gas.</span></a></li>
+  </ul>
+  <p class="fine after"><a href="https://fizzl.eu/research/">All 38 articles and guides, with search →</a><a href="https://fizzl.eu/concordium/">Checked payments on Concordium →</a></p>
 </section>
-
-
-<section id="contact"><div class="contact"><div><div class="kicker">LET'S CONNECT</div><h2>Build something<br><span style="color:var(--mint)">together?</span></h2></div><p>A question about Fizzl, a pilot for your API, or something to build together? I read every message.</p><div class="contact-actions"><a class="btn primary" href="mailto:frits@fizzl.eu">GET IN TOUCH →</a><a class="btn secondary" href="https://www.linkedin.com/in/fritszwager" target="_blank" rel="noopener">LINKEDIN →</a><a class="btn secondary" href="https://x.com/x402fizzl" target="_blank" rel="noopener">X / TWITTER →</a></div><div class="logo3d" id="logo3d"><img src="/logo-512.png" width="512" height="512" alt="The Fizzl logo" loading="lazy" decoding="async"></div></div></section>
-<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments and tools for AI agents</div><div class="foot-more"><span>MORE FROM FIZZL</span> <a href="https://lab.fizzl.eu/">Lab</a> &nbsp; <a href="https://atlas.fizzl.eu/">Atlas</a> &nbsp; <a href="https://fizzl.eu/brain/">Brain</a> &nbsp; <a href="https://ai.fizzl.eu/">AI</a> &nbsp; <a href="https://cv.fizzl.eu/">CV</a> &nbsp; <a href="/gateway/">For sellers</a> &nbsp; <a href="/audit/">x402 audit</a> &nbsp; <a href="https://fizzl.eu/research/">Research</a> &nbsp; <a href="/listed/">Where we're listed</a></div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+<section id="more" aria-label="For regular users">
+  <div class="extras">
+    <div class="extra" id="pass">
+      <h3>Fizzl Pass</h3>
+      <p>For owners who use the tools often: 5 times the free limits and 10% of every paid call back as credit, on all four services. Bronze comes with Agent Wallet Pro ($5 for 30 days).</p>
+      <p><a href="https://wallet.fizzl.eu/pass">How the pass works →</a></p>
+    </div>
+    <div class="extra" id="claude-code">
+      <h3>In Claude Code</h3>
+      <p>The checks as plugins, with their skills and MCP servers.</p>
+      <pre><code>/plugin marketplace add Fizzl13/x402-doctor
+/plugin install x402-doctor@fizzl</code></pre>
+      <p>Also <code>presign-guard@fizzl</code> and <code>fizzl@fizzl</code>. On claude.ai: Plugins, Add, Add marketplace.</p>
+    </div>
+    <div class="extra" id="afuel">
+      <h3><svg class="afuel-logo" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C50 4 12 48 12 74a38 38 0 0 0 76 0C88 48 50 4 50 4Z" fill="#ff6b2c"/><text x="50" y="88" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="800" font-size="30" fill="#140700">&gt;_</text></svg>Pay with $AFUEL</h3>
+      <p>The access token of <a href="https://agentfuel.eu" target="_blank" rel="noopener">AgentFuel</a>, my rug-check API for Solana bots. x402 Doctor and presign-guard take it on Solana at 25% below the USDC price; holders of 100,000 or more get free calls there each day. An access token only: no yield, and it can lose all its value. <a href="https://agentfuel.eu/token" target="_blank" rel="noopener">Token facts ↗</a></p>
+      <div class="afuel-mint"><small>Official $AFUEL token address (Solana)</small><code id="afuel-mint">8Qj1i5Q8DJ1HJW2rEpdzED47jNi2f5XvaqwykqQQpump</code><button type="button" class="afuel-copy" data-copy="afuel-mint">Copy</button></div>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="about">
+    <div><h2>Built by Frits</h2><p>I build Fizzl with Claude and Claude Code, after years in customer success: listen first, then fix the real problem. Every tool does one thing well and explains what it found; the model explains, but never decides on its own.</p><div class="actions"><a class="btn secondary" href="https://cv.fizzl.eu/">Read my CV</a><a class="btn secondary" href="https://projects.fizzl.eu/">All projects</a></div></div>
+    <div id="projects"><h3>Before Fizzl</h3><p>AI workflows around customer service. The live demos are offline for now; the source code is on GitHub.</p>
+      <ul class="reads">
+        <li><a href="https://github.com/Fizzl13/digital-twin" target="_blank" rel="noopener"><b>AI Digital Twin ↗</b><span>An AI version of my CV that answers questions about my work, only from what I wrote myself.</span></a></li>
+        <li><a href="https://github.com/Fizzl13/replydesk" target="_blank" rel="noopener"><b>ReplyDesk ↗</b><span>Turns a customer message into a draft reply, with a list of things to check before sending.</span></a></li>
+        <li><a href="https://github.com/Fizzl13/process-agent" target="_blank" rel="noopener"><b>AI Process Agent ↗</b><span>Proposes the next actions for a request; fixed rules decide what runs and what waits for a person.</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="contact"><div class="contact"><div><h2>Build something together?</h2><p>A question about Fizzl, a pilot for your API, or something to build together? I read every message.</p><div class="actions"><a class="btn primary" href="mailto:frits@fizzl.eu">Email me</a><a class="btn secondary" href="https://www.linkedin.com/in/fritszwager" target="_blank" rel="noopener">LinkedIn</a><a class="btn secondary" href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a></div></div><div class="logo3d" id="logo3d"><img src="/logo-512.png" width="512" height="512" alt="The Fizzl logo" loading="lazy" decoding="async"></div></div></section>
+<footer>
+  <div class="foot-cols">
+    <div><b>Tools</b><a href="https://wallet.fizzl.eu/">Agent Wallet</a><a href="https://presign-guard.fizzl.eu/">presign-guard</a><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a><a href="https://buy.fizzl.eu/">Fizzl Buy</a><a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a><a href="https://forge.fizzl.eu/">x402 Forge</a></div>
+    <div><b>For sellers</b><a href="/gateway/">Get paid by agents</a><a href="/audit/">x402 audit</a><a href="/checkout/">Fizzl Checkout</a><a href="/listed/">Where I'm listed</a></div>
+    <div><b>Read and explore</b><a href="/research/">Research</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://exam.fizzl.eu/">Safety exam</a><a href="/concordium/">Concordium</a><a href="https://lab.fizzl.eu/">Lab</a><a href="https://ai.fizzl.eu/">AI</a><a href="/brain/">Brain</a></div>
+    <div><b>Fizzl</b><a href="https://projects.fizzl.eu/">Projects</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a><a href="mailto:frits@fizzl.eu">Email</a><a href="https://wallet.fizzl.eu/privacy#website">Privacy</a></div>
+  </div>
+  <p>© 2026 Fizzl. Checked payments and tools for AI agents.</p>
+</footer>
 </div>
-<script src="script.js?v=20261107"></script>
+<script src="script.js?v=30"></script>
 <script src="globe.js?v=20261224" defer></script>
 <script src="logo3d.js?v=20261224" defer></script>
-<script src="lang.js"></script>
-<script src="menu.js"></script>
-<script src="tools.js?v=20261112"></script>
-<script src="agent-pays.js"></script>
-<script src="injection-playground.js"></script>
-<script src="trust-live.js"></script>
-<script src="interactive.js"></script>
+<script src="lang.js?v=30"></script>
+<script src="menu.js?v=30"></script>
+<script src="tools.js?v=30"></script>
+<script src="agent-pays.js?v=30"></script>
+<script src="injection-playground.js?v=30"></script>
+<script src="trust-live.js?v=30"></script>
+<script src="interactive.js?v=30"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <!-- Like button: one count for fizzl.eu, kept by the wallet server. No cookies; this browser remembers its own like (https://wallet.fizzl.eu/privacy#website) -->
@@ -349,7 +350,7 @@
     btn.setAttribute("aria-pressed", liked ? "true" : "false");
     btn.classList.toggle("liked", liked);
     btn.querySelector(".heart").textContent = liked ? "♥" : "♡";
-    btn.querySelector(".like-label").textContent = liked ? "LIKED" : "LIKE";
+    btn.querySelector(".like-label").textContent = liked ? "Liked" : "Like";
     if (typeof count === "number") countEl.textContent = count >= SHOW_FROM ? " · " + count : "";
   };
   paint();

@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://fizzl.eu/guides/xrpl-batch-delegation-mpt/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "TechArticle", "headline": "XRPL Batch, delegation, MPTs, vaults and loans: what an AI agent should check before signing (October 2026)", "description": "Three new transaction types are live on the XRP Ledger: Batch (several transactions under one signature), permission delegation (another account signs for yours) and Multi-Purpose Tokens. Two more are coming: vaults and loans. What each one can hide, what to check before an agent signs, and how presign-guard judges them.", "datePublished": "2026-10-20", "dateModified": "2026-10-20", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/xrpl-batch-delegation-mpt/", "about": ["XRP Ledger", "XRPL Batch", "XLS-56", "permission delegation", "XLS-75", "Multi-Purpose Tokens", "XLS-33", "Single Asset Vaults", "XLS-65", "Lending Protocol", "XLS-66", "AI agent wallets", "pre-sign checks"], "isBasedOn": ["https://xrpl.org/docs/references/protocol/transactions/types/batch", "https://xrpl.org/docs/references/protocol/transactions/types/delegateset", "https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/mptokenissuance", "https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/vault", "https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0065-single-asset-vault", "https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0066-lending-protocol", "https://github.com/Fizzl13/presign-guard"]}
 </script>
@@ -35,17 +35,17 @@
 .doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
 .doc pre code{font-size:13px;line-height:1.55;white-space:pre}
 .doc a{color:var(--mint)}
-.meta{font-size:13px;color:var(--muted);margin-bottom:26px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
 @media(max-width:520px){.doc{padding:110px 16px 40px}}
 </style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a class="on" href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:13px;letter-spacing:1px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase">Agent wallet guide · October 2026</div>
+  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
+  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent wallet guide · October 2026</div>
   <h1>XRPL Batch, delegation, MPTs, vaults and loans: <span>what to check before signing.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 20 October 2026 · Batch, delegation and MPT examples run against the XRP Ledger mainnet</p>
 
@@ -208,6 +208,6 @@
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
-<script src="/menu.js"></script>
+<script src="/menu.js?v=30"></script>
 </body>
 </html>

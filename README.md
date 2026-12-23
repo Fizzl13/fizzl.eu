@@ -7,12 +7,12 @@ Plain static files, no build step:
 | File | What |
 |---|---|
 | `index.html` | the page |
-| `style.css` | all styles (design tokens in `:root`: `--bg`, `--mint`, `--text`, `--muted`, `--line`) |
+| `style.css` | the styles of every page, and `home.css` those of the front page alone (design tokens in `:root`: `--bg`, `--mint`, `--text`, `--muted`, `--line`) |
 | `script.js` | the customer-service draft demo |
 | `digital-twin.js` | the Digital Twin chat (ai.fizzl.eu) |
 | `process-agent.js` | the AI Process Agent demo |
 | `tools.js` | the live demos of the four x402 services (Tools for AI agents) |
-| `menu.js` | the phone menu: below 800px the links (marked `data-menu`) fold into a menu button |
+| `menu.js` | the menu: the "More" group on a wide screen; at 960px and below all links (marked `data-menu`) fold into a menu button |
 | `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
 | `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
 | `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |

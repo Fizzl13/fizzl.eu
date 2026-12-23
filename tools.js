@@ -51,10 +51,25 @@
     const name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^tl-/, '');
     if (!TABS.includes(name)) return false;
     openTab(name);
-    // Straight to the tabs, below the fixed menu bar.
     const tabs = document.querySelector('.tl-tabs') || $('tools');
+    // Straight to the tabs, below the fixed menu bar (offsetTop: the reveal effect moves the box while it runs). The page
+    // above still changes height after that (the demo, the language, the live number), so keep to the tabs until the
+    // visitor moves, four seconds at most.
     const nav = document.querySelector('nav');
-    window.scrollTo(0, tabs.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12);
+    const toTabs = () => {
+      let top = 0;
+      for (let e = tabs; e; e = e.offsetParent) top += e.offsetTop;
+      window.scrollTo({ top: top - (nav ? nav.offsetHeight : 0) - 12, behavior: 'instant' });
+    };
+    toTabs();
+    if ('ResizeObserver' in window) {
+      const grows = new ResizeObserver(toTabs);
+      const moves = ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'];
+      const stop = () => { grows.disconnect(); moves.forEach((e) => removeEventListener(e, stop)); };
+      moves.forEach((e) => addEventListener(e, stop, { passive: true }));
+      grows.observe(document.body);
+      setTimeout(stop, 4000);
+    }
     // On a phone the tab row scrolls sideways: bring the opened tab into view.
     const tab = document.querySelector(`.tl-tab[data-tab="${name}"]`);
     if (tab && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - 20;
@@ -99,7 +114,7 @@
     const url = $('tl-url').value.trim();
     const btn = $('tl-diagnose');
     if (!url) return;
-    btn.disabled = true; btn.textContent = 'CHECKING…';
+    btn.disabled = true; btn.textContent = 'Checking…';
     $('tl-doctor-out').hidden = false;
     $('tl-doctor-overall').replaceChildren(muted('Calling the endpoint the way a paying agent would…'));
     $('tl-doctor-checks').replaceChildren();
@@ -117,7 +132,7 @@
       }));
     } catch (err) {
       $('tl-doctor-overall').replaceChildren(muted(err.message));
-    } finally { btn.disabled = false; btn.textContent = 'CHECK ENDPOINT →'; }
+    } finally { btn.disabled = false; btn.textContent = 'Check endpoint'; }
   });
 
   // presign-guard: free quick token verdict.
@@ -174,6 +189,6 @@
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!opened) openTab('presign'); }
     }, { rootMargin: '300px' }) : null;
-    if (io) io.observe($('tools')); else openTab('presign');
+    if (io) io.observe(document.querySelector('.tl-tabs') || $('tools')); else openTab('presign');
   }
 })();

@@ -95,7 +95,7 @@
         g.append(svgEl('rect', { x: (i * bw + pad / 2).toFixed(1), y: y.toFixed(1), width: (bw - pad).toFixed(1), height: h.toFixed(1), class: `tlv-${cls}`, style: reduced ? '' : `animation-delay:${i * 18}ms` }));
       }
       const total = d.g + d.c + d.n + d.x;
-      const label = `${data.days[i]}: ${fmt(total)} ${t('checked', 'gecontroleerd')} · ${fmt(d.g)} go · ${fmt(d.c)} caution · ${fmt(d.n)} no-go · ${fmt(d.x)} ${t('unreachable', 'onbereikbaar')}`;
+      const label = `${data.days[i]}: ${fmt(total)} ${t('checked', 'gecontroleerd')} · ${fmt(d.g)} go · ${fmt(d.c)} ${t('caution', 'let op')} · ${fmt(d.n)} no-go · ${fmt(d.x)} ${t('unreachable', 'onbereikbaar')}`;
       g.append(svgEl('rect', { x: (i * bw).toFixed(1), y: 0, width: bw.toFixed(1), height: H, class: 'tlv-hit' }));
       const title = svgEl('title', {}); title.textContent = label; g.append(title);
       const show = () => { $('.tlv-tip').textContent = label; };
@@ -103,7 +103,7 @@
       svg.append(g);
     });
     const last = days.length - 1, d = days[last];
-    $('.tlv-tip').textContent = `${data.days[last]}: ${fmt(d.g + d.c + d.n + d.x)} ${t('checked', 'gecontroleerd')} · ${fmt(d.g)} go · ${fmt(d.c)} caution · ${fmt(d.n)} no-go · ${fmt(d.x)} ${t('unreachable', 'onbereikbaar')}`;
+    $('.tlv-tip').textContent = `${data.days[last]}: ${fmt(d.g + d.c + d.n + d.x)} ${t('checked', 'gecontroleerd')} · ${fmt(d.g)} go · ${fmt(d.c)} ${t('caution', 'let op')} · ${fmt(d.n)} no-go · ${fmt(d.x)} ${t('unreachable', 'onbereikbaar')}`;
   }
 
   function renderNets() {

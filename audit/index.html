@@ -16,20 +16,20 @@
 <link rel="canonical" href="https://fizzl.eu/audit/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=30">
 <style>
 .au{max-width:980px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
 .au section{margin:0 0 72px}
 .au h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin:0 0 18px;max-width:14ch}
 .au h1 span{color:var(--mint);-webkit-text-stroke:0}
 .au h2{font-size:clamp(24px,3vw,32px);text-transform:none;letter-spacing:-.5px;margin:0 0 8px}
-.au .kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);margin:0 0 10px}
+.au .kicker{font-size:15px;color:var(--mint);margin:0 0 10px}
 .au p{color:var(--muted);font-size:16px;line-height:1.7}
 .au .lead{font-size:clamp(17px,1.6vw,20px);color:#d6e0de;max-width:58ch}
 .au .sub{max-width:60ch;margin:0 0 26px}
 .au a{color:var(--mint)}
 .au code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#dff}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:var(--mint);margin-bottom:22px;text-transform:uppercase}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer;border:1px solid var(--mint);text-decoration:none}
 .au .btn-main{background:var(--mint);color:#02110c}
@@ -46,7 +46,7 @@
 .plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:22px}
 .plan{border:1px solid var(--line);border-radius:22px;padding:26px;background:rgba(3,14,15,.78);display:flex;flex-direction:column;min-width:0}
 .plan.best{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset,0 0 40px rgba(97,245,195,.08)}
-.plan .tag{align-self:flex-start;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#02110c;background:var(--mint);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.plan .tag{align-self:flex-start;font-size:15px;color:#02110c;background:var(--mint);border-radius:999px;padding:4px 10px;margin-bottom:12px}
 .plan h3{font-size:20px;text-transform:none;margin:0}
 .plan .for{font-size:14px;color:var(--muted);margin:4px 0 0}
 .plan .price{font-size:46px;font-weight:700;color:var(--text);letter-spacing:-1.5px;margin:14px 0 2px;line-height:1}
@@ -58,10 +58,10 @@
 .note{font-size:14px;margin-top:14px}
 .finding{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:22px;background:rgba(3,14,15,.78)}
 .finding .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.sev{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#ffb4a8;border:1px solid rgba(255,140,120,.5);border-radius:999px;padding:3px 10px}
+.sev{font-size:15px;font-weight:700;color:#ffb4a8;border:1px solid rgba(255,140,120,.5);border-radius:999px;padding:3px 10px}
 .finding .head b{font-size:16px}
 .finding dl{margin:0;padding:6px 20px 18px;display:grid;grid-template-columns:150px 1fr;gap:12px 18px}
-.finding dt{color:var(--mint);font-size:13px;letter-spacing:1px;text-transform:uppercase;padding-top:3px}
+.finding dt{color:var(--mint);font-size:15px;padding-top:3px}
 .finding dd{margin:0;color:#d6e0de;font-size:15px;line-height:1.6;min-width:0}
 .finding pre{margin:6px 0 0;background:#010506;border:1px solid rgba(97,245,195,.18);border-radius:12px;padding:12px 14px;overflow-x:auto}
 .checks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px;padding:0;list-style:none}
@@ -75,17 +75,17 @@
 .stat p{font-size:14px;margin:6px 0 0;line-height:1.5}
 .order{border:1px solid var(--mint);border-radius:24px;padding:clamp(20px,4vw,34px);background:rgba(3,14,15,.9)}
 .order form{display:grid;gap:18px;margin-top:20px}
-.order label{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#c8d2d0;margin-bottom:8px}
+.order label{display:block;font-size:15px;color:#c8d2d0;margin-bottom:8px}
 .order input[type=url]{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#010506;color:var(--text);font:400 16px "IBM Plex Sans",Arial,sans-serif;padding:0 16px}
 .order input[type=url]:focus{outline:2px solid var(--mint);outline-offset:1px}
 .choice{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .choice label{margin:0;display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:var(--text)}
 .choice input{accent-color:var(--mint);width:18px;height:18px;flex:none}
 .choice label:has(input:checked){border-color:var(--mint);background:rgba(97,245,195,.08)}
-.choice small{display:block;color:var(--muted);font-size:13px}
+.choice small{display:block;color:var(--muted);font-size:14px}
 .or{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;color:#dff;user-select:all}
-.copy{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mint);cursor:pointer}
+.copy{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mint);cursor:pointer}
 .faq{margin-top:18px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-size:16px;font-weight:600;position:relative}
@@ -105,7 +105,7 @@
 </head>
 <body>
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks site-menu" data-menu><a href="https://fizzl.eu/">HOME</a><a href="https://fizzl.eu/#tools">TOOLS</a><a href="https://wallet.fizzl.eu/">WALLET</a><a href="https://fizzl.eu/concordium/" title="Fizzl on Concordium: checked payments for AI agents, and Fizzl Checkout">CONCORDIUM</a><a href="https://exam.fizzl.eu/" title="Agent Safety Index: which AI agents can be trusted with a wallet">BENCH</a><a href="https://forge.fizzl.eu/" title="x402 Forge: ready-made x402 tools for AI agents, or one built to order">FORGE</a><a href="https://ai.fizzl.eu/" title="AI and automation: what Fizzl builds with AI">AI</a><a href="https://lab.fizzl.eu/" title="The lab: experiments in AI, automation and digital workflows">LAB</a><a href="https://atlas.fizzl.eu/" title="Atlas: the x402 market on a map">ATLAS</a><a href="https://fizzl.eu/research/" title="All research and guides on AI agent payments">RESEARCH</a><a href="https://projects.fizzl.eu/">PROJECTS</a><a href="https://fizzl.eu/brain/" title="How Fizzl works, as a 3D map">BRAIN</a><a href="https://cv.fizzl.eu/">CV</a><a href="https://fizzl.eu/#contact">CONTACT</a></div></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more on"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a class="on" aria-current="page" href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
 <main class="au">
 
@@ -287,6 +287,6 @@
 })();
 </script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
-<script src="/menu.js"></script>
+<script src="/menu.js?v=30"></script>
 </body>
 </html>
