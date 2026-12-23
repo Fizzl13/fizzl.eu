@@ -134,8 +134,8 @@ app.use((req, res, next) =&gt; (req.method === &quot;HEAD&quot; ? res.sendStatus
     <li><b>When payments fail after the 402:</b> the payment never reaches your server, the facilitator refuses it, or the route errors after settling: <a href="https://fizzl.eu/guides/x402-endpoint-fails/">Why does my x402 endpoint fail? A debugging checklist</a>.</li>
   </ul>
 
-  <h2>How we measure</h2>
-  <p>Every endpoint listed in the CDP Bazaar, Circle's Agent Marketplace, the MPP directory and other public x402 indexes is called once a day without paying, and its 402 is checked the way a paying agent would. Counts are endpoints in the scan of 17 October 2026 with that problem; one endpoint can have more than one. The weekly spot-buy pays up to 30 random endpoints that look payable, at most $0.05 each. The whole index is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0), and the overall picture is in <a href="https://fizzl.eu/research/x402-health-october-2026/">We check 42,000 paid x402 endpoints every day</a>.</p>
+  <h2>How I measure</h2>
+  <p>Every endpoint listed in the CDP Bazaar, Circle's Agent Marketplace, the MPP directory and other public x402 indexes is called once a day without paying, and its 402 is checked the way a paying agent would. Counts are endpoints in the scan of 17 October 2026 with that problem; one endpoint can have more than one. The weekly spot-buy pays up to 30 random endpoints that look payable, at most $0.05 each. The whole index is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0), and the overall picture is in <a href="https://fizzl.eu/research/x402-health-october-2026/">I check 42,000 paid x402 endpoints every day</a>.</p>
 
   <h2>Questions</h2>
   <h3 class="q">What is a resource mismatch in x402?</h3>

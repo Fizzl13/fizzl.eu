@@ -57,7 +57,7 @@
   <h1>MetaMask calls almost every x402 payment a <span>"High-risk approval"</span></h1>
   <p class="meta">Frits Zwager, Fizzl · two x402 payments signed in MetaMask Mobile on 30 October 2026, and 300 x402 payout addresses on Base checked the same day</p>
 
-  <p>We bought a bitcoin price for $0.001 through the Fizzl Agent Wallet, the way an AI agent does: the agent asks, the owner signs one x402 payment in their own wallet. MetaMask stopped the signature with a red alert. We tried a second, unrelated seller, and got the same alert. Neither seller's address had a security flag anywhere. The alert is about the kind of signature, not about the seller, and it fires on almost every x402 payment.</p>
+  <p>I bought a bitcoin price for $0.001 through the Fizzl Agent Wallet, the way an AI agent does: the agent asks, the owner signs one x402 payment in their own wallet. MetaMask stopped the signature with a red alert. I tried a second, unrelated seller, and got the same alert. Neither seller's address had a security flag anywhere. The alert is about the kind of signature, not about the seller, and it fires on almost every x402 payment.</p>
 
   <div class="kpis">
     <div class="kpi"><b>2 of 2</b><span>x402 payments to unrelated sellers flagged as "High-risk approval"</span></div>
@@ -73,7 +73,7 @@
   <h2>What the signature actually does</h2>
   <p>An x402 payment on Base is an EIP-3009 <code>TransferWithAuthorization</code>, signed off-chain. The facilitator submits it, and USDC's own contract moves the money. These are all its fields:</p>
   <div class="tbl"><table>
-    <tr><th>Field</th><th>Meaning</th><th>In our payment</th></tr>
+    <tr><th>Field</th><th>Meaning</th><th>In my payment</th></tr>
     <tr><td><code>from</code></td><td>the payer</td><td>the owner's wallet</td></tr>
     <tr><td><code>to</code></td><td>the payee: the seller's <code>payTo</code> from the 402</td><td>the seller's wallet</td></tr>
     <tr><td><code>value</code></td><td>the exact amount, in USDC's 6 decimals</td><td><code>1000</code> = $0.001</td></tr>
@@ -96,24 +96,24 @@
     <li><b>A sanctioned payee:</b> an address on the OFAC SDN list.</li>
   </ul>
   <p><a href="https://presign-guard.fizzl.eu/">presign-guard</a> checks exactly these when it is given the signature and the 402 option being paid. A match is <code>X402_REQUIREMENTS_MATCH</code>. A higher or lower amount, another payee, another token or another network is red (<code>X402_AMOUNT_ABOVE_REQUIRED</code>, <code>X402_RECIPIENT_MISMATCH</code>, <code>X402_ASSET_MISMATCH</code>, <code>X402_NETWORK_MISMATCH</code>). A long validity window is orange (<code>X402_VALIDITY_TOO_LONG</code>). The payee is screened against the sanctions list too.</p>
-  <p>We ran the second payment through its free quick check, with a two-minute window and the seller's 402 option: green. The same payment with a validity of several months came back orange. So the check flags what matters and passes the ordinary case.</p>
+  <p>I ran the second payment through its free quick check, with a two-minute window and the seller's 402 option: green. The same payment with a validity of several months came back orange. So the check flags what matters and passes the ordinary case.</p>
 
-  <h2>What we changed, and what wallets could change</h2>
+  <h2>What I changed, and what wallets could change</h2>
   <ul>
     <li><b>The Fizzl Agent Wallet's approval page</b> now says, under the sign button for every Base payment: MetaMask may warn "untrusted EOA". This signature is not an approval: it sends exactly the price once to that address, for a few minutes. Check the address and amount in the wallet's message before you sign.</li>
-    <li><b>We reported it to MetaMask</b> as a false positive, with both payees.</li>
+    <li><b>I reported it to MetaMask</b> as a false positive, with both payees.</li>
     <li><b>For wallet makers:</b> show a <code>TransferWithAuthorization</code> as what it is: "pay $0.001 to 0x…, once, valid for 2 minutes". Keep the red alert for <code>Permit</code>, Permit2 and <code>approve</code>. Better still, compare the signature with the 402 being paid, as above.</li>
     <li><b>For sellers:</b> there is nothing to fix on your side. A plain wallet as <code>payTo</code> is normal, and a contract only to avoid the alert would add risk.</li>
   </ul>
 
-  <h2>How we checked</h2>
+  <h2>How I checked</h2>
   <ul>
     <li>Two x402 payments of 0.001 USDC on Base were requested by an AI agent (Grok, through the Fizzl Agent Wallet's MCP connector) to two unrelated sellers. Both were opened in MetaMask Mobile on 30 October 2026. Both showed the alert; the second was signed and delivered.</li>
     <li>Both payees checked with GoPlus's address security API (no flags) and against the OFAC SDN list (not listed). MetaMask's own site scanner rates both sellers' domains as safe ("NONE").</li>
     <li>300 payout addresses sampled at random from the x402 Trust Index's Base list of 30 October 2026 (2,997 addresses), each read with <code>eth_getCode</code> on Base: 289 without contract code, 11 contracts.</li>
     <li>presign-guard's free quick check run on the same payment with a two-minute and a several-month validity window.</li>
   </ul>
-  <p>We don't name the two sellers: they did nothing wrong.</p>
+  <p>I don't name the two sellers: they did nothing wrong.</p>
 
   <h2>Questions</h2>
   <h3 class="q">Is it safe to sign an x402 payment when MetaMask says &quot;High-risk approval&quot;?</h3>

@@ -113,7 +113,7 @@
     <div class="pill">x402 integration audit</div>
     <h1>Find out why agents <span>don't pay you</span></h1>
     <p class="lead">Your API answers 402, but the payments don't come. Usually one detail in the challenge stops the buyer's agent, and it never tells you. It just moves on to the next seller.</p>
-    <p class="sub">We check your paid API the way buyers' agents do, tell you in plain language what stops them, and check again once it's fixed.</p>
+    <p class="sub">I check your paid API the way buyers' agents do, tell you in plain language what stops them, and check again once it's fixed.</p>
     <div class="cta">
       <a class="btn btn-main" href="#order">Ask for an audit</a>
       <a class="btn btn-ghost" href="#packages">See the two packages</a>
@@ -130,9 +130,9 @@
     <p class="kicker">How it works</p>
     <h2>Three steps</h2>
     <div class="cards">
-      <div class="card"><div class="step-n">1</div><h3>Send your URL</h3><p>The address of your API, or of one paid route. We agree on the scope and the payment by e-mail before anything starts.</p></div>
-      <div class="card"><div class="step-n">2</div><h3>We check it like a buyer</h3><p>Every paid route, every payment option, with the same checks that buyers' agents and wallets run before they pay.</p></div>
-      <div class="card"><div class="step-n">3</div><h3>You get the fix list</h3><p>Within 3 working days: what's wrong, why buyers stop there, and the exact change. When you've fixed it, we check again.</p></div>
+      <div class="card"><div class="step-n">1</div><h3>Send your URL</h3><p>The address of your API, or of one paid route. You and I agree on the scope and the payment by e-mail before anything starts.</p></div>
+      <div class="card"><div class="step-n">2</div><h3>I check it like a buyer</h3><p>Every paid route, every payment option, with the same checks that buyers' agents and wallets run before they pay.</p></div>
+      <div class="card"><div class="step-n">3</div><h3>You get the fix list</h3><p>Within 3 working days: what's wrong, why buyers stop there, and the exact change. When you've fixed it, I check again.</p></div>
     </div>
   </section>
 
@@ -155,7 +155,7 @@
       <div class="plan best">
         <span class="tag">Done for you</span>
         <h3>Audit + fixes</h3>
-        <p class="for">We make the changes for you.</p>
+        <p class="for">I make the changes for you.</p>
         <div class="price">€349<small>one API</small></div>
         <ul>
           <li>Everything in Audit</li>
@@ -171,11 +171,11 @@
   <section>
     <p class="kicker">What you get</p>
     <h2>One line from a report</h2>
-    <p class="sub">Every problem looks like this: what we saw, why a buyer stops, and what to change.</p>
+    <p class="sub">Every problem looks like this: what I saw, why a buyer stops, and what to change.</p>
     <div class="finding">
       <div class="head"><span class="sev">Blocks payment</span><b>Solana option without a fee payer</b></div>
       <dl>
-        <dt>What we saw</dt>
+        <dt>What I saw</dt>
         <dd>Your 402 offers USDC on Solana, but the option has no <code>extra.feePayer</code>.</dd>
         <dt>Why buyers stop</dt>
         <dd>On Solana the facilitator pays the network fee and must be named in the payment. Without it, a Solana buyer can't build the transaction, so every Solana payment fails before it starts.</dd>
@@ -187,7 +187,7 @@
   </section>
 
   <section>
-    <p class="kicker">What we check</p>
+    <p class="kicker">What I check</p>
     <h2>Everything a buyer looks at</h2>
     <ul class="checks">
       <li><b>The 402 itself</b><span>Parsed with the official x402 schema; header and body must agree.</span></li>
@@ -214,7 +214,7 @@
   <section id="order">
     <div class="order">
       <p class="kicker">Ask for an audit</p>
-      <h2>Send us your API</h2>
+      <h2>Send me your API</h2>
       <p>Fill in two things and your mail app opens with the message ready. Prefer to write it yourself? Use the address below.</p>
       <form id="orderForm" novalidate>
         <div>
@@ -225,7 +225,7 @@
           <label>Package</label>
           <div class="choice">
             <label><input type="radio" name="pkg" value="audit" checked><span>Audit, €149<small>you make the changes</small></span></label>
-            <label><input type="radio" name="pkg" value="fixes"><span>Audit + fixes, €349<small>we make the changes</small></span></label>
+            <label><input type="radio" name="pkg" value="fixes"><span>Audit + fixes, €349<small>I make the changes</small></span></label>
           </div>
         </div>
         <div><button class="btn btn-main" type="submit">Open in my mail app</button></div>
@@ -239,11 +239,11 @@
     <p class="kicker">Questions</p>
     <h2>Good to know</h2>
     <div class="faq">
-      <details><summary>Do you need access to my server or code?</summary><p>Not for the Audit. We test your API from the outside, with the 402 it sends, exactly as a buyer sees it. For Audit + fixes we need your repository (for a pull request), or you apply the patch we send.</p></details>
-      <details><summary>Will anything be paid from my wallet?</summary><p>No. We only read the payment challenge your API sends and check the payment options against the facilitators; nothing is signed with your keys and nothing is charged to you on chain.</p></details>
+      <details><summary>Do you need access to my server or code?</summary><p>Not for the Audit. I test your API from the outside, with the 402 it sends, exactly as a buyer sees it. For Audit + fixes I need your repository (for a pull request), or you apply the patch I send.</p></details>
+      <details><summary>Will anything be paid from my wallet?</summary><p>No. I only read the payment challenge your API sends and check the payment options against the facilitators; nothing is signed with your keys and nothing is charged to you on chain.</p></details>
       <details><summary>Which networks and protocols do you check?</summary><p>x402 on Base, Solana, Polygon, Arbitrum, Optimism, Avalanche, X Layer, Monad, Celo, TRON, the XRP Ledger, Algorand and Stellar, and MPP (Stripe and Tempo) challenges.</p></details>
       <details><summary>What is the trust badge?</summary><p>A small badge from x402 Doctor for your site or docs, showing that your endpoint passes the daily check. It updates itself, so buyers see the current state.</p></details>
-      <details><summary>How long does it take?</summary><p>You get the report within 3 working days after we have agreed on the scope. For Audit + fixes, the changes follow once you have given us access to the repository, or you apply the patch yourself.</p></details>
+      <details><summary>How long does it take?</summary><p>You get the report within 3 working days after you and I have agreed on the scope. For Audit + fixes, the changes follow once you have given me access to the repository, or you apply the patch yourself.</p></details>
       <details><summary>Can I try something for free first?</summary><p>Yes: the <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> gives the overall verdict for one URL. The audit goes further: every route, the buyer's side, and a fix list you can act on.</p></details>
     </div>
   </section>
@@ -251,7 +251,7 @@
   <section>
     <p class="kicker">Who does the work</p>
     <h2>The people who check x402 every day</h2>
-    <p class="sub">Fizzl runs <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (the daily Trust Index of x402 and MPP sellers), <a href="https://presign-guard.fizzl.eu/">presign-guard</a> (checks before an agent signs), the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>, and our own x402 facilitators on Solana and NEAR. The checks in your report are the same ones buyers' agents run against you.</p>
+    <p class="sub">Fizzl runs <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (the daily Trust Index of x402 and MPP sellers), <a href="https://presign-guard.fizzl.eu/">presign-guard</a> (checks before an agent signs), the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>, and my own x402 facilitators on Solana and NEAR. The checks in your report are the same ones buyers' agents run against you.</p>
     <div class="cta"><a class="btn btn-main" href="#order">Ask for an audit</a></div>
   </section>
 

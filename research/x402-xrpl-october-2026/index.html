@@ -56,7 +56,7 @@
   <h1>x402 on the XRP Ledger: the payment count fell 98%, <span>the money went up.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · XRPL AI Hub data of 25 October 2026 and the ledger itself, 18–24 October · updated 27 October with x402 Doctor's own count · <a href="https://x402-doctor.fizzl.eu/xrpl">live numbers</a></p>
 
-  <p>AI agents can pay x402 APIs on the XRP Ledger in RLUSD or XRP. Payments made through t54's facilitator carry its source tag, and t54's <a href="https://xrpl-ai.org/">XRPL AI Hub</a> counts them: 14,583,808 payments to 178 sellers by 25 October, worth $31,126 since July. We sell on the XRP Ledger ourselves, so we read the same payments on the ledger to see what that number means.</p>
+  <p>AI agents can pay x402 APIs on the XRP Ledger in RLUSD or XRP. Payments made through t54's facilitator carry its source tag, and t54's <a href="https://xrpl-ai.org/">XRPL AI Hub</a> counts them: 14,583,808 payments to 178 sellers by 25 October, worth $31,126 since July. I sell on the XRP Ledger myself, so I read the same payments on the ledger to see what that number means.</p>
 
   <div class="kpis">
     <div class="kpi"><b>605,000</b><span>x402 payments a day on the XRP Ledger in late September</span></div>
@@ -98,7 +98,7 @@
 
   <h2>Many payments, one fleet</h2>
   <p>On the ledger, AskSurf received 8,443 x402 payments from 18 to 24 October ($314.50) and Heurist Mesh 7,528 ($13.37). Each had 105 paying wallets, and they are the same 105 wallets. The payments are spread almost evenly over them: no wallet made more than 2% of either seller's payments (the busiest three made 125, 114 and 112 of AskSurf's 8,443, and 143, 143 and 140 of Heurist Mesh's 7,528). That is one uniform fleet of agents, not 105 independent buyers, let alone 210.</p>
-  <p>We see the same from the seller's side. Fizzl's 20 payments in that last day came from two wallets. One made 19 purchases from Fizzl Buy, 18 of them within 15 minutes, each looking like a new visitor, and pays many other hub sellers in the same way. The other is a trust-scoring vendor that pays one x402 Doctor check a day on its own endpoint. Both are welcome, and both are testing the ecosystem rather than buying for a task.</p>
+  <p>I see the same from the seller's side. Fizzl's 20 payments in that last day came from two wallets. One made 19 purchases from Fizzl Buy, 18 of them within 15 minutes, each looking like a new visitor, and pays many other hub sellers in the same way. The other is a trust-scoring vendor that pays one x402 Doctor check a day on its own endpoint. Both are welcome, and both are testing the ecosystem rather than buying for a task.</p>
 
   <h2>What this means</h2>
   <ul>
@@ -109,7 +109,7 @@
   </ul>
   <p><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> now counts these payments itself. Since 25 October it reads, every hour, the x402 payments to the payout addresses of all the hub's sellers and of every XRP Ledger endpoint in its <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a>, 182 addresses. For a seller paid on the XRP Ledger, its paid pre-payment check says how many different wallets paid it in the last 7 days, and how many of those pay ten or more sellers, as fleets and checkers do. The counts are public: <code>payments-xrpl.json</code> on the <a href="https://github.com/Fizzl13/x402-doctor/tree/payments-data">payments-data branch</a>.</p>
 
-  <h2>How we measure</h2>
+  <h2>How I measure</h2>
   <p>The hub numbers come from the XRPL AI Hub's public API on 25 October 2026 around 15:23 UTC: the all-time totals, the payment count per three hours over the last 30 days, the dollars settled per day since 13 July, and the top sellers over all time and over the last 24 hours. The dollar values are the hub's own (RLUSD at $1, XRP at the hub's rate).</p>
   <p>The ledger numbers come from reading each seller's transactions (<code>account_tx</code> on public XRP Ledger servers) for 18–24 October UTC. A payment counts when it arrives at the seller's address, succeeded, and carries t54's source tag 804681468: a Payment, or a CheckCash for a Check with that tag. Payers are counted by address. The same reader runs every hour in <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> for all hub sellers.</p>
   <p>What it can't see: who is behind a wallet, how many calls a Check paid for, payments that don't use t54's facilitator, and whether a payment bought anything.</p>

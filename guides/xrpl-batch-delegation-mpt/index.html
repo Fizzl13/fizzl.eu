@@ -50,7 +50,7 @@
   <p class="meta">Frits Zwager, Fizzl · 20 October 2026 · Batch, delegation and MPT examples run against the XRP Ledger mainnet</p>
 
   <p>Three amendments that change what one signature can do are now enabled on the XRP Ledger mainnet: <b>Batch</b> (several transactions under one signature), <b>permission delegation</b> (another account signs for yours) and <b>Multi-Purpose Tokens</b> (MPTs, a second kind of token next to trust lines). An AI agent that signs XRPL transactions, or a wallet that shows them to a person, has to read them differently now. A check that only looks at the outer <code>TransactionType</code> sees <i>Batch</i> and misses what is inside. Two more are on their way: <b>vaults</b> and <b>loans</b>, which RLUSD credit funds are being built on.</p>
-  <p>This guide says what each one can hide, what to check before signing, and how <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, our pre-sign check for agents, judges them.</p>
+  <p>This guide says what each one can hide, what to check before signing, and how <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, my pre-sign check for agents, judges them.</p>
 
   <h2>Batch (XLS-56): read every inner transaction</h2>
   <p>A Batch wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag decides what happens when one of them fails:</p>

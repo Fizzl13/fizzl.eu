@@ -55,7 +55,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · November 2026</div>
   <h1>Accept USDC on NEAR with x402. <span>A seller's guide.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 19 November 2026 · we run x402 Doctor, whose facilitator is used in the example</p>
+  <p class="meta">Frits Zwager, Fizzl · 19 November 2026 · I run x402 Doctor, whose facilitator is used in the example</p>
 
   <p>x402 lets an AI agent pay for your API in the same request: your route answers <code>402 Payment Required</code> with a price, the agent pays and asks again, and gets the answer. Since the NEAR mechanism for x402's <code>exact</code> scheme (<code>@x402/near</code>), that payment can be USDC on NEAR. The buyer signs one transfer and a facilitator's relayer pays the gas, so nobody needs NEAR for gas.</p>
   <p>This guide adds a NEAR option to an Express route, step by step. The code below was run against a live facilitator on 19 November 2026; the 402 it printed is shown in step 3.</p>

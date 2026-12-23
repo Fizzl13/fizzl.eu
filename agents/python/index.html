@@ -124,7 +124,7 @@ payer = x402ClientSync().register("eip155:8453", ExactEvmScheme(Account.from_key
 pay = safe_session(payer, max_usd=0.05,       # per payment; the model can't raise it
                    max_total_usd=1)           # all payments of this session together: one per task or user
 tools = fizzl_tools(session=pay, pay_session=pay)</code></pre>
-  <p><code>pay_api</code> is only there with a <code>pay_session</code> from <code>safe_session</code>; a plain paying session is refused, because then the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in our wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
+  <p><code>pay_api</code> is only there with a <code>pay_session</code> from <code>safe_session</code>; a plain paying session is refused, because then the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in my wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
 
   <h2>The full checks: pay per call over x402</h2>
   <p>Wrap a <code>requests</code> session with the x402 client. The agent pays each check in USDC on Base from its own wallet.</p>

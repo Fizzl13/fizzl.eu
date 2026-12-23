@@ -141,7 +141,7 @@
       // The owners that sent CCD, grouped by the host of their agents' cards.
       const byHost = new Map();
       for (const a of groups.sent) {
-        const key = OWN.has(a) ? 'Fizzl (us)' : owners.get(a).host || 'no card';
+        const key = OWN.has(a) ? 'Fizzl (me)' : owners.get(a).host || 'no card';
         const g = byHost.get(key) || { owners: [], transfers: 0 };
         g.owners.push(a);
         g.transfers += acts.get(a).out;

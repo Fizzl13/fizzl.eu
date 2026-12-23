@@ -53,10 +53,10 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Seller guide · November 2026</div>
   <h1>Prove your x402 payTo <span>is yours.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 4 November 2026 · x402 Doctor, named below, is ours</p>
+  <p class="meta">Frits Zwager, Fizzl · 4 November 2026 · x402 Doctor, named below, is mine</p>
 
   <p>An AI agent about to pay an x402 endpoint sees one address: the <code>payTo</code> in the 402. It can't tell whether that address belongs to the seller, or whether someone swapped it in, copied the seller's page, or runs a look-alike server. A <b>Concordium badge</b> closes that gap. It ties your endpoint to an agent in <a href="https://agent-registry.concordium.com" target="_blank" rel="noopener">Concordium's Agent Registry</a>, owned by an account with a verified identity, and says which wallet and which key are that agent's.</p>
-  <p>We did every step below for x402 Doctor itself on 4 November 2026: it is <a href="https://agent-registry-mcp.concordium.com/v1/check-badge/Mf22oVsbu3vf4Jb1cga49" target="_blank" rel="noopener">agent #5120 on mainnet</a>, and its own payee check now says <code>verified-external-key</code> for its payTo on Base, X Layer and Monad.</p>
+  <p>I did every step below for x402 Doctor itself on 4 November 2026: it is <a href="https://agent-registry-mcp.concordium.com/v1/check-badge/Mf22oVsbu3vf4Jb1cga49" target="_blank" rel="noopener">agent #5120 on mainnet</a>, and its own payee check now says <code>verified-external-key</code> for its payTo on Base, X Layer and Monad.</p>
 
   <h2>What x402 Doctor checks</h2>
   <p>Before an agent pays, x402 Doctor's free payee check (and its paid preflight) does this for your endpoint:</p>
@@ -72,7 +72,7 @@
   <p>You need a Concordium account with a verified identity, a few dozen CCD, the <b>Concordium Wallet for Web</b> in Chrome or Brave, and MetaMask with your EVM payTo account. Do it on a computer: on 4 November the Concordium mobile app over WalletConnect answered "Unsupported method" to the registry app, and the pin page needs the browser wallet.</p>
 
   <h3>1. Register your agent</h3>
-  <p>In <a href="https://agent-registry.concordium.com" target="_blank" rel="noopener">agent-registry.concordium.com</a>, choose Mainnet and connect the browser wallet. Register Agent, type <b>Native</b>, Metadata URL your card's address (<code>https://your-host/.well-known/agent-card.json</code>), then Sign &amp; Register. The wallet shows <code>CIS-8004.register</code> on contract <code>10082 (0)</code>; for us it was a free, sponsored transaction. Your agent appears under My Agents with an <b>Agent ID</b>.</p>
+  <p>In <a href="https://agent-registry.concordium.com" target="_blank" rel="noopener">agent-registry.concordium.com</a>, choose Mainnet and connect the browser wallet. Register Agent, type <b>Native</b>, Metadata URL your card's address (<code>https://your-host/.well-known/agent-card.json</code>), then Sign &amp; Register. The wallet shows <code>CIS-8004.register</code> on contract <code>10082 (0)</code>; for me it was a free, sponsored transaction. Your agent appears under My Agents with an <b>Agent ID</b>.</p>
 
   <h3>2. Put the badge in your card</h3>
   <p>The badge is the agent's CIS-2 token address in its short form. The registry app's Agent ID is a longer form of the same address; the <a href="https://x402-doctor.fizzl.eu/concordium-agent.html">pin page</a> turns one into the other when you press Check. Add the badge extension to your card, and make sure the card lists your endpoint's origin in <code>url</code>, <code>services[].endpoint</code> or <code>supportedInterfaces[].url</code>:</p>
@@ -98,10 +98,10 @@
   <p>A card shows one badge. Serve it byte for byte from a file: its hash goes on chain in the next step.</p>
 
   <h3>3. Pin the card</h3>
-  <p>On <a href="https://x402-doctor.fizzl.eu/concordium-agent.html">x402-doctor.fizzl.eu/concordium-agent.html</a>, enter the badge (or the Agent ID) and your card's URL, press Check, then Connect and sign. The browser wallet signs <code>setAgentURI</code> with your card's SHA-256 (about 15.6 CCD for us). The page waits for Concordium's own badge check and should end with "Pinned: the badge is valid."</p>
+  <p>On <a href="https://x402-doctor.fizzl.eu/concordium-agent.html">x402-doctor.fizzl.eu/concordium-agent.html</a>, enter the badge (or the Agent ID) and your card's URL, press Check, then Connect and sign. The browser wallet signs <code>setAgentURI</code> with your card's SHA-256 (about 15.6 CCD for me). The page waits for Concordium's own badge check and should end with "Pinned: the badge is valid."</p>
 
   <h3>4. Bind your EVM payTo (optional, but this is what verifies a Base payTo)</h3>
-  <p>First link the key in the registry app: Register Agent → <b>Cross-Chain</b> → your chain (Base) → Connect Wallet with MetaMask on your payTo account → Prove Ownership → Link Key. When it says "Key linked. Now Sign &amp; Register", <b>stop</b>: Sign &amp; Register would create a second agent. Close the window, go back to the pin page and press <b>Find my key and bind it</b>. MetaMask signs one message to show your public key (no transaction), and the browser wallet signs <code>setExternalReference</code> (about 28.1 CCD for us). One bound key covers that address on every EVM chain you are paid on.</p>
+  <p>First link the key in the registry app: Register Agent → <b>Cross-Chain</b> → your chain (Base) → Connect Wallet with MetaMask on your payTo account → Prove Ownership → Link Key. When it says "Key linked. Now Sign &amp; Register", <b>stop</b>: Sign &amp; Register would create a second agent. Close the window, go back to the pin page and press <b>Find my key and bind it</b>. MetaMask signs one message to show your public key (no transaction), and the browser wallet signs <code>setExternalReference</code> (about 28.1 CCD for me). One bound key covers that address on every EVM chain you are paid on.</p>
 
   <h3>5. Check it</h3>
   <ul>
@@ -110,11 +110,11 @@
     <li>Or ask an agent: the free MCP tool <code>concordium_badge_check</code> on <code>https://x402-doctor.fizzl.eu/mcp/free</code> takes the badge or the registry app's Agent ID and returns <code>valid</code> with any issues, the owner, the origins your card lists and the CIS-8 key with its address and whether it is still bound.</li>
   </ul>
 
-  <h2>Mistakes we made, so you don't</h2>
+  <h2>Mistakes I made, so you don't</h2>
   <ul>
     <li><b>An empty badge field</b> on the pin page gave a cryptic JSON error. Fixed on 4 November: it now says what to fill in, and accepts the registry's Agent ID.</li>
     <li><b>The mobile wallet.</b> WalletConnect from the Concordium app failed with "Unsupported method"; the browser wallet worked first time.</li>
-    <li><b>Changing the card</b> after pinning breaks the badge (hash mismatch) until you pin again. Between our card update and the pin, Concordium's check reported exactly that.</li>
+    <li><b>Changing the card</b> after pinning breaks the badge (hash mismatch) until you pin again. Between my card update and the pin, Concordium's check reported exactly that.</li>
     <li><b>Sign &amp; Register in step 4</b> would mint a second agent. Stop at "Key linked".</li>
   </ul>
 

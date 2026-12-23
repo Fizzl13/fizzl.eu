@@ -83,7 +83,7 @@
   <p>Real buyers add their own reasons on top: a spend limit per payment (<code>price_above_limit</code>), a payout address that changed since last time (<code>payto_changed</code>), a sanctions hit (<code>screening_hit</code>). Every one of these is something a seller can fix, if they hear about it.</p>
 
   <h2>How the refusal extension works</h2>
-  <p>We proposed it as an open x402 extension, <a href="https://github.com/x402-foundation/x402/issues/4087">x402-foundation/x402#4087</a>, so any wallet can send it and any seller can read it. Two steps:</p>
+  <p>I proposed it as an open x402 extension, <a href="https://github.com/x402-foundation/x402/issues/4087">x402-foundation/x402#4087</a>, so any wallet can send it and any seller can read it. Two steps:</p>
   <p><b>1. The seller says where refusals go.</b> One small entry in the 402's extensions:</p>
   <p><code>"refusal": { "info": { "url": "https://seller.example/.well-known/x402-refusal", "version": "0.1-draft" } }</code></p>
   <p><b>2. A buyer that doesn't pay posts a short report there</b>, and doesn't wait for the answer:</p>
@@ -110,9 +110,9 @@
   </ul>
   <p>It is a draft. Comments on the issue are very welcome, especially from sellers on which reason codes they would want.</p>
 
-  <h2>How we counted</h2>
+  <h2>How I counted</h2>
   <ul>
-    <li>Verdicts from the x402 Trust Index scan of 31 October 2026: 38,595 go, 2,572 caution, 906 no_go (42,073 endpoints with an answer; 247 unreachable left out). The scan of 1 November is skewed by one large seller that was down that morning (about 10,600 endpoints answering 502), so we use 31 October for the share.</li>
+    <li>Verdicts from the x402 Trust Index scan of 31 October 2026: 38,595 go, 2,572 caution, 906 no_go (42,073 endpoints with an answer; 247 unreachable left out). The scan of 1 November is skewed by one large seller that was down that morning (about 10,600 endpoints answering 502), so I use 31 October for the share.</li>
     <li>Reasons from the 1 November scan's summary, leaving out server errors, endpoints without a 402, unreachable ones and switched-off deployments. One endpoint can have more than one reason.</li>
     <li>These are x402 Doctor's checks, not counts of actual refusals by buyers: no x402 buyer reports refusals to sellers yet, which is the point of the extension.</li>
   </ul>
