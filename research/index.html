@@ -115,7 +115,7 @@
     });
     none.style.display = shown ? "none" : "block";
     // Keep the results in view: with the box low on the screen, the first match would fall below it.
-    if (q && seek.getBoundingClientRect().top > innerHeight * 0.35) seek.scrollIntoView({ block: "start" });
+    if (q && seek.getBoundingClientRect().top > innerHeight * 0.35) seek.scrollIntoView({ block: "start", behavior: "instant" });
   });
 })();
 </script>
