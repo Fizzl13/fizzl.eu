@@ -8,6 +8,7 @@ Plain static files, no build step:
 |---|---|
 | `index.html` | the page |
 | `style.css` | the styles of every page, and `home.css` those of the front page alone (design tokens in `:root`: `--bg`, `--mint`, `--text`, `--muted`, `--line`) |
+| `page.css` | the look of the inner pages agents, reviews, listed and checkout (after `style.css`, body class `pg`) |
 | `script.js` | the customer-service draft demo |
 | `digital-twin.js` | the Digital Twin chat (ai.fizzl.eu) |
 | `process-agent.js` | the AI Process Agent demo |
