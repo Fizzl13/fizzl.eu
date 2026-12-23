@@ -131,7 +131,8 @@
     window.addEventListener("pointerdown", move, { passive: true });
     hero.addEventListener("pointerleave", () => { pointer.active = false; });
     new ResizeObserver(resize).observe(hero);
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; start(); }).observe(hero);
+    // A busy browser can report "out of view" and "back in view" together: the last report is how it is now.
+    new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; start(); }).observe(hero);
     document.addEventListener("visibilitychange", start);
     resize(); start();
   }

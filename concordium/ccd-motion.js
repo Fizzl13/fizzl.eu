@@ -108,7 +108,7 @@
     window.addEventListener('resize', () => { layout(); if (reduce) draw(0.7); });
     if (reduce) draw(0.7);
     else {
-      new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; visible = onScreen && !document.hidden; wake(); }).observe(canvas);
+      new IntersectionObserver((e) => { onScreen = e[e.length - 1].isIntersecting; visible = onScreen && !document.hidden; wake(); }).observe(canvas);
       document.addEventListener('visibilitychange', () => { visible = onScreen && !document.hidden; wake(); });
       wake();
     }
@@ -226,7 +226,7 @@
     window.addEventListener('resize', () => { if (Math.abs(room() - lastW) > 40) { lastW = room(); build(); if (step >= 0) show(step); } });
     if (reduce) show(0);
     new IntersectionObserver((e) => {
-      const vis = e[0].isIntersecting;
+      const vis = e[e.length - 1].isIntersecting;
       if (vis && !running && !reduce) { running = true; loop(); }
       if (!vis && running) { running = false; clearTimeout(timer); }
     }, { threshold: 0.3 }).observe(svg);
