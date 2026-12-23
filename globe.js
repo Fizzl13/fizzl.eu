@@ -210,7 +210,7 @@
       if (want && !running) { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
       else if (!want) { running = false; cancelAnimationFrame(raf); }
     }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; setRunning(); }).observe(hero);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; setRunning(); }).observe(hero);
     document.addEventListener('visibilitychange', setRunning);
     if (window.GLOBE_POSTER) { window.GLOBE_POSTER(draw); return; } // video/poster.mjs draws one frame
     raf = requestAnimationFrame(frame);
