@@ -876,8 +876,8 @@
   }
 
   // A link to one claim (#testnet, #outside…): its place settles only when everything above it is filled in. Not for a
-  // visitor who already moved.
-  let moved = false;
+  // visitor who already moved, nor after a reload or Back: the browser then puts them back where they were.
+  let moved = (performance.getEntriesByType('navigation')[0] || {}).type !== 'navigate';
   for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
   function toLinked() {
     const t = !moved && location.hash && document.getElementById(location.hash.slice(1));

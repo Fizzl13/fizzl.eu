@@ -159,20 +159,30 @@
     verify_url_matches: 'The verification link points at Concordium',
   };
   let badgeRun = 0;
+  // The answer's lines come in one by one: their room is kept free, so nothing below them moves (a link to #verify).
+  function holdRoom(list) {
+    list.textContent = '';
+    for (const text of ['Agent #5120 on mainnet', ...Object.values(LABELS)]) { const li = el('li'); li.append(el('span', 'm', '✓'), el('span', '', text)); list.append(li); }
+    list.style.minHeight = '';
+    list.style.minHeight = `${list.offsetHeight}px`;
+    list.textContent = '';
+    list.append(el('li', 'wait', "Asking Concordium's Agent Registry…"));
+  }
   async function checkBadge(badge) {
     const run = ++badgeRun;
     const list = $('bp-checks'), stamp = $('bp-stamp');
     $('bp-badge').textContent = badge;
     stamp.hidden = true; stamp.className = 'stamp';
-    list.textContent = '';
-    list.append(el('li', 'wait', "Asking Concordium's Agent Registry…"));
+    holdRoom(list);
     let body;
     try {
       const r = await getJson(BADGE_CHECK + encodeURIComponent(badge));
       body = r.body;
       if (!body || typeof body !== 'object') throw new Error(`answered ${r.status}`);
     } catch (err) {
+      if (run !== badgeRun) return;
       list.textContent = '';
+      list.style.minHeight = '';
       list.append(el('li', 'no in', `Concordium's check could not be reached (${err.message}).`));
       return;
     }
@@ -204,6 +214,7 @@
     }
     await sleep(250);
     if (run !== badgeRun) return;
+    list.style.minHeight = '';
     stamp.hidden = false;
     stamp.firstChild.textContent = body.badge_valid === true ? 'Verified' : 'Not valid';
     stamp.classList.toggle('bad', body.badge_valid !== true);
@@ -211,6 +222,7 @@
   }
   const panel = $('badge');
   if (panel) {
+    holdRoom($('bp-checks'));
     panel.addEventListener('ccd:seen', () => checkBadge(DOCTOR_BADGE), { once: true });
     if (reduce || !('IntersectionObserver' in window)) checkBadge(DOCTOR_BADGE);
     $('bp-form').addEventListener('submit', (e) => {
@@ -424,8 +436,9 @@
     });
   }
 
-  // A link to a folded part opens it, and finds it again once the table above it is filled in (not when the visitor already moved).
-  let moved = false;
+  // A link to a folded part opens it, and finds it again once the table above it is filled in. Not when the visitor
+  // already moved, nor after a reload or Back: the browser then puts them back where they were.
+  let moved = (performance.getEntriesByType('navigation')[0] || {}).type !== 'navigate';
   for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
   const linked = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; return t; };
   addEventListener('hashchange', linked);

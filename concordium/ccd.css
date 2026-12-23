@@ -60,7 +60,7 @@
 .stamp{padding:9px 18px 8px;border:2px solid var(--mint);border-radius:14px;color:var(--mint);font:600 24px/1.05 "IBM Plex Sans Condensed",Arial,sans-serif;text-align:center;opacity:0;transform:scale(1.25);transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s}
 .stamp small{display:block;margin-top:4px;color:var(--soft-text);font:400 14px "IBM Plex Sans",Arial,sans-serif}
 .stamp.in{opacity:1;transform:none}.stamp.bad{border-color:var(--bad);color:var(--bad)}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 28px;margin:14px 0 24px;padding:0;list-style:none}
+.checks{display:grid;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 28px;margin:14px 0 24px;padding:0;list-style:none}
 .checks li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--hair);color:var(--text);font-size:16px;line-height:1.45;opacity:0;transition:opacity .35s}
 .checks li.in,.checks li.wait{opacity:1}.checks li.wait{color:var(--soft-text)}
 .checks .m{flex:none;width:20px;font-weight:600}.checks .ok .m{color:var(--mint)}.checks .no .m{color:var(--bad)}.checks .no{color:#ffd9d3}
