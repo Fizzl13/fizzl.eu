@@ -109,7 +109,7 @@ pre.code{margin:0;padding:22px 24px;overflow-x:auto;color:#d5e2de;font:400 14px/
   var NAMES = { "0x2c7c52d15339e8b46e0e09245bb247cd7e6b128b": "Fizzl" };
   var nameOf = function (a) { return NAMES[String(a || "").toLowerCase()] || short(a); };
   function stars(n, big) {
-    n = n == null ? null : Number(n);
+    n = n == null || isNaN(n) ? null : Number(n);
     var pct = n == null ? 0 : Math.max(0, Math.min(100, (n / 5) * 100));
     return '<span class="stars' + (big ? " big" : "") + '" role="img" aria-label="' + (n == null ? "no rating" : n + " out of 5 stars") + '">★★★★★<span style="width:' + pct + '%">★★★★★</span></span>';
   }
