@@ -22,12 +22,13 @@
 {"@context": "https://schema.org", "@type": "HowTo", "name": "Let your AI agent pay for APIs, checked first", "description": "Connect an AI agent to the Fizzl Agent Wallet on a phone, in Claude Desktop or in a terminal, and fund it with USDC on Base.", "step": [{"@type": "HowToStep", "name": "On your phone", "text": "In the Claude or ChatGPT app, add the custom connector https://wallet.fizzl.eu/mcp and sign in to your Fizzl wallet."}, {"@type": "HowToStep", "name": "Claude Desktop", "text": "Open https://wallet.fizzl.eu/download/claude-desktop, install, ask Claude \"what is my wallet status?\" and approve the code on your phone."}, {"@type": "HowToStep", "name": "Terminal or your own agent", "text": "Run npx x402-safe-fetch connect, approve the code on your phone, then npx x402-safe-fetch pay <url>."}, {"@type": "HowToStep", "name": "Add money", "text": "Send a few dollars of USDC on the Base network to the address you are shown."}]}
 </script>
 <style>
-.doc .lead{max-width:34em;margin:0 0 34px;color:#cbd6d3;font-size:clamp(18px,1.5vw,20px);line-height:1.55}
-.paths{display:grid;gap:18px;margin:0 0 34px}.path{padding:28px 30px;border:1px solid var(--hair);border-radius:22px;background:var(--panel)}.path .who{margin:0 0 6px;color:var(--soft-text);font-size:16px}.doc .path h2{margin:0 0 12px}.path>:last-child{margin-bottom:0}
+.art.start{max-width:1280px}.doc-hero .jump{margin:0}
+.paths{display:grid;gap:18px;margin:0 0 34px}.path{min-width:0;padding:28px 30px;scroll-margin-top:90px;border:1px solid var(--hair);border-radius:22px;background:var(--panel)}.path .who{margin:0 0 6px;color:var(--soft-text);font-size:16px}.doc .path h2{margin:0 0 12px}.path>:last-child{margin-bottom:0}
 .copy{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:16px 0 18px}.doc .copy code{flex:1 1 260px;padding:13px 16px;border:1px solid var(--hair);border-radius:14px;background:#020708;font-size:15px;word-break:break-all}
 .copy button{min-height:48px;padding:0 22px;border:1px solid var(--mint);border-radius:999px;background:transparent;color:var(--mint);font:600 16px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}.copy button.done,.copy button:hover{background:var(--mint);color:#02100c}
 .doc .big,.doc .buybtn{display:inline-flex;align-items:center;min-height:50px;margin:12px 0 16px;padding:0 24px;border:1px solid var(--mint);border-radius:999px;color:var(--mint);font-size:16px;font-weight:600;text-decoration:none}.doc .buybtn{background:var(--mint);color:#02100c}
 .doc .hint{margin:0 0 6px;color:var(--soft-text);font-size:16px}.doc h3.sub{margin:24px 0 6px}.same{max-width:720px;padding:20px 24px;border-radius:18px 18px 18px 4px;background:rgba(97,245,195,.09)}
+@media(min-width:1100px){.paths{grid-template-columns:repeat(3,minmax(0,1fr))}#money{grid-column:1/-1}#money .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}#money>p{max-width:46em}}
 @media(max-width:640px){.path{padding:22px 18px}}
 </style>
 </head>
@@ -35,12 +36,16 @@
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
-<div class="art">
+<header class="doc-hero">
+  <div>
+    <h1>Let your AI agent pay, <span>within your limits.</span></h1>
+    <p class="lead">Pick where you work. Each path is one step; your agent can then buy data and paid APIs for you. Every seller is checked before a cent moves, and anything above your limits waits for your Approve on your phone.</p>
+    <div class="jump"><a href="#phone">Claude or ChatGPT app</a><a href="#desktop">Claude Desktop</a><a href="#terminal">Terminal or your own agent</a><a href="#money">Add money</a></div>
+  </div>
+  <img src="/media/start-button.webp?v=1" width="800" height="800" alt="A small robot presses a big play button, with a phone that shows its limits behind it" decoding="async">
+</header>
+<div class="art start">
 <main class="doc">
-  <div class="ag-pill">Start · one minute</div>
-  <h1>Let your AI agent pay. <span>Checked first, within your limits.</span></h1>
-  <p class="lead">Pick where you work. Each path is one step; your agent can then buy data and paid APIs for you. Every seller is checked before a cent moves, and anything above your limits waits for your Approve on your phone.</p>
-
   <div class="paths">
     <section class="path" id="phone">
       <div class="who">On your phone or the web</div>
@@ -81,16 +86,19 @@
       <div class="who">Once, for every path</div>
       <h2 id="add-a-few-dollars">Add a few dollars</h2>
       <p>Your agent pays in USDC on the <b>Base</b> network, usually a cent or less per call. $5 lasts a long time.</p>
+      <div class="ways"><div>
       <h3 class="sub">No crypto yet? Pay with a card</h3>
       <p>Coinbase sells you USDC with a card, Apple Pay or Google Pay and sends it straight to your agent's wallet on Base. Your Fizzl wallet checks it's yours first. You pay Coinbase; Fizzl never holds your money. Outside the US you sign in to (or create) a Coinbase account.</p>
       <a class="buybtn" href="https://wallet.fizzl.eu/?fund=1#/agents">Sign in and buy $5 of USDC →</a>
       <p class="hint">In a terminal, once connected:</p>
       <div class="copy"><code>npx x402-safe-fetch fund</code><button type="button" data-copy="npx x402-safe-fetch fund">Copy</button></div>
+      </div><div>
       <h3 class="sub">Already have crypto?</h3>
       <ol>
         <li><b>From Coinbase:</b> Send → USDC → paste the address → choose network <b>Base</b>.</li>
         <li><b>From another exchange or wallet app:</b> the same, as long as you pick Base. USDC on another network won't arrive.</li>
       </ol>
+      </div></div>
     </section>
   </div>
 

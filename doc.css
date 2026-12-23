@@ -53,6 +53,17 @@
   .doc pre{padding:16px;font-size:14px;border-radius:16px}
 }
 
+/* an article that opens with its picture (start, wallets, sanctions) */
+.doc-hero{--soft-text:#a9b8b4;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:0 48px;max-width:1280px;margin:0 auto;padding:112px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.doc-hero h1{margin:0;font-size:clamp(44px,5.6vw,76px);font-weight:700;line-height:1;letter-spacing:-.03em;text-transform:none;text-wrap:balance}.doc-hero h1 span{display:block;color:var(--mint);-webkit-text-stroke:0}
+.doc-hero.long h1{font-size:clamp(40px,4.9vw,66px)}
+.doc-hero .lead{max-width:33em;margin:24px 0 30px;color:#cbd6d3;font-size:clamp(18px,1.5vw,20px);line-height:1.55}
+.doc-hero img{display:block;width:100%;height:auto}.doc-hero :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.doc-hero .btn{min-height:54px;padding:0 28px;font-weight:600}
+.doc-hero+.art{padding-top:clamp(52px,5.5vw,76px)}.doc-hero+.art .doc>h2:first-child{margin-top:0}
+@media(max-width:900px){.doc-hero{grid-template-columns:minmax(0,1fr);padding-top:104px}.doc-hero img{width:min(330px,82%);margin:26px auto 0}.doc-hero .actions{margin-inline:0;justify-content:flex-start}}
+@media(max-width:560px){.doc-hero .btn{width:100%}}
+
 /* research index */
 .art.idx{max-width:1280px}
 .idx-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:0 48px}.idx-hero img{display:block;width:100%;border-radius:0}

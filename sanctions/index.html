@@ -23,12 +23,17 @@
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<header class="doc-hero long">
+  <div>
+    <h1>Don't take money from, or send it to, <span>a sanctioned wallet</span></h1>
+    <p class="lead">x402 payments arrive from wallets you know nothing about, and agents pay addresses they have never seen. The US Treasury publishes the crypto addresses of sanctioned people and organisations in the OFAC SDN list. Fizzl screens against it on both sides of an x402 payment, on every chain the list covers.</p>
+    <div class="actions"><a class="btn primary" href="#screen">Screen an address</a><a class="btn secondary" href="#list">Get the free list</a></div>
+  </div>
+  <img src="/media/sanctions-barrier.webp?v=1" width="800" height="800" alt="A small robot with a list in its hand keeps a wallet behind a closed barrier" decoding="async">
+</header>
 <div class="art">
 <div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#why-not-the-free-reputation-apis">Why not the free reputation APIs?</a></li><li><a href="#sellers">For sellers: screen the payer before you settle</a></li><li><a href="#agents">For agents that pay: never pay a sanctioned seller</a></li><li><a href="#screen">One address: GET /v1/screen ($0.01)</a></li><li><a href="#list">The list: GET /v1/sanctions (free)</a></li><li><a href="#what-it-covers-and-what-it-doesnt">What it covers, and what it doesn't</a></li><li><a href="#more">More</a></li></ol></div>
 <main class="doc">
-  <div class="ag-pill">OFAC SDN screening</div>
-  <h1>Don't take money from, or send it to, a <span>sanctioned wallet</span></h1>
-  <p>x402 payments arrive from wallets you know nothing about, and agents pay addresses they have never seen. The US Treasury publishes the crypto addresses of sanctioned people and organisations in the OFAC SDN list. Fizzl screens against it on both sides of an x402 payment, on every chain the list covers.</p>
   <ul>
     <li><b>Sellers:</b> refuse a payment from a listed wallet before it settles, with <a href="#sellers">one Express middleware</a>.</li>
     <li><b>Agents that pay:</b> the <a href="#agents">pre-payment checks</a> answer "do not pay" when the seller's payout address is listed.</li>
