@@ -75,7 +75,7 @@
   <p>For an agent that wants to pay on Stellar, that means one seller's uptime and pricing decide almost everything it can buy there today. The per-endpoint detail, with every seller, is public on <a href="https://x402-doctor.fizzl.eu/stellar">the Stellar page</a>.</p>
 
   <h2>2. Stellar is always the second way to pay</h2>
-  <p>Every Stellar endpoint we checked also accepts USDC on Base. agent402.tools offers as many as 13. No seller offers Stellar alone.</p>
+  <p>Every Stellar endpoint I checked also accepts USDC on Base. agent402.tools offers as many as 13. No seller offers Stellar alone.</p>
   <p>Measured against the whole market, Stellar is small: of the 50,373 paid endpoints that answered on 17 October, 577 could be paid on Stellar that day, about 1%. Base was on 47,074, Solana on 10,127, Algorand on 2,372 and the XRP Ledger on 1,861.</p>
   <p>And it hasn't grown with the market yet. On 23 September 596 Stellar endpoints were listed, on 17 October 624. In the same weeks the whole market grew from about 16,600 endpoints to over 42,000.</p>
 
@@ -91,7 +91,7 @@
   "payTo": "G… your account, with a USDC trustline",
   "extra": { "areFeesSponsored": true }
 }</pre>
-  <p><code>"10000"</code> is $0.001. <code>areFeesSponsored</code> comes from the facilitator: with it, the agent doesn't need XLM for the fee. The payout account needs a USDC trustline, or the transfer fails. None of the 631 endpoints failed on the trustline or the payout address; the asset field was the only problem we found.</p>
+  <p><code>"10000"</code> is $0.001. <code>areFeesSponsored</code> comes from the facilitator: with it, the agent doesn't need XLM for the fee. The payout account needs a USDC trustline, or the transfer fails. None of the 631 endpoints failed on the trustline or the payout address; the asset field was the only problem I found.</p>
 
   <h2>4. Prices: cheaper than the rest of x402</h2>
   <p>The median Stellar endpoint costs $0.003 per call, against $0.01 for x402 as a whole. 188 endpoints (30%) cost $0.001, and 486 (77%) cost $0.01 or less. 17 cost more than $0.10, the most expensive $19.99.</p>
@@ -120,7 +120,7 @@
     <li><b>More sellers.</b> With one seller holding 91%, every new seller that adds Stellar next to Base widens what an agent can buy there.</li>
   </ul>
 
-  <h2>How we measure</h2>
+  <h2>How I measure</h2>
   <ul>
     <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible and other public x402 indexes, read every day.</li>
     <li><b>The Stellar check:</b> each endpoint is called once without paying. For a Stellar offer x402 Doctor checks that the payout address is a valid Stellar address (with its checksum), that the asset is a token contract, that the amount fits the token's 7 decimals, whether fees are sponsored, and that the payout account holds a USDC trustline (read from Horizon). Nothing is paid.</li>
@@ -133,7 +133,7 @@
   <ul>
     <li><b>Sellers:</b> the <a href="https://x402-doctor.fizzl.eu/">free web check</a> reads your 402 and shows the Stellar problems with the fix.</li>
     <li><b>Agents:</b> before paying, <code>GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…</code> answers go, caution or no_go for $0.001, payable in USDC on Stellar too. Every Stellar endpoint and its status: <a href="https://x402-doctor.fizzl.eu/stellar">x402-doctor.fizzl.eu/stellar</a>, or as JSON: <code>GET https://x402-doctor.fizzl.eu/api/trust/network?network=stellar</code>.</li>
-    <li>The whole x402 market, not just Stellar: <a href="https://fizzl.eu/research/x402-health-october-2026/">We check 42,000 paid x402 endpoints every day</a>.</li>
+    <li>The whole x402 market, not just Stellar: <a href="https://fizzl.eu/research/x402-health-october-2026/">I check 42,000 paid x402 endpoints every day</a>.</li>
     <li>Other checkers: <a href="https://fizzl.eu/guides/x402-endpoint-checkers/">seven x402 endpoint checkers compared</a>.</li>
   </ul>
   <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>

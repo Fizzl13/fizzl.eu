@@ -53,7 +53,7 @@
   <h1>x402 on X Layer: 1,067 paid endpoints, <span>and no payments yet.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 27 October 2026 and X Layer blocks of 23–26 October · <a href="https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196">every X Layer endpoint, as JSON</a></p>
 
-  <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins. X Layer is OKX's chain (<code>eip155:196</code>). There an agent signs an EIP-3009 transfer, usually in USD₮0, and a facilitator such as PayAI submits it. x402 Doctor checks every paid endpoint it can find, every day, the way a paying agent would. For this article we also read four days of X Layer blocks to see what those endpoints were actually paid there.</p>
+  <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins. X Layer is OKX's chain (<code>eip155:196</code>). There an agent signs an EIP-3009 transfer, usually in USD₮0, and a facilitator such as PayAI submits it. x402 Doctor checks every paid endpoint it can find, every day, the way a paying agent would. For this article I also read four days of X Layer blocks to see what those endpoints were actually paid there.</p>
 
   <div class="kpis">
     <div class="kpi"><b>1,067</b><span>paid endpoints that take payment on X Layer</span></div>
@@ -79,7 +79,7 @@
   <p>Every X Layer endpoint in the index also accepts Base, and 99% also accept Solana. Most (87%) offer ten or more networks. No seller offers X Layer alone. Measured against the whole market, X Layer is about 2% of the roughly 61,000 endpoints that could be paid on 27 October.</p>
 
   <h2>3. Which token: mostly USD₮0</h2>
-  <p>On X Layer the 402 doesn't ask for one obvious dollar. We read the 402 of up to four endpoints per seller:</p>
+  <p>On X Layer the 402 doesn't ask for one obvious dollar. I read the 402 of up to four endpoints per seller:</p>
   <div class="tbl"><table>
     <tr><th>Token asked for</th><th>Contract</th><th class="n">Endpoints</th></tr>
     <tr><td>USD₮0</td><td><code>0x779d…3736</code></td><td class="n">909</td></tr>
@@ -102,9 +102,9 @@
   <p>The median X Layer endpoint costs $0.10 per call, against $0.01 for x402 as a whole. The most common prices are $0.10 (252 endpoints), $0.15 (138), $0.08 (130) and $0.001 (139). 227 endpoints (21%) cost $0.01 or less, and the most expensive costs $12.</p>
 
   <h2>5. What was paid on X Layer: nothing</h2>
-  <p>From the 402s we collected the X Layer payout addresses of 17 sellers: 15 addresses, which cover 1,058 of the 1,067 endpoints. We then read every block of 23, 24, 25 and 26 October (345,600 blocks) for transfers of the four tokens above to those addresses. There were none. No x402 payment, and no transfer of any other kind either. Their current balances in those tokens are between $0 and $4, so some money did arrive at some point, but none in those four days.</p>
+  <p>From the 402s I collected the X Layer payout addresses of 17 sellers: 15 addresses, which cover 1,058 of the 1,067 endpoints. I then read every block of 23, 24, 25 and 26 October (345,600 blocks) for transfers of the four tokens above to those addresses. There were none. No x402 payment, and no transfer of any other kind either. Their current balances in those tokens are between $0 and $4, so some money did arrive at some point, but none in those four days.</p>
   <p>That doesn't mean nobody buys from these sellers. Every one of them also takes Base, and agents pay where they hold money. On Base, x402 Doctor counts tens of thousands of x402 payments a day (<a href="https://fizzl.eu/research/x402-real-buyers-october-2026/">who really pays on Base</a>). On X Layer, the offer is there and the buyers aren't yet.</p>
-  <p>X Layer itself is not quiet. In a sample hour on 27 October we counted about 1,500 EIP-3009 transfers in USD₮0 and USDC, the same kind of signed transfer x402 uses. Nearly all of them were $0.0001 or exactly $0.01, sent by many different submitters to addresses that appear in no x402 catalog we read. We can't tell from the chain what they are for, so we don't count them as x402.</p>
+  <p>X Layer itself is not quiet. In a sample hour on 27 October I counted about 1,500 EIP-3009 transfers in USD₮0 and USDC, the same kind of signed transfer x402 uses. Nearly all of them were $0.0001 or exactly $0.01, sent by many different submitters to addresses that appear in no x402 catalog I read. I can't tell from the chain what they are for, so I don't count them as x402.</p>
 
   <h2>6. What's for sale</h2>
   <div class="tbl"><table>
@@ -129,11 +129,11 @@
     <li><b>Prices that fit agents.</b> At a median of $0.10, X Layer endpoints cost ten times the x402 median; most agent calls elsewhere are a cent or less.</li>
   </ul>
 
-  <h2>How we measure</h2>
+  <h2>How I measure</h2>
   <ul>
     <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible, nohumans.directory, PayAPI Market and other public x402 indexes, read every day. The X Layer endpoints are those whose 402 offered <code>eip155:196</code> in the scan of 27 October.</li>
-    <li><b>The 402s:</b> for the tokens and payout addresses we called up to four endpoints per seller once, without paying. Two sellers (9 endpoints) didn't answer with a 402 that day.</li>
-    <li><b>The blocks:</b> X Layer makes one block a second. For each UTC day we asked the public X Layer RPC, 100 blocks at a time, for Transfer events of USD₮0, USDG and both USDC contracts to the 15 payout addresses, and for the EIP-3009 <code>AuthorizationUsed</code> events of the same blocks. We checked the query against blocks with known transfers. Nothing was paid; the scripts only read.</li>
+    <li><b>The 402s:</b> for the tokens and payout addresses I called up to four endpoints per seller once, without paying. Two sellers (9 endpoints) didn't answer with a 402 that day.</li>
+    <li><b>The blocks:</b> X Layer makes one block a second. For each UTC day I asked the public X Layer RPC, 100 blocks at a time, for Transfer events of USD₮0, USDG and both USDC contracts to the 15 payout addresses, and for the EIP-3009 <code>AuthorizationUsed</code> events of the same blocks. I checked the query against blocks with known transfers. Nothing was paid; the scripts only read.</li>
     <li><b>Disclosure:</b> Fizzl's own services (x402 Doctor, presign-guard, Ichimoku Signal and Fizzl Buy) started accepting USD₮0 on X Layer on 27 October 2026. They are not in these numbers. Fizzl's list of X Layer endpoints is also stored on X Layer itself, at <a href="https://1-2-396.tapekit.org">1-2-396.tapekit.org</a> (TapeOut DeWEB).</li>
     <li><b>Open data:</b> every endpoint with its networks and 30-day history is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0, updated daily).</li>
   </ul>

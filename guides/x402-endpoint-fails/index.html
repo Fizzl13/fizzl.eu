@@ -55,7 +55,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · November 2026</div>
   <h1>Why does my x402 endpoint fail? <span>A debugging checklist.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 1 November 2026 · we make x402 Doctor, one of the tools named here</p>
+  <p class="meta">Frits Zwager, Fizzl · 1 November 2026 · I make x402 Doctor, one of the tools named here</p>
 
   <p>An x402 payment is five steps between the agent, your server and a facilitator. When "the payment fails", one of those steps broke, and each one fails in its own way. Find the step first, then the fix. In the order a paying agent goes through them:</p>
 
@@ -83,7 +83,7 @@
   <h2>2. Is the 402 one a client accepts?</h2>
   <p>The <code>PAYMENT-REQUIRED</code> header is base64-encoded JSON. Decode it (<code>echo '&lt;value&gt;' | base64 -d</code>) and check what a standard client checks:</p>
   <ul>
-    <li><b><code>resource.url</code></b> is the exact public https URL the agent called. Behind Render, Fly, Railway or Heroku the proxy ends TLS, so an Express app builds an <code>http://</code> URL unless you set <code>app.set("trust proxy", 1)</code>. This is the most common problem we see: on 2,009 endpoints in <a href="https://fizzl.eu/research/x402-seller-mistakes-october-2026/">our 17 October scan</a>.</li>
+    <li><b><code>resource.url</code></b> is the exact public https URL the agent called. Behind Render, Fly, Railway or Heroku the proxy ends TLS, so an Express app builds an <code>http://</code> URL unless you set <code>app.set("trust proxy", 1)</code>. This is the most common problem I see: on 2,009 endpoints in <a href="https://fizzl.eu/research/x402-seller-mistakes-october-2026/">my 17 October scan</a>.</li>
     <li><b><code>network</code></b> is a CAIP-2 id such as <code>eip155:8453</code> (Base), and at least one option is a mainnet. An endpoint that offers only Base Sepolia can't be paid by an agent holding real USDC.</li>
     <li><b><code>asset</code></b> is the token's contract address, not a name. On Stellar it is the USDC token contract (<code>CCW67…MI75</code>), not <code>"USDC"</code>; a dollar price such as <code>"$0.01"</code> lets the SDK fill it in.</li>
     <li><b><code>payTo</code></b> can receive the asset: a Solana payout account must exist, an Algorand payout address must be opted in to USDC, an XRPL account needs a trust line for RLUSD.</li>
@@ -112,7 +112,7 @@
     <tr><td><code>invalid_payment_requirements</code></td><td>The requirements echoed in the payment differ from what your server expects now: the price, asset or route config changed in between.</td></tr>
     <tr><td><code>unexpected_settle_error</code></td><td>The facilitator's own problem (RPC, gas, a timeout). Check its status; a buyer can retry safely with the same payment id when your route supports the payment-identifier extension.</td></tr>
   </table></div>
-  <p>Network-specific ones we see often: on Solana, PayAI rejects payments from Phantom, which adds Lighthouse instructions before the transfer (<code>invalid_exact_svm_smart_wallet_program_not_allowed</code>); agents, Solflare and Backpack work.</p>
+  <p>Network-specific ones I see often: on Solana, PayAI rejects payments from Phantom, which adds Lighthouse instructions before the transfer (<code>invalid_exact_svm_smart_wallet_program_not_allowed</code>); agents, Solflare and Backpack work.</p>
 
   <h2>5. Does your route answer after settling?</h2>
   <p>The worst failure for a buyer: the payment settled and the answer was an error. In x402 Doctor's spot-buy of 18 October, 3 of 27 purchases ended that way (404, 404, and a 400 for a missing parameter). Two fixes:</p>
@@ -125,8 +125,8 @@
   <h2>Tools, by step</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>Steps</th><th>Cost</th></tr>
-    <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor web check</a> (ours); CLI <code>npx github:Fizzl13/x402-doctor &lt;url&gt;</code>; GitHub Action <code>Fizzl13/x402-doctor-action@v1</code></td><td>1, 2, and readiness for steps 3 to 5 (HEAD, payTo on-chain, Bazaar example)</td><td>Free</td></tr>
-    <tr><td><a href="https://x402-doctor.fizzl.eu/settlement">x402 Doctor payment-proof check</a> (ours)</td><td>5</td><td>Free</td></tr>
+    <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor web check</a> (mine); CLI <code>npx github:Fizzl13/x402-doctor &lt;url&gt;</code>; GitHub Action <code>Fizzl13/x402-doctor-action@v1</code></td><td>1, 2, and readiness for steps 3 to 5 (HEAD, payTo on-chain, Bazaar example)</td><td>Free</td></tr>
+    <tr><td><a href="https://x402-doctor.fizzl.eu/settlement">x402 Doctor payment-proof check</a> (mine)</td><td>5</td><td>Free</td></tr>
     <tr><td><a href="https://docs.cdp.coinbase.com/x402/validate-endpoint">Coinbase CDP validate</a></td><td>1, 2 (for the CDP Bazaar)</td><td>Free, no key</td></tr>
     <tr><td><a href="https://pypi.org/project/x402lint/">x402lint</a></td><td>2</td><td>Free, MIT</td></tr>
     <tr><td>Your facilitator's <code>GET /supported</code> and logs</td><td>4</td><td>Free</td></tr>

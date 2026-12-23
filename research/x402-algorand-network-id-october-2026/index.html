@@ -66,7 +66,7 @@
   </div>
 
   <h2>What changed in 2.29.0</h2>
-  <p>Both versions turn an option's network into the id they work with, in <code>normalizeAlgorandNetwork</code>. In 2.28.0 the whole genesis hash was mapped to the CAIP-2 id. In 2.29.0 those two lines are gone: anything but the CAIP-2 id throws <code>Unsupported Algorand network</code>. We reproduced it with the 2.29.0 client: the whole-hash option fails at once, the CAIP-2 option goes on to build the payment.</p>
+  <p>Both versions turn an option's network into the id they work with, in <code>normalizeAlgorandNetwork</code>. In 2.28.0 the whole genesis hash was mapped to the CAIP-2 id. In 2.29.0 those two lines are gone: anything but the CAIP-2 id throws <code>Unsupported Algorand network</code>. I reproduced it with the 2.29.0 client: the whole-hash option fails at once, the CAIP-2 option goes on to build the payment.</p>
   <p>The short form is the one the x402 docs give (<a href="https://docs.x402.org/core-concepts/network-and-token-support">network and token support</a>): CAIP-2 caps a chain reference at 32 characters. So 2.29.0 follows the standard; it just stopped forgiving the form many sellers copied before.</p>
 
   <h2>Who is affected</h2>
@@ -78,11 +78,11 @@
     <tr><td>Both forms side by side</td><td class="n">37</td><td class="n">&nbsp;</td></tr>
     <tr><td>CAIP-2 id only</td><td class="n">814</td><td class="n">&nbsp;</td></tr>
   </table></div>
-  <p>Together 2,374 routes from 123 sellers use the whole hash, against 851 routes from 85 sellers with the CAIP-2 id. Our own services moved to the CAIP-2 id with the 2.29.0 upgrade on 29 October, after that scan, and are left out of these numbers. The 955 routes that also take Base or Solana stay payable for most agents, which simply pick another option. The 1,382 Algorand-only routes are the ones a buyer on 2.29.0 can't pay at all; the Trust Index still rates 1,053 of them "go", because older clients pay them fine.</p>
-  <p>We also probed a sample of live Algorand sellers on 29 October: of the seven that answered with a 402, six sent the whole hash. GoPlausible's discovery list writes the whole hash for 2,633 of its 2,731 routes, also for sellers whose own 402 uses the CAIP-2 id (ours does), so a buyer should read the network from the live 402, not from the list.</p>
+  <p>Together 2,374 routes from 123 sellers use the whole hash, against 851 routes from 85 sellers with the CAIP-2 id. My own services moved to the CAIP-2 id with the 2.29.0 upgrade on 29 October, after that scan, and are left out of these numbers. The 955 routes that also take Base or Solana stay payable for most agents, which simply pick another option. The 1,382 Algorand-only routes are the ones a buyer on 2.29.0 can't pay at all; the Trust Index still rates 1,053 of them "go", because older clients pay them fine.</p>
+  <p>I also probed a sample of live Algorand sellers on 29 October: of the seven that answered with a 402, six sent the whole hash. GoPlausible's discovery list writes the whole hash for 2,633 of its 2,731 routes, also for sellers whose own 402 uses the CAIP-2 id (mine does), so a buyer should read the network from the live 402, not from the list.</p>
 
   <h2>A second cost: Coinbase's Bazaar</h2>
-  <p>Coinbase's validator for the CDP Bazaar rejects the whole hash as not CAIP-2, and with it the whole endpoint. A seller that offers Base and Solana next to Algorand by the whole hash isn't indexed in the Bazaar, where Coinbase's agents look, even for the Base option. We found it on an endpoint with four networks this week.</p>
+  <p>Coinbase's validator for the CDP Bazaar rejects the whole hash as not CAIP-2, and with it the whole endpoint. A seller that offers Base and Solana next to Algorand by the whole hash isn't indexed in the Bazaar, where Coinbase's agents look, even for the Base option. I found it on an endpoint with four networks this week.</p>
 
   <h2>The fix for sellers</h2>
   <ul>
@@ -100,7 +100,7 @@
   </ul>
   <p>x402 Doctor's preflight now tells an agent when an option names Algorand by the whole hash, and which id to use.</p>
 
-  <h2>How we checked</h2>
+  <h2>How I checked</h2>
   <ul>
     <li><code>normalizeAlgorandNetwork</code> read in the published <code>@x402/avm</code> 2.28.0 and 2.29.0 packages (npm, 29 October 2026); the 2.29.0 client run on an option in each form.</li>
     <li>Route counts from the x402 Trust Index scan of 29 October 2026: the networks in each route's latest 402.</li>

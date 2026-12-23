@@ -53,7 +53,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · December 2026</div>
   <h1>Tools to check an x402 endpoint <span>before an AI agent pays, compared.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · checked 18 October 2026, updated 16 December 2026 (402xAgent added) · we make one of these tools (x402 Doctor), so read the comparison with that in mind</p>
+  <p class="meta">Frits Zwager, Fizzl · checked 18 October 2026, updated 16 December 2026 (402xAgent added) · I make one of these tools (x402 Doctor), so read the comparison with that in mind</p>
 
   <p>An x402 endpoint answers <code>402 Payment Required</code> and asks for a stablecoin payment before it answers. Before an AI agent pays an endpoint it has never seen, there are three different questions to answer, and the tools below answer different ones:</p>
   <ul>
@@ -72,7 +72,7 @@
     <tr><td><a href="https://402xagent.com">402xAgent</a> spot check</td><td>Safe to pay: the live 402 against the listing (price, payTo, network, asset)</td><td>5 free checks a day; $0.02 a check</td><td>HTTP API, npm guard (x402-spotcheck), MCP</td></tr>
     <tr><td><a href="https://settled.tools/for-agents">Settled</a></td><td>Safe to pay and delivers: live probes, paid test purchases, payouts read from Base</td><td>Free up to 300 checks a day; $0.05 day pass</td><td>npm guard (settled-x402), HTTP API, MCP server</td></tr>
     <tr><td><a href="https://www.skillsdirectory.com/skills/bankrbot-cortx">Cortx</a> (BankrBot)</td><td>Delivers: seven-stage reliability over 30 days</td><td>Free reliability API</td><td>Agent skill, HTTP API</td></tr>
-    <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (ours)</td><td>All three: well-formed, safe to pay, and delivery history</td><td>Free check; preflight $0.001</td><td>Web, CLI, GitHub Action, HTTP API, MCP server</td></tr>
+    <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (mine)</td><td>All three: well-formed, safe to pay, and delivery history</td><td>Free check; preflight $0.001</td><td>Web, CLI, GitHub Action, HTTP API, MCP server</td></tr>
   </table></div>
 
   <h2>Coinbase CDP validate</h2>
@@ -103,7 +103,7 @@
   <p>A reliability signal, published as an agent skill by BankrBot. A free API returns a 30-day reliability record per service across seven failure stages: availability, payment terms, price, signing, delivery after payment, JSON parsing and schema. It reports a status and a paid-delivery percentage, and it never authorises a payment itself; the agent's own limits decide.</p>
   <p><b>Best for:</b> agents that care most about whether a service delivers after payment.</p>
 
-  <h2>x402 Doctor (ours)</h2>
+  <h2>x402 Doctor (mine)</h2>
   <p>Checks an endpoint the way a paying agent would, on Base and other EVM chains, Solana, the XRP Ledger, Algorand, Stellar and Circle's Arc, and MPP challenges.</p>
   <ul>
     <li><b>Free:</b> the <a href="https://x402-doctor.fizzl.eu">web check</a> (every check with a fix hint), <code>npx github:Fizzl13/x402-doctor &lt;url&gt;</code> and a GitHub Action for CI, the MCP tool <code>x402_quick_check</code>, and each endpoint's 30-day record from a daily scan of about 42,000 paid endpoints.</li>
@@ -126,8 +126,8 @@
   <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">How can an agent know that an x402 seller delivers after payment?</h3>
   <p>A valid 402 doesn't prove delivery. Use a record built from real purchases: x402 Doctor buys a random sample of payable endpoints every week and sells a $0.25 delivery check of a single endpoint, Settled makes paid test purchases of the endpoints it probes, and Cortx reports a paid-delivery percentage over 30 days.</p>
 
-  <h2>How we compared</h2>
-  <p>From each tool's own documentation or listing on 18 October 2026, linked above; 402xAgent on 16 December 2026. We didn't run paid tests of the other tools. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and we'll fix it.</p>
+  <h2>How I compared</h2>
+  <p>From each tool's own documentation or listing on 18 October 2026, linked above; 402xAgent on 16 December 2026. I didn't run paid tests of the other tools. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and I'll fix it.</p>
   <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 

@@ -55,7 +55,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent guide · December 2026</div>
   <h1>Give a Claude Managed Agent <span>a check before it pays.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 9 December 2026 · presign-guard, x402 Doctor and the Agent Wallet, named below, are ours</p>
+  <p class="meta">Frits Zwager, Fizzl · 9 December 2026 · presign-guard, x402 Doctor and the Agent Wallet, named below, are mine</p>
 
   <p>Claude Managed Agents run the agent loop for you, in Anthropic's cloud or in a sandbox you host. They now come with vaults for credentials, a pause switch and a daily review of sessions for risk. That review looks back at what an agent did. When the agent can pay, you also want a check <i>before</i> it signs: is this seller who it says it is, is the price what it advertised, does this transaction do what the agent thinks?</p>
   <p>This guide adds two MCP servers that do that: <a href="https://presign-guard.fizzl.eu">presign-guard</a> (what is about to be signed) and <a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (the x402 endpoint about to be paid). The free tools need no key and allow 10 calls an hour. The full checks are paid from a prepaid credit pack that sits in a vault.</p>
@@ -137,7 +137,7 @@
 }</pre></div>
   <p>That suits a payment that waits for its owner: approving on a phone can take minutes, and the agent doesn't have to sit still meanwhile. Anthropic's docs also name the risk: <i>"In rare cases, Claude calls the same tool again and doesn't use the late result. If a second run would cost money or change something, make a repeat call safe."</i> For a payment tool that means three rules, all in your code, not in the prompt:</p>
   <ol>
-    <li><b>One key per payment.</b> <code>pay_x402</code> takes a <code>payment_key</code> (for example the task id plus the URL). A second call with the same key returns the first call's status and never pays again. Our own Agent Wallet already refuses a second payment while an earlier one has had no answer; a payment tool of your own needs the same rule.</li>
+    <li><b>One key per payment.</b> <code>pay_x402</code> takes a <code>payment_key</code> (for example the task id plus the URL). A second call with the same key returns the first call's status and never pays again. My own Agent Wallet already refuses a second payment while an earlier one has had no answer; a payment tool of your own needs the same rule.</li>
     <li><b>The seller's answer only after the real result.</b> A <code>running</code> result means "not paid yet". The docs: <i>"Don't rely on Claude's reading of a tool result to hold the step back."</i> Enforce the approval where the money moves.</li>
     <li><b>An end to the wait.</b> If the owner hasn't approved within your limit, send a <code>failed</code> result and cancel the payment in your own code: <i>"A failed result only tells Claude that the call has ended. It doesn't stop the work itself, so stop that in your own code."</i></li>
   </ol>

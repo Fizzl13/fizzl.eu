@@ -61,7 +61,7 @@
   <div class="kpis">
     <div class="kpi"><b>3</b><span>ways to give an agent a wallet; only one keeps the key away from both the agent and the provider</span></div>
     <div class="kpi"><b>0</b><span>keys or funds the Fizzl Agent Wallet holds: the owner signs in their own wallet</span></div>
-    <div class="kpi"><b>1 s</b><span>from the owner's signature to the seller's answer in our test</span></div>
+    <div class="kpi"><b>1 s</b><span>from the owner's signature to the seller's answer in my test</span></div>
     <div class="kpi"><b>2</b><span>bugs a real purchase by Grok found, both fixed the same day</span></div>
   </div>
 
@@ -86,7 +86,7 @@
   </ul>
 
   <h2>A real purchase: Grok buys a bitcoin price</h2>
-  <p>On 30 October 2026 we gave Grok the Fizzl Agent Wallet's MCP connector and asked it to buy a bitcoin price as a customer would, with every step reported. This is the "owner keeps the key" design: the connector never pays by itself.</p>
+  <p>On 30 October 2026 I gave Grok the Fizzl Agent Wallet's MCP connector and asked it to buy a bitcoin price as a customer would, with every step reported. This is the "owner keeps the key" design: the connector never pays by itself.</p>
   <ul>
     <li><b>Pick.</b> Fizzl Buy's free pick suggested a seller with a clean payout record, at $0.001.</li>
     <li><b>Ask.</b> Grok called <code>pay_x402</code>. The wallet read the seller's price, checked the seller against the OFAC sanctions list and x402 Doctor's payout record, and returned a link for the owner. Nothing was signed yet.</li>
@@ -108,10 +108,10 @@
     <li><b>Receipts</b> for every signature: what, how much, to whom, who approved, the settlement and the answer.</li>
   </ul>
 
-  <h2>How we checked</h2>
+  <h2>How I checked</h2>
   <ul>
     <li>The purchase: Grok with the Fizzl Agent Wallet's MCP connector, 30 October 2026, 0.001 USDC on Base; times from the wallet's own event log (signed 10:49:24 UTC, answer 10:49:25 UTC, answer check "delivered").</li>
-    <li>The designs: how each one stores keys and enforces limits, as their own documentation describes it. We don't name other providers; the checklist applies to all of them, ours included.</li>
+    <li>The designs: how each one stores keys and enforces limits, as their own documentation describes it. I don't name other providers; the checklist applies to all of them, mine included.</li>
   </ul>
 
   <h2>Questions</h2>

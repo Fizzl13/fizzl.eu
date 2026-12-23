@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>x402&#x27;s critical SDK flaws: what V12 found, and what a check outside the agent stops (October 2026)</title>
-<meta name="description" content="V12 reported 25 flaws in the x402 SDKs on 22 October 2026, three critical: no default spending limit, a Solana approval accepted as payment, and a cross-site Sign-In-With-X signature. All three were fixed on 18 August without an advisory, so npm audit stays silent. 548 payable endpoints in our Trust Index ask more than the new $1 default cap; one asks $1,000,000 a call.">
+<meta name="description" content="V12 reported 25 flaws in the x402 SDKs on 22 October 2026, three critical: no default spending limit, a Solana approval accepted as payment, and a cross-site Sign-In-With-X signature. All three were fixed on 18 August without an advisory, so npm audit stays silent. 548 payable endpoints in my Trust Index ask more than the new $1 default cap; one asks $1,000,000 a call.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/">
 <meta property="og:title" content="x402's critical SDK flaws, and what a check outside the agent stops">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "x402's critical SDK flaws: what V12 found, and what a check outside the agent stops (October 2026)", "description": "V12 reported 25 flaws in the x402 SDKs on 22 October 2026, three critical: no default spending limit, a Solana approval accepted as payment, and a cross-site Sign-In-With-X signature. All three were fixed on 18 August without an advisory, so npm audit stays silent. 548 payable endpoints in our Trust Index ask more than the new $1 default cap; one asks $1,000,000 a call.", "datePublished": "2026-10-29", "dateModified": "2026-10-29", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/", "about": ["x402", "AI agent payments", "V12", "spending limits", "Sign-In-With-X", "Solana", "agent wallet security"]}
+{"@context": "https://schema.org", "@type": "Article", "headline": "x402's critical SDK flaws: what V12 found, and what a check outside the agent stops (October 2026)", "description": "V12 reported 25 flaws in the x402 SDKs on 22 October 2026, three critical: no default spending limit, a Solana approval accepted as payment, and a cross-site Sign-In-With-X signature. All three were fixed on 18 August without an advisory, so npm audit stays silent. 548 payable endpoints in my Trust Index ask more than the new $1 default cap; one asks $1,000,000 a call.", "datePublished": "2026-10-29", "dateModified": "2026-10-29", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/", "about": ["x402", "AI agent payments", "V12", "spending limits", "Sign-In-With-X", "Solana", "agent wallet security"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my x402 agent affected?", "acceptedAnswer": {"@type": "Answer", "text": "If it pays with @x402/fetch or @x402/axios older than 2.23.0, signs automatically and sets no payment policy, a hostile API could ask it for its whole balance of a supported token. Upgrade to 2.23.0 or later (2.29.0 is current), or register a policy that drops any option above your budget. npm audit will not tell you: no advisory was published."}}, {"@type": "Question", "name": "Will the new $1 default cap break anything?", "acceptedAnswer": {"@type": "Answer", "text": "It refuses any payment above $1 unless your app sets its own spend controls. On 29 October 2026, 548 of 98,349 payable endpoints in the x402 Doctor Trust Index (196 sellers) asked more than $1 a call. An agent that buys from those needs an explicit budget; that is the point of the change."}}, {"@type": "Question", "name": "Does presign-guard catch these attacks?", "acceptedAnswer": {"@type": "Answer", "text": "It checks what the wallet is about to sign, outside the agent. A Sign-In with Ethereum message for another site than the one asking is red (SIGN_IN_DOMAIN_MISMATCH). An EIP-3009 x402 payment that pays more, someone else, another token or another chain than the 402 asked is red. It does not decide your budget: an honest-looking 402 that simply asks a lot passes, so set limits in the wallet as well."}}, {"@type": "Question", "name": "What should a seller or facilitator do?", "acceptedAnswer": {"@type": "Answer", "text": "Run @x402/svm 2.23.0 or later if you verify Solana payments, and @x402/core 2.27.0 or later. Check settlements against the tokens that actually arrived, not only the facilitator's answer."}}]}
@@ -56,7 +56,7 @@
   <h1>x402's critical SDK flaws, and what a check <span>outside the agent</span> stops</h1>
   <p class="meta">Frits Zwager, Fizzl · 29 October 2026 · Trust Index numbers from the scan of 29 October 2026</p>
 
-  <p>On 22 October 2026 the security firm V12 published a review of the x402 SDKs: 25 flaws, three of them critical. The worst let a hostile API ask an agent that signs automatically for its whole balance of a supported token. All three were fixed on 18 August, but without a security advisory, so <code>npm audit</code> and Dependabot still show the old versions as clean. Here is what the flaws were, what we see in the x402 market, and what an independent check before signing does and doesn't stop.</p>
+  <p>On 22 October 2026 the security firm V12 published a review of the x402 SDKs: 25 flaws, three of them critical. The worst let a hostile API ask an agent that signs automatically for its whole balance of a supported token. All three were fixed on 18 August, but without a security advisory, so <code>npm audit</code> and Dependabot still show the old versions as clean. Here is what the flaws were, what I see in the x402 market, and what an independent check before signing does and doesn't stop.</p>
 
   <div class="kpis">
     <div class="kpi"><b>3</b><span>critical flaws, fixed on 18 Aug 2026, no advisory or CVE</span></div>
@@ -83,10 +83,10 @@
     <tr><td>@x402/core (separate payment bypass)</td><td>before 2.27.0</td><td>2.27.0</td></tr>
     <tr><td>Python x402</td><td>before 18 Aug 2026</td><td>2.20.0</td></tr>
   </table></div>
-  <p>The current release, 2.29.0, also moves the x402 packages to zod 4 (see <a href="https://fizzl.eu/research/x402-zod-advisory-october-2026/">our zod article</a>). Upgrading takes a few changes of its own; that article lists them.</p>
+  <p>The current release, 2.29.0, also moves the x402 packages to zod 4 (see <a href="https://fizzl.eu/research/x402-zod-advisory-october-2026/">my zod article</a>). Upgrading takes a few changes of its own; that article lists them.</p>
 
   <h2>What the market asks: 548 endpoints above the new $1 cap</h2>
-  <p>We looked at what the 98,349 payable endpoints in the <a href="https://x402-doctor.fizzl.eu/trust">x402 Doctor Trust Index</a> asked per call on 29 October 2026:</p>
+  <p>I looked at what the 98,349 payable endpoints in the <a href="https://x402-doctor.fizzl.eu/trust">x402 Doctor Trust Index</a> asked per call on 29 October 2026:</p>
   <div class="tbl"><table>
     <tr><th>Price per call</th><th class="n">Endpoints</th><th class="n">Sellers</th></tr>
     <tr><td>above $0.01</td><td class="n">15,518</td><td class="n">2,017</td></tr>
@@ -99,7 +99,7 @@
   <p>Until today, x402 Doctor's own preflight also said "go" to such a price when it was asked without a <code>max_usd</code>. From now on a price above $100 a call without a budget is a caution (<code>price_very_high</code>), and the Trust Index marks those endpoints the same way from its next scan.</p>
 
   <h2>What a check outside the agent stops</h2>
-  <p>The CSA's advice is to enforce limits outside the agent, "in a signing proxy, policy engine, or custodial wallet service", because settings inside the process can be influenced by a prompt-injected agent. That is what our tools do. Per flaw:</p>
+  <p>The CSA's advice is to enforce limits outside the agent, "in a signing proxy, policy engine, or custodial wallet service", because settings inside the process can be influenced by a prompt-injected agent. That is what my tools do. Per flaw:</p>
   <div class="tbl"><table>
     <tr><th>Flaw</th><th>What stops it</th></tr>
     <tr><td>Hostile 402 asks for the whole balance</td><td>A budget the agent can't change: <a href="https://github.com/Fizzl13/x402-examples/tree/main/safe-fetch">x402-safe-fetch</a> pays only an option within its budget ($0.05 a call by default, since its first release in September) after a Doctor preflight; the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a> and its MCP server keep per-payment and per-day limits in the wallet, and ask you on Telegram above them. x402 Doctor's preflight says no_go above your <code>max_usd</code>, and caution above $100 without one.</td></tr>
@@ -117,11 +117,11 @@
     <li><b>Sellers and facilitators:</b> <code>@x402/svm</code> 2.23.0 or later and <code>@x402/core</code> 2.27.0 or later, and reconcile settlements with the tokens that actually arrived.</li>
   </ul>
 
-  <h2>How we checked</h2>
+  <h2>How I checked</h2>
   <ul>
     <li>The flaws, timeline and versions from <a href="https://thehackernews.com/2026/10/critical-x402-sdk-flaw-could-let.html">The Hacker News</a> (23 Oct 2026) and the <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa/">Cloud Security Alliance research note</a> (25 Oct 2026), which both rely on V12's write-up. V12 sells a security product, which the CSA notes as a possible bias.</li>
     <li>Prices: the cheapest payable option of every endpoint the Trust Index rated go or caution in its scan of 29 October 2026 (98,349 endpoints, 98,147 with a dollar price).</li>
-    <li>Our own services run @x402/* 2.29.0 since 29 October 2026.</li>
+    <li>My own services run @x402/* 2.29.0 since 29 October 2026.</li>
   </ul>
 
   <h2>Questions</h2>

@@ -53,20 +53,20 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · December 2026</div>
   <h1>Let a service buy from an x402 API <span>for your agent, and check the answer.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · we make three of these (Fizzl Buy, Fizzl Pay and x402 Doctor), so read the comparison with that in mind</p>
+  <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · I make three of these (Fizzl Buy, Fizzl Pay and x402 Doctor), so read the comparison with that in mind</p>
 
   <p>An agent that needs a price, a forecast or a search result it doesn't have can pay an x402 API for it. But which of tens of thousands of paid endpoints delivers, at a fair price, and is what came back what was paid for? A buying service answers that for the agent. They differ in two ways: do you give it a <b>task</b> or a <b>URL</b>, and what does it <b>check</b> about the answer?</p>
 
   <h2>At a glance</h2>
   <div class="tbl"><table>
     <tr><th>Service</th><th>You give</th><th>Picks the seller by</th><th>Checks</th><th>Cost</th></tr>
-    <tr><td><a href="https://buy.fizzl.eu">Fizzl Buy</a> (ours)</td><td>A task in words</td><td>x402 Doctor's daily record: sellers seen paying out day after day at a fair price; tries the next when one doesn't deliver (at most three)</td><td>Preflight before paying; the answer judged by TypeSafe Jev; signed receipt</td><td>$0.02 a purchase (sellers up to $0.01), USDC on 8 networks, USD₮0 on X Layer or RLUSD</td></tr>
-    <tr><td><a href="https://fizzl.eu/guides/pay-base-x402-other-chain/">Fizzl Pay</a> (ours)</td><td>An endpoint URL and method</td><td>You choose; x402 Doctor's preflight must pass</td><td>Preflight; a delivery record per answer (answer hash, Jev's verdict) in a daily Merkle root on Concordium</td><td>The endpoint's price plus 2% (at least $0.002, up to $1)</td></tr>
+    <tr><td><a href="https://buy.fizzl.eu">Fizzl Buy</a> (mine)</td><td>A task in words</td><td>x402 Doctor's daily record: sellers seen paying out day after day at a fair price; tries the next when one doesn't deliver (at most three)</td><td>Preflight before paying; the answer judged by TypeSafe Jev; signed receipt</td><td>$0.02 a purchase (sellers up to $0.01), USDC on 8 networks, USD₮0 on X Layer or RLUSD</td></tr>
+    <tr><td><a href="https://fizzl.eu/guides/pay-base-x402-other-chain/">Fizzl Pay</a> (mine)</td><td>An endpoint URL and method</td><td>You choose; x402 Doctor's preflight must pass</td><td>Preflight; a delivery record per answer (answer hash, Jev's verdict) in a daily Merkle root on Concordium</td><td>The endpoint's price plus 2% (at least $0.002, up to $1)</td></tr>
     <tr><td><a href="https://agent402.tools/guides/smart-order-router">Agent402</a> route-and-execute</td><td>A task</td><td>Its 500+ catalog, or with <code>"include":"external"</code> an indexed external seller ranked by crawl health, distinct payers, price and listing; a model may refuse the shortlist</td><td>Live 402 before paying, quote pinned and capped; the answer marked untrusted content</td><td>Tiers from $0.01 (tools up to $0.005) to $3.30</td></tr>
-    <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> delivery check (ours)</td><td>An endpoint URL</td><td>You choose</td><td>One real purchase; the public result says whether it was charged and delivered</td><td>$0.25 a check</td></tr>
+    <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> delivery check (mine)</td><td>An endpoint URL</td><td>You choose</td><td>One real purchase; the public result says whether it was charged and delivered</td><td>$0.25 a check</td></tr>
   </table></div>
 
-  <h2>Fizzl Buy (ours)</h2>
+  <h2>Fizzl Buy (mine)</h2>
   <p>Say what the agent needs ("weather forecast for Amsterdam tomorrow", "BTC price") and Fizzl Buy buys it: it picks the paid x402 API that x402 Doctor has seen paying out day after day at a fair price, fills in its input, pays it from its own wallet after a preflight and returns the answer, checked by TypeSafe Jev, with a signed receipt. When a seller doesn't deliver it tries the next, at most three.</p>
   <ul>
     <li><code>POST https://buy.fizzl.eu/v1/buy</code> with <code>{"need": "…"}</code> ($0.02): the answer, which service it came from and what it cost.</li>
@@ -75,15 +75,15 @@
   </ul>
   <p><b>Best for:</b> an agent that knows what it needs but not who sells it.</p>
 
-  <h2>Fizzl Pay (ours)</h2>
-  <p>For one specific endpoint: <code>POST https://buy.fizzl.eu/v1/pay?url=&lt;endpoint&gt;&amp;method=GET</code>. x402 Doctor's preflight must pass; Fizzl pays the endpoint in USDC on Base and returns its answer, so the agent can pay with the coin it already holds. Since 16 December every answer it delivers gets a record a buyer can check later without trusting us: a hash of the answer, a salted hash of the endpoint, the HTTP status and TypeSafe Jev's "delivered" verdict, in a daily Merkle root anchored on Concordium. Check one in the browser at <a href="/concordium/delivery/">fizzl.eu/concordium/delivery/</a>.</p>
+  <h2>Fizzl Pay (mine)</h2>
+  <p>For one specific endpoint: <code>POST https://buy.fizzl.eu/v1/pay?url=&lt;endpoint&gt;&amp;method=GET</code>. x402 Doctor's preflight must pass; Fizzl pays the endpoint in USDC on Base and returns its answer, so the agent can pay with the coin it already holds. Since 16 December every answer it delivers gets a record a buyer can check later without trusting me: a hash of the answer, a salted hash of the endpoint, the HTTP status and TypeSafe Jev's "delivered" verdict, in a daily Merkle root anchored on Concordium. Check one in the browser at <a href="/concordium/delivery/">fizzl.eu/concordium/delivery/</a>.</p>
   <p><b>Best for:</b> buying a specific URL, with proof afterwards of what came back.</p>
 
   <h2>Agent402 route-and-execute</h2>
   <p>You describe a task and pay one flat tier price; the router runs a tool from its own catalog or, with <code>"include":"external"</code>, buys the result from an indexed external x402 seller with its own wallet and sells it to you, with a receipt that itemises its markup. Proven sellers go first; sellers with no settlement history come last, with low caps. It confirms a live 402 before money moves, pins the quote and refuses it above the tier cap, and Agent402 says a failed x402 call is not charged. It routes by task to indexed sellers; it doesn't take an arbitrary URL.</p>
   <p><b>Best for:</b> task-based buying across a large catalog with fixed price tiers.</p>
 
-  <h2>x402 Doctor delivery check (ours)</h2>
+  <h2>x402 Doctor delivery check (mine)</h2>
   <p>Not a buying service for answers but a test purchase: <code>GET https://x402-doctor.fizzl.eu/api/v1/delivery-check?url=&lt;endpoint&gt;</code> ($0.25) buys the endpoint once, judged against its own schema, and publishes whether it was charged and delivered. Also as the MCP tool <code>x402_delivery_check</code>.</p>
   <p><b>Best for:</b> deciding whether to rely on one seller before your agent pays it every day.</p>
 
@@ -94,8 +94,8 @@
     <li><b>Check before any of it:</b> <a href="/guides/x402-endpoint-checkers/">tools to check an x402 endpoint before paying</a>.</li>
   </ul>
 
-  <h2>How we compared</h2>
-  <p>From each service's own documentation on 16 December 2026 (agent402.tools/guides/smart-order-router and agent402.tools; buy.fizzl.eu/llms.txt and x402-doctor.fizzl.eu/llms.txt). We didn't run paid tests of Agent402. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and we'll fix it.</p>
+  <h2>How I compared</h2>
+  <p>From each service's own documentation on 16 December 2026 (agent402.tools/guides/smart-order-router and agent402.tools; buy.fizzl.eu/llms.txt and x402-doctor.fizzl.eu/llms.txt). I didn't run paid tests of Agent402. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and I'll fix it.</p>
 
   <h2>Questions</h2>
   <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Is there a service that buys from any x402 API for my agent and checks the answer?</h3>

@@ -53,7 +53,7 @@
   <p class="meta">Frits Zwager, Fizzl · 18 October 2026 · tested end to end on Windows with AC2 Wallet on iOS</p>
 
   <p>An AI agent that pays for APIs needs a budget it can spend without asking, and a way to ask you when it wants more. Most agent wallets ask with a button in a chat app. Anyone with that chat account, or the bot's token, can press it, and afterwards nothing proves who did.</p>
-  <p><a href="https://github.com/algorandfoundation/ac2">AC2</a> (Agentic Communication and Control), an open protocol from the Algorand Foundation, makes the approval a signature. The agent asks, your wallet app on your phone shows the request, you approve with a passkey, and your Algorand account signs. Our open-source agent wallet, <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a>, uses it for payments above the limit: the agent pays only after it has checked that the signature is yours, and keeps the signed approval with the payment as proof.</p>
+  <p><a href="https://github.com/algorandfoundation/ac2">AC2</a> (Agentic Communication and Control), an open protocol from the Algorand Foundation, makes the approval a signature. The agent asks, your wallet app on your phone shows the request, you approve with a passkey, and your Algorand account signs. My open-source agent wallet, <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a>, uses it for payments above the limit: the agent pays only after it has checked that the signature is yours, and keeps the signed approval with the payment as proof.</p>
 
   <h2>How it works</h2>
   <ol>
@@ -141,7 +141,7 @@ expires: 2026-10-18T16:10:00.000Z</code></pre>
   <ul>
     <li><b>When in doubt, nothing is paid.</b> If the AC2 service isn't running, or your wallet doesn't reconnect within a minute, the payment above the limit is refused. Keep AC2 Wallet open when you expect a request.</li>
     <li><b>The limits live in the agent's software.</b> They protect against a confused or manipulated agent, not against someone who steals the agent's key. Keep only a small budget in the agent's wallet.</li>
-    <li><b>AC2 is young.</b> The specification is still a draft, the SDK and service reached 1.0.0 in September 2026, and AC2 Wallet is the only wallet app so far. By default the service pairs through the Foundation's Liquid Auth server, debug.liquidauth.com, which only sets up the encrypted link and doesn't see the messages. We <a href="https://github.com/algorandfoundation/ac2/issues/62">asked the Foundation</a> whether it is meant for production use.</li>
+    <li><b>AC2 is young.</b> The specification is still a draft, the SDK and service reached 1.0.0 in September 2026, and AC2 Wallet is the only wallet app so far. By default the service pairs through the Foundation's Liquid Auth server, debug.liquidauth.com, which only sets up the encrypted link and doesn't see the messages. I <a href="https://github.com/algorandfoundation/ac2/issues/62">asked the Foundation</a> whether it is meant for production use.</li>
     <li><b>For agents on your own machine.</b> AC2 keeps a live link between the agent's machine and your phone. The hosted wallet at <a href="https://wallet.fizzl.eu/">wallet.fizzl.eu</a> keeps using its app, Telegram and the dashboard for approvals.</li>
   </ul>
 

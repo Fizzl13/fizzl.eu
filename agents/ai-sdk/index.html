@@ -106,7 +106,7 @@ const safeFetch = createSafeFetch({
   maxTotalUsd: 1, // all payments of this safeFetch together: make one per task or user
 });
 const tools = fizzlTools({ safeFetch }); // add fetch: pay (see below) to pay for the full checks too</code></pre>
-  <p><code>pay_api</code> is only there with <code>safeFetch</code>; with a plain paying fetch the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in our wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
+  <p><code>pay_api</code> is only there with <code>safeFetch</code>; with a plain paying fetch the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in my wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
 
   <h2>The full checks: pay per call over x402</h2>
   <p>Give the tools an x402-paying fetch. The agent pays each check in USDC on Base or Solana from its own wallet (register <code>ExactSvmScheme</code> from <code>@x402/svm</code> for Solana).</p>

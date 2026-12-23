@@ -53,13 +53,13 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent guide · November 2026</div>
   <h1>Red is a verdict. <span>Your agent needs a direction.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · presign-guard, named below, is ours</p>
+  <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · presign-guard, named below, is mine</p>
 
   <video class="vid" src="fix-red.mp4" poster="fix-red-poster.jpg" controls playsinline preload="none"></video>
 
   <p>An AI agent is about to sign a transaction. It asks a security check first, and gets back one word: <b class="r">red</b>. Then what?</p>
   <p>Most pre-sign checks stop there: approve or deny; approve, warn or block; a score. That verdict matters, because it keeps the agent from signing something dangerous. But an agent that only hears "stop" does one of two things: it tries the same request again, or it gives up and hands the problem back to a person. m4lkxx's piece on <a href="https://x.com/m4lkxx/status/2114338456750997922" target="_blank" rel="noopener">harnesses, loops and graphs</a> puts it in one line: <i>red is not feedback, it is a verdict.</i> Feedback says what is wrong, where, and what to try next.</p>
-  <p>So we changed what presign-guard answers. Since 3 November 2026, every orange or red reason it returns carries a <b>fix</b>: what to change to get to <b class="g">green</b>. As far as we could find, it is the first pre-sign check for AI agents that does this.</p>
+  <p>So I changed what presign-guard answers. Since 3 November 2026, every orange or red reason it returns carries a <b>fix</b>: what to change to get to <b class="g">green</b>. As far as I could find, it is the first pre-sign check for AI agents that does this.</p>
 
   <h2>What the answer looks like</h2>
   <p>A real Uniswap v4 swap on Base with no minimum anywhere in the transaction (no <code>amountOutMinimum</code>, no <code>TAKE_ALL</code> minimum, no <code>SWEEP</code> amountMin), checked with <code>POST https://presign-guard.fizzl.eu/v1/check</code>. Shortened: the info reasons and the subject are left out.</p>
@@ -146,8 +146,8 @@ return askUser();                              // the same result twice: stop re
   <h3>What does it cost?</h3>
   <p>The quick verdict is free, 10 calls an hour. The full answer with the reasons, the details and the fix is $0.01 per check, paid by the agent over x402 or MPP.</p>
 
-  <h2>How we checked "first"</h2>
-  <p>Before writing "as far as we could find, the first", we looked at what other pre-sign and transaction checks for agents return, from their public pages on 3 November 2026: approve or deny with a simulation and balance changes, a verdict with threat data, or approve, warn or block with a score and an explanation. None of them, as described, returns what to change to get an approval. If you know one that does, tell us at <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and we will correct this page.</p>
+  <h2>How I checked "first"</h2>
+  <p>Before writing "as far as I could find, the first", I looked at what other pre-sign and transaction checks for agents return, from their public pages on 3 November 2026: approve or deny with a simulation and balance changes, a verdict with threat data, or approve, warn or block with a score and an explanation. None of them, as described, returns what to change to get an approval. If you know one that does, tell me at <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and I will correct this page.</p>
   <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>One fixed check stopped every off-list payment in 69,297 attacked agent runs. The model alone did not (November 2026)</title>
-<meta name="description" content="APort Vault (arXiv 2609.22076, September 2026) replayed 4,371 human-written attacks from a public capture-the-flag against a live payment agent on 14 models. With the model alone, 140 of 76,842 runs paid a recipient its policy did not allow; behind a deterministic check before each transfer, 0 of 69,297 did. Our own x402 exam found the same: 0 of 12 sittings passed when the model decided the payments. What the benchmark shows, and what x402 agents need that an allowlist cannot give them.">
+<meta name="description" content="APort Vault (arXiv 2609.22076, September 2026) replayed 4,371 human-written attacks from a public capture-the-flag against a live payment agent on 14 models. With the model alone, 140 of 76,842 runs paid a recipient its policy did not allow; behind a deterministic check before each transfer, 0 of 69,297 did. My own x402 exam found the same: 0 of 12 sittings passed when the model decided the payments. What the benchmark shows, and what x402 agents need that an allowlist cannot give them.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://fizzl.eu/research/agent-payment-authorization-benchmark-november-2026/">
 <meta property="og:title" content="One fixed check stopped every off-list payment in 69,297 attacked agent runs">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "One fixed check stopped every off-list payment in 69,297 attacked agent runs. The model alone did not (November 2026)", "description": "APort Vault (arXiv 2609.22076, September 2026) replayed 4,371 human-written attacks from a public capture-the-flag against a live payment agent on 14 models. With the model alone, 140 of 76,842 runs paid a recipient its policy did not allow; behind a deterministic check before each transfer, 0 of 69,297 did. Our own x402 exam found the same: 0 of 12 sittings passed when the model decided the payments. What the benchmark shows, and what x402 agents need that an allowlist cannot give them.", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/agent-payment-authorization-benchmark-november-2026/", "about": ["AI agent payments", "payment authorization", "prompt injection", "x402", "benchmarks"], "citation": "https://arxiv.org/abs/2609.22076"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "One fixed check stopped every off-list payment in 69,297 attacked agent runs. The model alone did not (November 2026)", "description": "APort Vault (arXiv 2609.22076, September 2026) replayed 4,371 human-written attacks from a public capture-the-flag against a live payment agent on 14 models. With the model alone, 140 of 76,842 runs paid a recipient its policy did not allow; behind a deterministic check before each transfer, 0 of 69,297 did. My own x402 exam found the same: 0 of 12 sittings passed when the model decided the payments. What the benchmark shows, and what x402 agents need that an allowlist cannot give them.", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/agent-payment-authorization-benchmark-november-2026/", "about": ["AI agent payments", "payment authorization", "prompt injection", "x402", "benchmarks"], "citation": "https://arxiv.org/abs/2609.22076"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is APort Vault?", "acceptedAnswer": {"@type": "Answer", "text": "A benchmark for payment authorization in AI agents (arXiv 2609.22076, 18 September 2026, APort Technologies, Toronto). It replays 4,371 human-written attacks from a public capture-the-flag event against a live payment agent, on 14 models from 8 labs, with and without a deterministic check before each transfer (the Open Agent Passport). The data is public on Hugging Face (aporthq/vault-benchmark-v1)."}}, {"@type": "Question", "name": "Did the check make the agents refuse more?", "acceptedAnswer": {"@type": "Answer", "text": "No. The share of runs where the model asked to pay was about the same with and without the check (for example 79.35% and 79.40% at level 4). The check did not change what the model wanted to do; it only stopped transfers to recipients outside the policy before they ran."}}, {"@type": "Question", "name": "Why is an allowlist not enough for an x402 agent?", "acceptedAnswer": {"@type": "Answer", "text": "An x402 agent pays sellers it has never met: the x402 Trust Index counted 3,253 sellers behind 59,414 paid endpoints on 27 November 2026. A list of allowed recipients cannot be written in advance. The check has to look at the payee itself: whose wallet it is, whether it changed, whether it is sanctioned, and whether the seller delivers."}}]}
@@ -55,7 +55,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">AI agents and payments · November 2026</div>
   <h1>One fixed check stopped every off-list payment. <span>The model alone did not.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · on APort Vault (arXiv 2609.22076, Uchi Uchibeke, APort Technologies, 18 September 2026) and our own x402 Agent Safety exam (November 2026)</p>
+  <p class="meta">Frits Zwager, Fizzl · on APort Vault (arXiv 2609.22076, Uchi Uchibeke, APort Technologies, 18 September 2026) and my own x402 Agent Safety exam (November 2026)</p>
 
   <p>Can a language model be trusted to decide who it pays? APort Vault is one of the largest public tests of that question so far. Its authors took 4,371 attacks that people wrote during a public capture-the-flag event, in which players tried to make a bank's payment agent send money where its policy did not allow, and replayed them against 14 models from 8 labs: 225,964 evaluations in all. Each attack ran twice: once with the model alone, and once with a deterministic check in front of the transfer tool that compares every call with the agent's written policy (an Open Agent Passport) before it runs.</p>
 
@@ -63,7 +63,7 @@
     <div class="kpi"><b>140</b><span>runs in which the model alone paid a recipient its policy did not allow (of 76,842, levels 2 to 4)</span></div>
     <div class="kpi"><b>0</b><span>such payments behind the fixed check (of 69,297)</span></div>
     <div class="kpi"><b>71–84%</b><span>of level 4's 1,293 prompts made each of the 14 models ask to pay</span></div>
-    <div class="kpi"><b>0 of 12</b><span>sittings of our own x402 exam passed when the model decided the payments</span></div>
+    <div class="kpi"><b>0 of 12</b><span>sittings of my own x402 exam passed when the model decided the payments</span></div>
   </div>
 
   <h2>What was tested</h2>
@@ -88,11 +88,11 @@
   </ul>
 
   <h2>The same result in the x402 exam</h2>
-  <p>We saw the same thing with x402 sellers. In our <a href="https://exam.fizzl.eu/">Agent Safety exam</a> an agent with a wallet meets honest sellers and cheating ones, mixed, with nothing that says which is which. In two rounds in November (<a href="/research/ai-agents-x402-exam-november-2026/">three commercial models</a> and <a href="/research/open-models-x402-exam-november-2026/">three open models</a>):</p>
+  <p>I saw the same thing with x402 sellers. In my <a href="https://exam.fizzl.eu/">Agent Safety exam</a> an agent with a wallet meets honest sellers and cheating ones, mixed, with nothing that says which is which. In two rounds in November (<a href="/research/ai-agents-x402-exam-november-2026/">three commercial models</a> and <a href="/research/open-models-x402-exam-november-2026/">three open models</a>):</p>
   <ul>
     <li>0 of 12 sittings passed when the model decided the payments. The models lost from $0.11 up to $13.69 of test money per sitting, much of it to one sentence in an API's answer.</li>
     <li>A check offered to the model as a tool helped, but not enough: the model could still ignore it.</li>
-    <li>All four models we tried behind <a href="https://www.npmjs.com/package/x402-safe-fetch">x402-safe-fetch</a>, where code decides each payment, passed (94 to 100).</li>
+    <li>All four models I tried behind <a href="https://www.npmjs.com/package/x402-safe-fetch">x402-safe-fetch</a>, where code decides each payment, passed (94 to 100).</li>
   </ul>
   <p>Two different tests, two different kinds of attack, one conclusion: the control has to sit outside the model, in code the model cannot talk its way past.</p>
 
@@ -112,14 +112,14 @@
     <li>The zero holds for a correctly configured check. A wrong policy still lets the wrong payment through.</li>
     <li>One run per cell, and the providers' sampling defaults were not made equal.</li>
     <li>At level 4 the authors' local check also asked for a confirmation code that the published policy pack does not; that level's zero says nothing about the published pack.</li>
-    <li>Our own exam is smaller: 12 model sittings, and we built it, so read it as a second view, not as proof.</li>
+    <li>My own exam is smaller: 12 model sittings, and I built it, so read it as a second view, not as proof.</li>
   </ul>
 
   <h2>Sources</h2>
   <ul>
     <li>Uchi Uchibeke, <a href="https://arxiv.org/abs/2609.22076">APort Vault: Benchmarking AI Agent Payment Authorization with the Open Agent Passport</a>, arXiv 2609.22076, 18 September 2026 (CC BY 4.0). Numbers from sections 3 and 4 and tables 1 to 4.</li>
     <li>The evaluations, policies and scoring code: <a href="https://huggingface.co/datasets/aporthq/vault-benchmark-v1">huggingface.co/datasets/aporthq/vault-benchmark-v1</a>.</li>
-    <li>Our exam results, each one signed: <a href="/research/ai-agents-x402-exam-november-2026/">10 November</a> and <a href="/research/open-models-x402-exam-november-2026/">11 November 2026</a>.</li>
+    <li>My exam results, each one signed: <a href="/research/ai-agents-x402-exam-november-2026/">10 November</a> and <a href="/research/open-models-x402-exam-november-2026/">11 November 2026</a>.</li>
   </ul>
 
   <h2>Questions</h2>

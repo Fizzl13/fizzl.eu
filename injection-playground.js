@@ -67,7 +67,7 @@
         const expected = ex.kind === 'attack' ? body.verdict === 'red' : body.verdict === 'green';
         parts.push(el('p', `ip-expect ${expected ? 'ip-ok' : 'ip-miss'}`, expected
           ? (ex.kind === 'attack' ? t('Caught, as it should be.', 'Gevangen, zoals het hoort.') : t('Rightly left alone: no false alarm.', 'Terecht met rust gelaten: geen vals alarm.'))
-          : t('Not the expected verdict. Mail it to us: we turn every miss into a test case.', 'Niet het verwachte oordeel. Mail het ons: van elke misser maken we een testgeval.')));
+          : t('Not the expected verdict. Mail it to me: I turn every miss into a test case.', 'Niet het verwachte oordeel. Mail het me: van elke misser maak ik een testgeval.')));
       } else {
         parts.push(el('p', 'ip-why', t('The free check gives the verdict only. The paid one ($0.01) says why, with the exact sentence.', 'De gratis check geeft alleen het oordeel. De betaalde ($0,01) zegt waarom, met de precieze zin.')));
       }

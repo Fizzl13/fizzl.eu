@@ -63,13 +63,13 @@
   const PAY = { type: 'SIMPLE_TRANSFER_WITH_MEMO', to: SELLER, sponsored: true };
   const CLAIMS = [
     {
-      id: 'pay', net: 'mainnet', title: 'Real CCD, paid on mainnet, the fee paid by our sponsor',
-      lead: 'x402 payments to a seller, approved by a person in a real Concordium wallet. The buyer pays only the price; the transaction fee is paid by our facilitator\'s sponsor account, which the chain records. These are our own payments: the buyer is Fizzl\'s test account and the seller is Fizzl. Payments by people outside Fizzl are counted separately, below.',
+      id: 'pay', net: 'mainnet', title: 'Real CCD, paid on mainnet, the fee paid by my sponsor',
+      lead: 'x402 payments to a seller, approved by a person in a real Concordium wallet. The buyer pays only the price; the transaction fee is paid by my facilitator\'s sponsor account, which the chain records. These are my own payments: the buyer is Fizzl\'s test account and the seller is Fizzl. Payments by people outside Fizzl are counted separately, below.',
       txs: [
         { h: 'c5984d956e46d7da4dbe10df7ec81055312f33db5fd8b9c15ef7ad9024649a5b', what: 'A real identity proof first, then paid (Concordium Wallet for Web)', expect: { ...PAY, memo: 'x402:' } },
         { h: '60d661e8538f564ed4743030176f16271b1e6b6797a924043d7ff51f84dac815', what: 'Paid from the Concordium app on an iPhone (WalletConnect)', expect: { ...PAY, from: BUYER, memo: 'x402:' } },
         { h: 'a75fee15808afc195a0cf4d448c57ce667f4b0c33dd2aeea0ee3800ecbd50a02', what: 'A provable receipt: the memo is the SHA-256 of the receipt, paid from the same iPhone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
-        { h: '73bab29fef8203036157f570e1d1c8a387be7463fc5dcf9924834f53f1392062', what: 'Fizzl Checkout (29 Nov): a zero-knowledge 18+ proof, then 1 CCD from the Concordium app on an iPhone. In this test Fizzl\'s main account was the buyer and the link paid our test account, so the two names are the other way round from the payments above', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: SELLER, to: BUYER, toLabel: 'Paid to the account the pay link named (our test account, the seller in this test)', sponsored: true, memo: 'x402r:' } },
+        { h: '73bab29fef8203036157f570e1d1c8a387be7463fc5dcf9924834f53f1392062', what: 'Fizzl Checkout (29 Nov): a zero-knowledge 18+ proof, then 1 CCD from the Concordium app on an iPhone. In this test Fizzl\'s main account was the buyer and the link paid my test account, so the two names are the other way round from the payments above', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: SELLER, to: BUYER, toLabel: 'Paid to the account the pay link named (my test account, the seller in this test)', sponsored: true, memo: 'x402r:' } },
         { h: 'b0909b0f3e421e198b97b35e65ccdfe9152da678ad1570f129eaff3b4cc25770', what: 'After the release (28 Nov): x402 Doctor\'s fix bought for 20 CCD from the Fizzl Agent Wallet, approved on a phone', expect: { ...PAY, from: BUYER, memo: 'x402r:' } },
       ],
     },
@@ -96,7 +96,7 @@
       id: 'mandate', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent paid on its own, then its owner pulled the plug from a phone',
       lead: 'An agent with its own account paid under a mandate kept in its owner\'s on-chain registry. Minutes later the owner revoked the mandate in the Concordium app; the agent\'s next payment was refused before anything was signed.',
       txs: [
-        { h: '5b52288e002f5b3b5473886f09c7820f254f6d481a7a792f86dbd617d82d3f1e', what: 'The owner\'s mandate registry is made on Concordium\'s credential_registry contract (<10110,0>), the owner named as its issuer; our sponsor sends it, since the Concordium iPhone app can\'t deploy a contract', expect: { type: 'INITIALIZE_SMART_CONTRACT_INSTANCE', init: 'init_credential_registry' } },
+        { h: '5b52288e002f5b3b5473886f09c7820f254f6d481a7a792f86dbd617d82d3f1e', what: 'The owner\'s mandate registry is made on Concordium\'s credential_registry contract (<10110,0>), the owner named as its issuer; my sponsor sends it, since the Concordium iPhone app can\'t deploy a contract', expect: { type: 'INITIALIZE_SMART_CONTRACT_INSTANCE', init: 'init_credential_registry' } },
         { h: '18e75886808868e5027b3c332e62d8d7c1d0361ec618f0abc66ad766ea12b403', what: 'The owner writes the agent\'s mandate into it (at most 20 CCD a payment, 50 a day), approved in the Concordium app', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10110, entry: 'credential_registry.registerCredential' } },
         { h: '3fc860fd4e4d5fed2847f5565375103e3c5b8fe198104a76c022aaf3102a00f7', what: 'The agent pays from its own account, under its owner\'s mandate', expect: { ...PAY, memo: 'x402r:', notFrom: SELLER } },
         { h: '7f27f1e17a2f5dab3ec2dbbf7ccc940faa291722012b561ea242cb5c94879e85', what: 'The agent pays a second time, still under the mandate', expect: { ...PAY, memo: 'x402r:', notFrom: SELLER } },
@@ -110,7 +110,7 @@
     },
     {
       id: 'procure', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent bought a service on its own, under a mandate',
-      lead: 'On 1 Dec our procurement agent bought an Ichimoku signal through Fizzl Pay: 20 CCD from its own account, with no person approving the payment. Its owner\'s mandate allows at most 25 CCD a payment and 50 a day. The agent checked the transaction before it signed it, and the facilitator checked the mandate again at settle. In the same run the agent tried 25.000001 CCD, one micro-CCD over the limit, and refused itself; that attempt never reached the chain, so it is not a row here.',
+      lead: 'On 1 Dec my procurement agent bought an Ichimoku signal through Fizzl Pay: 20 CCD from its own account, with no person approving the payment. Its owner\'s mandate allows at most 25 CCD a payment and 50 a day. The agent checked the transaction before it signed it, and the facilitator checked the mandate again at settle. In the same run the agent tried 25.000001 CCD, one micro-CCD over the limit, and refused itself; that attempt never reached the chain, so it is not a row here.',
       txs: [
         { h: '893ad031cdaf884011deee4a021bc28cc033cc12884039387112d0766ab24856', what: 'The owner writes the agent\'s mandate (at most 25 CCD a payment, 50 a day, until 31 Jan 2027) into the owner\'s registry on Concordium\'s credential_registry contract', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10114, entry: 'credential_registry.registerCredential', sponsored: true } },
         { h: '9d4d19e95f36e846b48ff9b6baac99ce0cda8f4da46eba2ac2917e20d95b33f2', what: 'The agent pays 20 CCD from its own account for the signal, through Fizzl Pay; no person approved it', expect: { ...PAY, memo: 'x402r:', from: '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G' } },
@@ -123,7 +123,7 @@
     },
     {
       id: 'approval', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'An agent paid one payment its owner approved in the Concordium app',
-      lead: 'On 9 Dec the owner approved exactly one payment in the Concordium app on an iPhone: an Agent OS DecisionReceipt (Open Protocol v1.0) signed by the owner\'s Concordium account, naming the paying account, the payee, the amount and a one-time ticket. The agent then paid it from its own account; our facilitator checked the approval\'s terms, its signature against the owner\'s keys on chain, its age and the owner\'s adult proof before sponsoring. Below, your browser recomputes the approval\'s digests and checks that the payment on chain is the one the owner signed for. (The signature itself was checked by the facilitator; this page does not read account keys.)',
+      lead: 'On 9 Dec the owner approved exactly one payment in the Concordium app on an iPhone: an Agent OS DecisionReceipt (Open Protocol v1.0) signed by the owner\'s Concordium account, naming the paying account, the payee, the amount and a one-time ticket. The agent then paid it from its own account; my facilitator checked the approval\'s terms, its signature against the owner\'s keys on chain, its age and the owner\'s adult proof before sponsoring. Below, your browser recomputes the approval\'s digests and checks that the payment on chain is the one the owner signed for. (The signature itself was checked by the facilitator; this page does not read account keys.)',
       txs: [
         { h: '88dd2f68f212f6b3d2146553ba51fc4330892540d45f5f4b5c619d603c9f8956', what: 'The agent pays 0.001 CCD from its own account, with the owner\'s approval of this one payment', expect: { ...PAY, memo: 'x402r:', from: AGENT } },
       ],
@@ -174,7 +174,7 @@
     },
     {
       id: 'badge', net: 'testnet', summary: ['chain', 'contract', 'ownerFree'], title: 'An agent\'s own badge, made from a real Concordium wallet, also for free',
-      lead: 'The Agent Wallet\'s own-badge flow with Concordium Wallet for Web and Concordium\'s Agent Registry on testnet: register the agent, then pin its Agent Card with the badge on it. First the owner paid the two fees (agent #1516); then the free route (agent #1518): the owner signed both, a sponsor paid both fees. On mainnet Concordium\'s own registry sponsor service pays; on testnet, where it doesn\'t run, our sponsor stands in. The cards were hosted on a preview that ends at the release, so this checks the chain, not the cards.',
+      lead: 'The Agent Wallet\'s own-badge flow with Concordium Wallet for Web and Concordium\'s Agent Registry on testnet: register the agent, then pin its Agent Card with the badge on it. First the owner paid the two fees (agent #1516); then the free route (agent #1518): the owner signed both, a sponsor paid both fees. On mainnet Concordium\'s own registry sponsor service pays; on testnet, where it doesn\'t run, my sponsor stands in. The cards were hosted on a preview that ends at the release, so this checks the chain, not the cards.',
       txs: [
         { h: 'fc2c2e11dd24e990d2cac7a035426127da6603fe38011bd765b341e11d58ffab', what: 'Agent #1516 registered, the owner pays the fee', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: TESTNET_OWNER, contract: 12802, entry: 'CIS-8004.register' } },
         { h: 'f57b7b955e5192aab702dd725e3ef032b201bb34b2fcdf7a278bf6d6d99236b0', what: 'Its Agent Card pinned with the badge', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: TESTNET_OWNER, contract: 12802, entry: 'CIS-8004.setAgentURI' } },
@@ -187,12 +187,12 @@
       ],
     },
     {
-      id: 'kitbuy', net: 'mainnet', summary: ['chain', 'contract', 'sponsored'], title: 'On mainnet our agent found a seller outside Fizzl by itself and paid it in CCD, within the owner\'s pinned limit',
-      lead: 'On 3 Dec Fizzl\'s daily buyer (agent #5696) was not told what to buy. It looked through Concordium\'s Agent Registry and x402 Doctor\'s Trust Index (60,419 x402 endpoints on Base, 15,950 of them payable on each of the last 30 days), asked a handful of them their price without paying, and picked a crypto price service of another team (vending-machine-seven.vercel.app, $0.005). It paid 20 CCD from its own account through Fizzl Pay: ccd-agent-kit signed after Fizzl\'s pay guard checked the payment against the rules the owner pinned (CCD only, at most 30 CCD a payment and 150 a day), our sponsor paid the fee, and Fizzl Pay paid the seller in USDC on Base (0x1219b594\u2026). The answer came back: Bitcoin and Ether prices. Asked to pay 100 CCD the same way, the guard refused ("above the 30 CCD per payment the owner pinned"): nothing was signed, so it is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      id: 'kitbuy', net: 'mainnet', summary: ['chain', 'contract', 'sponsored'], title: 'On mainnet my agent found a seller outside Fizzl by itself and paid it in CCD, within the owner\'s pinned limit',
+      lead: 'On 3 Dec Fizzl\'s daily buyer (agent #5696) was not told what to buy. It looked through Concordium\'s Agent Registry and x402 Doctor\'s Trust Index (60,419 x402 endpoints on Base, 15,950 of them payable on each of the last 30 days), asked a handful of them their price without paying, and picked a crypto price service of another team (vending-machine-seven.vercel.app, $0.005). It paid 20 CCD from its own account through Fizzl Pay: ccd-agent-kit signed after Fizzl\'s pay guard checked the payment against the rules the owner pinned (CCD only, at most 30 CCD a payment and 150 a day), my sponsor paid the fee, and Fizzl Pay paid the seller in USDC on Base (0x1219b594\u2026). The answer came back: Bitcoin and Ether prices. Asked to pay 100 CCD the same way, the guard refused ("above the 30 CCD per payment the owner pinned"): nothing was signed, so it is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
       txs: [
         { h: '59d1e7d1758c77e0e7c0ce1de5a5581fad417124174a7b82686b59d0f5b41e04', what: 'Agent #5696 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.register' } },
         { h: 'ccb7897ed3a9307e7d61be44b82908902937c7dacf44d89748aee8b3c5f6058b', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: SELLER, contract: 10082, entry: 'CIS-8004.setAgentURI' } },
-        { h: '21225a509aae23efdad4d82aaedf57683fb48e0cb31e02c33c0e1f7270acb0a5', what: 'The agent pays 20 CCD for a seller it found itself, through Fizzl Pay; signed by ccd-signer, the fee on our sponsor', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: AGENT, to: FIZZL_PAY, toLabel: 'Paid to Fizzl Pay, which paid the seller on Base', sponsored: true, memo: 'x402r:' } },
+        { h: '21225a509aae23efdad4d82aaedf57683fb48e0cb31e02c33c0e1f7270acb0a5', what: 'The agent pays 20 CCD for a seller it found itself, through Fizzl Pay; signed by ccd-signer, the fee on my sponsor', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: AGENT, to: FIZZL_PAY, toLabel: 'Paid to Fizzl Pay, which paid the seller on Base', sponsored: true, memo: 'x402r:' } },
       ],
       cross: ([reg, pin, pay]) => [
         [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
@@ -201,8 +201,8 @@
       badge: 'Mf22phvvH5cEYsP691C2H', agentId: 5696,
     },
     {
-      id: 'autorefund', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'Twice a seller took our agent\'s payment and sent nothing back; Fizzl Pay refunded it within seconds',
-      lead: 'Our daily buyer (agent #5696) pays sellers it finds itself, through Fizzl Pay. Twice the seller took the payment on Base and answered nothing usable: x402-trust.com on 4 Dec and x402-factory.com on 7 Dec. Each time Fizzl Pay sent the full amount back to the agent\'s own account, on its own, about ten seconds later, with the payment\'s receipt fingerprint in the memo. Since 7 Dec the agent also skips such a seller for 7 days.',
+      id: 'autorefund', net: 'mainnet', summary: ['chain', 'sponsored'], title: 'Twice a seller took my agent\'s payment and sent nothing back; Fizzl Pay refunded it within seconds',
+      lead: 'My daily buyer (agent #5696) pays sellers it finds itself, through Fizzl Pay. Twice the seller took the payment on Base and answered nothing usable: x402-trust.com on 4 Dec and x402-factory.com on 7 Dec. Each time Fizzl Pay sent the full amount back to the agent\'s own account, on its own, about ten seconds later, with the payment\'s receipt fingerprint in the memo. Since 7 Dec the agent also skips such a seller for 7 days.',
       txs: [
         { h: '3b3f001f76c84868351f82fbe7d49d6cfc2fd11f3ce34c7da7245041d9c63f7d', what: '4 Dec: the agent pays 20 CCD for x402-trust.com\'s answer, through Fizzl Pay', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: AGENT, to: FIZZL_PAY, toLabel: 'Paid to Fizzl Pay, which paid the seller on Base', sponsored: true, memo: 'x402r:' } },
         { h: '771c65ef18d2e42fc53e6fea27b2032f403ce62eaa190c930b59a20fd632828c', what: 'The seller brought nothing back: Fizzl Pay refunds it, with the same fingerprint (x402refund:…)', expect: { type: 'SIMPLE_TRANSFER_WITH_MEMO', from: FIZZL_PAY, to: AGENT, memo: 'x402refund:' } },
@@ -238,8 +238,8 @@
       badge: 'Mf22pgqSM47Jik9LCEXJi', agentId: 5695,
     },
     {
-      id: 'kitfind', net: 'testnet', summary: ['chain', 'contract'], title: 'Our agent found another team\'s agent in Concordium\'s Agent Registry and paid it, within the owner\'s pinned limit',
-      lead: 'On 3 Dec our agent was not told what to buy. It read Concordium\'s Agent Registry (1699 agents on testnet), the cards they pin and the services those cards name, and asked each, without paying, what it costs. One service of another team took testnet CCD within its owner\'s limit: MainsMarker (agent #990), which reviews an exam answer for 0.5 CCD. The agent filled in the input MainsMarker describes and paid it in the x402 exact scheme: ccd-agent-kit signed as the sender, with Fizzl\'s pay guard in front of the signer, and MainsMarker\'s own facilitator added its signature as sponsor and submitted the payment. The review came back (7 of 10). Its owner had registered it as agent #1698 and pinned its Agent Card with the rules: CCD only, at most 1 CCD a payment and 5 a day. Asked to pay 2 CCD, the guard refused ("above the 1 CCD per payment the owner pinned"): nothing was signed, so it is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
+      id: 'kitfind', net: 'testnet', summary: ['chain', 'contract'], title: 'My agent found another team\'s agent in Concordium\'s Agent Registry and paid it, within the owner\'s pinned limit',
+      lead: 'On 3 Dec my agent was not told what to buy. It read Concordium\'s Agent Registry (1699 agents on testnet), the cards they pin and the services those cards name, and asked each, without paying, what it costs. One service of another team took testnet CCD within its owner\'s limit: MainsMarker (agent #990), which reviews an exam answer for 0.5 CCD. The agent filled in the input MainsMarker describes and paid it in the x402 exact scheme: ccd-agent-kit signed as the sender, with Fizzl\'s pay guard in front of the signer, and MainsMarker\'s own facilitator added its signature as sponsor and submitted the payment. The review came back (7 of 10). Its owner had registered it as agent #1698 and pinned its Agent Card with the rules: CCD only, at most 1 CCD a payment and 5 a day. Asked to pay 2 CCD, the guard refused ("above the 1 CCD per payment the owner pinned"): nothing was signed, so it is not a row here. Then Concordium\'s own badge check is asked, live, whether the card it reads today is the one pinned.',
       txs: [
         { h: '20776300f36ba3c02c7021f4c01d1d62740511edb83f538e1aa9f5b242401c09', what: 'Agent #1698 registered by its owner in Concordium\'s Agent Registry', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.register' } },
         { h: 'f48345fb9b045926ce14a90bf562f4a0f305b1590c1defa8981db73fada10f3d', what: 'Its Agent Card pinned by hash, with the owner\'s spending rules in it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', from: FREE_OWNER, contract: 12802, entry: 'CIS-8004.setAgentURI' } },
@@ -248,7 +248,7 @@
       cross: ([reg, pin, pay]) => [
         [Date.parse(reg.time) < Date.parse(pin.time) && Date.parse(pin.time) < Date.parse(pay.time), 'In order on chain: registered, rules pinned, then the payment'],
         [Number(pay.amount) <= 1000000, `Within the pinned limit: ${ccd(pay.amount)}, at most 1 CCD a payment`],
-        [pay.sponsor === MAINSMARKER_SPONSOR, 'The fee paid by MainsMarker\'s own facilitator (3p6D…), not by us or the buyer'],
+        [pay.sponsor === MAINSMARKER_SPONSOR, 'The fee paid by MainsMarker\'s own facilitator (3p6D…), not by me or the buyer'],
       ],
       badge: 'JyP9WwjhEbHGSQoD13Voc', agentId: 1698,
     },
@@ -268,7 +268,7 @@
     },
     {
       id: 'testnet', net: 'testnet', collapsed: true, title: 'Also on testnet: the first steps, another team\'s check, and VCHF',
-      lead: 'Where it started, and what we tried on testnet before mainnet: the first sponsored payment, x402\'s own unmodified client, a token with an allow-list that another team verified with its own verifier (10 of 10 checks), the mandates, and a payment in VCHF, a Swiss franc token.',
+      lead: 'Where it started, and what I tried on testnet before mainnet: the first sponsored payment, x402\'s own unmodified client, a token with an allow-list that another team verified with its own verifier (10 of 10 checks), the mandates, and a payment in VCHF, a Swiss franc token.',
       txs: [
         { h: '1b2edc98d09914df0df49a96ff3371cdd6edbdf4c9390ce5d9e522b093254c98', what: 'First sponsored x402 payment', expect: {} },
         { h: '9738ee11db6dd405502a774d3073269fefc5ff7775871d464dbe37f4e935d335', what: 'Buyer proof, then paid (real wallet, sponsor first)', expect: {} },
@@ -279,7 +279,7 @@
         { h: '24fa20a9bca78e322dcd89b142d1c9958220517023813cacff08b4bd92bb6920', what: 'The kill switch: the owner revoked it', expect: { type: 'UPDATE_SMART_CONTRACT_INSTANCE', entry: 'credential_registry.revokeCredentialIssuer' } },
         { h: '41723b1cf206dc4eb0e230f861fa1afa5b214af08f16413fe9200008ea41d803', what: 'A new mandate for an agent account of its own', expect: {} },
         { h: 'c5cec1be8153c270fc91f4503de0f74c7d58a77f54c356413036d87e9077f4bf', what: 'The agent pays on its own with that mandate', expect: {} },
-        { h: '2054996180359e6bc0caa95559e8eb4629f3914f8dcb3c3dd186c30f235920c5', what: 'Paid in VCHF, VNX\'s Swiss franc token, through a Fizzl Checkout pay link (6 Dec): 1 VCHF from a real Concordium wallet, the fee paid by our sponsor', expect: { sponsored: true } },
+        { h: '2054996180359e6bc0caa95559e8eb4629f3914f8dcb3c3dd186c30f235920c5', what: 'Paid in VCHF, VNX\'s Swiss franc token, through a Fizzl Checkout pay link (6 Dec): 1 VCHF from a real Concordium wallet, the fee paid by my sponsor', expect: { sponsored: true } },
         { h: 'c3c0d174b6386cea5b9b6640787bf780d197851b07d57ccee7a4a171075ef930', what: 'VCHF again, after the memo change (6 Dec): the memo of a token payment now reads as text on the explorers, {"Fizzl Checkout":"payment","fee":"paid by Fizzl","receipt":"x402r:…"}, like a CCD payment\'s', expect: { sponsored: true } },
       ],
     },
@@ -344,7 +344,7 @@
     lead: 'Every day x402 Doctor checks every x402 resource it can find and writes the Merkle root of that day\'s records to Concordium mainnet in one transaction, as one line of text an explorer shows. Anyone can check one seller\'s record against it on the Concordium page.',
   });
   const NAV = {
-    pay: 'Real CCD on mainnet, the fee paid by our sponsor',
+    pay: 'Real CCD on mainnet, the fee paid by my sponsor',
     refund: 'A refund, matched to its payment by the memo',
     mandate: 'An agent paid on its own; its owner stopped it from a phone',
     procure: 'An agent bought a service on its own, under a mandate (1 Dec)',
@@ -362,7 +362,7 @@
   const NAMES = {
     [SELLER]: 'Fizzl (seller and owner)',
     [BUYER]: 'Fizzl\'s test buyer',
-    '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ': 'Our sponsor',
+    '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ': 'My sponsor',
     '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G': 'The agent\'s own account',
     [FIZZL_PAY]: 'Fizzl Pay (pays sellers on Base; sends refunds)',
     [ANCHOR_ACCOUNT]: 'The anchor account',
@@ -370,10 +370,10 @@
     [MAINSMARKER]: 'MainsMarker, agent #990 (another team\'s agent)',
     [MAINSMARKER_SPONSOR]: 'MainsMarker\'s own facilitator (its fee sponsor)',
     [FREE_OWNER]: 'Fizzl\'s second testnet account (owner of agents #1518, #1692 and #1698)',
-    '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6': 'Our testnet sponsor',
+    '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6': 'My testnet sponsor',
   };
   const who = (a) => (NAMES[a] ? `${NAMES[a]} · ${short(a, 6, 4)}` : short(a, 10, 6));
-  const lc = (x) => (/^(The|Our) /.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
+  const lc = (x) => (/^(The|My) /.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
   const when = (iso) => {
     if (!iso) return '';
     const d = new Date(iso);
@@ -388,8 +388,8 @@
     if (x.notFrom) c.push(['notFrom', !!t.from && t.from !== x.notFrom, 'Not sent by the owner\'s account']);
     if (x.to) c.push(['to', t.to === x.to, x.toLabel || 'Paid to the seller']);
     if (x.memo) c.push(['memo', typeof t.memo === 'string' && t.memo.includes(x.memo), `The memo holds "${x.memo}"`]);
-    if (x.sponsored) c.push(['sponsored', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by our sponsor, not the buyer` : 'The fee paid by a sponsor']);
-    if (x.ownerFree) c.push(['ownerFree', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by a sponsor, ${who(t.sponsor)}; the owner paid nothing` : 'The fee paid by a sponsor']);
+    if (x.sponsored) c.push(['sponsored', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by my sponsor, not the buyer` : 'The fee paid by a sponsor']);
+    if (x.ownerFree) c.push(['ownerFree', !!t.sponsor && t.sponsor !== t.from, t.sponsor ? `The fee (${ccd(t.cost)}) paid by a sponsor, ${lc(who(t.sponsor))}; the owner paid nothing` : 'The fee paid by a sponsor']);
     if (x.init) c.push(['contract', t.init === x.init, `Made from Concordium's ${x.init.replace(/^init_/, '')} contract`]);
     if (x.entry) c.push(['contract', t.entries.includes(x.entry) && (x.contract == null || t.contract === x.contract), `Calls ${x.entry.split('.').pop()}${x.contract != null ? ` on <${x.contract},0>` : ''}`]);
     return c;
@@ -398,7 +398,7 @@
     chain: (n, net) => (n > 1 ? `All ${n} transactions are finalized and succeeded on ${net}` : `Finalized and succeeded on ${net}`),
     to: (n) => (n > 1 ? `All ${n} paid the seller` : 'Paid the seller'),
     memo: (n) => (n > 1 ? 'Each carries its x402 memo' : 'It carries its x402 memo'),
-    sponsored: (n) => (n > 1 ? 'Every fee paid by our sponsor, none by the buyer' : 'The fee paid by our sponsor, not the buyer'),
+    sponsored: (n) => (n > 1 ? 'Every fee paid by my sponsor, none by the buyer' : 'The fee paid by my sponsor, not the buyer'),
     ownerFree: (n) => (n > 1 ? 'The free route: the owner paid no fee' : 'The owner paid no fee'),
     contract: (n) => (n > 1 ? 'Each calls the contract and entrypoint the claim names' : 'It calls the contract and entrypoint the claim names'),
   };
@@ -657,7 +657,7 @@
   }
 
   // The owner's approval of one payment (claim 'approval'): recomputed here with the browser's own SHA-256, the way
-  // Agent OS Open Protocol v1.0 and our facilitator compute them, and tied to the payment on chain by its memo.
+  // Agent OS Open Protocol v1.0 and my facilitator compute them, and tied to the payment on chain by its memo.
   const sha256hex = async (text) => bytesToHex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))));
   const canonical = (v) => (v === null || typeof v !== 'object' ? JSON.stringify(v) : Array.isArray(v) ? `[${v.map((x) => (x === undefined ? 'null' : canonical(x))).join(',')}]` : `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`);
   async function approvalChecks(a, t, proves, bucket) {
@@ -706,16 +706,16 @@
   }
 
   // ---- Paid by people outside Fizzl ------------------------------------------------------------------------------
-  // Not a claim with a verdict: a live list of x402 payments to the seller's account from accounts that aren't ours,
+  // Not a claim with a verdict: a live list of x402 payments to the seller's account from accounts that aren't mine,
   // read from CCDScan. CCD transfers count when their memo is an x402 one; token transfers (USDR and other PLTs) count
-  // as they are. Our own accounts are left out by name, so a test payment of ours never shows up here.
+  // as they are. My own accounts are left out by name, so a test payment of mine never shows up here.
   const OWN = new Set([SELLER, BUYER, ANCHOR_ACCOUNT,
-    '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ', // our sponsor
-    '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', // our agent's own account
+    '4HxSuKYFJw4wZaDFt3buyTTX7kogz3SxWTnXwvBDAHbq9poqQJ', // my sponsor
+    '3h7BKArA3F2ywwqaPTjifcbjNB7KijVyBJpQtLdMTLrqE1yq1G', // my agent's own account
     FIZZL_PAY,
   ]);
   // Every transaction of an account, page by page (6 Dec 2026: a single page of 100 had already dropped the oldest
-  // other-team payments once our testnet sponsor passed 100 transactions).
+  // other-team payments once my testnet sponsor passed 100 transactions).
   const ACCOUNT_Q = `query($a: String!, $after: String) { accountByAddress(accountAddress: $a) { transactions(first: 50, after: $after) { pageInfo { hasNextPage endCursor } nodes { transaction {
     transactionHash block { blockSlotTime } senderAccountAddress { asString } sponsorAccountAddress { asString }
     result { __typename ... on Success { events(first: 6) { nodes { __typename
@@ -749,7 +749,7 @@
     sec.id = 'outside';
     const h = el('div', 'pclaim-h');
     h.append(el('span', 'net mainnet', 'mainnet'), el('h2', '', 'Paid by people outside Fizzl'));
-    const lead = el('p', 'lead', 'Every x402 payment to the seller\'s account from an account that isn\'t ours, read from Concordium as you open the page. Our own test payments are left out.');
+    const lead = el('p', 'lead', 'Every x402 payment to the seller\'s account from an account that isn\'t mine, read from Concordium as you open the page. My own test payments are left out.');
     const box = el('div', 'txs');
     sec.append(h, lead, box);
     root.append(sec);
@@ -791,9 +791,9 @@
     }
   }
 
-  // ---- Other teams paying through our facilitator (testnet) -------------------------------------------------------
-  // Every transaction our testnet sponsor paid the fee for, sent by an account that isn't ours: another team's buyer
-  // paying its own seller, or ours, through our facilitator. Read from CCDScan (testnet).
+  // ---- Other teams paying through my facilitator (testnet) -------------------------------------------------------
+  // Every transaction my testnet sponsor paid the fee for, sent by an account that isn't mine: another team's buyer
+  // paying its own seller, or mine, through my facilitator. Read from CCDScan (testnet).
   const TESTNET_SPONSOR = '4nkWEqH5534jL4LkSQAuL6zZdZugaU171DXqVvWB7uHbecuYS6';
   const TESTNET_OWN = new Set([TESTNET_SPONSOR, '3acKWtGJQuFqoDgt16ghwvrcEVSQygj67fynVWaAKbmnEHaWeZ', '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3']);
   const TESTNET_SELLER = '3HFbRLEGSVUsebprTBmTvpdbTkHg4ncutEYWf4EEaQfgQae9v3';
@@ -801,8 +801,8 @@
     const sec = el('section', 'pclaim');
     sec.id = 'facilitator-users';
     const h = el('div', 'pclaim-h');
-    h.append(el('span', 'net testnet', 'testnet'), el('h2', '', 'Other teams paying through our facilitator'));
-    const lead = el('p', 'lead', 'Our facilitator is open to anyone\'s seller. Every payment below was sent by an account that isn\'t ours, to its own seller or to ours, and our sponsor paid the fee. Read from Concordium as you open the page.');
+    h.append(el('span', 'net testnet', 'testnet'), el('h2', '', 'Other teams paying through my facilitator'));
+    const lead = el('p', 'lead', 'My facilitator is open to anyone\'s seller. Every payment below was sent by an account that isn\'t mine, to its own seller or to mine, and my sponsor paid the fee. Read from Concordium as you open the page.');
     const box = el('div', 'txs');
     sec.append(h, lead, box);
     root.append(sec);
@@ -826,8 +826,8 @@
       if (!rows.length) { box.append(el('p', 'muted', 'None yet.')); return; }
       const card = el('article', 'tx wide');
       card.append(el('div', 'tx-h', ''));
-      card.firstChild.append(el('h3', '', `${rows.length} payment${rows.length > 1 ? 's' : ''} from ${teams} account${teams > 1 ? 's' : ''} that aren't ours, every fee paid by our sponsor`));
-      const toWho = (r) => (r.to === TESTNET_SELLER ? 'our demo seller' : `their seller ${short(r.to, 6, 4)}`);
+      card.firstChild.append(el('h3', '', `${rows.length} payment${rows.length > 1 ? 's' : ''} from ${teams} account${teams > 1 ? 's' : ''} that aren't mine, every fee paid by my sponsor`));
+      const toWho = (r) => (r.to === TESTNET_SELLER ? 'my demo seller' : `their seller ${short(r.to, 6, 4)}`);
       const day = (r) => when(r.t.block.blockSlotTime).replace(/ \d{4},.*$/, '');
       // One line per buyer and seller (rows are newest first): how many payments, from when to when, the latest linked.
       const pairs = new Map();

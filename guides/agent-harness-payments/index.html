@@ -55,7 +55,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent guide · November 2026</div>
   <h1>The payment lane of <span>your agent harness.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · x402 Doctor, presign-guard and the Fizzl Agent Wallet, named below, are ours</p>
+  <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · x402 Doctor, presign-guard and the Fizzl Agent Wallet, named below, are mine</p>
 
   <p>Agents that ship are mostly a harness question, not a model question: what the agent sees, which tools it may touch, what counts as done, what it may not do, and what happens when something breaks. Trackmind's <a href="https://x.com/0xtrackmind/status/2113644871529418857" target="_blank" rel="noopener">harness guide</a> puts it as <b>agent = model + harness</b>, and walks through seven failures with a harness fix for each. One of its examples is an overnight run that retried a failing API call 41 times before a budget cap stopped it.</p>
   <p>Now give that agent a wallet. If the API was paid, those 41 retries are 41 payments. The guide sorts actions by how hard they are to undo, and puts purchasing in the lane that needs approval. This page fills in that lane: the same seven fixes, applied to money.</p>
@@ -75,7 +75,7 @@ Sellers: any with a go verdict; ask me before a new one above $0.01
 Done when: the answer has a temperature and the source is logged in spend/</code></pre>
 
   <h2>2. A map for money, not a manual</h2>
-  <p>Keep one short root file the agent reads at every start (<code>CLAUDE.md</code>, <code>AGENTS.md</code>), with the money rules in it and pointers to the rest: a folder per seller, a spend log per month, a file with what the owner decided. We publish one you can drop in: the <a href="https://ai.fizzl.eu/#brain">payments brain for AI agents</a> (<a href="https://ai.fizzl.eu/agent-payments-brain.md">raw file</a>). Its defaults are $0.50 per payment and $5 per day, and it tells the agent which free checks to run before paying or signing.</p>
+  <p>Keep one short root file the agent reads at every start (<code>CLAUDE.md</code>, <code>AGENTS.md</code>), with the money rules in it and pointers to the rest: a folder per seller, a spend log per month, a file with what the owner decided. I publish one you can drop in: the <a href="https://ai.fizzl.eu/#brain">payments brain for AI agents</a> (<a href="https://ai.fizzl.eu/agent-payments-brain.md">raw file</a>). Its defaults are $0.50 per payment and $5 per day, and it tells the agent which free checks to run before paying or signing.</p>
 
   <h2>3. Evidence before paying, not after</h2>
   <p>"Done" is a claim; so is "this seller is fine". Replace both with checks the environment runs:</p>
@@ -132,8 +132,8 @@ claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp
   <h3>How does an agent check a seller before it pays?</h3>
   <p>Ask a checker that reads the payment request the way the agent would. x402 Doctor's preflight ($0.001, or the free MCP tool <code>x402_quick_check</code>) says go, caution or no_go: price, payout address, sanctions, track record and, when the seller shows a Concordium badge, whether the payout address belongs to that identity-backed agent. Other checkers answer other questions; see <a href="https://fizzl.eu/guides/x402-endpoint-checkers/">the comparison</a>.</p>
 
-  <h2>How we measured</h2>
-  <p>The endpoint counts are x402 Doctor's daily scan of 3 November 2026 (<a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a>): 49,884 endpoints checked, 44,993 go, 3,248 caution, 1,643 no_go, and 540 that didn't answer. The 36 burn-address endpoints are those whose payment request has an option paying the zero address or another address nobody can spend from (<code>payto_burn</code>). The 41 retries are Trackmind's example in the guide linked above, not our measurement. The tools named here are ours; questions or corrections to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
+  <h2>How I measured</h2>
+  <p>The endpoint counts are x402 Doctor's daily scan of 3 November 2026 (<a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a>): 49,884 endpoints checked, 44,993 go, 3,248 caution, 1,643 no_go, and 540 that didn't answer. The 36 burn-address endpoints are those whose payment request has an option paying the zero address or another address nobody can spend from (<code>payto_burn</code>). The 41 retries are Trackmind's example in the guide linked above, not my measurement. The tools named here are mine; questions or corrections to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
   <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 

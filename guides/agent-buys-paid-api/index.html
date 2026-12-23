@@ -54,7 +54,7 @@
   <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
   <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · October 2026</div>
   <h1>Let an AI agent buy a paid API <span>it has never used, in one call.</span></h1>
-  <p class="meta">Frits Zwager, Fizzl · 23 October 2026 · Fizzl Buy, the service described here, is ours</p>
+  <p class="meta">Frits Zwager, Fizzl · 23 October 2026 · Fizzl Buy, the service described here, is mine</p>
 
   <p>An agent that needs something it doesn't have, such as tomorrow's weather in Amsterdam, the BTC price or a web search, can now pay for it itself, per call, over x402: the API answers <code>402 Payment Required</code> with a price, the agent pays in a stablecoin and asks again. Paying is the easy part. The hard part is everything around it:</p>
   <ul>
@@ -135,8 +135,8 @@ const { answer, service, paid_usd, answer_check } = await res.json();</code></pr
   <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Does it work in Claude or Cursor?</h3>
   <p>Yes: add the MCP server <code>https://buy.fizzl.eu/mcp</code>. The tool <code>x402_pick</code> is free and shows what would be bought; <code>x402_buy</code> buys, paid inside the MCP call with x402.</p>
 
-  <h2>How we measured</h2>
-  <p>The endpoint counts are x402 Doctor's daily scan of the CDP Bazaar on 23 October 2026 (<a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a>): 37,624 endpoints checked, 33,909 go, 2,607 caution, 1,108 no_go. The picks are the free <code>GET /v1/pick</code> of buy.fizzl.eu on the same day. Fizzl Buy is our service; questions or corrections to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
+  <h2>How I measured</h2>
+  <p>The endpoint counts are x402 Doctor's daily scan of the CDP Bazaar on 23 October 2026 (<a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a>): 37,624 endpoints checked, 33,909 go, 2,607 caution, 1,108 no_go. The picks are the free <code>GET /v1/pick</code> of buy.fizzl.eu on the same day. Fizzl Buy is my service; questions or corrections to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
   <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
 
