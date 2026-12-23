@@ -18,126 +18,77 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../style.css?v=30">
 <style>
-.au{max-width:980px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.au section{margin:0 0 72px}
-.au h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin:0 0 18px;max-width:14ch}
-.au h1 span{color:var(--mint);-webkit-text-stroke:0}
-.au h2{font-size:clamp(24px,3vw,32px);text-transform:none;letter-spacing:-.5px;margin:0 0 8px}
-.au .kicker{font-size:15px;color:var(--mint);margin:0 0 10px}
-.au p{color:var(--muted);font-size:16px;line-height:1.7}
-.au .lead{font-size:clamp(17px,1.6vw,20px);color:#d6e0de;max-width:58ch}
-.au .sub{max-width:60ch;margin:0 0 26px}
-.au a{color:var(--mint)}
-.au code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#dff}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer;border:1px solid var(--mint);text-decoration:none}
-.au .btn-main{background:var(--mint);color:#02110c}
-.au .btn-main:hover{filter:brightness(1.08)}
-.au .btn-ghost{background:transparent;color:var(--mint)}
-.au .btn-ghost:hover{background:rgba(97,245,195,.08)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0;list-style:none;font-size:14px;color:#c8d2d0}
-.facts li:before{content:"✓";color:var(--mint);margin-right:8px;font-weight:700}
-.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
-.card{border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(3,14,15,.72);min-width:0}
-.card h3{font-size:17px;text-transform:none;margin:0 0 6px}
-.card p{font-size:15px;margin:0}
-.step-n{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:rgba(97,245,195,.12);color:var(--mint);font-weight:700;margin-bottom:12px}
-.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:22px}
-.plan{border:1px solid var(--line);border-radius:22px;padding:26px;background:rgba(3,14,15,.78);display:flex;flex-direction:column;min-width:0}
-.plan.best{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset,0 0 40px rgba(97,245,195,.08)}
-.plan .tag{align-self:flex-start;font-size:15px;color:#02110c;background:var(--mint);border-radius:999px;padding:4px 10px;margin-bottom:12px}
-.plan h3{font-size:20px;text-transform:none;margin:0}
-.plan .for{font-size:14px;color:var(--muted);margin:4px 0 0}
-.plan .price{font-size:46px;font-weight:700;color:var(--text);letter-spacing:-1.5px;margin:14px 0 2px;line-height:1}
-.plan .price small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:6px}
-.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
-.plan li{font-size:15px;color:#d6e0de;padding:7px 0 7px 28px;position:relative;border-top:1px solid rgba(97,245,195,.12)}
-.plan li:before{content:"✓";position:absolute;left:4px;color:var(--mint);font-weight:700}
-.plan .btn{width:100%}
-.note{font-size:14px;margin-top:14px}
-.finding{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:22px;background:rgba(3,14,15,.78)}
-.finding .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.sev{font-size:15px;font-weight:700;color:#ffb4a8;border:1px solid rgba(255,140,120,.5);border-radius:999px;padding:3px 10px}
-.finding .head b{font-size:16px}
-.finding dl{margin:0;padding:6px 20px 18px;display:grid;grid-template-columns:150px 1fr;gap:12px 18px}
-.finding dt{color:var(--mint);font-size:15px;padding-top:3px}
-.finding dd{margin:0;color:#d6e0de;font-size:15px;line-height:1.6;min-width:0}
-.finding pre{margin:6px 0 0;background:#010506;border:1px solid rgba(97,245,195,.18);border-radius:12px;padding:12px 14px;overflow-x:auto}
-.checks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px;padding:0;list-style:none}
-.checks li{border:1px solid rgba(97,245,195,.18);border-radius:16px;padding:16px 18px;background:rgba(3,14,15,.6)}
-.checks b{display:block;font-size:15px;margin-bottom:4px}
-.checks span{font-size:14px;color:var(--muted);line-height:1.55}
-.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:22px}
-.stat{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(3,14,15,.72)}
-.stat .n{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--text);line-height:1.1}
-.stat .n.bad{color:#ff9d8c}.stat .n.warn{color:#ffd27a}
-.stat p{font-size:14px;margin:6px 0 0;line-height:1.5}
-.order{border:1px solid var(--mint);border-radius:24px;padding:clamp(20px,4vw,34px);background:rgba(3,14,15,.9)}
-.order form{display:grid;gap:18px;margin-top:20px}
-.order label{display:block;font-size:15px;color:#c8d2d0;margin-bottom:8px}
-.order input[type=url]{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:#010506;color:var(--text);font:400 16px "IBM Plex Sans",Arial,sans-serif;padding:0 16px}
-.order input[type=url]:focus{outline:2px solid var(--mint);outline-offset:1px}
-.choice{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.choice label{margin:0;display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:var(--text)}
-.choice input{accent-color:var(--mint);width:18px;height:18px;flex:none}
-.choice label:has(input:checked){border-color:var(--mint);background:rgba(97,245,195,.08)}
-.choice small{display:block;color:var(--muted);font-size:14px}
-.or{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
-.addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;color:#dff;user-select:all}
-.copy{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mint);cursor:pointer}
-.faq{margin-top:18px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-size:16px;font-weight:600;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:22px;color:var(--mint);font-weight:400}
-.faq details[open] summary:after{content:"–"}
-.faq details p{margin:0 0 18px;max-width:70ch}
-@media(max-width:620px){
-  .au{padding:110px 16px 40px}
-  .au section{margin-bottom:56px}
-  
-  .finding dl{grid-template-columns:1fr;gap:4px}
-  .finding dd{margin-bottom:10px}
-  .cta .btn{flex:1 1 100%}
-}
+.aud{--soft-text:#a9b8b4;--panel:#061413;--hair:rgba(97,245,195,.15);--pad:max(20px,calc((100vw - 1240px)/2),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));font-size:17px;line-height:1.6;overflow-wrap:break-word}
+.aud main{position:relative;z-index:2}.aud section{padding:clamp(76px,8.5vw,120px) var(--pad) 0}.aud section[id]{scroll-margin-top:72px}
+.aud h1{font-size:clamp(46px,6.1vw,86px);line-height:.98;letter-spacing:-.03em;text-wrap:balance}.aud h1 span{display:block}
+.aud h2{max-width:26ch;margin:0;font-size:clamp(36px,4.7vw,60px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.aud h3{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
+.aud .intro{max-width:62ch;margin:18px 0 0;color:var(--soft-text);font-size:18px}.aud .looks+.intro{margin-top:38px}.aud .intro b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.aud .intro a,.aud .fineprint a,.aud .faq p a{color:var(--mint)}.aud .intro a:hover,.aud .fineprint a:hover,.aud .faq p a:hover{text-decoration:underline}
+.aud .fineprint{max-width:66ch;margin:20px 0 0;color:var(--soft-text);font-size:16px}
+.aud code{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:#dcf7ee}
+.aud :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.aud .hero-a{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:0 48px;padding:120px var(--pad) 0}
+.aud .hero-a .lead{max-width:32em;margin:24px 0 28px;color:#cbd6d3;font-size:clamp(18px,1.5vw,20px);line-height:1.55}
+.aud .hero-a img{display:block;width:min(100%,370px);height:auto;margin:0 auto}
+.aud .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:28px 0 0;padding:0;list-style:none;color:var(--soft-text);font-size:16px}.aud .facts b{color:var(--mint);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.plan{display:flex;flex-direction:column;padding:30px 32px 32px;border:1px solid var(--hair);border-radius:22px;background:var(--panel)}
+.plan.best{border-color:var(--mint)}
+.plan h3{font-size:27px}.plan .for{margin:8px 0 0;color:var(--soft-text);font-size:16px}
+.plan .price{margin:22px 0 4px;color:var(--text);font:600 64px/1 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.02em}.plan .price small{margin-left:10px;color:var(--soft-text);font:400 16px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:0}
+.plan ul{flex:1;margin:18px 0 26px;padding:0;list-style:none}.plan li{padding:12px 0;border-top:1px solid var(--hair);font-size:16px;line-height:1.45}
+.plan .btn{align-self:flex-start}
+.line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;margin-top:40px;padding:30px 32px 34px;border:1px solid rgba(255,114,97,.5);border-radius:22px;background:var(--panel)}
+.line h3{grid-column:1/3;font-size:27px}.line h3 span{display:block;margin-bottom:8px;color:#ff8a7b;font:500 16px/1.3 "IBM Plex Sans",Arial,sans-serif;letter-spacing:0}
+.line h4{margin:26px 0 6px;color:var(--mint);font:600 16px/1.3 "IBM Plex Sans",Arial,sans-serif}.line p{margin:0;color:#d5e0dd;font-size:16px;line-height:1.6}
+.line pre{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#010506;overflow-x:auto;font-size:15px;line-height:1.5}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px;margin:40px 0 0;padding:0;list-style:none}
+.looks b,.steps b{display:block;margin-bottom:6px;font:600 23px/1.15 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.01em}.looks li,.steps li{color:var(--soft-text);font-size:16px;line-height:1.55}.looks b,.steps b{color:var(--text)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding-top:20px;border-top:2px solid var(--mint)}
+.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;padding:clamp(28px,4vw,48px);border:1px solid var(--mint);border-radius:24px;background:var(--panel)}
+.order h2{font-size:clamp(34px,3.6vw,46px)}.order form{display:grid;gap:22px}
+.order label{display:block;margin-bottom:9px;font-size:16px;font-weight:500}.order fieldset{margin:0;padding:0;border:0}.order legend{margin-bottom:9px;padding:0;font-size:16px;font-weight:500}
+.order input[type=url]{width:100%;min-height:54px;padding:0 20px;border:1px solid rgba(97,245,195,.35);border-radius:999px;background:var(--bg,#020708);color:var(--text);font:400 17px "IBM Plex Sans",Arial,sans-serif}.order input[type=url]::placeholder{color:#8a9a96}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice label{display:flex;gap:12px;align-items:center;margin:0;padding:15px 18px;border:1px solid var(--hair);border-radius:16px;cursor:pointer;font-weight:500}.choice label:has(input:checked){border-color:var(--mint);background:rgba(97,245,195,.08)}
+.choice input{color-scheme:dark;width:18px;height:18px;flex:none;accent-color:var(--mint)}.choice small{display:block;color:var(--soft-text);font-size:15px;font-weight:400}
+.order .btn{justify-self:start;cursor:pointer}
+.or{margin:22px 0 0;color:var(--soft-text);font-size:16px}.or .addr{color:var(--text);user-select:all}.or .copy{margin-left:6px;padding:4px 0;border:0;background:none;color:var(--mint);font:inherit;font-weight:500;cursor:pointer}.or .copy:hover{text-decoration:underline}
+.faq{max-width:860px;margin-top:34px;border-bottom:1px solid var(--hair)}.faq details{border-top:1px solid var(--hair)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 2px;cursor:pointer;list-style:none;font-size:18px;font-weight:500}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--mint);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}.faq details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+.faq p{max-width:66ch;margin:0 0 20px;color:var(--soft-text);font-size:16px}
+.aud .end{padding-bottom:clamp(80px,9vw,120px)}.aud .end .actions{margin-top:28px}
+@media(max-width:900px){.aud .hero-a{grid-template-columns:minmax(0,1fr);padding-top:104px}.aud .hero-a img{width:min(260px,66%);margin:34px auto 0}.plans,.line,.order{grid-template-columns:minmax(0,1fr)}.line h3{grid-column:1}.looks,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.aud .hero-a{padding-top:100px}.looks,.steps{grid-template-columns:minmax(0,1fr);gap:26px}.choice{grid-template-columns:minmax(0,1fr)}.plan,.line{padding:24px 20px 26px}.plan .btn,.order .btn,.aud .hero-a .btn,.aud .end .btn{width:100%}.order{padding:26px 20px 28px}}
 </style>
 </head>
-<body>
+<body class="aud">
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more on"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a class="on" aria-current="page" href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
-<main class="au">
+<main>
 
-  <section>
-    <div class="pill">x402 integration audit</div>
-    <h1>Find out why agents <span>don't pay you</span></h1>
-    <p class="lead">Your API answers 402, but the payments don't come. Usually one detail in the challenge stops the buyer's agent, and it never tells you. It just moves on to the next seller.</p>
-    <p class="sub">I check your paid API the way buyers' agents do, tell you in plain language what stops them, and check again once it's fixed.</p>
-    <div class="cta">
-      <a class="btn btn-main" href="#order">Ask for an audit</a>
-      <a class="btn btn-ghost" href="#packages">See the two packages</a>
+  <section class="hero-a">
+    <div>
+      <h1>Find out why agents <span>don’t pay you</span></h1>
+      <p class="lead">Your API answers 402, but the payments don’t come. Often one detail in your payment terms stops the buyer’s agent. It never tells you; it moves on to the next seller. I find that detail, and check again once it’s fixed.</p>
+      <div class="actions">
+        <a class="btn primary" href="#order">Ask for an audit</a>
+        <a class="btn secondary" href="/gateway/">Check it yourself, free</a>
+      </div>
+      <ul class="facts">
+        <li>From <b>€149</b></li>
+        <li>Report within <b>3 working days</b></li>
+        <li><b>No access</b> to your server needed</li>
+      </ul>
     </div>
-    <ul class="facts">
-      <li>Fixed price, from €149</li>
-      <li>Report within 3 working days</li>
-      <li>No access to your server needed</li>
-      <li>Nothing is paid from your wallet</li>
-    </ul>
-  </section>
-
-  <section>
-    <p class="kicker">How it works</p>
-    <h2>Three steps</h2>
-    <div class="cards">
-      <div class="card"><div class="step-n">1</div><h3>Send your URL</h3><p>The address of your API, or of one paid route. You and I agree on the scope and the payment by e-mail before anything starts.</p></div>
-      <div class="card"><div class="step-n">2</div><h3>I check it like a buyer</h3><p>Every paid route, every payment option, with the same checks that buyers' agents and wallets run before they pay.</p></div>
-      <div class="card"><div class="step-n">3</div><h3>You get the fix list</h3><p>Within 3 working days: what's wrong, why buyers stop there, and the exact change. When you've fixed it, I check again.</p></div>
-    </div>
+    <img src="/media/audit-report.webp?v=1" width="597" height="1000" alt="A clipboard with four checks; a magnifying glass over the one that failed" decoding="async">
   </section>
 
   <section id="packages">
-    <p class="kicker">Packages</p>
     <h2>Two fixed prices</h2>
     <div class="plans">
       <div class="plan">
@@ -150,10 +101,9 @@
           <li>One re-check after your fix</li>
           <li>Trust badge for your site once it passes</li>
         </ul>
-        <a class="btn btn-ghost" href="#order" data-pick="audit">Choose Audit</a>
+        <a class="btn secondary" href="#order" data-pick="audit">Choose Audit</a>
       </div>
       <div class="plan best">
-        <span class="tag">Done for you</span>
         <h3>Audit + fixes</h3>
         <p class="for">I make the changes for you.</p>
         <div class="price">€349<small>one API</small></div>
@@ -162,81 +112,79 @@
           <li>The changes made: a pull request on your repository, or a patch you apply</li>
           <li>Re-checked until it passes</li>
         </ul>
-        <a class="btn btn-main" href="#order" data-pick="fixes">Choose Audit + fixes</a>
+        <a class="btn primary" href="#order" data-pick="fixes">Choose Audit + fixes</a>
       </div>
     </div>
-    <p class="note">Not sure yet? The <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> shows the overall verdict for any URL in a few seconds.</p>
   </section>
 
   <section>
-    <p class="kicker">What you get</p>
     <h2>One line from a report</h2>
-    <p class="sub">Every problem looks like this: what I saw, why a buyer stops, and what to change.</p>
-    <div class="finding">
-      <div class="head"><span class="sev">Blocks payment</span><b>Solana option without a fee payer</b></div>
-      <dl>
-        <dt>What I saw</dt>
-        <dd>Your 402 offers USDC on Solana, but the option has no <code>extra.feePayer</code>.</dd>
-        <dt>Why buyers stop</dt>
-        <dd>On Solana the facilitator pays the network fee and must be named in the payment. Without it, a Solana buyer can't build the transaction, so every Solana payment fails before it starts.</dd>
-        <dt>The fix</dt>
-        <dd>Add the fee payer address of the facilitator that settles for you to that option:
-<pre><code>"extra": { "feePayer": "&lt;your facilitator's fee payer&gt;" }</code></pre></dd>
-      </dl>
+    <p class="intro">Every problem looks like this: what I saw, why a buyer stops, and what to change.</p>
+    <div class="line">
+      <h3><span>Blocks payment</span>Solana option without a fee payer</h3>
+      <div>
+        <h4>What I saw</h4>
+        <p>Your 402 offers USDC on Solana, but the option has no <code>extra.feePayer</code>.</p>
+        <h4>Why buyers stop</h4>
+        <p>On Solana the facilitator pays the network fee and must be named in the payment. Without it, a Solana buyer can’t build the transaction, so every Solana payment fails before it starts.</p>
+      </div>
+      <div>
+        <h4>The fix</h4>
+        <p>Add the fee payer address of the facilitator that settles for you to that option:</p>
+        <pre tabindex="0"><code>"extra": {
+  "feePayer": "&lt;address&gt;"
+}</code></pre>
+      </div>
     </div>
   </section>
 
   <section>
-    <p class="kicker">What I check</p>
-    <h2>Everything a buyer looks at</h2>
-    <ul class="checks">
-      <li><b>The 402 itself</b><span>Parsed with the official x402 schema; header and body must agree.</span></li>
-      <li><b>Every payment option</b><span>Each network and token, tried against the facilitators that settle it.</span></li>
-      <li><b>Price</b><span>The amount against your listing; spending guards refuse a higher price.</span></li>
-      <li><b>Payout address</b><span>Valid for its network, and screened against the OFAC sanctions list.</span></li>
-      <li><b>Resource URL</b><span>The challenge must name the URL that was called, or careful clients won't sign.</span></li>
-      <li><b>What buyers do with it</b><span>x402 clients, agent wallets and pre-payment checks: which would pay, which would refuse, and why.</span></li>
+    <h2>What a buyer looks at</h2>
+    <ul class="looks">
+      <li><b>The 402 itself</b>Parsed with the official x402 schema; header and body must agree.</li>
+      <li><b>Every payment option</b>Each network and token, tried against the facilitators that settle it.</li>
+      <li><b>Price</b>The amount against your listing; spending guards refuse a higher price.</li>
+      <li><b>Payout address</b>Valid for its network, and screened against the OFAC sanctions list.</li>
+      <li><b>Resource URL</b>The payment must name the URL that was called, or careful agents won’t sign.</li>
+      <li><b>What buyers do with it</b>x402 clients, agent wallets and pre-payment checks: which would pay, which would refuse, and why.</li>
     </ul>
+    <p class="intro">In the scan of 23 December 2026, x402 Doctor found a reason not to pay, or to hesitate, at <b>7,836</b> of <b>64,808</b> paid endpoints. <a href="/gateway/#why">See the most common reasons</a>.</p>
   </section>
 
   <section>
-    <p class="kicker">Why it matters</p>
-    <h2>Many paid APIs can't be paid</h2>
-    <p class="sub">x402 Doctor's <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a> checks every public x402 and MPP endpoint it can find, every day. On 20 November 2026:</p>
-    <div class="stats">
-      <div class="stat"><div class="n">49,021</div><p>live paid endpoints checked</p></div>
-      <div class="stat"><div class="n bad">1,824</div><p><b>no_go</b>: a buyer's check refuses to pay</p></div>
-      <div class="stat"><div class="n warn">3,005</div><p><b>caution</b>: many agents will skip them</p></div>
-      <div class="stat"><div class="n bad">16</div><p>of 1,030 Solana sellers can't be paid in USDC on Solana at all (no fee payer)</p></div>
-    </div>
+    <h2>How it goes</h2>
+    <ol class="steps">
+      <li><b>Send your URL</b>The address of your API, or of one paid route. You and I agree on the scope and the payment by e-mail before anything starts.</li>
+      <li><b>I check it like a buyer</b>Every paid route, every payment option, with the same checks that buyers’ agents and wallets run before they pay.</li>
+      <li><b>You get the fix list</b>Within 3 working days: what’s wrong, why buyers stop there, and the exact change. When you’ve fixed it, I check again.</li>
+    </ol>
   </section>
 
   <section id="order">
     <div class="order">
-      <p class="kicker">Ask for an audit</p>
-      <h2>Send me your API</h2>
-      <p>Fill in two things and your mail app opens with the message ready. Prefer to write it yourself? Use the address below.</p>
+      <div>
+        <h2>Send me your API</h2>
+        <p class="intro">Your mail app opens with the message ready. You get an answer from me, Frits: I build and run Fizzl.</p>
+        <p class="or">Or write to <span class="addr" id="addr">frits@fizzl.eu</span> <button type="button" class="copy" id="copy">Copy address</button></p>
+      </div>
       <form id="orderForm" novalidate>
         <div>
           <label for="apiUrl">Your API or one paid route</label>
-          <input type="url" id="apiUrl" name="url" placeholder="https://api.example.com/v1/paid-route" autocomplete="url" inputmode="url">
+          <input type="url" id="apiUrl" name="url" placeholder="https://api.example.com/paid-route" autocomplete="url" inputmode="url">
         </div>
-        <div>
-          <label>Package</label>
+        <fieldset>
+          <legend>Package</legend>
           <div class="choice">
             <label><input type="radio" name="pkg" value="audit" checked><span>Audit, €149<small>you make the changes</small></span></label>
             <label><input type="radio" name="pkg" value="fixes"><span>Audit + fixes, €349<small>I make the changes</small></span></label>
           </div>
-        </div>
-        <div><button class="btn btn-main" type="submit">Open in my mail app</button></div>
+        </fieldset>
+        <button class="btn primary" type="submit">Open in my mail app</button>
       </form>
-      <p class="or" style="margin-top:18px">Or write to <span class="addr" id="addr">frits@fizzl.eu</span> <button type="button" class="copy" id="copy">Copy address</button></p>
-      <p class="note">You get an answer from Frits, who builds and runs Fizzl. Scope and payment are agreed by e-mail before anything starts.</p>
     </div>
   </section>
 
-  <section>
-    <p class="kicker">Questions</p>
+  <section class="end">
     <h2>Good to know</h2>
     <div class="faq">
       <details><summary>Do you need access to my server or code?</summary><p>Not for the Audit. I test your API from the outside, with the 402 it sends, exactly as a buyer sees it. For Audit + fixes I need your repository (for a pull request), or you apply the patch I send.</p></details>
@@ -244,15 +192,9 @@
       <details><summary>Which networks and protocols do you check?</summary><p>x402 on Base, Solana, Polygon, Arbitrum, Optimism, Avalanche, X Layer, Monad, Celo, TRON, the XRP Ledger, Algorand and Stellar, and MPP (Stripe and Tempo) challenges.</p></details>
       <details><summary>What is the trust badge?</summary><p>A small badge from x402 Doctor for your site or docs, showing that your endpoint passes the daily check. It updates itself, so buyers see the current state.</p></details>
       <details><summary>How long does it take?</summary><p>You get the report within 3 working days after you and I have agreed on the scope. For Audit + fixes, the changes follow once you have given me access to the repository, or you apply the patch yourself.</p></details>
-      <details><summary>Can I try something for free first?</summary><p>Yes: the <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> gives the overall verdict for one URL. The audit goes further: every route, the buyer's side, and a fix list you can act on.</p></details>
+      <details><summary>Can I try something for free first?</summary><p>Yes: the <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> shows what it finds for one URL. The audit goes further: every route, the buyer's side, and a fix list you can act on.</p></details>
     </div>
-  </section>
-
-  <section>
-    <p class="kicker">Who does the work</p>
-    <h2>The people who check x402 every day</h2>
-    <p class="sub">Fizzl runs <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (the daily Trust Index of x402 and MPP sellers), <a href="https://presign-guard.fizzl.eu/">presign-guard</a> (checks before an agent signs), the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>, and my own x402 facilitators on Solana and NEAR. The checks in your report are the same ones buyers' agents run against you.</p>
-    <div class="cta"><a class="btn btn-main" href="#order">Ask for an audit</a></div>
+    <p class="fineprint">The checks in your report are the ones buyers’ agents run against you: I also make <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, which checks paid endpoints every day, <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, which checks what an agent is about to sign, and the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
   </section>
 
 </main>
