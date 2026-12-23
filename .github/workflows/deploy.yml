@@ -41,8 +41,9 @@ jobs:
           test -s _site/llms-full.txt
           # The endpoint count in the present-tense pages: the latest scan's, not the one written in the file.
           python3 .github/live-counts.py _site
-          # Quick to load: every page's scripts and styles get their hash as version, and a compressed copy.
-          python3 .github/speed.py _site
+          # Quick to load: the pages ask for their scripts and styles by a name with a hash in it, and _hashed/_site/ gets
+          # those copies, also compressed (used by .htaccess).
+          python3 .github/speed.py _hashed _site
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
       # apt can fail when the runner can't reach Ubuntu's mirrors (11 Nov 2026: security.ubuntu.com didn't resolve for
@@ -74,7 +75,7 @@ jobs:
           cat .htaccess >> _site/.htaccess
           echo "--- .htaccess to upload:"; cat _site/.htaccess
 
-      - name: Upload over SFTP (never deletes)
+      - name: Upload everything but the pages over SFTP (never deletes)
         env:
           HOST: ${{ secrets.STRATO_SFTP_HOST }}
           USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
@@ -82,17 +83,53 @@ jobs:
           SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
         run: |
           test -n "$HOST" && test -n "$USER_NAME" && test -n "$LFTP_PASSWORD" || { echo "::error::Set the STRATO_SFTP_* repository secrets first."; exit 1; }
-          # The pages go last: a visitor who gets a new page before its pictures and styles are there makes Strato keep
-          # those "not found" answers for days. For the same reason: stop when the first pass fails, and overwrite a file
-          # in place instead of removing it first.
+          # The order matters, and it stops when a part fails:
+          # 1. The scripts and styles with a hash in their name. Only the ones that aren't there yet, and under another
+          #    name until they are complete: browsers keep these for a year, so nobody may ever get half a file. Old
+          #    ones stay on the server: they are small, and a page that is still open may ask for them.
+          # 2. Everything else but the pages, .htaccess too. Then a check of 1 (next step).
+          # 3. The pages, when all they ask for is there: Strato keeps a "not found" for days. For the same reason files
+          #    are overwritten in place instead of removed first.
           lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             set net:timeout 30;
             set cmd:fail-exit yes;
             set xfer:make-backup no;
+            set xfer:use-temp-file yes;
+            mirror --reverse --only-missing --verbose --parallel=3 _hashed/_site '${SITE_DIR:-/}';
+            set xfer:use-temp-file no;
             mirror --reverse --overwrite --verbose --parallel=3 --exclude-glob '*.html' _site '${SITE_DIR:-/}';
-            mirror --reverse --overwrite --verbose --parallel=3 _site '${SITE_DIR:-/}';
+            bye"
+
+      - name: Check the compressed scripts and styles
+        run: |
+          # A browser that takes gzip and one that doesn't must both end up with the same style, at the very address the
+          # pages ask for (Strato keeps copies of its own). If not, the previous .htaccess goes back (last step) and the
+          # pages stay the old ones.
+          sleep 3
+          css=$(cd _hashed/_site && ls style.*.css); want=$(sha256sum "_hashed/_site/$css" | cut -d' ' -f1); fail=0
+          for how in --compressed --no-compressed --no-compressed --compressed; do
+            got=$(curl -fsS $how "https://fizzl.eu/$css" | sha256sum | cut -d' ' -f1 || true)
+            if [ "$got" = "$want" ]; then echo "OK   $css $how"; else echo "::error::fizzl.eu/$css $how is not the style in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
+          done
+          curl -sS -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/$css" | tr -d '\r' | grep -iE '^(content-encoding|content-length|cache-control|vary):' || true
+          exit $fail
+
+      - name: Upload the pages over SFTP
+        env:
+          HOST: ${{ secrets.STRATO_SFTP_HOST }}
+          USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
+          SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
+        run: |
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 2;
+            set net:timeout 30;
+            set cmd:fail-exit yes;
+            set xfer:make-backup no;
+            mirror --reverse --overwrite --verbose --parallel=3 --include-glob '*.html' _site '${SITE_DIR:-/}';
             bye"
 
       - name: Check that fizzl.eu serves the new files
@@ -104,20 +141,11 @@ jobs:
             got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
             if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi
           done
-          # The compressed copies: a browser that takes gzip and one that doesn't must both end up with the same style, in
-          # either order (Strato keeps copies of its own). If not, the previous .htaccess goes back (last step).
-          want=$(sha256sum _site/style.css | cut -d' ' -f1)
-          for turn in 1 2; do
-            for how in --compressed --no-compressed; do
-              got=$(curl -fsS $how "https://fizzl.eu/style.css?deploy=$GITHUB_SHA-gz$turn" | sha256sum | cut -d' ' -f1)
-              if [ "$got" = "$want" ]; then echo "OK   style.css $how"; else echo "::error::fizzl.eu/style.css $how is not the style in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
-            done
-          done
-          curl -sS -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/style.css?deploy=$GITHUB_SHA-gz1" | tr -d '\r' | grep -iE '^(content-encoding|content-length|cache-control|vary):' || true
           # The https redirect: http and www must redirect, https must load without a redirect.
-          code_https=$(curl -s -o /dev/null -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA")
-          loc_http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA")
-          loc_www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA")
+          # "|| true": without an answer at all (000) the step must go on, so the previous .htaccess can go back.
+          code_https=$(curl -s -o /dev/null -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          loc_http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          loc_www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA" || true)
           echo "https://fizzl.eu      -> $code_https"
           echo "http://fizzl.eu       -> $loc_http"
           echo "https://www.fizzl.eu  -> $loc_www"
