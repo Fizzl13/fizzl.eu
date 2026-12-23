@@ -107,22 +107,21 @@ jobs:
         run: |
           # A browser that takes gzip and one that doesn't must both end up with the same style and script, with the right
           # type, at the very address the pages ask for (Strato keeps copies of its own). If not, the previous .htaccess
-          # goes back (last step) and the pages stay the old ones.
+          # goes back (last step) and the pages stay the old ones. It stops at the first one that is wrong: every second of
+          # looking on is a second with a broken site.
           sleep 3
-          fail=0
           for f in $(cd _hashed/_site && ls style.*.css menu.*.js); do
             want=$(sha256sum < "_hashed/_site/$f")
             for how in --compressed --no-compressed --no-compressed --compressed; do
               : > _got
               type=$(curl -fsS -m 30 --retry 3 --retry-all-errors --retry-delay 2 $how -o _got -w '%{content_type}' "https://fizzl.eu/$f" || true)
               case "$f $type" in *.css\ text/css*|*.js\ *javascript*) ;; *) type=wrong;; esac
-              if [ "$(sha256sum < _got)" = "$want" ] && [ "$type" != wrong ]; then echo "OK   $f $how"; else echo "::error::fizzl.eu/$f $how is not the file in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
+              if [ "$(sha256sum < _got)" = "$want" ] && [ "$type" != wrong ]; then echo "OK   $f $how"; else echo "::error::fizzl.eu/$f $how is not the file in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; exit 1; fi
             done
             head=$(curl -sS -m 30 -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/$f" | tr -d '\r' | grep -iE '^(content-encoding|content-length|content-type|cache-control|vary):' | tr '\n' ' ' || true)
             echo "     $head"
             case "$head" in *gzip*) ;; *) echo "::warning::fizzl.eu/$f is served, but not compressed";; esac
           done
-          exit $fail
 
       - name: Upload the pages over SFTP
         env:
@@ -147,14 +146,15 @@ jobs:
           fail=0
           for f in index.html style.css $(cd _site && ls page.css doc.css 2>/dev/null) tools.js; do
             want=$(sha256sum "_site/$f" | cut -d' ' -f1)
-            got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
+            got=$(curl -fsS -m 30 --retry 3 --retry-all-errors --retry-delay 2 "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
             if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi
           done
           # The https redirect: http and www must redirect, https must load without a redirect.
           # "|| true": without an answer at all (000) the step must go on, so the previous .htaccess can go back.
-          code_https=$(curl -s -o /dev/null -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA" || true)
-          loc_http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA" || true)
-          loc_www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          # "-o _got": with /dev/null curl gives up, without a code, when it tries again after an error page.
+          code_https=$(curl -s -m 30 --retry 3 --retry-all-errors --retry-delay 2 -o _got -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          loc_http=$(curl -s -m 30 -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          loc_www=$(curl -s -m 30 -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA" || true)
           echo "https://fizzl.eu      -> $code_https"
           echo "http://fizzl.eu       -> $loc_http"
           echo "https://www.fizzl.eu  -> $loc_www"
@@ -180,7 +180,11 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
           SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
         run: |
-          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; set xfer:use-temp-file yes; put _backup/.htaccess -o .htaccess; bye"
+          # In place, not under a temporary name, so the file is never gone. And it gives up after a few tries: when the
+          # server can't be reached, the job must end.
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
+            set sftp:auto-confirm yes; set cmd:fail-exit yes; set net:max-retries 5; set net:reconnect-interval-base 10; set net:timeout 30;
+            cd '${SITE_DIR:-/}'; put _backup/.htaccess -o .htaccess; bye"
           echo "Restored the previous .htaccess."
           sleep 3
           echo "https://fizzl.eu now -> $(curl -s -o /dev/null -w '%{http_code}' https://fizzl.eu/)"
