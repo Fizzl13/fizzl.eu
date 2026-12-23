@@ -80,18 +80,24 @@ jobs:
           SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
         run: |
           test -n "$HOST" && test -n "$USER_NAME" && test -n "$LFTP_PASSWORD" || { echo "::error::Set the STRATO_SFTP_* repository secrets first."; exit 1; }
+          # The pages go last: a visitor who gets a new page before its pictures and styles are there makes Strato keep
+          # those "not found" answers for days. For the same reason: stop when the first pass fails, and overwrite a file
+          # in place instead of removing it first.
           lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             set net:timeout 30;
-            mirror --reverse --verbose --parallel=3 _site '${SITE_DIR:-/}';
+            set cmd:fail-exit yes;
+            set xfer:make-backup no;
+            mirror --reverse --overwrite --verbose --parallel=3 --exclude-glob '*.html' _site '${SITE_DIR:-/}';
+            mirror --reverse --overwrite --verbose --parallel=3 _site '${SITE_DIR:-/}';
             bye"
 
       - name: Check that fizzl.eu serves the new files
         run: |
           sleep 5
           fail=0
-          for f in index.html style.css tools.js; do
+          for f in index.html style.css $(cd _site && ls page.css doc.css 2>/dev/null) tools.js; do
             want=$(sha256sum "_site/$f" | cut -d' ' -f1)
             got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
             if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi

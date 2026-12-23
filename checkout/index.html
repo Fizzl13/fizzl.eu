@@ -7,98 +7,97 @@
 <meta name="description" content="Make a pay link in a minute. Your buyer proves 18+ or living in the EU with zero knowledge in the Concordium app and pays in CCD; the network fee is sponsored. Agents pay the same link over x402.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fizzl.eu/checkout/">
+<meta property="og:site_name" content="FIZZL.EU">
 <meta property="og:title" content="Fizzl Checkout: Verify &amp; Pay in one link">
-<meta property="og:description" content="The buyer proves what you ask with zero knowledge and pays in CCD. You learn only that it's true. The fee is on me.">
-<meta property="og:image" content="https://fizzl.eu/concordium/og.png">
+<meta property="og:description" content="Your buyer proves they are 18 or older without showing who they are, and pays, in one go.">
+<meta property="og:image" content="https://fizzl.eu/media/og-checkout.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
 <link rel="canonical" href="https://fizzl.eu/checkout/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="preload" as="image" href="/media/checkout-till.webp?v=1" media="(min-width:901px)">
 <link rel="stylesheet" href="../style.css?v=30">
-<link rel="stylesheet" href="../concordium/ccd.css?v=30">
+<link rel="stylesheet" href="../page.css?v=1">
 <style>
-.co-hero{min-height:auto;padding-bottom:40px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
-.shots figure{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:12px;display:grid;gap:10px}
-.shots img{width:100%;height:auto;border-radius:12px;display:block}
-.shots figcaption{color:var(--muted);font-size:14px;line-height:1.5}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--text)}
-.steps{counter-reset:s;display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
-.steps li{counter-increment:s;padding-left:44px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--mint);color:var(--mint);display:grid;place-items:center;font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;align-items:start}.shots.duo{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.shots figure{margin:0;min-width:0}.shots img{display:block;width:100%;height:auto;border-radius:20px}.shots figcaption{margin-top:16px;color:var(--soft-text);font-size:16px;line-height:1.55}.shots figcaption b{display:block;color:var(--text);font:600 23px/1.2 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.01em;margin-bottom:5px}
+.slip{padding:30px 26px 26px;border:1px solid var(--hair);border-radius:20px;background:var(--panel)}.slip svg{display:block;width:58px;height:58px;fill:none;stroke:var(--mint);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.slip strong{display:block;margin:16px 0 18px;font:600 34px/1 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.02em}
+.slip dl{display:grid;gap:0;margin:0;font-size:16px}.slip dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--hair)}.slip dt{color:var(--soft-text)}.slip dd{margin:0;text-align:right}.slip a{display:inline-block;margin-top:16px;color:var(--mint);font-size:16px;font-weight:500}.slip a:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin:44px 0 0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;display:grid;align-content:start;grid-template-columns:44px minmax(0,1fr);gap:4px 16px}.steps li:before{content:counter(s);grid-row:1/3;color:var(--mint);font:600 44px/.95 "IBM Plex Sans Condensed",Arial,sans-serif}
+.facts{margin-top:46px}.facts h3{font-size:22px}
+.till{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px 56px;align-items:center}.till .intro{margin-bottom:28px}
+@media(max-width:900px){.shots,.steps,.till{grid-template-columns:minmax(0,1fr)}.shots>figure{max-width:420px}.shots.duo{gap:16px}}
+@media(max-width:560px){.shots.duo{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fizzl Checkout", "applicationCategory": "FinanceApplication", "operatingSystem": "Web (installable PWA)", "url": "https://fizzl.eu/checkout/", "description": "Verify & Pay pay links on Concordium: the buyer proves facts such as 18+ with zero knowledge and pays in CCD; the fee is sponsored; agents pay the same link over x402.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}}
 </script>
+<!-- Google Analytics only after the visitor says yes (consent.js) -->
+<script src="/consent.js" defer></script>
 </head>
-<body class="ccd">
+<body class="pg">
 <div class="grid"></div><div class="page">
-<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more on"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a class="on" aria-current="page" href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
-<header class="hero co-hero">
-  <div class="hero-in">
-    <div class="pill"><span class="pulse" aria-hidden="true"></span>Live on Concordium mainnet</div>
-    <h1>Fizzl Checkout: Verify &amp; Pay in one link</h1>
-    <p class="lead">Make a pay link in a minute. Your buyer proves what you ask (18 or older, living in the EU, …) with zero knowledge in the Concordium app, and pays you in CCD. You learn only that it is true, never their name or birthday. The network fee is on me.</p>
-    <div class="cta"><a class="btn primary" href="https://checkout.fizzl.eu/checkout">Make a pay link</a><a class="btn secondary" href="#how">How it works</a><a class="btn secondary" href="https://ccdexplorer.io/mainnet/transaction/73bab29fef8203036157f570e1d1c8a387be7463fc5dcf9924834f53f1392062">The first payment on chain</a></div>
+<header class="pg-hero">
+  <div>
+    <h1>Verify &amp; Pay <span>in one link</span></h1>
+    <p class="lead">Make a pay link in a minute. Your buyer proves what you ask, such as 18 or older, and pays you in CCD, all in the Concordium app. You learn only that it is true, never their name or birthday. The network fee is on me.</p>
+    <div class="actions"><a class="btn primary" href="https://checkout.fizzl.eu/checkout">Make a pay link</a><a class="btn secondary" href="#how">How it works</a></div>
+    <p class="note">Live on Concordium mainnet. Rather try it with test money? <a href="https://ccd-facilitator.fizzl.eu/checkout">Use the testnet version</a>.</p>
   </div>
+  <img src="/media/checkout-till.webp?v=1" width="1000" height="1000" alt="A phone with a pay code next to a bottle of wine and a euro coin" decoding="async">
 </header>
 
-<main class="cc">
-  <section>
-    <div class="eyebrow">In three screens</div>
-    <h2>From link to paid</h2>
-    <div class="shots">
-      <figure><img src="seller.webp" width="540" height="1170" alt="The seller's app: what you sell, the price, your Concordium account, what the buyer proves, and the pay link with its QR code" loading="lazy"><figcaption><b>You:</b> a title, a price in euro or CCD, your account, and what the buyer must prove. You get a link and a QR code.</figcaption></figure>
-      <figure><img src="pay.webp" width="540" height="804" alt="The pay page on mainnet: Bottle of Rioja 2019, €12.50, you prove 18 or older with zero knowledge, Pay with Concordium" loading="lazy"><figcaption><b>Your buyer:</b> opens the link, sees the price and what they prove, and taps Pay with Concordium. (An example link: a bottle of Rioja at €12.50.)</figcaption></figure>
-      <figure><img src="paid.webp" width="540" height="577" alt="Paid: 1 CCD with the proof 18 or older, and a link to CCDExplorer" loading="lazy"><figcaption><b>Done:</b> the app proves it, pays, and the page shows the transaction. This one is Fizzl's own first test on mainnet, 29 Nov 2026: 1 CCD from one of my accounts to another.</figcaption></figure>
+<main>
+<section id="screens">
+  <h2>From link to paid</h2>
+  <div class="shots">
+    <figure><img src="seller.webp?v=2" width="716" height="1423" alt="The seller’s form: Bottle of Rioja 2019, €12.50, the seller’s Concordium account, and the buyer proves 18 or older" loading="lazy" decoding="async"><figcaption><b>You make the link</b>What you sell, the price in euro or CCD, your account, and what the buyer has to prove. You get a link and a QR code.</figcaption></figure>
+    <figure><img src="pay.webp?v=2" width="716" height="1311" alt="The pay page: Bottle of Rioja 2019, €12.50, you prove 18 or older with zero knowledge, Pay with Concordium" loading="lazy" decoding="async"><figcaption><b>Your buyer taps Pay</b>They see the price and exactly what they prove. The Concordium app does the rest.</figcaption></figure>
+    <figure><div class="slip"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="m15.5 24.5 6 6 11.5-13"/></svg><strong>Paid</strong><dl><div><dt>Amount</dt><dd>1 CCD</dd></div><div><dt>Proven</dt><dd>18 or older</dd></div><div><dt>Date</dt><dd>29 November 2026</dd></div></dl><a href="https://ccdexplorer.io/mainnet/transaction/73bab29fef8203036157f570e1d1c8a387be7463fc5dcf9924834f53f1392062" target="_blank" rel="noopener">See it on chain ↗</a></div><figcaption><b>It is on the chain</b>This is the very first Verify &amp; Pay payment on mainnet: my own test, from one of my accounts to another.</figcaption></figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2>The proof and the payment, in one go</h2>
+  <ol class="steps">
+    <li><h3>Make the link</h3><p class="txt">At <a href="https://checkout.fizzl.eu/checkout">checkout.fizzl.eu</a>. Add it to your home screen and it works like an app. The link is signed, so nobody can change the price in it.</p></li>
+    <li><h3>The buyer proves</h3><p class="txt">The app proves the facts from an identity that a regulated provider checked, for the account that pays. A proof from someone else’s account is refused. With “Remember my proof” on, that is once in 30 days, with any seller.</p></li>
+    <li><h3>The buyer pays</h3><p class="txt">My facilitator checks the proof, prepares the transfer and pays its fee. The app signs and sends it. A receipt fingerprint goes along, so the payment can be proven later.</p></li>
+    <li><h3>You see it</h3><p class="txt">The app lists what was paid to your account, read from the chain.</p></li>
+  </ol>
+  <div class="facts"><h3>What you can ask a buyer to prove</h3><ul class="chips"><li><span>18 or older</span></li><li><span>Lives in the EU</span></li><li><span>EU citizen</span></li><li><span>ID document still valid</span></li><li><span>Not from an embargoed country</span></li></ul></div>
+</section>
+
+<section id="till">
+  <div class="till">
+    <div><h2>A till on any phone</h2><p class="intro">A different amount every sale? Type it in euro or CCD and show the code. Your customer scans it and pays in the Concordium app. A few seconds later your screen says <b>Paid</b>.</p><a class="btn primary" href="https://checkout.fizzl.eu/checkout/kassa">Open the till</a></div>
+    <div class="shots duo">
+      <figure><img src="till-keypad.webp?v=2" width="716" height="1609" alt="The till: €12,50 for a bottle of Rioja, with a keypad, and the buyer proves 18 or older" loading="lazy" decoding="async"></figure>
+      <figure><img src="till-qr.webp?v=3" width="716" height="1197" alt="The till’s QR code for €12,50, waiting for the payment" loading="lazy" decoding="async"></figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="how">
-    <div class="eyebrow">How it works</div>
-    <h2>The proof and the payment, in one go</h2>
-    <ol class="steps">
-      <li><p><b>Make the link.</b> At <a href="https://checkout.fizzl.eu/checkout">/checkout</a> (add it to your home screen: it is an app): title, price, your Concordium account, and what the buyer must prove. The link is signed, so nobody can change the price in it.</p></li>
-      <li><p><b>The buyer proves.</b> The page connects the Concordium app (or Concordium Wallet for Web). The app proves the facts from the identity a regulated provider checked, with zero knowledge, for the account that pays: a proof from someone else's account is refused. With "Remember my proof" ticked, that is once: for 30 days every next purchase is only the payment, on any device and with any seller (checked against the chain again each time).</p></li>
-      <li><p><b>The buyer pays.</b> My facilitator checks the proof, prepares the transfer and pays its fee as sponsor; the app signs and sends it. The memo carries a receipt fingerprint, so the payment can be proven later.</p></li>
-      <li><p><b>You see it.</b> The app lists what was paid to your account, read from the chain.</p></li>
-    </ol>
-    <ul class="facts" aria-label="What a buyer can be asked to prove"><li>18 or older</li><li>Lives in the EU</li><li>EU citizen</li><li>ID document still valid</li><li>Not from an embargoed country</li></ul>
-  </section>
-
-  <section id="till">
-    <div class="eyebrow">At the counter</div>
-    <h2>A till on any phone or tablet</h2>
-    <p>A different amount every sale? Open <a href="https://checkout.fizzl.eu/checkout/kassa">/checkout/kassa</a>, type the amount in euro or CCD (the other currency shows above it, at the chain's own rate), and show the QR code. Your customer scans it and pays in the Concordium app; a few seconds later your screen says <b>Paid</b>, with the transaction.</p>
-    <div class="shots">
-      <figure><img src="till-keypad.webp" width="540" height="1052" alt="The till on mainnet: €12,50 for a bottle of Rioja, about 5,564 CCD, the buyer proves 18 or older" loading="lazy"><figcaption><b>You:</b> type the amount, tick 18+ if it is wine or beer, and tap Show QR.</figcaption></figure>
-      <figure><img src="till-qr.webp" width="540" height="886" alt="The till's QR code for €12,50, waiting for the payment" loading="lazy"><figcaption><b>Your customer:</b> scans the code with the phone camera and pays in the Concordium app. The till waits and shows Paid.</figcaption></figure>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">For agents too</div>
-    <h2>One link for people and for AI agents</h2>
-    <p>The same pay link is a plain x402 endpoint. An agent that asks for JSON gets a 402 with the price in CCD and the facts to prove (<code>extra.buyerProof</code>); it pays with its owner's proof or mandate, and the fee is sponsored the same way.</p>
-  </section>
-
-  <section>
-    <div class="eyebrow">What it costs</div>
-    <h2>Free to start</h2>
-    <div class="three">
-      <div class="card"><h3>The buyer</h3><p>Pays only the price. No CCD for the fee: my facilitator's sponsor pays it.</p></div>
-      <div class="card"><h3>You, the seller</h3><p>3 sponsored payments a day for free. After that the fee (about 6 CCD a payment) comes from CCD you deposit with the sponsor.</p></div>
-      <div class="card"><h3>The code</h3><p>Open source, MIT: <a href="https://github.com/Fizzl13/x402-examples/tree/main/concordium-facilitator/checkout">concordium-facilitator/checkout</a>. Run your own facilitator, or use mine.</p></div>
-    </div>
-    <p style="margin-top:22px">Want to try without real money? The same app runs on testnet: <a href="https://ccd-facilitator.fizzl.eu/checkout">ccd-facilitator.fizzl.eu/checkout</a>. Part of <a href="/concordium/">Fizzl on Concordium</a>; every on-chain claim is <a href="/concordium/proof/">checked live</a>.</p>
-  </section>
+<section id="cost">
+  <h2>Free to start</h2>
+  <div class="three">
+    <div><h3>The buyer</h3><p class="txt">Pays only the price. My facilitator’s sponsor pays the network fee.</p></div>
+    <div><h3>You, the seller</h3><p class="txt">3 sponsored payments a day are free. After that the fee, about 6 CCD a payment, comes from CCD you deposit with the sponsor.</p></div>
+    <div><h3>An AI agent</h3><p class="txt">Can pay the same link. Asked for JSON, it is a plain x402 endpoint: the price in CCD, and the facts to prove in <code>extra.buyerProof</code>. The agent pays with its owner’s proof or mandate.</p></div>
+  </div>
+  <p class="intro" style="margin-top:44px">The code is open source (MIT): <a href="https://github.com/Fizzl13/x402-examples/tree/main/concordium-facilitator/checkout" target="_blank" rel="noopener">concordium-facilitator/checkout</a>. Run your own facilitator, or use mine. This is part of <a href="/concordium/">Fizzl on Concordium</a>; every claim there is <a href="/concordium/proof/">checked live</a>.</p>
+</section>
 </main>
+
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
+<!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
 </body>
