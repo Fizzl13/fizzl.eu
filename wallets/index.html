@@ -23,13 +23,17 @@
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<header class="doc-hero">
+  <div>
+    <h1>Pre-sign checks <span>for your wallet</span></h1>
+    <p class="lead">Your users sign transactions they can't read: an approval hidden in a swap, a token account handed to someone else, a signature that lets a contract move everything. presign-guard reads the transaction before your user signs it and answers in one call: green, orange or red, with reason codes your app can act on and an explanation your user can read.</p>
+    <div class="actions"><a class="btn primary" href="#one-call-before-the-confirm-screen">See the call</a><a class="btn secondary" href="#pricing">Pricing</a></div>
+  </div>
+  <img src="/media/wallets-presign.webp?v=1" width="800" height="800" alt="A phone wallet with a transaction and a signature half written, next to a traffic light that shows green" decoding="async">
+</header>
 <div class="art">
 <div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-it-checks">What it checks</a></li><li><a href="#one-call-before-the-confirm-screen">One call before the confirm screen</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#trust">Trust</a></li><li><a href="#more">More</a></li></ol></div>
 <main class="doc">
-  <div class="ag-pill">For wallets</div>
-  <h1>Pre-sign checks <span>for your wallet</span></h1>
-  <p>Your users sign transactions they can't read: an approval hidden in a swap, a token account handed to someone else, a signature that lets a contract move everything. presign-guard reads the transaction before your user signs it and answers in one call: green, orange or red, with reason codes your app can act on and an explanation your user can read.</p>
-
   <h2 id="what-it-checks">What it checks</h2>
   <ul>
     <li><b>Solana:</b> every instruction decoded and the transaction simulated. A token account handed to someone else or the wallet assigned to a program is red; an unlimited delegate, a durable nonce or a change the instructions don't show is orange. Payments by Metaplex agents (Core <code>Execute</code>) are unwrapped too.</li>
