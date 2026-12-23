@@ -16,38 +16,62 @@
 
   // Can an agent pay? Doctor's own verdict (pass, warn, fail) says whether something is wrong, not whether a payment
   // would go through: one broken option next to a good one is a "fail", and an API payable only with a Circle balance
-  // or with test money is a "warn" or even a "pass". So this reads which agents can pay which option (`wallets`).
+  // or with test money is a "warn" or even a "pass". So this sorts every way to pay (each x402 option, MPP, Lightning)
+  // into open (any agent), circle, special (its own kind of agent), test (test money) or dead, and the best one decides.
   // Returns { tone, title, text, points, next }: next is what helps this seller ('fix', 'start' or 'badge').
+  const TESTNET = /sepolia|devnet|edgenet|testnet|fuji|amoy|preprod|preview|^xrpl:1$|^solana:(EtWTRABZ|wnK3YuJP)|^algorand:SGO1|^tron:(3448148188|2494104990)$|^ccd:4221332d|^lnbtc:000000000933ea01|^eip155:(84532|80002|43113|181228|5042002|11155111|421614|11155420|1301|4801|1328|998|14601|97|42431)$/i;
+  const SCHEMES = ['exact', 'upto', 'batch-settlement', 'auth-capture'];
+  function waysToPay(r, fails) {
+    const list = (v) => (Array.isArray(v) ? v : []), is = (c, id) => c.id === id && !c.mirror;
+    const about = (c, i) => c.option === i || c.id === `accepts[${i}]` || String(c.id).startsWith(`accepts[${i}]-`);
+    const noVersion = fails.some((c) => is(c, 'protocol-version'));   // a header x402 clients can't place: none of its options work
+    const x402 = list(r.challenge && r.challenge.accepts).map((o, i) => {
+      const mine = r.checks.filter((c) => about(c, i)), warns = (field) => mine.some((c) => c.status === 'warn' && c.id === `accepts[${i}]-${field}`);
+      const circle = o && o.scheme === 'exact' && o.extra && o.extra.name === 'GatewayWalletBatched';
+      if (!o || noVersion || mine.some((c) => c.status === 'fail') || (circle && warns('extra'))) return 'dead';
+      if (TESTNET.test(o.network)) return 'test';
+      if (circle) return 'circle';
+      return SCHEMES.includes(o.scheme) && !warns('scheme') && o.network !== 'cloudflare:402' ? 'open' : 'special';
+    });
+    // An answer that isn't 402 to a made-up credential is a bug, but it stops nobody who really pays.
+    const broken = (group, unless) => fails.some((c) => c.group === group && !/-bad-credential$/.test(c.id) && !unless.test(c.id));
+    const oneGood = r.checks.some((c) => c.id === 'mpp-fields' && c.status !== 'fail');
+    const mpp = list(r.mpp).map((c) => {
+      const chain = c && c.request && c.request.methodDetails && c.request.methodDetails.chainId;
+      if (broken('mpp', oneGood ? /^mpp-(amount|recipient|currency|chain|stripe)$/ : /^$/)) return 'dead';
+      return TESTNET.test(`eip155:${chain}`) ? 'test' : 'open';
+    });
+    const l402 = list(r.l402).map(() => (broken('l402', /^$/) ? 'dead' : r.checks.some((c) => c.id === 'l402-network' && c.status === 'warn') ? 'test' : 'open'));
+    return { x402, mpp, l402 };
+  }
+
   function verdict(r) {
     const fails = r.checks.filter((c) => c.status === 'fail'), warns = r.checks.filter((c) => c.status === 'warn');
-    const terms = (list) => list.filter((c) => c.group !== 'discovery'), find = (id) => r.checks.filter((c) => c.id === id);
-    const agents = (Array.isArray(r.wallets) ? r.wallets : []).filter((w) => w.agent), yes = (w) => (w && w.yes) || [];
-    const real = (w) => yes(w).filter((n) => !/\(testnet\)$/.test(n)), agent = (name) => agents.find((w) => w.wallet === name);
-    const options = (r.challenge && r.challenge.accepts) || [];
-    const broken = new Set(fails.map((c) => (Number.isInteger(c.option) ? c.option : Number((/^accepts\[(\d+)\]/.exec(c.id) || [])[1]))).filter(Number.isInteger));
-    const x402 = agent('x402 agents'), other = (kind) => Array.isArray(r[kind]) && r[kind].length > 0 && !fails.some((c) => c.group === kind);
-    const payable = (options.length > broken.size && (real(x402).length > 0 || real(agent('x402 Lightning agents')).length > 0)) || other('mpp') || other('l402');
+    const terms = (list) => list.filter((c) => c.group !== 'discovery'), find = (...ids) => r.checks.filter((c) => ids.includes(c.id));
+    const ways = waysToPay(r, fails), all = [...ways.x402, ...ways.mpp, ...ways.l402], can = (kind) => all.includes(kind);
 
-    if (payable) {
+    if (can('open')) {
       if (fails.length) return { tone: 'warn', title: 'Some agents can pay, but something is broken.', points: fails, next: 'fix' };
       if (terms(warns).length) return { tone: 'warn', title: 'Yes, but this can put some agents off.', points: terms(warns), next: 'fix' };
-      const only = r.challenge ? '' : other('mpp') ? ' You take MPP only; most agents that buy pay with x402.' : ' You take Lightning only; most agents that buy pay with x402.';
+      const only = ways.x402.includes('open') ? '' : ` You take ${ways.mpp.includes('open') ? 'MPP' : 'Lightning'} only; most agents that buy pay with x402.`;
       return { tone: 'good', title: 'Yes. An agent can pay this.', text: `x402 Doctor found no problem in your payment terms; it doesn’t judge your price.${only}${warns.length ? ' To be found by more agents:' : ''}`, points: warns, next: 'badge' };
     }
-    if (r.challenge || (r.mpp && r.mpp.length) || (r.l402 && r.l402.length)) {
-      if (fails.length) return { tone: 'bad', title: 'No. This stops the payment.', points: fails, next: 'fix' };
-      if (real(agent('Circle Gateway agents')).length) return { tone: 'warn', title: 'Only agents with a Circle balance can pay.', points: find('circle-gateway'), next: 'fix' };
-      if (agents.some((w) => yes(w).length)) return { tone: 'bad', title: 'Not yet. You only take test money.', points: find('testnet-only'), next: 'fix' };
-      return { tone: 'warn', title: 'Only specially built agents can pay.', points: terms(warns).length ? terms(warns) : find('wallets'), next: 'fix' };
+    if (can('circle')) return { tone: 'warn', title: 'Only agents with a Circle balance can pay.', points: [...fails, ...find('circle-gateway')], next: 'fix' };
+    if (can('special')) {
+      const why = [...fails, ...r.checks.filter((c) => /^accepts\[\d+\]-scheme$/.test(c.id) && c.status !== 'pass')];
+      return { tone: 'warn', title: 'Only specially built agents can pay.', points: why.length ? why : find('wallets'), next: 'fix' };
     }
-    const unread = fails.filter((c) => c.id !== 'returns-402');
+    if (can('test')) return { tone: 'bad', title: 'Not yet. You only take test money.', text: 'Agents that buy pay with real money, most often USDC on Base or Solana. Add an option on a main network.', points: fails, next: 'fix' };
+    if (r.challenge || all.length) return { tone: 'bad', title: 'No. This stops the payment.', points: [...fails, ...find('circle-gateway').length ? warns.filter((c) => /^accepts\[\d+\]-extra$/.test(c.id)) : []], next: 'fix' };
+
+    const unread = terms(fails).filter((c) => c.id !== 'returns-402');
     if (unread.length) return { tone: 'bad', title: 'No. Your payment request can’t be read.', points: unread, next: 'fix' };
     if (fails.length) {
-      const free = (r.probes || []).some((p) => p.status >= 200 && p.status < 300);
+      const got = (Array.isArray(r.probes) ? r.probes : []).map((p) => p.status);
+      const free = got.some((s) => s >= 200 && s < 300) && !got.some((s) => s === 401 || s === 403 || s >= 500);
       return free ? { tone: 'bad', title: 'No. This address never asks for money.', points: fails, next: 'start' } : { tone: 'bad', title: 'No. An agent gets no price here.', points: fails, next: 'fix' };
     }
-    const why = [...find('mcp-paid-tools'), ...find('returns-402')].slice(0, 1);
-    return { tone: 'wait', title: 'I couldn’t see your price.', points: why, next: '' };
+    return { tone: 'wait', title: 'I couldn’t see your price.', points: [...find('mcp-paid-tools'), ...find('returns-402')].slice(0, 1), next: '' };
   }
 
   function show({ tone, title, text, points = [], links = [] }) {
