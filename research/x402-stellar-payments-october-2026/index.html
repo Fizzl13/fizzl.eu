@@ -17,42 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "x402 on Stellar: 1,880 endpoints, 398 payments, $3.93 (October 2026)", "description": "I read every x402 payment on Stellar that I could find on the ledger: 398 USDC payments worth $3.93 since 13 August, from 24 wallets, through two facilitators. Three wallets made 81% of them. Over 1,800 Stellar endpoints are listed, and most were never paid. Every new account in this economy got a look-alike payment within 15 seconds: address poisoning.", "datePublished": "2026-10-26", "dateModified": "2026-10-26", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-stellar-payments-october-2026/", "about": ["x402", "AI agent payments", "on-chain data", "Stellar", "USDC", "Soroban", "address poisoning"], "isBasedOn": ["https://horizon.stellar.org/", "https://x402-doctor.fizzl.eu/stellar", "https://x402-doctor.fizzl.eu/trust"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many x402 payments are there on Stellar?", "acceptedAnswer": {"@type": "Answer", "text": "I found 398 x402 payments on Stellar from 13 August to 26 October 2026, worth $3.93 in USDC, from 24 different wallets to 14 payout accounts. They went through two facilitators: OpenZeppelin's channels (78 payments, $1.93) and a facilitator that settles only for agent402.tools (320 payments, $2.00). In the week of 19 to 25 October there were 146 payments, $1.93."}}, {"@type": "Question", "name": "How does an x402 payment on Stellar work?", "acceptedAnswer": {"@type": "Answer", "text": "The buyer doesn't send a transaction. It signs a Soroban authorization for one call: transfer on Circle's USDC contract, from its account to the seller, for the price. The facilitator puts that call in a transaction from its own account, pays the network fee (often with a fee bump) and submits it. On the ledger an x402 payment is therefore a USDC transfer whose sender is not the payer."}}, {"@type": "Question", "name": "Who pays for x402 on Stellar?", "acceptedAnswer": {"@type": "Answer", "text": "Very few wallets. Three wallets made 321 of the 398 payments (81%). Only three of the 24 wallets paid more than one seller. Twelve payments went from a wallet to itself, which is a test, not a purchase."}}, {"@type": "Question", "name": "What is address poisoning on Stellar?", "acceptedAnswer": {"@type": "Answer", "text": "Right after an account is created, someone sends it 0.0001 XLM from an address that starts and ends with the same four characters as the account it just dealt with. The hope is that its owner later copies the look-alike from the history and pays it. Of eight x402 accounts I checked, four got such a payment, each 10 to 15 seconds after their first transaction. None of them has paid a look-alike."}}, {"@type": "Question", "name": "Does x402 Doctor count Stellar payments?", "acceptedAnswer": {"@type": "Answer", "text": "From the next Trust Index scan, yes: every hour it reads the USDC payments to the payout accounts of every Stellar endpoint in the index, counts the ones a facilitator sent for the payer, and publishes them in payments-stellar.json on the payments-data branch of github.com/Fizzl13/x402-doctor. x402-doctor.fizzl.eu/stellar shows who gets paid."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:14px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-an-x402-payment-on-stellar-looks">What an x402 payment on Stellar looks like</a></li><li><a href="#two-facilitators-3-93">Two facilitators, $3.93</a></li><li><a href="#most-endpoints-were-never-paid">Most endpoints were never paid</a></li><li><a href="#three-wallets-made-81-of-the-payments">Three wallets made 81% of the payments</a></li><li><a href="#every-new-account-gets-a-look-alike">Every new account gets a look-alike payment</a></li><li><a href="#what-this-means">What this means</a></li><li><a href="#how-i-measure">How I measure</a></li><li><a href="#questions">Questions</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 data · October 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 data · October 2026</div>
   <h1>x402 on Stellar: 1,880 endpoints, 398 payments, <span>$3.93.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · the Stellar ledger (Horizon), 13 August to 26 October 2026 · <a href="https://x402-doctor.fizzl.eu/stellar">live numbers</a></p>
 
@@ -65,11 +46,11 @@
     <div class="kpi"><b>15 s</b><span>after a new account's first transaction, a look-alike address pays it</span></div>
   </div>
 
-  <h2>What an x402 payment on Stellar looks like</h2>
+  <h2 id="what-an-x402-payment-on-stellar-looks">What an x402 payment on Stellar looks like</h2>
   <p>On Base an x402 buyer signs a USDC authorization; on Stellar it signs a Soroban authorization for one contract call: <code>transfer</code> on Circle's USDC contract (<code>CCW67…MI75</code>), from its account to the seller, for the price. The buyer never sends a transaction. The facilitator puts the call in a transaction from its own account, pays the network fee and submits it; OpenZeppelin's facilitator sends it from one of many channel accounts and pays the fee with a fee bump. So on the ledger an x402 payment is a USDC transfer whose sender is not the payer. A transfer the payer sends itself is an ordinary payment.</p>
   <p>That gives two ways in: the payout accounts of the sellers, and the accounts that pay the facilitators' fees. I read both.</p>
 
-  <h2>Two facilitators, $3.93</h2>
+  <h2 id="two-facilitators-3-93">Two facilitators, $3.93</h2>
   <div class="tbl"><table>
     <tr><th>Facilitator</th><th>Since</th><th class="n">Payments</th><th class="n">USDC</th><th class="n">Wallets</th><th class="n">Sellers</th></tr>
     <tr><td>agent402.tools' facilitator</td><td>13 Aug</td><td class="n">320</td><td class="n">$2.00</td><td class="n">8</td><td class="n">1</td></tr>
@@ -79,14 +60,14 @@
   <p>Some wallets paid through both facilitators, so the wallet columns don't add up. By month: 41 payments in the second half of August ($0.04), 127 in September ($1.22) and 230 in October up to the 26th ($2.67). In the week of 19 to 25 October there were 146 payments for $1.93, from 9 wallets to 8 payout accounts.</p>
   <p>The payments are small. The most common amount is $0.001 (217 of the 398), the median is $0.001 and the largest is $0.10. Settling cost the facilitators about 0.0023 XLM per payment, 0.82 XLM for all 398: Stellar is cheap enough for tenth-of-a-cent payments, as long as someone pays them.</p>
 
-  <h2>Most endpoints were never paid</h2>
+  <h2 id="most-endpoints-were-never-paid">Most endpoints were never paid</h2>
   <p>agent402.tools lists 578 Stellar endpoints and took 320 payments ($2.00) from 8 wallets: every payment through its own facilitator, and half of all the money. Nine API hosts on <code>workers.dev</code> with about 1,200 endpoints between them pay out to one Stellar account; it was created on 24 October and has had 19 x402 payments since, $0.04. My own services had 12 payments ($0.15) from 3 wallets. Ten of the 14 accounts that were paid don't belong to any endpoint in the index, so some of the money went to sellers no catalog lists.</p>
   <p>Put the other way round: of more than 1,800 listed endpoints, a few dozen had a payment I could find, and the sellers with the most endpoints were not the ones with the most money.</p>
 
-  <h2>Three wallets made 81% of the payments</h2>
+  <h2 id="three-wallets-made-81-of-the-payments">Three wallets made 81% of the payments</h2>
   <p>24 wallets paid in these ten weeks. Three of them made 321 of the 398 payments: one made 128 payments to agent402.tools, one made 120 to three sellers in the eight days after it was created on 18 October, and one made 73 to two sellers. Only three wallets paid more than one seller, two of them among these three. Twelve payments went from a wallet to itself (one account paid itself ten times through OpenZeppelin's facilitator): tests, not purchases. On Base and the XRP Ledger I saw the same pattern: a payment count on a young network mostly measures a few wallets testing it.</p>
 
-  <h2>Every new account gets a look-alike payment</h2>
+  <h2 id="every-new-account-gets-a-look-alike">Every new account gets a look-alike payment</h2>
   <p>Reading the payers' and sellers' histories turned up something else. Right after an account is created, a payment of 0.0001 XLM arrives from an address that starts and ends with the same four characters as the account it just dealt with: <code>GBQXOY…IS4C</code> right after a payment from <code>GBQXHY…IS4C</code>. Whoever copies an address from the history by its first and last characters may pay the look-alike next time. This is address poisoning, as on Ethereum and Tron.</p>
   <div class="tbl"><table>
     <tr><th>Account (role)</th><th>First transaction</th><th>Look-alike payment</th><th class="n">Delay</th></tr>
@@ -98,7 +79,7 @@
   </table></div>
   <p>Four of the eight x402 accounts I checked got such a payment, two or three ledgers after the transaction it copies; the other four didn't. None of them has sent anything to a look-alike. One of the poisoning addresses has sent at least 67 such payments. For an agent the defence is simple: never take a payout address from a transaction history. Take it from the 402 challenge, or from a list you keep, and compare the whole address. <a href="https://presign-guard.fizzl.eu/">presign-guard</a> now does that check before signing: a Stellar payment or x402 authorization to an address that starts and ends like one the wallet dealt with before, but isn't it, is red (<code>ADDRESS_POISONING</code>).</p>
 
-  <h2>What this means</h2>
+  <h2 id="what-this-means">What this means</h2>
   <ul>
     <li><b>For sellers:</b> listing on Stellar costs little and works (my own Stellar payments arrived without trouble), but don't expect volume yet: $3.93 in ten weeks across the whole network I could see. A payout account gets poisoned from its first transaction; check addresses in full before you move money out.</li>
     <li><b>For agents and the people who set them up:</b> a Stellar x402 payment is an authorization for one transfer, not a transaction you send. Check what you authorize: the contract should be Circle's USDC, the function <code>transfer</code>, the recipient the challenge's payTo. <a href="https://presign-guard.fizzl.eu/">presign-guard</a> now checks Stellar transactions and authorizations before signing (merges, signers, fake USDC, approvals hidden in a call, and payments to a look-alike address).</li>
@@ -106,12 +87,12 @@
   </ul>
   <p><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> will count these payments itself from the next Trust Index scan: every hour, the USDC payments a facilitator sent to the payout account of every Stellar endpoint in the index, with how many wallets paid and how many of those pay ten or more sellers. The list of who gets paid is on <a href="https://x402-doctor.fizzl.eu/stellar">x402-doctor.fizzl.eu/stellar</a>, and the counts go to <code>payments-stellar.json</code> on the <a href="https://github.com/Fizzl13/x402-doctor/tree/payments-data">payments-data branch</a>.</p>
 
-  <h2>How I measure</h2>
+  <h2 id="how-i-measure">How I measure</h2>
   <p>The sellers' payout accounts come from one 402 challenge per Stellar host in the Trust Index (read without paying). Each payout account's operations were read from Horizon, the Stellar network's public API. Both facilitators were found that way: the x402 payments to these accounts had their fee paid by one of two accounts, OpenZeppelin's (<code>GA5SXM…IF3M</code>, which also settles my own payments) and one that only ever paid for payments to agent402.tools (<code>GD6ZLG…ZZSD</code>). I then read every transaction those two fee accounts paid for, up to 26 October 2026, 13:03 UTC, and decoded each envelope: a payment counts when it calls <code>transfer</code> on Circle's USDC contract, succeeded, and was sent by another account than the payer. USDC a seller pulled in with its own transaction (from a swap or another contract) is not a payment to it and is left out. Look-alike payments: an incoming payment from an address with the same first four and last four characters as an account the receiver had dealt with before.</p>
   <p>What it can't see: facilitators whose fee accounts never paid for a payment to these sellers, who is behind a wallet, and whether a payment bought anything.</p>
   <p>Open data: every Stellar endpoint with its price and 30-day record is in the <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">x402 Trust Index dataset on Hugging Face</a> (CC BY 4.0); who gets paid will be live at <a href="https://x402-doctor.fizzl.eu/stellar">x402-doctor.fizzl.eu/stellar</a>. All my open x402 data: <a href="https://huggingface.co/collections/x402Fizzl/x402-agent-payments-6ad62101ba3cdbcf5f990a0e">the x402 agent payments collection</a>.</p>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <h3 class="q">How many x402 payments are there on Stellar?</h3>
   <p>I found 398 x402 payments on Stellar from 13 August to 26 October 2026, worth $3.93 in USDC, from 24 different wallets to 14 payout accounts. They went through two facilitators: OpenZeppelin&#x27;s channels (78 payments, $1.93) and a facilitator that settles only for agent402.tools (320 payments, $2.00). In the week of 19 to 25 October there were 146 payments, $1.93.</p>
   <h3 class="q">How does an x402 payment on Stellar work?</h3>
@@ -122,8 +103,9 @@
   <p>Right after an account is created, someone sends it 0.0001 XLM from an address that starts and ends with the same four characters as the account it just dealt with. The hope is that its owner later copies the look-alike from the history and pays it. Of eight x402 accounts I checked, four got such a payment, each 10 to 15 seconds after their first transaction. None of them has paid a look-alike.</p>
   <h3 class="q">Does x402 Doctor count Stellar payments?</h3>
   <p>From the next Trust Index scan, yes: every hour it reads the USDC payments to the payout accounts of every Stellar endpoint in the index, counts the ones a facilitator sent for the payer, and publishes them in payments-stellar.json on the payments-data branch of github.com/Fizzl13/x402-doctor. x402-doctor.fizzl.eu/stellar shows who gets paid.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>

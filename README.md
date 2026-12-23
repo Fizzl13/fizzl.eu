@@ -16,6 +16,7 @@ Plain static files, no build step:
 | `menu.js` | the menu: the "More" group on a wide screen; at 960px and below all links (marked `data-menu`) fold into a menu button |
 | `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
 | `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
+| `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
 | `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |
 
 The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.jpg`; both are rendered from `video/` (see its README).

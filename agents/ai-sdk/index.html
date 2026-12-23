@@ -17,37 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
-.doc pre code{font-size:13.5px;line-height:1.6}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
+<link rel="stylesheet" href="../../doc.css?v=1">
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a class="on" aria-current="page" href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#install">Install</a></li><li><a href="#try-it-without-a-wallet">Try it without a wallet</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#buy">Buy live data (opt-in)</a></li><li><a href="#pay">Pay any x402 API, with code deciding (opt-in)</a></li><li><a href="#the-full-checks-pay-per-call-over">The full checks: pay per call over x402</a></li><li><a href="#or-prepaid-credits">Or prepaid credits</a></li><li><a href="#options">Options</a></li><li><a href="#more">More</a></li></ol></div>
 <main class="doc">
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Vercel AI SDK</div>
+  <div class="ag-pill">Vercel AI SDK</div>
   <h1>Safety checks for <span>AI SDK agents</span> that pay</h1>
   <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent nine tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7. Two opt-in tools spend: one buys live data through Fizzl Buy (<a href="#buy">below</a>), and <code>pay_api</code> pays any x402 API with code deciding (<a href="#pay">below</a>).</p>
 
-  <h2>Install</h2>
+  <h2 id="install">Install</h2>
 <pre><code>npm install presign-guard-ai-sdk ai zod</code></pre>
 
-  <h2>Try it without a wallet</h2>
+  <h2 id="try-it-without-a-wallet">Try it without a wallet</h2>
   <p>With no payment set up, the token, signing, Solana, Algorand, message and endpoint checks answer with the free quick check: the verdict only, a few per hour, marked <code>free: true</code>.</p>
 <pre><code>import { generateText, isStepCount } from 'ai';
 import { fizzlTools } from 'presign-guard-ai-sdk';
@@ -63,7 +49,7 @@ const { text } = await generateText({
 
 console.log(text);</code></pre>
 
-  <h2>The tools</h2>
+  <h2 id="the-tools">The tools</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>What it checks</th><th>Full check</th><th>Free quick check</th></tr>
     <tr><td><code>check_before_signing</code></td><td>A transaction, token approval or signature (permit, Permit2, Seaport) before signing: drainers, unlimited approvals, look-alike tokens. Green / orange / red with reasons.</td><td>$0.01</td><td>verdict only</td></tr>
@@ -108,7 +94,7 @@ const safeFetch = createSafeFetch({
 const tools = fizzlTools({ safeFetch }); // add fetch: pay (see below) to pay for the full checks too</code></pre>
   <p><code>pay_api</code> is only there with <code>safeFetch</code>; with a plain paying fetch the model would decide what to pay. A refusal comes back to the model as <code>not_paid</code> with the reason, so the agent can tell its user. Why code and not the model: in my wallet exam the same model scored 65 on its own and 96 when code decided the payment (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the sittings</a>).</p>
 
-  <h2>The full checks: pay per call over x402</h2>
+  <h2 id="the-full-checks-pay-per-call-over">The full checks: pay per call over x402</h2>
   <p>Give the tools an x402-paying fetch. The agent pays each check in USDC on Base or Solana from its own wallet (register <code>ExactSvmScheme</code> from <code>@x402/svm</code> for Solana).</p>
 <pre><code>import { generateText, isStepCount } from 'ai';
 import { wrapFetchWithPayment, x402Client } from '@x402/fetch';
@@ -130,11 +116,11 @@ const { text } = await generateText({
   stopWhen: isStepCount(8),
 });</code></pre>
 
-  <h2>Or prepaid credits</h2>
+  <h2 id="or-prepaid-credits">Or prepaid credits</h2>
   <p>Buy a pack once (<a href="https://presign-guard.fizzl.eu/v1/credits" target="_blank" rel="noopener">presign-guard</a>: 100 checks for $0.80; <a href="https://x402-doctor.fizzl.eu/api/v1/credits" target="_blank" rel="noopener">x402 Doctor</a>: 1000 preflights for $0.80), then pass the keys:</p>
 <pre><code>fizzlTools({ creditKeys: { presign: process.env.PRESIGN_CREDIT_KEY, doctor: process.env.DOCTOR_CREDIT_KEY } });</code></pre>
 
-  <h2>Options</h2>
+  <h2 id="options">Options</h2>
   <div class="tbl"><table>
     <tr><th>Option</th><th>Default</th><th></th></tr>
     <tr><td><code>fetch</code></td><td>global fetch</td><td>An x402-paying fetch, or plain fetch with credit keys</td></tr>
@@ -146,7 +132,7 @@ const { text } = await generateText({
     <tr><td><code>timeoutMs</code></td><td>30000</td><td>Per check</td></tr>
   </table></div>
 
-  <h2>More</h2>
+  <h2 id="more">More</h2>
   <ul>
     <li><a href="https://www.npmjs.com/package/presign-guard-ai-sdk" target="_blank" rel="noopener">npm: presign-guard-ai-sdk</a> · <a href="https://github.com/Fizzl13/x402-examples/tree/main/ai-sdk-guard" target="_blank" rel="noopener">source on GitHub</a></li>
     <li>Python and LangChain: <a href="https://pypi.org/project/fizzl/" target="_blank" rel="noopener">pip install fizzl</a></li>
@@ -154,6 +140,7 @@ const { text } = await generateText({
     <li>Want the wallet to stop the agent itself, not just tell the model? <a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a></li>
   </ul>
 </main>
+</div>
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>

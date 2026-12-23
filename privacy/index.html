@@ -11,40 +11,27 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../style.css?v=30">
+<link rel="stylesheet" href="../doc.css?v=1">
 <style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
-.doc pre code{font-size:13.5px;line-height:1.6}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-.doc p{margin:0 0 14px}
-.doc td strong{color:inherit}
+@media(max-width:640px){.doc td:first-child{min-width:15em}.doc td:nth-child(2){min-width:12em}}
 </style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#1-who-is-responsible">1. Who is responsible</a></li><li><a href="#2-what-we-process-and-why">2. What we process, and why</a></li><li><a href="#3-cookies">3. Cookies</a></li><li><a href="#4-what-we-never-do">4. What we never do</a></li><li><a href="#5-who-helps-us-processors-and-services">5. Who helps us (processors and services we call)</a></li><li><a href="#6-the-blockchain-is-public">6. The blockchain is public</a></li><li><a href="#7-how-long-we-keep-it">7. How long we keep it</a></li><li><a href="#8-your-rights">8. Your rights</a></li><li><a href="#9-age">9. Age</a></li><li><a href="#10-changes">10. Changes</a></li></ol></div>
 <main class="doc">
   <h1>Privacy <span>statement</span></h1>
   <p>Fizzl's x402 services · last updated 22 December 2026</p>
   <p>This statement covers <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> (with its Trust Index), <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a> and <a href="https://buy.fizzl.eu/">Fizzl Buy</a>: their paid APIs, their MCP servers, their free checks and their web pages. The Fizzl Agent Wallet has <a href="https://wallet.fizzl.eu/privacy">its own statement</a>, which also covers the visit counter on the Fizzl websites.</p>
   <p>These services have no accounts. An agent or a person sends a request, pays for it per call (or not, for the free checks) and gets an answer. We keep little, and nothing that needs a name or an e-mail address.</p>
 
-  <h2>1. Who is responsible</h2>
+  <h2 id="1-who-is-responsible">1. Who is responsible</h2>
   <p>The controller is Frits Zwager, trading as Fizzl, the Netherlands. For anything about your data, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
 
-  <h2>2. What we process, and why</h2>
+  <h2 id="2-what-we-process-and-why">2. What we process, and why</h2>
   <div class="tbl"><table>
     <tr><th>Data</th><th>Why</th><th>Legal basis (GDPR)</th></tr>
     <tr><td><strong>Your request</strong>: what you send to be checked or answered. For example an endpoint URL, a token or wallet address, a transaction or signature to check, the sentence describing what your agent means to do (<code>intent</code>), the site asking for a signature (<code>origin</code>), a contract to explain, a market symbol, or what your agent needs (Fizzl Buy)</td><td>To give the answer you asked for. Answers may be cached in memory for up to 10 minutes, so the same question isn't worked out twice. With a payment id, a paid answer and the address (URL) you called are kept longer, so that you can fetch the answer again when it got lost</td><td>Contract (art. 6(1)(b))</td></tr>
@@ -58,13 +45,13 @@
   </table></div>
   <p>Please don't put personal data of other people in requests, intents or feedback.</p>
 
-  <h2>3. Cookies</h2>
+  <h2 id="3-cookies">3. Cookies</h2>
   <p>The APIs and MCP servers set no cookies. The services' own web pages load no analytics and no advertising scripts. The visit counter and the optional Google Analytics on fizzl.eu are described in <a href="https://wallet.fizzl.eu/privacy#website">the wallet statement</a>.</p>
 
-  <h2>4. What we never do</h2>
+  <h2 id="4-what-we-never-do">4. What we never do</h2>
   <p>We never ask for, see or store a private key or recovery phrase, and never hold your funds: your agent signs and pays itself. We don't sell or rent data, don't use it for advertising or profiling, and don't use it to train AI models.</p>
 
-  <h2>5. Who helps us (processors and services we call)</h2>
+  <h2 id="5-who-helps-us-processors-and-services">5. Who helps us (processors and services we call)</h2>
   <ul>
     <li><strong>Render</strong>: hosting. Render may keep server logs, including IP addresses, for a limited time.</li>
     <li><strong>GitHub</strong>: a private repository holds the usage records. Public repositories hold the open data: the Trust Index, the weekly spot-buy and delivery-check results.</li>
@@ -77,10 +64,10 @@
   </ul>
   <p>Render, GitHub, Upstash, Coinbase and Anthropic are based in the United States, and other providers may process data outside the European Economic Area too. Where that happens, it is under the safeguards these providers offer, such as the EU standard contractual clauses.</p>
 
-  <h2>6. The blockchain is public</h2>
+  <h2 id="6-the-blockchain-is-public">6. The blockchain is public</h2>
   <p>Payments happen on public blockchains (Base, Solana, Algorand, the XRP Ledger, Tempo). Your address, the amounts and the times are public there and permanent. Nobody, including us, can delete them.</p>
 
-  <h2>7. How long we keep it</h2>
+  <h2 id="7-how-long-we-keep-it">7. How long we keep it</h2>
   <div class="tbl"><table>
     <tr><th>Data</th><th>Kept</th></tr>
     <tr><td>Your request and the answer</td><td>Only while answering, plus at most 10 minutes in a memory cache. If your payment carries a payment id (x402's <code>payment-identifier</code>), that id, the paid answer and the address (URL) you called, with what you filled in there, are kept in memory for about 24 hours, so that you can usually fetch the answer again when it got lost (HTTP APIs only, not MCP). Fizzl Buy and Fizzl Pay also store the answer outside their memory for 24 hours, encrypted with a key made from that id; we don't store the id with it</td></tr>
@@ -91,15 +78,16 @@
     <tr><td>Records Dutch bookkeeping law requires</td><td>7 years</td></tr>
   </table></div>
 
-  <h2>8. Your rights</h2>
+  <h2 id="8-your-rights">8. Your rights</h2>
   <p>You have the right to access, correct and delete your data, to get it in a portable format, to object to processing based on legitimate interest, and to ask us to restrict processing. Because there are no accounts, tell us which wallet address or which request it is about, and write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>. We answer within one month. If you think we handle your data wrongly, you can complain to the Dutch data protection authority, the <a href="https://autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>. We'd appreciate hearing from you first.</p>
 
-  <h2>9. Age</h2>
+  <h2 id="9-age">9. Age</h2>
   <p>The services are not meant for anyone under 16.</p>
 
-  <h2>10. Changes</h2>
+  <h2 id="10-changes">10. Changes</h2>
   <p>If we change this statement in a way that matters, we update it here before it takes effect. The date at the top shows the current version. See also the <a href="/terms/">terms of use</a>.</p>
 </main>
+</div>
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>

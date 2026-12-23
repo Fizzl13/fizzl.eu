@@ -17,42 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "Who can freeze the money AI agents pay with? The stablecoins behind x402 (October 2026)", "description": "I read on chain who can freeze, mint, pause and upgrade every stablecoin x402 sellers ask for. On Base and 12 other EVM chains each power over USDC sits with a single key. On Solana, Algorand and Stellar the same USDC needs 2 of 4 signatures. USD1 and USD₮0 use 3-of-5 and 3-of-6 multisigs, RLUSD a 26-signer list.", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-stablecoin-controls-october-2026/", "about": ["x402", "AI agent payments", "stablecoins", "USDC", "RLUSD", "USD1", "USDT0", "multisig", "on-chain data"], "isBasedOn": ["https://x402-doctor.fizzl.eu/trust", "https://presign-guard.fizzl.eu/"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Circle freeze the USDC an AI agent holds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on every chain, as with any regulated stablecoin. What differs is how many signatures it takes. On Base and the other EVM chains I read in October 2026, USDC's blacklist and pause roles each sit with a single key. On Solana, Algorand and Stellar, freezing USDC takes 2 of 4 signatures."}}, {"@type": "Question", "name": "Who can upgrade USDC on Base?", "acceptedAnswer": {"@type": "Answer", "text": "The proxy admin of USDC's FiatToken proxy, which on 22 October 2026 was a plain account with no contract code: one key. The same holds for USDC on Polygon, Arbitrum, World Chain, Monad, HyperEVM, Avalanche, Optimism, Ethereum, Sei, Unichain, Sonic and Celo, and for EURC on Base. Upgrading replaces the code behind the token."}}, {"@type": "Question", "name": "Is a single key unsafe?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. An issuer like Circle can keep a key in hardware security modules behind its own approval process, and the chain can't show that. What the chain does show is that one signature is enough: no second party on chain has to agree, and there is no delay in which holders could react."}}, {"@type": "Question", "name": "How can an agent check who controls a token?", "acceptedAnswer": {"@type": "Answer", "text": "presign-guard's token verdict (GET https://presign-guard.fizzl.eu/v1/token, $0.01 over x402) reads it on chain for EVM tokens since 22 October 2026: who can upgrade, mint, pause or blacklist, and whether that is one key, a multisig (with its threshold), a timelock (with its delay) or renounced. An upgrade one key can make alone is orange, except on trust-list and well-known official tokens such as USDC."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:14px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-x402-sellers-ask-for">What x402 sellers ask for</a></li><li><a href="#who-holds-each-power">Who holds each power</a></li><li><a href="#one-usdc-two-ways-of-guarding-it">One USDC, two ways of guarding it</a></li><li><a href="#what-this-means">What this means</a></li><li><a href="#how-i-measured">How I measured</a></li><li><a href="#questions">Questions</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 data · October 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 data · October 2026</div>
   <h1>Who can freeze the money <span>AI agents pay with?</span></h1>
   <p class="meta">Frits Zwager, Fizzl · read on chain on 22 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live seller numbers</a></p>
 
@@ -65,7 +46,7 @@
     <div class="kpi"><b>59%</b><span>of sellers take nothing but USDC on EVM chains</span></div>
   </div>
 
-  <h2>What x402 sellers ask for</h2>
+  <h2 id="what-x402-sellers-ask-for">What x402 sellers ask for</h2>
   <p>On 22 October 2026, 2,756 sellers had at least one endpoint that answered a valid, payable x402 offer. 2,554 of them (93%) take payment on Base, and 1,629 (59%) take nothing but USDC on Circle's EVM chains. To see which coin each network's sellers ask for, I fetched one offer from each of 791 sellers, up to 40 per network:</p>
   <div class="tbl"><table>
     <tr><th>Network</th><th class="n">Sellers</th><th>What their offers ask for</th></tr>
@@ -80,7 +61,7 @@
     <tr><td>Stellar</td><td class="n">9</td><td>USDC</td></tr>
   </table></div>
 
-  <h2>Who holds each power</h2>
+  <h2 id="who-holds-each-power">Who holds each power</h2>
   <p>For each coin I read who can replace the code (upgrade), create new coins (mint), stop all transfers (pause), freeze single holders (blacklist or freeze), and appoint the others (owner). Then I looked at what kind of account each one is: a plain key, a multisig and how many signatures it needs, or a timelock and how long it waits.</p>
   <div class="tbl"><table>
     <tr><th>Coin and chains</th><th>Upgrade</th><th>Mint</th><th>Pause and freeze</th><th>Owner</th></tr>
@@ -94,18 +75,18 @@
   </table></div>
   <p>On Base, these are five different keys: one can upgrade the contract, one can pause it, one can blacklist holders, one owns it, and one owns the contract that decides who may mint. Each can act alone. Paxos's Global Dollar I could not read on Robinhood Chain itself; on Ethereum, its owner is a timelock with a 24-hour delay.</p>
 
-  <h2>One USDC, two ways of guarding it</h2>
+  <h2 id="one-usdc-two-ways-of-guarding-it">One USDC, two ways of guarding it</h2>
   <p>The striking part is not that USDC can be frozen. It is that the same issuer guards the same coin differently per chain. On Solana, Algorand and Stellar, freezing a holder or minting takes two of four signers. On Base and twelve other EVM chains, one key can freeze a holder, one can pause every transfer, and one can replace the code that defines everyone's balance. On those chains, no second party has to agree, and there is no delay in which holders could react.</p>
   <p>A single key on chain doesn't mean careless. Circle can keep each key in hardware security modules behind its own approval steps, and the chain can't show that. But an agent can't check it either. What it can check is the number of signatures, and on the chains where most x402 money moves, that number is one.</p>
 
-  <h2>What this means</h2>
+  <h2 id="what-this-means">What this means</h2>
   <ul>
     <li><b>For agents and the people who set them up:</b> paying in USDC means trusting Circle. That's fine, but keep the agent's wallet to a working balance, as you would with any hot wallet. Of all the coins in this list, the issuer can freeze every one.</li>
     <li><b>For other tokens:</b> the same check matters far more for a token nobody vouches for. If one key can upgrade a meme coin's contract, that key can change anyone's balance. From today, <a href="https://presign-guard.fizzl.eu/">presign-guard</a>'s token verdict reads this on chain for EVM tokens: who can upgrade, mint, pause or blacklist, and whether that is one key, a multisig with its threshold, a timelock with its delay, or renounced. An upgrade one key can make alone is orange, unless the token is on the trust list or a well-known official contract such as USDC.</li>
     <li><b>For sellers:</b> taking a second coin or chain costs little, and it gives a buyer whose USDC is frozen another way to pay. Today 59% of sellers take nothing but USDC on EVM chains.</li>
   </ul>
 
-  <h2>How I measured</h2>
+  <h2 id="how-i-measured">How I measured</h2>
   <p>Sellers are the hosts with at least one endpoint that answered a valid, payable x402 offer in the Trust Index scan of 22 October 2026, with testnets left out. For the coins per network I fetched one endpoint per seller, up to 40 sellers per network, and read the <code>asset</code> of each offer: 791 sellers answered.</p>
   <p>The controls were read on chain, read-only, on 22 October 2026:</p>
   <ul>
@@ -117,7 +98,7 @@
   </ul>
   <p>What the chain can't show: who holds each key, how it is stored, and what approvals an issuer runs before it signs.</p>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <h3 class="q">Can Circle freeze the USDC an AI agent holds?</h3>
   <p>Yes, on every chain, as with any regulated stablecoin. What differs is how many signatures it takes. On Base and the other EVM chains I read in October 2026, USDC's blacklist and pause roles each sit with a single key. On Solana, Algorand and Stellar, freezing USDC takes 2 of 4 signatures.</p>
   <h3 class="q">Who can upgrade USDC on Base?</h3>
@@ -126,8 +107,9 @@
   <p>Not by itself. An issuer like Circle can keep a key in hardware security modules behind its own approval process, and the chain can't show that. What the chain does show is that one signature is enough: no second party on chain has to agree, and there is no delay in which holders could react.</p>
   <h3 class="q">How can an agent check who controls a token?</h3>
   <p>presign-guard's token verdict (<code>GET https://presign-guard.fizzl.eu/v1/token</code>, $0.01 over x402) reads it on chain for EVM tokens since 22 October 2026: who can upgrade, mint, pause or blacklist, and whether that is one key, a multisig (with its threshold), a timelock (with its delay) or renounced. An upgrade one key can make alone is orange, except on trust-list and well-known official tokens such as USDC.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>

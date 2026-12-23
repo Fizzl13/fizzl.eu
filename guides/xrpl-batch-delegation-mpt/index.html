@@ -17,42 +17,30 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "TechArticle", "headline": "XRPL Batch, delegation, MPTs, vaults and loans: what an AI agent should check before signing (October 2026)", "description": "Three new transaction types are live on the XRP Ledger: Batch (several transactions under one signature), permission delegation (another account signs for yours) and Multi-Purpose Tokens. Two more are coming: vaults and loans. What each one can hide, what to check before an agent signs, and how presign-guard judges them.", "datePublished": "2026-10-20", "dateModified": "2026-10-20", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/xrpl-batch-delegation-mpt/", "about": ["XRP Ledger", "XRPL Batch", "XLS-56", "permission delegation", "XLS-75", "Multi-Purpose Tokens", "XLS-33", "Single Asset Vaults", "XLS-65", "Lending Protocol", "XLS-66", "AI agent wallets", "pre-sign checks"], "isBasedOn": ["https://xrpl.org/docs/references/protocol/transactions/types/batch", "https://xrpl.org/docs/references/protocol/transactions/types/delegateset", "https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/mptokenissuance", "https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/vault", "https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0065-single-asset-vault", "https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0066-lending-protocol", "https://github.com/Fizzl13/presign-guard"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an XRPL Batch transaction?", "acceptedAnswer": {"@type": "Answer", "text": "A Batch (XLS-56) wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag says what happens when one fails: all or nothing (tfAllOrNothing), only the first that succeeds (tfOnlyOne), until the first failure (tfUntilFailure), or each on its own (tfIndependent). Inner transactions of other accounts are signed by those accounts in BatchSigners."}}, {"@type": "Question", "name": "Can a Batch hide an account takeover?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A SetRegularKey, SignerListSet or AccountDelete can sit next to an ordinary payment inside one Batch. A wallet or agent that only reads the outer TransactionType sees \"Batch\". Check every inner transaction as if it were signed on its own; presign-guard does that and calls a new regular key for someone else red, with the place of the inner transaction in details.inner."}}, {"@type": "Question", "name": "What does DelegateSet do?", "acceptedAnswer": {"@type": "Answer", "text": "DelegateSet (XLS-75) lets another account, the delegate, sign certain transaction types for your account, with your funds, until you remove the permission. It takes up to 10 permissions: transaction types such as Payment, or granular ones such as TrustlineAuthorize. Account-level types (SetRegularKey, SignerListSet, AccountSet, AccountDelete) can't be delegated. An empty Permissions list removes them all."}}, {"@type": "Question", "name": "Is delegating Payment to another account safe?", "acceptedAnswer": {"@type": "Answer", "text": "Only to an account you control. A delegate with Payment, CheckCreate, EscrowCreate, a payment channel, OfferCreate or NFT offer permission can send your funds to itself without your signature. presign-guard calls those permissions red (XRPL_DELEGATE_FUNDS) and other permissions orange (XRPL_DELEGATE_SET)."}}, {"@type": "Question", "name": "What should I check before holding an MPT?", "acceptedAnswer": {"@type": "Answer", "text": "Opting in to a Multi-Purpose Token (MPTokenAuthorize) is like a trust line: look at what the issuer can do. Its issuance shows whether it can claw tokens back, whether it has locked them, and its transfer fee (up to 50%). A ticker of RLUSD from anyone but Ripple is a fake. A payment in an MPT fails when it is locked, when the issuer doesn't allow transfers between holders, or when the destination hasn't opted in."}}, {"@type": "Question", "name": "What should an agent check before depositing into an XRPL vault?", "acceptedAnswer": {"@type": "Answer", "text": "Whether the vault lends deposits out (loans are unsecured and the vault owner picks the borrowers), whether it is a fixed-term fund that locks the deposit until its redemption date, whether it carries a paper loss (LossUnrealized: deposits are priced at the full value, withdrawals at the value minus the loss), and what the issuer of its token can do. presign-guard reports these as XRPL_VAULT_LENDS, XRPL_VAULT_LOCKUP and XRPL_VAULT_PAPER_LOSS, all orange."}}, {"@type": "Question", "name": "What does an XRPL loan (LoanSet) really cost?", "acceptedAnswer": {"@type": "Answer", "text": "More than its InterestRate: the origination fee comes off the principal paid out, and a service fee is added to every payment. presign-guard shows the terms (what the borrower receives, the payments, the total repaid and the effective yearly rate) and flags a loan that costs more than 36% a year with its fees as XRPL_LOAN_COSTLY. Rates in a LoanSet are in 1/10 basis points: 18000 is 18%."}}, {"@type": "Question", "name": "Can I check an XRPL transaction for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the verdict only: presign-guard's MCP server (https://presign-guard.fizzl.eu/mcp) has a free tool, presign_quick_check, limited per hour, that takes {\"type\": \"xrpl\", \"tx\": {…}}. The full check with reasons, POST /v1/check or the presign_check tool, costs $0.01, paid over x402 in RLUSD on the XRP Ledger, USD₮0 on X Layer or USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Celo, Algorand or Stellar."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul,.doc ol{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
-.doc pre code{font-size:13px;line-height:1.55;white-space:pre}
-.doc a{color:var(--mint)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#batch-xls-56-read-every-inner-transaction">Batch (XLS-56): read every inner transaction</a></li><li><a href="#permission-delegation-xls-75-who-may-sign">Permission delegation (XLS-75): who may sign for you</a></li><li><a href="#mpts-xls-33-tokens-with-the-issuers">MPTs (XLS-33): tokens with the issuer's rules built in</a></li><li><a href="#vaults-and-loans-xls-65-xls-66">Vaults and loans (XLS-65, XLS-66): checked before they go live</a></li><li><a href="#how-an-agent-checks-a-transaction">How an agent checks a transaction</a></li><li><a href="#questions">Questions</a></li><li><a href="#links">Links</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent wallet guide · October 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">Agent wallet guide · October 2026</div>
   <h1>XRPL Batch, delegation, MPTs, vaults and loans: <span>what to check before signing.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 20 October 2026 · Batch, delegation and MPT examples run against the XRP Ledger mainnet</p>
 
   <p>Three amendments that change what one signature can do are now enabled on the XRP Ledger mainnet: <b>Batch</b> (several transactions under one signature), <b>permission delegation</b> (another account signs for yours) and <b>Multi-Purpose Tokens</b> (MPTs, a second kind of token next to trust lines). An AI agent that signs XRPL transactions, or a wallet that shows them to a person, has to read them differently now. A check that only looks at the outer <code>TransactionType</code> sees <i>Batch</i> and misses what is inside. Two more are on their way: <b>vaults</b> and <b>loans</b>, which RLUSD credit funds are being built on.</p>
   <p>This guide says what each one can hide, what to check before signing, and how <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, my pre-sign check for agents, judges them.</p>
 
-  <h2>Batch (XLS-56): read every inner transaction</h2>
+  <h2 id="batch-xls-56-read-every-inner-transaction">Batch (XLS-56): read every inner transaction</h2>
   <p>A Batch wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag decides what happens when one of them fails:</p>
   <ul>
     <li><code>tfAllOrNothing</code> (65536): all succeed, or none is applied.</li>
@@ -98,7 +86,7 @@
 }</code></pre>
   <p>A Batch of several accounts that isn't all-or-nothing is orange, <code>XRPL_BATCH_NOT_ATOMIC</code>, with the mode and the accounts.</p>
 
-  <h2>Permission delegation (XLS-75): who may sign for you</h2>
+  <h2 id="permission-delegation-xls-75-who-may-sign">Permission delegation (XLS-75): who may sign for you</h2>
   <p><code>DelegateSet</code> lets another account, the delegate, sign certain transaction types for yours, spending your funds, until you remove the permission. It takes up to 10 permissions in <code>Permissions</code>: transaction types such as <code>Payment</code>, or granular permissions such as <code>TrustlineAuthorize</code> or <code>AccountDomainSet</code>. The ledger refuses account-level types (<code>SetRegularKey</code>, <code>SignerListSet</code>, <code>AccountSet</code>, <code>AccountDelete</code>, <code>DelegateSet</code>, <code>Batch</code>), and an empty list removes every permission of that delegate.</p>
   <p><b>What it can hide.</b> A delegate needs no key of yours. With <code>Payment</code> it can pay itself; with <code>CheckCreate</code>, <code>EscrowCreate</code> or a payment channel it writes you a check, escrow or channel it can claim; with <code>OfferCreate</code> or an NFT offer it trades your funds against its own offer at any price. For an issuer, <code>PaymentMint</code> lets it create new tokens in your name.</p>
   <p><b>What to check.</b> Who the delegate is (and that it exists: otherwise the transaction fails), and whether any permission moves funds. Delegating those makes sense only to an account you control, such as your own agent's account with a small budget.</p>
@@ -113,13 +101,13 @@
   ]
 }</code></pre>
 
-  <h2>MPTs (XLS-33): tokens with the issuer's rules built in</h2>
+  <h2 id="mpts-xls-33-tokens-with-the-issuers">MPTs (XLS-33): tokens with the issuer's rules built in</h2>
   <p>A Multi-Purpose Token is issued once (<code>MPTokenIssuanceCreate</code>) with its rules as flags: whether the issuer can claw tokens back, lock them, require authorisation, and whether holders may transfer them to each other, plus a transfer fee of up to 50%. A holder opts in with <code>MPTokenAuthorize</code>. The issuance ID is 24 bytes: the issuer's sequence number and its account ID, so the issuer can be read from the ID itself. Its metadata (XLS-89) usually carries a ticker.</p>
   <p><b>What to check before opting in.</b> The same as for a trust line: can the issuer claw back, has it locked the token, what fee does it take, and does the issuance exist at all. A ticker of RLUSD from anyone but Ripple is a fake.</p>
   <p><b>What to check before paying in an MPT.</b> The payment fails when the issuer has locked the token or the destination's balance, when transfers between holders aren't allowed (only to and from the issuer), or when the destination hasn't opted in or isn't authorised.</p>
   <p>presign-guard reports these as <code>XRPL_ISSUER_CAN_CLAW_BACK</code>, <code>XRPL_ISSUER_FROZEN</code>, <code>XRPL_TRANSFER_FEE</code> and <code>XRPL_MPT_NOT_FOUND</code> for an opt-in; <code>XRPL_FAKE_RLUSD</code> (red) for a fake ticker; and <code>XRPL_MPT_LOCKED</code>, <code>XRPL_MPT_NOT_TRANSFERABLE</code>, <code>XRPL_DESTINATION_NO_MPTOKEN</code> and <code>XRPL_DESTINATION_NOT_AUTHORIZED</code> for a payment. Every issuer, delegate, signer and destination is also screened against the OFAC SDN list.</p>
 
-  <h2>Vaults and loans (XLS-65, XLS-66): checked before they go live</h2>
+  <h2 id="vaults-and-loans-xls-65-xls-66">Vaults and loans (XLS-65, XLS-66): checked before they go live</h2>
   <p>Two more amendments are in validator voting: <b>Single Asset Vaults</b> (XLS-65), pools that take deposits of one token and hand out shares, and the <b>Lending Protocol</b> (XLS-66), fixed-term loans paid out of a vault without collateral. On 20 October <code>SingleAssetVault</code> had 20 and <code>LendingProtocol</code> 18 of the 25 validator votes needed; an amendment goes live after it has held that majority for two weeks. <a href="https://clearpool.finance/governance">Clearpool</a>'s RLUSD credit fund with Ripple and Cicada Partners is being built on them, tested on devnet for now. presign-guard already judges both, so an agent is covered from the first day.</p>
   <p><b>How it works.</b> A vault owner creates a vault for one asset. Depositors send <code>VaultDeposit</code> and get shares, an MPT; <code>VaultWithdraw</code> turns shares back into the asset. The owner can attach a loan broker and lend the vault's assets out: a <code>LoanSet</code>, signed by both the broker's owner and the borrower, pays the principal minus the origination fee to the borrower, who repays in fixed installments with <code>LoanPay</code>. If the borrower stops paying, the broker defaults the loan after the grace period: its first-loss capital covers part, the depositors take the rest. A closed-ended vault is a fixed-term fund: it takes deposits until its subscription date and allows no withdrawals until its redemption date.</p>
   <p><b>What a deposit can hide.</b></p>
@@ -170,13 +158,13 @@
 }</code></pre>
   <p>The vault owner, lender and borrower are screened against the OFAC SDN list like every other party.</p>
 
-  <h2>How an agent checks a transaction</h2>
+  <h2 id="how-an-agent-checks-a-transaction">How an agent checks a transaction</h2>
   <p><b>Free, verdict only.</b> Add presign-guard's MCP server to your agent and call <code>presign_quick_check</code> with <code>{"type": "xrpl", "tx": {…}}</code>. For Claude Code:</p>
 <pre><code>claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp</code></pre>
   <p><b>With the reasons, $0.01.</b> <code>presign_check</code> over MCP, or <code>POST https://presign-guard.fizzl.eu/v1/check</code> with the body above. It answers 402 Payment Required first; an x402 client pays $0.01 in RLUSD on the XRP Ledger, in USD₮0 on X Layer, or in USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Celo, Algorand or Stellar, and gets the verdict. A failed check is never charged and never comes back green. Sign only on green; on orange, read the reasons first; on red, don't sign.</p>
   <p>For agents that pay with their own wallet, <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a> and the MCP server <a href="https://www.npmjs.com/package/presign-guard-wallet-mcp">presign-guard-wallet-mcp</a> run the check before every signature on their own.</p>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <h3 class="q">What is an XRPL Batch transaction?</h3>
   <p>A Batch (XLS-56) wraps 2 to 8 transactions, the inner transactions, under one signature. A mode flag says what happens when one fails: all or nothing (tfAllOrNothing), only the first that succeeds (tfOnlyOne), until the first failure (tfUntilFailure), or each on its own (tfIndependent). Inner transactions of other accounts are signed by those accounts in BatchSigners.</p>
   <h3 class="q">Can a Batch hide an account takeover?</h3>
@@ -194,15 +182,16 @@
   <h3 class="q">Can I check an XRPL transaction for free?</h3>
   <p>Yes, the verdict only: presign-guard&#x27;s MCP server (https://presign-guard.fizzl.eu/mcp) has a free tool, presign_quick_check, limited per hour, that takes {&quot;type&quot;: &quot;xrpl&quot;, &quot;tx&quot;: {…}}. The full check with reasons, POST /v1/check or the presign_check tool, costs $0.01, paid over x402 in RLUSD on the XRP Ledger, USD₮0 on X Layer or USDC on Base, Solana, Monad, Polygon, Arbitrum, Avalanche, Celo, Algorand or Stellar.</p>
 
-  <h2>Links</h2>
+  <h2 id="links">Links</h2>
   <ul>
     <li>xrpl.org: <a href="https://xrpl.org/docs/references/protocol/transactions/types/batch">Batch</a>, <a href="https://xrpl.org/docs/references/protocol/transactions/types/delegateset">DelegateSet</a>, <a href="https://xrpl.org/docs/references/protocol/data-types/permission-values">permission values</a>, <a href="https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/mptokenissuance">MPTokenIssuance</a>, <a href="https://xrpl.org/docs/references/protocol/ledger-data/ledger-entry-types/vault">Vault</a></li>
     <li>The specifications: <a href="https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0065-single-asset-vault">XLS-65 Single Asset Vault</a> and <a href="https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0066-lending-protocol">XLS-66 Lending Protocol</a></li>
     <li><a href="https://github.com/Fizzl13/presign-guard#xrp-ledger-transactions">presign-guard on GitHub</a>: every XRPL reason code</li>
     <li><a href="https://fizzl.eu/agents/">Fizzl for agents</a>: the wallet and checks for Base, Solana, the XRP Ledger, Algorand and Tempo</li>
   </ul>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
