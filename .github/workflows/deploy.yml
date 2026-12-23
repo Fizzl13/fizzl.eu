@@ -69,7 +69,9 @@ jobs:
           lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
             set sftp:auto-confirm yes; set cmd:fail-exit no; set net:max-retries 2;
             cd '${SITE_DIR:-/}'; get .htaccess -o _backup/.htaccess; bye" || true
-          if [ -f _backup/.htaccess ]; then echo "Server .htaccess found ($(wc -l < _backup/.htaccess) lines):"; cat _backup/.htaccess; else echo "No .htaccess on the server yet."; : > _backup/.htaccess; fi
+          # The server has one. Without it the previous rules can't go back later, so stop before anything is uploaded.
+          [ -s _backup/.htaccess ] || { echo "::error::Could not read the server's .htaccess; nothing uploaded."; exit 1; }
+          echo "Server .htaccess found ($(wc -l < _backup/.htaccess) lines):"; cat _backup/.htaccess
           sed '/^# BEGIN fizzl.eu deploy/,/^# END fizzl.eu deploy/d' _backup/.htaccess > _site/.htaccess
           [ -s _site/.htaccess ] && echo >> _site/.htaccess
           cat .htaccess >> _site/.htaccess
@@ -84,12 +86,12 @@ jobs:
         run: |
           test -n "$HOST" && test -n "$USER_NAME" && test -n "$LFTP_PASSWORD" || { echo "::error::Set the STRATO_SFTP_* repository secrets first."; exit 1; }
           # The order matters, and it stops when a part fails:
-          # 1. The scripts and styles with a hash in their name. Only the ones that aren't there yet, and under another
-          #    name until they are complete: browsers keep these for a year, so nobody may ever get half a file. Old
-          #    ones stay on the server: they are small, and a page that is still open may ask for them.
+          # 1. The scripts and styles with a hash in their name, only the ones that aren't there yet. Old ones stay on
+          #    the server: they are small, and a page that is still open may ask for them.
           # 2. Everything else but the pages, .htaccess too. Then a check of 1 (next step).
-          # 3. The pages, when all they ask for is there: Strato keeps a "not found" for days. For the same reason files
-          #    are overwritten in place instead of removed first.
+          # 3. The pages, when all they ask for is there: Strato keeps a "not found" for days.
+          # Every file goes up under a temporary name and takes its place when it is complete (use-temp-file), so a
+          # visitor, or a connection that drops, never leaves half a file.
           lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 2;
@@ -98,22 +100,28 @@ jobs:
             set xfer:make-backup no;
             set xfer:use-temp-file yes;
             mirror --reverse --only-missing --verbose --parallel=3 _hashed/_site '${SITE_DIR:-/}';
-            set xfer:use-temp-file no;
-            mirror --reverse --overwrite --verbose --parallel=3 --exclude-glob '*.html' _site '${SITE_DIR:-/}';
-            bye"
+            mirror --reverse --verbose --parallel=3 --exclude-glob '*.html' _site '${SITE_DIR:-/}';
+            bye" || { echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; exit 1; } # .htaccess may be up already, unchecked
 
       - name: Check the compressed scripts and styles
         run: |
-          # A browser that takes gzip and one that doesn't must both end up with the same style, at the very address the
-          # pages ask for (Strato keeps copies of its own). If not, the previous .htaccess goes back (last step) and the
-          # pages stay the old ones.
+          # A browser that takes gzip and one that doesn't must both end up with the same style and script, with the right
+          # type, at the very address the pages ask for (Strato keeps copies of its own). If not, the previous .htaccess
+          # goes back (last step) and the pages stay the old ones.
           sleep 3
-          css=$(cd _hashed/_site && ls style.*.css); want=$(sha256sum "_hashed/_site/$css" | cut -d' ' -f1); fail=0
-          for how in --compressed --no-compressed --no-compressed --compressed; do
-            got=$(curl -fsS $how "https://fizzl.eu/$css" | sha256sum | cut -d' ' -f1 || true)
-            if [ "$got" = "$want" ]; then echo "OK   $css $how"; else echo "::error::fizzl.eu/$css $how is not the style in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
+          fail=0
+          for f in $(cd _hashed/_site && ls style.*.css menu.*.js); do
+            want=$(sha256sum < "_hashed/_site/$f")
+            for how in --compressed --no-compressed --no-compressed --compressed; do
+              : > _got
+              type=$(curl -fsS -m 30 --retry 3 --retry-all-errors --retry-delay 2 $how -o _got -w '%{content_type}' "https://fizzl.eu/$f" || true)
+              case "$f $type" in *.css\ text/css*|*.js\ *javascript*) ;; *) type=wrong;; esac
+              if [ "$(sha256sum < _got)" = "$want" ] && [ "$type" != wrong ]; then echo "OK   $f $how"; else echo "::error::fizzl.eu/$f $how is not the file in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
+            done
+            head=$(curl -sS -m 30 -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/$f" | tr -d '\r' | grep -iE '^(content-encoding|content-length|content-type|cache-control|vary):' | tr '\n' ' ' || true)
+            echo "     $head"
+            case "$head" in *gzip*) ;; *) echo "::warning::fizzl.eu/$f is served, but not compressed";; esac
           done
-          curl -sS -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/$css" | tr -d '\r' | grep -iE '^(content-encoding|content-length|cache-control|vary):' || true
           exit $fail
 
       - name: Upload the pages over SFTP
@@ -129,7 +137,8 @@ jobs:
             set net:timeout 30;
             set cmd:fail-exit yes;
             set xfer:make-backup no;
-            mirror --reverse --overwrite --verbose --parallel=3 --include-glob '*.html' _site '${SITE_DIR:-/}';
+            set xfer:use-temp-file yes;
+            mirror --reverse --verbose --parallel=3 --include-glob '*.html' _site '${SITE_DIR:-/}';
             bye"
 
       - name: Check that fizzl.eu serves the new files
@@ -171,12 +180,7 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
           SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
         run: |
-          if [ -s _backup/.htaccess ]; then
-            lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; put _backup/.htaccess -o .htaccess; bye"
-            echo "Restored the previous .htaccess."
-          else
-            lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; rm .htaccess; bye"
-            echo "Removed the new .htaccess (there was none before)."
-          fi
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; set xfer:use-temp-file yes; put _backup/.htaccess -o .htaccess; bye"
+          echo "Restored the previous .htaccess."
           sleep 3
           echo "https://fizzl.eu now -> $(curl -s -o /dev/null -w '%{http_code}' https://fizzl.eu/)"
