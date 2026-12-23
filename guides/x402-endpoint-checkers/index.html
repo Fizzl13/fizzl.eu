@@ -17,41 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "Tools to check an x402 endpoint before an AI agent pays, compared (December 2026)", "datePublished": "2026-10-18", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/x402-endpoint-checkers/", "about": ["x402", "x402 validator", "AI agent payments", "HTTP 402 Payment Required"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best tool to check an x402 endpoint before an AI agent pays?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the question. For a well-formed 402, use a conformance check such as x402lint or x402 Doctor's free web check; for listing in the CDP Bazaar, Coinbase's free validate API; for whether it is safe to pay, a preflight such as x402 Doctor ($0.001, go, caution or no_go), x402station ($0.001), 402xAgent's spot check (5 free a day, then $0.02, pay, skip or recheck) or Settled (free up to 300 checks a day); for whether the seller delivers, a delivery record such as x402 Doctor's Trust Index, Settled or Cortx. Agents should combine a risk check with their own hard limits on price, asset and payee."}}, {"@type": "Question", "name": "Is there a free x402 endpoint validator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coinbase's CDP validate API is free and needs no key (POST https://api.cdp.coinbase.com/platform/v2/x402/validate), x402lint is a free MIT-licensed linter with a CLI, GitHub Action and MCP server, the x402 Seller Kit's endpoint checker is a free web tool, and x402 Doctor's web check at https://x402-doctor.fizzl.eu is free, with a CLI and GitHub Action for CI."}}, {"@type": "Question", "name": "How can an agent know that an x402 seller delivers after payment?", "acceptedAnswer": {"@type": "Answer", "text": "A valid 402 doesn't prove delivery. Use a record built from real purchases: x402 Doctor buys a random sample of payable endpoints every week and sells a $0.25 delivery check of a single endpoint, Settled makes paid test purchases of the endpoints it probes, and Cortx reports a paid-delivery percentage over 30 days."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#at-a-glance">At a glance</a></li><li><a href="#coinbase-cdp-validate">Coinbase CDP validate</a></li><li><a href="#x402lint">x402lint</a></li><li><a href="#x402-seller-kit-checker">x402 Seller Kit checker</a></li><li><a href="#x402station">x402station</a></li><li><a href="#402xagent-spot-check">402xAgent spot check</a></li><li><a href="#settled">Settled</a></li><li><a href="#cortx">Cortx</a></li><li><a href="#x402-doctor-mine">x402 Doctor (mine)</a></li><li><a href="#which-one-should-i-use">Which one should I use?</a></li><li><a href="#questions">Questions</a></li><li><a href="#how-i-compared">How I compared</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · December 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 guide · December 2026</div>
   <h1>Tools to check an x402 endpoint <span>before an AI agent pays, compared.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked 18 October 2026, updated 16 December 2026 (402xAgent added) · I make one of these tools (x402 Doctor), so read the comparison with that in mind</p>
 
@@ -62,7 +44,7 @@
     <li><b>Does the seller deliver?</b> When someone actually pays, does an answer come back?</li>
   </ul>
 
-  <h2>At a glance</h2>
+  <h2 id="at-a-glance">At a glance</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>Answers</th><th>Cost</th><th>How you use it</th></tr>
     <tr><td><a href="https://docs.cdp.coinbase.com/x402/validate-endpoint">Coinbase CDP validate</a></td><td>Well-formed, and ready for the CDP Bazaar</td><td>Free, no API key</td><td>HTTP API</td></tr>
@@ -75,35 +57,35 @@
     <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (mine)</td><td>All three: well-formed, safe to pay, and delivery history</td><td>Free check; preflight $0.001</td><td>Web, CLI, GitHub Action, HTTP API, MCP server</td></tr>
   </table></div>
 
-  <h2>Coinbase CDP validate</h2>
+  <h2 id="coinbase-cdp-validate">Coinbase CDP validate</h2>
   <p>Coinbase's own check, free and without an API key: <code>POST https://api.cdp.coinbase.com/platform/v2/x402/validate</code> with the endpoint and method. It tests that the endpoint is reachable, answers 402, advertises a valid Bazaar extension block and meets the CDP facilitator's requirements for indexing. A pass doesn't guarantee a listing, because the Bazaar also screens the metadata text.</p>
   <p><b>Best for:</b> sellers who want their route listed in the CDP Bazaar, where Coinbase's agents look for services. It does not judge whether a buyer should pay.</p>
 
-  <h2>x402lint</h2>
+  <h2 id="x402lint">x402lint</h2>
   <p>An open-source (MIT) conformance linter, version 0.5.2. It checks the status code, the v1 or v2 wire format, whether the challenge decodes, and each <code>accepts</code> entry: required fields, known schemes, network names, positive integer amounts, valid EVM addresses for the asset and payee, and the EIP-712 domain. It runs as a CLI, a GitHub Action and an MCP server. Its <code>pay</code> and <code>roundtrip</code> commands can sign and, with a funded key, settle a real payment.</p>
   <p><b>Best for:</b> sellers who want a strict format check in CI.</p>
 
-  <h2>x402 Seller Kit checker</h2>
+  <h2 id="x402-seller-kit-checker">x402 Seller Kit checker</h2>
   <p>A free web checker from the x402 Seller Kit (the kit itself is a paid guide). Paste a URL and it requests it the way an x402 client or directory crawler would, then grades the 402: status, the <code>PAYMENT-REQUIRED</code> header, network, USDC asset, amount units, the payTo checksum, the EIP-712 domain against the token contract, CORS, HEAD and discovery metadata. The result can be copied as a JSON report, and it is also listed as an MCP server with one read-only tool, <code>check_x402_endpoint</code>. It never pays.</p>
   <p><b>Best for:</b> sellers who want a quick, readable format check without installing anything.</p>
 
-  <h2>x402station</h2>
+  <h2 id="x402station">x402station</h2>
   <p>A paid preflight for agents: $0.001 per check, before signing the payment. It probes endpoints over time and flags risks such as decoys, dead or "zombie" endpoints, extreme or suspicious prices and endpoints with no history, plus a deeper forensics report and a list of flagged endpoints. It comes as an API and as the MCP server <code>x402station-mcp</code>, which needs a funded wallet key to pay.</p>
   <p><b>Best for:</b> agents that want a risk signal from an outside observer before paying.</p>
 
-  <h2>402xAgent spot check</h2>
+  <h2 id="402xagent-spot-check">402xAgent spot check</h2>
   <p>One unpaid probe of the endpoint before your agent pays: <code>GET https://api.402xagent.com/v1/products/endpoint-spot-check?url=&lt;endpoint&gt;</code> reads the live 402 terms (price, payTo, network, asset), compares them with the listing and answers pay, skip or recheck, with an ed25519-signed receipt you can verify offline. Five checks a day are free without a wallet; after that $0.02 a check, paid in USDC on Base or Solana. It reads targets on Base and Solana, and the probe never pays the target. The npm package <code>x402-spotcheck</code> (<code>spotCheckFetch</code>, used with <code>@x402/fetch</code>) can stop a skip before your client signs. Checked 16 December 2026 from 402xagent.com and its docs.</p>
   <p><b>Best for:</b> agents on Base or Solana that want a pay-or-skip answer wired into their fetch.</p>
 
-  <h2>Settled</h2>
+  <h2 id="settled">Settled</h2>
   <p>Measured evidence about sellers: it probes every endpoint listed with the four public facilitators, makes real paid test purchases, reads payouts on Base, and adds the seller's claim and ERC-8004 identity where there is one. Agents can check an endpoint for free up to 300 times a day (over MCP or <code>/v1/free/check</code>), or buy a $0.05 day pass for the paid routes. The MIT-licensed npm package <code>settled-x402</code> (0.3.0) wraps an x402 client so that each quote is checked before it is signed: it stops a payment whose payTo isn't the one Settled's own probe sees, or an endpoint with evidence against it.</p>
   <p><b>Best for:</b> agents that want a guard in code that blocks a bad quote before signing.</p>
 
-  <h2>Cortx</h2>
+  <h2 id="cortx">Cortx</h2>
   <p>A reliability signal, published as an agent skill by BankrBot. A free API returns a 30-day reliability record per service across seven failure stages: availability, payment terms, price, signing, delivery after payment, JSON parsing and schema. It reports a status and a paid-delivery percentage, and it never authorises a payment itself; the agent's own limits decide.</p>
   <p><b>Best for:</b> agents that care most about whether a service delivers after payment.</p>
 
-  <h2>x402 Doctor (mine)</h2>
+  <h2 id="x402-doctor-mine">x402 Doctor (mine)</h2>
   <p>Checks an endpoint the way a paying agent would, on Base and other EVM chains, Solana, the XRP Ledger, Algorand, Stellar and Circle's Arc, and MPP challenges.</p>
   <ul>
     <li><b>Free:</b> the <a href="https://x402-doctor.fizzl.eu">web check</a> (every check with a fix hint), <code>npx github:Fizzl13/x402-doctor &lt;url&gt;</code> and a GitHub Action for CI, the MCP tool <code>x402_quick_check</code>, and each endpoint's 30-day record from a daily scan of about 42,000 paid endpoints.</li>
@@ -112,24 +94,25 @@
   </ul>
   <p><b>Best for:</b> one tool for both sides, on more networks than EVM alone.</p>
 
-  <h2>Which one should I use?</h2>
+  <h2 id="which-one-should-i-use">Which one should I use?</h2>
   <ul>
     <li><b>You sell an x402 API:</b> run a format check in CI (x402lint or Doctor's GitHub Action) or a quick one on the web (the Seller Kit checker or Doctor's web check), then Coinbase's validate if you want to be in the CDP Bazaar. Doctor's free web check also shows problems on non-EVM networks, such as a Stellar asset given as text or a missing Algorand opt-in.</li>
     <li><b>You build an agent that pays:</b> combine a risk check before paying (Doctor's preflight, x402station, 402xAgent's spot check, or Settled's guard in code) with a delivery record (Doctor's Trust Index, Settled or Cortx), and keep your own hard limits on price, asset and payee in the wallet. An "unknown" verdict means there is no history yet, not that the endpoint is safe. Then check what your agent signs (<a href="/guides/check-before-agent-signs/">pre-sign checks, compared</a>), keep a limit in the wallet (<a href="/guides/agent-wallet-daily-limit-approval/">agent wallets with a daily limit and your approval</a>), or let a service do the buying (<a href="/guides/buy-any-x402-api-check-answer/">buying services that check the answer</a>).</li>
   </ul>
 
-  <h2>Questions</h2>
-  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">What is the best tool to check an x402 endpoint before an AI agent pays?</h3>
+  <h2 id="questions">Questions</h2>
+  <h3 class="q">What is the best tool to check an x402 endpoint before an AI agent pays?</h3>
   <p>It depends on the question. For a well-formed 402, use a conformance check such as x402lint or x402 Doctor's free web check; for listing in the CDP Bazaar, Coinbase's free validate API; for whether it is safe to pay, a preflight such as x402 Doctor ($0.001, go, caution or no_go), x402station ($0.001), 402xAgent's spot check (5 free a day, then $0.02, pay, skip or recheck) or Settled (free up to 300 checks a day); for whether the seller delivers, a delivery record such as x402 Doctor's Trust Index, Settled or Cortx. Agents should combine a risk check with their own hard limits on price, asset and payee.</p>
-  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Is there a free x402 endpoint validator?</h3>
+  <h3 class="q">Is there a free x402 endpoint validator?</h3>
   <p>Yes. Coinbase's CDP validate API is free and needs no key (POST https://api.cdp.coinbase.com/platform/v2/x402/validate), x402lint is a free MIT-licensed linter with a CLI, GitHub Action and MCP server, the x402 Seller Kit's endpoint checker is a free web tool, and x402 Doctor's web check at https://x402-doctor.fizzl.eu is free, with a CLI and GitHub Action for CI.</p>
-  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">How can an agent know that an x402 seller delivers after payment?</h3>
+  <h3 class="q">How can an agent know that an x402 seller delivers after payment?</h3>
   <p>A valid 402 doesn't prove delivery. Use a record built from real purchases: x402 Doctor buys a random sample of payable endpoints every week and sells a $0.25 delivery check of a single endpoint, Settled makes paid test purchases of the endpoints it probes, and Cortx reports a paid-delivery percentage over 30 days.</p>
 
-  <h2>How I compared</h2>
+  <h2 id="how-i-compared">How I compared</h2>
   <p>From each tool's own documentation or listing on 18 October 2026, linked above; 402xAgent on 16 December 2026. I didn't run paid tests of the other tools. If something here is wrong or outdated, write to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and I'll fix it.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>

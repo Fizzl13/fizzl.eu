@@ -17,42 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "x402 on the XRP Ledger: the payment count fell 98%, the money went up (October 2026)", "description": "The XRPL AI Hub counts 14.6 million x402 payments. In late September there were 605,000 a day; since 18 October about 5,500. The dollars went the other way, from $240 to $1,000 a day: the biggest seller now settles many calls at once with Checks. 97% of the last day's money went to that one seller, and the payment counts of two others come from the same 105 wallets.", "datePublished": "2026-10-25", "dateModified": "2026-10-27", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-xrpl-october-2026/", "about": ["x402", "AI agent payments", "on-chain data", "XRP Ledger", "RLUSD", "XRPL AI Hub"], "isBasedOn": ["https://xrpl-ai.org/", "https://raw.githubusercontent.com/Fizzl13/x402-doctor/payments-data/payments-xrpl.json", "https://x402-doctor.fizzl.eu/trust"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many x402 payments are there on the XRP Ledger?", "acceptedAnswer": {"@type": "Answer", "text": "The XRPL AI Hub (xrpl-ai.org, run by t54 Labs) counted 14,583,808 x402 payments through the t54 facilitator by 25 October 2026, worth $31,126 since 13 July. Most of that count is history: 605,000 payments a day in late September, about 249,000 a day in early October, and about 5,500 a day from 18 to 24 October. Over the same weeks the money settled rose from about $240 to about $1,000 a day."}}, {"@type": "Question", "name": "Why did the number of x402 payments on the XRP Ledger fall?", "acceptedAnswer": {"@type": "Answer", "text": "The biggest seller, Heurist Inference Router, used to be paid per call, about a tenth of a cent each. It now settles with XRP Ledger Checks: the payer writes a Check and the seller cashes it, one ledger transaction for many calls. A payment counter then counts settlements, not calls. Heurist accounts for 10.4 million of the hub's 14.6 million payments."}}, {"@type": "Question", "name": "Who pays for x402 on the XRP Ledger?", "acceptedAnswer": {"@type": "Answer", "text": "Very few wallets. In the last 24 hours before 25 October 15:22 UTC, $858 of the $888 that the five busiest XRPL x402 sellers received went to Heurist Inference Router, cashed from Checks written by seven wallets the hub labels Claw Credit. AskSurf's and Heurist Mesh's payments came from the same 105 wallets in near-equal shares: one fleet, not 105 buyers."}}, {"@type": "Question", "name": "Does x402 Doctor count XRP Ledger payments?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since 25 October 2026 it reads, every hour, the x402 payments (Payments and cashed Checks with the t54 source tag) to the payout addresses of every XRPL AI Hub merchant and of every XRPL endpoint in its Trust Index, and publishes the counts in payments-xrpl.json on the payments-data branch of github.com/Fizzl13/x402-doctor. Its paid pre-payment check shows how many wallets paid a seller's XRPL address in the last 7 days."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc h3.q{font-size:17px;text-transform:none;margin:22px 0 6px}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}.doc table{font-size:14px}.doc th,.doc td{padding:8px 5px}.doc td.n,.doc th.n{white-space:normal}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#update-27-october-the-count-is-climbing">Update, 27 October: the count is climbing again, from the same 105 wallets</a></li><li><a href="#fewer-payments-more-money">Fewer payments, more money</a></li><li><a href="#one-seller-now-paid-with-checks">One seller, now paid with Checks</a></li><li><a href="#where-the-money-goes">Where the money goes</a></li><li><a href="#many-payments-one-fleet">Many payments, one fleet</a></li><li><a href="#what-this-means">What this means</a></li><li><a href="#how-i-measure">How I measure</a></li><li><a href="#questions">Questions</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 data · October 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 data · October 2026</div>
   <h1>x402 on the XRP Ledger: the payment count fell 98%, <span>the money went up.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · XRPL AI Hub data of 25 October 2026 and the ledger itself, 18–24 October · updated 27 October with x402 Doctor's own count · <a href="https://x402-doctor.fizzl.eu/xrpl">live numbers</a></p>
 
@@ -65,12 +46,12 @@
     <div class="kpi"><b>97%</b><span>of the last day's money went to one seller</span></div>
   </div>
 
-  <h2>Update, 27 October: the count is climbing again, from the same 105 wallets</h2>
+  <h2 id="update-27-october-the-count-is-climbing">Update, 27 October: the count is climbing again, from the same 105 wallets</h2>
   <p>Since 25 October x402 Doctor counts these payments itself, every hour. Its first full day, 26 October, had 20,429 x402 payments in RLUSD or USDC to 15 sellers, worth $1,191.30. On 27 October it had already counted 25,336 by late morning (UTC).</p>
   <p>Nearly all of that growth comes from one fleet. AskSurf, Heurist Mesh and Monid Tool Router are each paid by the same 105 wallets. On 26 October those three received 17,960 payments, 88% of the day's count, and $74.56, 6% of its money. AskSurf alone had 10,759, about nine times its daily average of 18 to 24 October, while its average payment fell from 3.7 cents to 0.6 cents. The money still went to Heurist Inference Router: $1,115.56 (94%), from 2,263 cashed Checks.</p>
   <p>So the XRP Ledger's x402 count may climb back toward its September highs. Read that with the same care as the fall: more payments from the same 105 wallets are not more buyers. The live numbers per seller, with how many different wallets pay each one, are at <a href="https://x402-doctor.fizzl.eu/xrpl">x402-doctor.fizzl.eu/xrpl</a>.</p>
 
-  <h2>Fewer payments, more money</h2>
+  <h2 id="fewer-payments-more-money">Fewer payments, more money</h2>
   <p>The hub publishes its count per three hours and the dollars settled per day. Three periods:</p>
   <div class="tbl"><table>
     <tr><th>Period</th><th class="n">Payments a day</th><th class="n">Dollars a day</th></tr>
@@ -80,11 +61,11 @@
   </table></div>
   <p>Between early and late October the payment count fell 98% and the money rose fourfold. The turn came in the night of 14 to 15 October: 180,610 payments on the 14th, 43,276 on the 15th, 8,344 on the 16th, and from the 17th onwards about $1,000 settled every day.</p>
 
-  <h2>One seller, now paid with Checks</h2>
+  <h2 id="one-seller-now-paid-with-checks">One seller, now paid with Checks</h2>
   <p>The cause is one seller. Heurist Inference Router, an AI model router, has 10.4 million of the hub's 14.6 million payments. Until 14 October it was paid per call: in any two minutes about a hundred different wallets each sent it a payment of a tenth of a cent or so (0.0005 to 0.0015 RLUSD). The first Checks show up late on 14 October, and from the early hours of the 15th it was paid only that way: seven wallets write XRP Ledger Checks of about $0.40 to $0.70 each, and Heurist cashes them. From 18 to 24 October that was 13,544 cashed Checks, about 1,900 a day, for $6,673: $953 a day. A Check is the XRP Ledger's cheque: one ledger transaction pays for many calls. The hub labels the payers "Claw Credit" and the settlements "Batch".</p>
   <p>Nothing is wrong with that. Settling in batches is cheaper for everyone, and the money is real. But a payment counter on the XRP Ledger now counts settlements, not calls, and the wallets on the ledger are no longer the agents but whoever writes the Checks. The drop from 249,000 to 5,500 payments a day is mostly one seller changing how it gets paid, not agents leaving.</p>
 
-  <h2>Where the money goes</h2>
+  <h2 id="where-the-money-goes">Where the money goes</h2>
   <p>The five busiest sellers in the 24 hours before 25 October, 15:22 UTC, by the hub's count:</p>
   <div class="tbl"><table>
     <tr><th>Seller</th><th class="n">Payments</th><th class="n">Dollars</th></tr>
@@ -96,11 +77,11 @@
   </table></div>
   <p>Of the $888 these five received, $858 (97%) went to Heurist Inference Router, from seven wallets. Over the whole week of 18 to 24 October it was $6,673 of the $7,021 the hub settled: 95%. The ranking by payments is a different list: AskSurf and Heurist Mesh had more payments than Heurist and almost none of the money.</p>
 
-  <h2>Many payments, one fleet</h2>
+  <h2 id="many-payments-one-fleet">Many payments, one fleet</h2>
   <p>On the ledger, AskSurf received 8,443 x402 payments from 18 to 24 October ($314.50) and Heurist Mesh 7,528 ($13.37). Each had 105 paying wallets, and they are the same 105 wallets. The payments are spread almost evenly over them: no wallet made more than 2% of either seller's payments (the busiest three made 125, 114 and 112 of AskSurf's 8,443, and 143, 143 and 140 of Heurist Mesh's 7,528). That is one uniform fleet of agents, not 105 independent buyers, let alone 210.</p>
   <p>I see the same from the seller's side. Fizzl's 20 payments in that last day came from two wallets. One made 19 purchases from Fizzl Buy, 18 of them within 15 minutes, each looking like a new visitor, and pays many other hub sellers in the same way. The other is a trust-scoring vendor that pays one x402 Doctor check a day on its own endpoint. Both are welcome, and both are testing the ecosystem rather than buying for a task.</p>
 
-  <h2>What this means</h2>
+  <h2 id="what-this-means">What this means</h2>
   <ul>
     <li><b>For anyone reading x402 numbers:</b> on the XRP Ledger a "payment" can be one call or a Check that covers many. The count fell 98% while the money rose. Neither number alone says how much agents use x402; you need both, per seller.</li>
     <li><b>For agents and the people who set them up:</b> a seller's payment count is not a reputation. Ask how many different wallets paid it, and whether they also pay everyone else.</li>
@@ -109,13 +90,13 @@
   </ul>
   <p><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> now counts these payments itself. Since 25 October it reads, every hour, the x402 payments to the payout addresses of all the hub's sellers and of every XRP Ledger endpoint in its <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a>, 182 addresses. For a seller paid on the XRP Ledger, its paid pre-payment check says how many different wallets paid it in the last 7 days, and how many of those pay ten or more sellers, as fleets and checkers do. The counts are public: <code>payments-xrpl.json</code> on the <a href="https://github.com/Fizzl13/x402-doctor/tree/payments-data">payments-data branch</a>.</p>
 
-  <h2>How I measure</h2>
+  <h2 id="how-i-measure">How I measure</h2>
   <p>The hub numbers come from the XRPL AI Hub's public API on 25 October 2026 around 15:23 UTC: the all-time totals, the payment count per three hours over the last 30 days, the dollars settled per day since 13 July, and the top sellers over all time and over the last 24 hours. The dollar values are the hub's own (RLUSD at $1, XRP at the hub's rate).</p>
   <p>The ledger numbers come from reading each seller's transactions (<code>account_tx</code> on public XRP Ledger servers) for 18–24 October UTC. A payment counts when it arrives at the seller's address, succeeded, and carries t54's source tag 804681468: a Payment, or a CheckCash for a Check with that tag. Payers are counted by address. The same reader runs every hour in <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> for all hub sellers.</p>
   <p>What it can't see: who is behind a wallet, how many calls a Check paid for, payments that don't use t54's facilitator, and whether a payment bought anything.</p>
   <p>Open data: every XRP Ledger endpoint with its price and 30-day record is in the <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">x402 Trust Index dataset on Hugging Face</a> (CC BY 4.0); who gets paid is live at <a href="https://x402-doctor.fizzl.eu/xrpl">x402-doctor.fizzl.eu/xrpl</a>.</p>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <h3 class="q">How many x402 payments are there on the XRP Ledger?</h3>
   <p>The XRPL AI Hub (xrpl-ai.org, run by t54 Labs) counted 14,583,808 x402 payments through the t54 facilitator by 25 October 2026, worth $31,126 since 13 July. Most of that count is history: 605,000 payments a day in late September, about 249,000 a day in early October, and about 5,500 a day from 18 to 24 October. Over the same weeks the money settled rose from about $240 to about $1,000 a day.</p>
   <h3 class="q">Why did the number of x402 payments on the XRP Ledger fall?</h3>
@@ -124,8 +105,9 @@
   <p>Very few wallets. In the last 24 hours before 25 October 15:22 UTC, $858 of the $888 that the five busiest XRPL x402 sellers received went to Heurist Inference Router, cashed from Checks written by seven wallets the hub labels Claw Credit. AskSurf&#x27;s and Heurist Mesh&#x27;s payments came from the same 105 wallets in near-equal shares: one fleet, not 105 buyers.</p>
   <h3 class="q">Does x402 Doctor count XRP Ledger payments?</h3>
   <p>Yes. Since 25 October 2026 it reads, every hour, the x402 payments (Payments and cashed Checks with the t54 source tag) to the payout addresses of every XRPL AI Hub merchant and of every XRPL endpoint in its Trust Index, and publishes the counts in payments-xrpl.json on the payments-data branch of github.com/Fizzl13/x402-doctor. Its paid pre-payment check shows how many wallets paid a seller&#x27;s XRPL address in the last 7 days.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>

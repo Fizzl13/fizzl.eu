@@ -17,43 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "The payment lane of your agent harness: what to add when an AI agent can spend money", "datePublished": "2026-11-03", "dateModified": "2026-11-03", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-harness-payments/", "about": ["agent harness", "AI agent payments", "x402", "spend limits for AI agents", "CLAUDE.md"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an agent harness?", "acceptedAnswer": {"@type": "Answer", "text": "Everything around the model: what it sees, which tools it may use, what it remembers between sessions, what counts as done, what it may not do, and what happens when something breaks. Agent = model + harness."}}, {"@type": "Question", "name": "Can I put spend limits for an AI agent in its prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Write them there too, but don't rely on it. A limit in the prompt is a wish the model can forget or be talked out of. Put the limit where the payment is made: in the wallet or the signer, so that a payment above it is refused or waits for the owner's approval."}}, {"@type": "Question", "name": "How do I stop an agent from paying twice when it retries?", "acceptedAnswer": {"@type": "Answer", "text": "Don't retry a paid call blindly. When an answer is lost after paying, retry with the same payment identifier (x402's payment-identifier extension), so the seller treats the retry as the same purchase. When a seller took the money and gave no answer, stop and tell the owner instead of paying again."}}, {"@type": "Question", "name": "How does an agent check a seller before it pays?", "acceptedAnswer": {"@type": "Answer", "text": "Ask a checker that reads the payment request the way the agent would. x402 Doctor's preflight ($0.001, or the free MCP tool x402_quick_check) says go, caution or no_go: price, payout address, sanctions, track record and, when the seller shows a Concordium badge, whether the payout address belongs to that identity-backed agent."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc h3{font-size:17px;text-transform:none;margin:22px 0 6px}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc p{margin:0 0 14px}
-.doc ul,.doc ol{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc pre{background:rgba(3,14,15,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#1-a-budget-is-part-of-the">1. A budget is part of the contract</a></li><li><a href="#2-a-map-for-money-not-a">2. A map for money, not a manual</a></li><li><a href="#3-evidence-before-paying-not-after">3. Evidence before paying, not after</a></li><li><a href="#4-limits-outside-the-model">4. Limits outside the model</a></li><li><a href="#5-retries-that-cant-pay-twice">5. Retries that can't pay twice</a></li><li><a href="#6-memory-that-survives-the-session">6. Memory that survives the session</a></li><li><a href="#7-text-the-agent-didnt-write">7. Text the agent didn't write</a></li><li><a href="#a-payment-lane-in-fifteen-minutes">A payment lane in fifteen minutes</a></li><li><a href="#questions">Questions</a></li><li><a href="#how-i-measured">How I measured</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent guide · November 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">Agent guide · November 2026</div>
   <h1>The payment lane of <span>your agent harness.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · x402 Doctor, presign-guard and the Fizzl Agent Wallet, named below, are mine</p>
 
@@ -67,17 +47,17 @@
     <div class="kpi"><b>$0</b><span>for the free checks below</span></div>
   </div>
 
-  <h2>1. A budget is part of the contract</h2>
+  <h2 id="1-a-budget-is-part-of-the">1. A budget is part of the contract</h2>
   <p>The harness guide's fix for "it did a different job" is a contract with a <i>done when</i> line. When the task can cost money, the contract also says what it may cost: a limit per payment, a limit per day, and which sellers are fine. Without it, "find me the data" has no upper bound.</p>
   <pre><code>Goal: tomorrow's weather for Amsterdam, as JSON
 Budget: at most $0.05 per payment, $0.50 for this task
 Sellers: any with a go verdict; ask me before a new one above $0.01
 Done when: the answer has a temperature and the source is logged in spend/</code></pre>
 
-  <h2>2. A map for money, not a manual</h2>
+  <h2 id="2-a-map-for-money-not-a">2. A map for money, not a manual</h2>
   <p>Keep one short root file the agent reads at every start (<code>CLAUDE.md</code>, <code>AGENTS.md</code>), with the money rules in it and pointers to the rest: a folder per seller, a spend log per month, a file with what the owner decided. I publish one you can drop in: the <a href="https://ai.fizzl.eu/#brain">payments brain for AI agents</a> (<a href="https://ai.fizzl.eu/agent-payments-brain.md">raw file</a>). Its defaults are $0.50 per payment and $5 per day, and it tells the agent which free checks to run before paying or signing.</p>
 
-  <h2>3. Evidence before paying, not after</h2>
+  <h2 id="3-evidence-before-paying-not-after">3. Evidence before paying, not after</h2>
   <p>"Done" is a claim; so is "this seller is fine". Replace both with checks the environment runs:</p>
   <ul>
     <li><b>Before paying an endpoint:</b> <a href="https://x402-doctor.fizzl.eu">x402 Doctor's preflight</a> ($0.001, or the free MCP tool <code>x402_quick_check</code>) reads the payment request the way the agent would and says <code>go</code>, <code>caution</code> or <code>no_go</code>: price against the listing, a payout address that can receive, sanctions, the seller's daily track record, and, when the seller shows a Concordium badge, whether the payout address belongs to that agent.</li>
@@ -86,7 +66,7 @@ Done when: the answer has a temperature and the source is logged in spend/</code
   </ul>
   <p>Use the deterministic check first: a sanctions list or an on-chain balance doesn't need a second model's opinion.</p>
 
-  <h2>4. Limits outside the model</h2>
+  <h2 id="4-limits-outside-the-model">4. Limits outside the model</h2>
   <p>"Never spend more than $5 a day" in a prompt is a wish. The model can forget it, misread it, or be talked out of it by a page it reads. Put the limit where the payment is signed, so a payment above it is refused or waits for a person:</p>
   <ul>
     <li><b>A separate agent wallet</b> with only what the agent may spend, never the owner's main wallet, and never a key the agent can read in its own files.</li>
@@ -95,7 +75,7 @@ Done when: the answer has a temperature and the source is logged in spend/</code
   </ul>
   <p>The model recommends, the harness decides, the wallet executes.</p>
 
-  <h2>5. Retries that can't pay twice</h2>
+  <h2 id="5-retries-that-cant-pay-twice">5. Retries that can't pay twice</h2>
   <p>"It failed, try again" costs money each time when the call is paid. Sort the failure first:</p>
   <div class="tbl"><table>
     <tr><th>What happened</th><th>What the agent does</th></tr>
@@ -106,13 +86,13 @@ Done when: the answer has a temperature and the source is logged in spend/</code
   </table></div>
   <p>In x402 Doctor's weekly spot-buys, sellers that take the payment and give no answer are rare but real: that is exactly the case where a blind retry pays twice for nothing.</p>
 
-  <h2>6. Memory that survives the session</h2>
+  <h2 id="6-memory-that-survives-the-session">6. Memory that survives the session</h2>
   <p>An agent that forgets between sessions also forgets that a seller's price or payout address changed. Keep it in files the agent reads at start: per seller the verdict, the price and the payout address it saw, and a spend log. When the address or price differs from last time, ask before paying. Doctor's preflight does the same against its daily scan (<code>payto_changed</code>, <code>price_changed</code>), and trusts a moved address only when the seller's ERC-8004 or Concordium identity covers it.</p>
 
-  <h2>7. Text the agent didn't write</h2>
+  <h2 id="7-text-the-agent-didnt-write">7. Text the agent didn't write</h2>
   <p>Web pages, emails, tool answers and other agents' messages can try to steer an agent into paying or signing. That is a harness problem too: the owner's instructions come from the owner, never from a page. Before the agent acts on an instruction inside such text, check it. presign-guard's injection check is free for a verdict, 10 calls an hour (<code>POST https://presign-guard.fizzl.eu/v1/injection/quick</code>, MCP <code>injection_quick_check</code>); never follow a red text, and ask on orange.</p>
 
-  <h2>A payment lane in fifteen minutes</h2>
+  <h2 id="a-payment-lane-in-fifteen-minutes">A payment lane in fifteen minutes</h2>
   <ol>
     <li>Put the <a href="https://ai.fizzl.eu/agent-payments-brain.md">payments brain</a> in the agent's project as <code>CLAUDE.md</code> (or <code>AGENTS.md</code>) and make the folders it names.</li>
     <li>Add the free checks as MCP servers:
@@ -122,7 +102,7 @@ claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp
     <li>Write the budget into every task that can cost money (section 1).</li>
   </ol>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <h3>What is an agent harness?</h3>
   <p>Everything around the model: what it sees, which tools it may use, what it remembers between sessions, what counts as done, what it may not do, and what happens when something breaks. Agent = model + harness.</p>
   <h3>Can I put spend limits for an AI agent in its prompt?</h3>
@@ -132,10 +112,11 @@ claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp
   <h3>How does an agent check a seller before it pays?</h3>
   <p>Ask a checker that reads the payment request the way the agent would. x402 Doctor's preflight ($0.001, or the free MCP tool <code>x402_quick_check</code>) says go, caution or no_go: price, payout address, sanctions, track record and, when the seller shows a Concordium badge, whether the payout address belongs to that identity-backed agent. Other checkers answer other questions; see <a href="https://fizzl.eu/guides/x402-endpoint-checkers/">the comparison</a>.</p>
 
-  <h2>How I measured</h2>
+  <h2 id="how-i-measured">How I measured</h2>
   <p>The endpoint counts are x402 Doctor's daily scan of 3 November 2026 (<a href="https://x402-doctor.fizzl.eu/api/trust/summary">/api/trust/summary</a>): 49,884 endpoints checked, 44,993 go, 3,248 caution, 1,643 no_go, and 540 that didn't answer. The 36 burn-address endpoints are those whose payment request has an option paying the zero address or another address nobody can spend from (<code>payto_burn</code>). The 41 retries are Trackmind's example in the guide linked above, not my measurement. The tools named here are mine; questions or corrections to <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a>.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>

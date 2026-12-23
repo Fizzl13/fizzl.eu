@@ -17,39 +17,20 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "x402 on X Layer: 1,067 paid endpoints, and no payments yet (October 2026)", "datePublished": "2026-10-27", "dateModified": "2026-10-27", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-xlayer-october-2026/", "about": ["x402", "X Layer", "OKX", "USD₮0", "AI agent payments"], "isBasedOn": ["https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196", "https://huggingface.co/datasets/x402Fizzl/x402-trust-index"]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.doc pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#dff;background:rgba(3,14,15,.6);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.5}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#1-one-seller-and-a-jump-on">1. One seller, and a jump on 16 October</a></li><li><a href="#2-always-the-second-way-to-pay">2. Always the second way to pay</a></li><li><a href="#3-which-token-mostly-usd-0">3. Which token: mostly USD₮0</a></li><li><a href="#4-prices-ten-times-x402s-median">4. Prices: ten times x402's median</a></li><li><a href="#5-what-was-paid-on-x-layer">5. What was paid on X Layer: nothing</a></li><li><a href="#6-whats-for-sale">6. What's for sale</a></li><li><a href="#what-would-bring-the-first-payments">What would bring the first payments</a></li><li><a href="#how-i-measure">How I measure</a></li><li><a href="#check-an-x-layer-endpoint-yourself">Check an X Layer endpoint yourself</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 data · X Layer · October 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 data · X Layer · October 2026</div>
   <h1>x402 on X Layer: 1,067 paid endpoints, <span>and no payments yet.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 27 October 2026 and X Layer blocks of 23–26 October · <a href="https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196">every X Layer endpoint, as JSON</a></p>
 
@@ -62,7 +43,7 @@
     <div class="kpi"><b>0</b><span>payments to their payout addresses on X Layer, 23–26 October</span></div>
   </div>
 
-  <h2>1. One seller, and a jump on 16 October</h2>
+  <h2 id="1-one-seller-and-a-jump-on">1. One seller, and a jump on 16 October</h2>
   <p>The 1,067 endpoints come from 19 sellers and 919 distinct services. One seller, theaslangroupllc.com, has 810 of them (76%): a family of "pulse" data services, one subdomain per topic. Next come quicknode.com (132), nansen.ai (51), loopholetape.com (22) and messari.io (13). The other 14 sellers have 39 endpoints between them.</p>
   <div class="tbl"><table>
     <tr><th>Seller</th><th class="n">Endpoints</th><th class="n">Services</th></tr>
@@ -75,10 +56,10 @@
   </table></div>
   <p>Most of these endpoints are new. Of today's 1,067, only 105 to 141 were in the scan on any day from 28 September to 15 October. On 16 October the largest seller's services entered the catalogs in one go (from 54 endpoints to 800 in a day), and the count has stayed above 1,000 since.</p>
 
-  <h2>2. Always the second way to pay</h2>
+  <h2 id="2-always-the-second-way-to-pay">2. Always the second way to pay</h2>
   <p>Every X Layer endpoint in the index also accepts Base, and 99% also accept Solana. Most (87%) offer ten or more networks. No seller offers X Layer alone. Measured against the whole market, X Layer is about 2% of the roughly 61,000 endpoints that could be paid on 27 October.</p>
 
-  <h2>3. Which token: mostly USD₮0</h2>
+  <h2 id="3-which-token-mostly-usd-0">3. Which token: mostly USD₮0</h2>
   <p>On X Layer the 402 doesn't ask for one obvious dollar. I read the 402 of up to four endpoints per seller:</p>
   <div class="tbl"><table>
     <tr><th>Token asked for</th><th>Contract</th><th class="n">Endpoints</th></tr>
@@ -98,15 +79,15 @@
 }</pre>
   <p><code>"10000"</code> is $0.01 (6 decimals). All 1,067 endpoints passed the check on 27 October: 1,056 as listed and 11 with a warning.</p>
 
-  <h2>4. Prices: ten times x402's median</h2>
+  <h2 id="4-prices-ten-times-x402s-median">4. Prices: ten times x402's median</h2>
   <p>The median X Layer endpoint costs $0.10 per call, against $0.01 for x402 as a whole. The most common prices are $0.10 (252 endpoints), $0.15 (138), $0.08 (130) and $0.001 (139). 227 endpoints (21%) cost $0.01 or less, and the most expensive costs $12.</p>
 
-  <h2>5. What was paid on X Layer: nothing</h2>
+  <h2 id="5-what-was-paid-on-x-layer">5. What was paid on X Layer: nothing</h2>
   <p>From the 402s I collected the X Layer payout addresses of 17 sellers: 15 addresses, which cover 1,058 of the 1,067 endpoints. I then read every block of 23, 24, 25 and 26 October (345,600 blocks) for transfers of the four tokens above to those addresses. There were none. No x402 payment, and no transfer of any other kind either. Their current balances in those tokens are between $0 and $4, so some money did arrive at some point, but none in those four days.</p>
   <p>That doesn't mean nobody buys from these sellers. Every one of them also takes Base, and agents pay where they hold money. On Base, x402 Doctor counts tens of thousands of x402 payments a day (<a href="https://fizzl.eu/research/x402-real-buyers-october-2026/">who really pays on Base</a>). On X Layer, the offer is there and the buyers aren't yet.</p>
   <p>X Layer itself is not quiet. In a sample hour on 27 October I counted about 1,500 EIP-3009 transfers in USD₮0 and USDC, the same kind of signed transfer x402 uses. Nearly all of them were $0.0001 or exactly $0.01, sent by many different submitters to addresses that appear in no x402 catalog I read. I can't tell from the chain what they are for, so I don't count them as x402.</p>
 
-  <h2>6. What's for sale</h2>
+  <h2 id="6-whats-for-sale">6. What's for sale</h2>
   <div class="tbl"><table>
     <tr><th>Category</th><th class="n">Services</th></tr>
     <tr><td>Other data and lookups</td><td class="n">494</td></tr>
@@ -122,14 +103,14 @@
   </table></div>
   <p>Categories come from an AI read of each service's own description (TypeSafe Jev).</p>
 
-  <h2>What would bring the first payments</h2>
+  <h2 id="what-would-bring-the-first-payments">What would bring the first payments</h2>
   <ul>
     <li><b>Agents with money on X Layer.</b> An agent pays on the network where its wallet holds dollars. Until agent wallets fund X Layer, sellers there are paid on Base.</li>
     <li><b>One clear dollar.</b> Four tokens and two different USDC contracts make it easy to hold the wrong one. A seller that offers USD₮0 reaches the most X Layer buyers.</li>
     <li><b>Prices that fit agents.</b> At a median of $0.10, X Layer endpoints cost ten times the x402 median; most agent calls elsewhere are a cent or less.</li>
   </ul>
 
-  <h2>How I measure</h2>
+  <h2 id="how-i-measure">How I measure</h2>
   <ul>
     <li><b>Sources:</b> the CDP Bazaar, Circle's Agent Marketplace, the MPP directory, GoPlausible, nohumans.directory, PayAPI Market and other public x402 indexes, read every day. The X Layer endpoints are those whose 402 offered <code>eip155:196</code> in the scan of 27 October.</li>
     <li><b>The 402s:</b> for the tokens and payout addresses I called up to four endpoints per seller once, without paying. Two sellers (9 endpoints) didn't answer with a 402 that day.</li>
@@ -138,15 +119,16 @@
     <li><b>Open data:</b> every endpoint with its networks and 30-day history is an <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">open dataset on Hugging Face</a> (CC BY 4.0, updated daily).</li>
   </ul>
 
-  <h2>Check an X Layer endpoint yourself</h2>
+  <h2 id="check-an-x-layer-endpoint-yourself">Check an X Layer endpoint yourself</h2>
   <ul>
     <li><b>Sellers:</b> the <a href="https://x402-doctor.fizzl.eu/">free web check</a> reads your 402 and checks the token, its EIP-712 domain and the payout address.</li>
     <li><b>Agents:</b> before paying, <code>GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…</code> answers go, caution or no_go for $0.001, payable in USD₮0 on X Layer too. Before signing an X Layer or TapeOut transaction, <a href="https://presign-guard.fizzl.eu/">presign-guard</a> decodes and simulates it.</li>
     <li>Every X Layer endpoint as JSON: <code>GET https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196</code>.</li>
     <li>Other networks: <a href="https://fizzl.eu/research/x402-stellar-october-2026/">x402 on Stellar</a> and <a href="https://fizzl.eu/research/x402-xrpl-october-2026/">x402 on the XRP Ledger</a>.</li>
   </ul>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>

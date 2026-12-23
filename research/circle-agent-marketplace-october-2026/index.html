@@ -17,39 +17,20 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "Circle's Agent Marketplace: two-thirds of the listings take only Gateway payments (October 2026)", "datePublished": "2026-10-19", "dateModified": "2026-10-19", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/circle-agent-marketplace-october-2026/", "about": ["x402", "Circle Gateway", "Circle Agent Marketplace", "USDC", "AI agent payments", "nanopayments"], "isBasedOn": ["https://api.circle.com/v2/x402/discovery/resources", "https://x402-doctor.fizzl.eu/trust"]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff;overflow-wrap:anywhere}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.doc pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#dff;background:rgba(3,14,15,.6);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.5}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#1-who-can-pay-what">1. Who can pay what</a></li><li><a href="#2-many-listings-few-sellers">2. Many listings, few sellers</a></li><li><a href="#3-where-gateway-shines-nanopayments">3. Where Gateway shines: nanopayments</a></li><li><a href="#4-what-my-daily-scan-sees">4. What my daily scan sees</a></li><li><a href="#for-agents-pay-both-ways-and-check">For agents: pay both ways, and check first</a></li><li><a href="#for-sellers-offer-a-standard-option-next">For sellers: offer a standard option next to Gateway</a></li><li><a href="#how-i-measure">How I measure</a></li><li><a href="#read-more">Read more</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 data · Circle Gateway · October 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 data · Circle Gateway · October 2026</div>
   <h1>Circle's Agent Marketplace: two-thirds of the listings <span>take only Gateway payments.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from Circle's catalog of 19 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">the x402 Trust Index</a></p>
 
@@ -62,7 +43,7 @@
     <div class="kpi"><b>5</b><span>sellers behind all the Gateway-only listings</span></div>
   </div>
 
-  <h2>1. Who can pay what</h2>
+  <h2 id="1-who-can-pay-what">1. Who can pay what</h2>
   <p>Every listing in the catalog carries the payment options its seller offers. Sorted by what a buyer needs:</p>
   <div class="tbl"><table>
     <tr><th>The listing offers</th><th class="n">Listings</th><th class="n">Sellers</th><th>Who can pay</th></tr>
@@ -73,19 +54,19 @@
   </table></div>
   <p>So an agent with a standard x402 client, such as Coinbase's x402 packages or an AgentKit wallet, can pay 858 of the 2,856 listings (30%). An agent with Circle's Gateway client and a Gateway balance can pay the 2,080 Gateway listings, and the standard ones too if its client also has a standard fallback (below).</p>
 
-  <h2>2. Many listings, few sellers</h2>
+  <h2 id="2-many-listings-few-sellers">2. Many listings, few sellers</h2>
   <p>By seller the picture turns around. 116 of the 125 sellers (93%) offer only standard x402. The 1,935 Gateway-only listings come from just 5 sellers, and one of them lists 1,579 endpoints: 55% of the whole catalog. The other four list 289, 41, 15 and 11.</p>
   <p>Almost all of that seller's endpoints cost $0.10 per call. Of all Gateway-only listings, 1,582 cost $0.10, and 1,420 offer the same 8 networks: Arc, Base, Polygon, Ethereum, Avalanche, Arbitrum, Optimism and Unichain. One Gateway balance pays on any of them.</p>
 
-  <h2>3. Where Gateway shines: nanopayments</h2>
+  <h2 id="3-where-gateway-shines-nanopayments">3. Where Gateway shines: nanopayments</h2>
   <p>The 145 listings that offer both are a different kind of service. 132 of them cost $0.0001 per call, a hundredth of a cent. On a standard on-chain transfer the gas would cost more than the call; batched settlement is what makes that price possible. Their sellers also offer a standard option, so every x402 agent can still buy, and the agents with a Gateway balance pay without gas.</p>
 
-  <h2>4. What my daily scan sees</h2>
+  <h2 id="4-what-my-daily-scan-sees">4. What my daily scan sees</h2>
   <p>x402 Doctor reads this catalog every day and calls each endpoint once, without paying. In the scan of 19 October it reached 1,714 of the 1,916 distinct Gateway-only endpoints. 290 of them got go. The other 1,422 got <b>caution</b>, but the mistake turned out to be on my side: their 402 gives the resource as a path (<code>/apis/v2/…</code>) instead of the full URL, as Circle's middleware does, and until that day my scan counted every path as a mismatch. It now resolves the path, sees that it matches, and only warns; registries and some clients do expect the full URL.</p>
   <p>All 141 endpoints with both options that the scan reached could be paid. Of the standard-only endpoints it reached, 508 of 599 got go.</p>
   <p>From the scan of 20 October on, the pre-payment check gives Gateway-only endpoints <b>caution</b> for what they are (<code>gateway_only</code>): a standard client can't pay them. An agent that pays with Circle's client gets go (below).</p>
 
-  <h2>For agents: pay both ways, and check first</h2>
+  <h2 id="for-agents-pay-both-ways-and-check">For agents: pay both ways, and check first</h2>
   <p>Circle's client package can sit inside a standard x402 client. Registered with a fallback, it pays Gateway offers from the Gateway balance and standard offers with an ordinary USDC transfer. From Circle's own documentation of <code>@circle-fin/x402-batching</code>:</p>
   <pre>import { x402Client } from "@x402/core/client";
 import { registerBatchScheme } from "@circle-fin/x402-batching/client";
@@ -99,7 +80,7 @@ registerBatchScheme(client, {
 });</pre>
   <p>Gateway payments still need USDC deposited in the Gateway Wallet first. Before paying an endpoint it hasn't used, an agent can ask x402 Doctor's pre-payment check: <code>GET https://x402-doctor.fizzl.eu/api/v1/preflight?url=…</code> ($0.001). A Gateway-only endpoint gets <b>caution</b> (<code>gateway_only</code>), because a standard client can't pay it. An agent that pays with Circle's client adds <code>&amp;client=gateway</code> and gets a plain go, with the Gateway option recommended.</p>
 
-  <h2>For sellers: offer a standard option next to Gateway</h2>
+  <h2 id="for-sellers-offer-a-standard-option-next">For sellers: offer a standard option next to Gateway</h2>
   <p>Circle's seller middleware (<code>createGatewayMiddleware</code>) offers Gateway options only. That is the fastest start. To reach every x402 agent as well, list a plain <code>exact</code> option for the same route next to the Gateway ones, as the four sellers in section 3 do. With x402's standard resource server you can run Circle's facilitator client next to your usual one; Circle's README shows the first half:</p>
   <pre>import { x402ResourceServer } from '@x402/core/server';
 import { BatchFacilitatorClient } from '@circle-fin/x402-batching/server';
@@ -110,7 +91,7 @@ const server = new x402ResourceServer([
 ]);</pre>
   <p>Then check what your 402 offers: the <a href="https://x402-doctor.fizzl.eu/">free web check</a> knows Gateway on every network Circle serves, testnets included, and says who can pay you. More on selling through Gateway: <a href="https://x402-doctor.fizzl.eu/sellers#circle-gateway">x402-doctor.fizzl.eu/sellers</a>.</p>
 
-  <h2>How I measure</h2>
+  <h2 id="how-i-measure">How I measure</h2>
   <ul>
     <li><b>Source:</b> Circle's public discovery API (<code>api.circle.com/v2/x402/discovery/resources</code>), the catalog behind the Agent Marketplace, read in full on 19 October 2026: 2,856 HTTP listings.</li>
     <li><b>Gateway:</b> an option counts as Circle Gateway when its <code>extra.name</code> is <code>GatewayWalletBatched</code>, the signing domain of Circle's Gateway Wallet. Every other option counts as standard x402 (<code>exact</code>, and a few <code>upto</code> and <code>batch-settlement</code>).</li>
@@ -121,14 +102,15 @@ const server = new x402ResourceServer([
     <li><b>Open data:</b> every listing in Circle's catalog and the other catalogs I read, with its verdict and 30-day record, is in the <a href="https://huggingface.co/datasets/x402Fizzl/x402-trust-index">x402 Trust Index dataset on Hugging Face</a> (CC BY 4.0).</li>
   </ul>
 
-  <h2>Read more</h2>
+  <h2 id="read-more">Read more</h2>
   <ul>
     <li>The whole x402 market: <a href="https://fizzl.eu/research/x402-health-october-2026/">I check 42,000 paid x402 endpoints every day</a>.</li>
     <li><a href="https://fizzl.eu/research/x402-seller-mistakes-october-2026/">The seven most common x402 seller mistakes</a>, each with the fix as code.</li>
     <li>Other checkers: <a href="https://fizzl.eu/guides/x402-endpoint-checkers/">seven x402 endpoint checkers compared</a>.</li>
   </ul>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>

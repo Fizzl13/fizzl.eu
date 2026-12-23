@@ -17,43 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "Why does my x402 endpoint fail? A debugging checklist (November 2026)", "datePublished": "2026-11-01", "dateModified": "2026-11-01", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/x402-endpoint-fails/", "about": ["x402", "x402 debugging", "HTTP 402 Payment Required", "x402 facilitator"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a tool to debug why my x402 payment endpoint fails?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. x402 Doctor's free web check at https://x402-doctor.fizzl.eu reads your 402 the way a paying agent does and gives each problem with the fix as code for your stack; it also runs as a CLI and a GitHub Action. Coinbase's free CDP validate API checks what the CDP Bazaar needs, and x402lint lints the 402 in CI. For a payment that settled but returned nothing, x402 Doctor's free payment-proof check reads the PAYMENT-RESPONSE header and shows the transaction on-chain."}}, {"@type": "Question", "name": "Why does an agent get a 402 again after paying?", "acceptedAnswer": {"@type": "Answer", "text": "Either the server never saw the payment (an x402 v1 client sends X-PAYMENT instead of PAYMENT-SIGNATURE, a browser is blocked by CORS, or a proxy strips the header), or the facilitator rejected it, and then the 402 carries an error reason such as insufficient_funds, invalid_network or an expired authorization."}}, {"@type": "Question", "name": "Why does my x402 endpoint answer 200 or 401 instead of 402?", "acceptedAnswer": {"@type": "Answer", "text": "The payment middleware runs after the route handler or after an API-key check, or its route key doesn't match the request's method and path. Register the payment middleware first: in x402 the payment is the authorization."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.doc pre{background:rgba(3,14,15,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:12px 0 18px}
-.doc pre code{font-size:13px;line-height:1.55;white-space:pre}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(3,14,15,.6)}
-.kpi b{display:block;font-size:30px;color:var(--mint);letter-spacing:-1px}
-.kpi span{font-size:14px;color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#1-does-the-url-answer-402">1. Does the URL answer 402?</a></li><li><a href="#2-is-the-402-one-a-client">2. Is the 402 one a client accepts?</a></li><li><a href="#3-does-the-payment-reach-your-server">3. Does the payment reach your server?</a></li><li><a href="#4-does-the-facilitator-verify-and-settle">4. Does the facilitator verify and settle it?</a></li><li><a href="#5-does-your-route-answer-after-settling">5. Does your route answer after settling?</a></li><li><a href="#tools-by-step">Tools, by step</a></li><li><a href="#questions">Questions</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">x402 guide · November 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 guide · November 2026</div>
   <h1>Why does my x402 endpoint fail? <span>A debugging checklist.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 1 November 2026 · I make x402 Doctor, one of the tools named here</p>
 
@@ -68,7 +48,7 @@
     <tr><td>5. Your route answers after settling</td><td>Paid, then a 400, 404 or 500</td><td>The <code>PAYMENT-RESPONSE</code> header and the transaction on-chain</td></tr>
   </table></div>
 
-  <h2>1. Does the URL answer 402?</h2>
+  <h2 id="1-does-the-url-answer-402">1. Does the URL answer 402?</h2>
   <p>Call it the way the listing says, with no payment:</p>
 <pre><code>curl -i https://api.example.com/v1/price?symbol=BTC</code></pre>
   <p>You want <code>HTTP/2 402</code> and a <code>PAYMENT-REQUIRED</code> header. If you get something else:</p>
@@ -80,7 +60,7 @@
   </ul>
   <p>One more on this step: some older x402 SDK versions answered a <code>HEAD</code> request on a paid GET route with the paid answer, for free (<a href="https://github.com/x402-foundation/x402/issues/3796">x402-foundation/x402#3796</a>). Update <code>@x402/core</code> and your framework adapter, or refuse HEAD on paid routes.</p>
 
-  <h2>2. Is the 402 one a client accepts?</h2>
+  <h2 id="2-is-the-402-one-a-client">2. Is the 402 one a client accepts?</h2>
   <p>The <code>PAYMENT-REQUIRED</code> header is base64-encoded JSON. Decode it (<code>echo '&lt;value&gt;' | base64 -d</code>) and check what a standard client checks:</p>
   <ul>
     <li><b><code>resource.url</code></b> is the exact public https URL the agent called. Behind Render, Fly, Railway or Heroku the proxy ends TLS, so an Express app builds an <code>http://</code> URL unless you set <code>app.set("trust proxy", 1)</code>. This is the most common problem I see: on 2,009 endpoints in <a href="https://fizzl.eu/research/x402-seller-mistakes-october-2026/">my 17 October scan</a>.</li>
@@ -92,7 +72,7 @@
   </ul>
   <p>A free check does all of this in one go: <a href="https://x402-doctor.fizzl.eu">x402 Doctor's web check</a> reads the 402 the way a paying agent does and gives the fix as code for your stack. Coinbase's free validate API (<code>POST https://api.cdp.coinbase.com/platform/v2/x402/validate</code>) checks what the CDP Bazaar needs, and <a href="https://pypi.org/project/x402lint/">x402lint</a> runs in CI. <a href="https://fizzl.eu/guides/x402-endpoint-checkers/">How these and four other checkers compare</a>.</p>
 
-  <h2>3. Does the payment reach your server?</h2>
+  <h2 id="3-does-the-payment-reach-your-server">3. Does the payment reach your server?</h2>
   <p>If the agent paid and got a fresh 402 with no error reason, your server most likely never saw the payment:</p>
   <ul>
     <li><b>The header name.</b> x402 v2 clients send <code>PAYMENT-SIGNATURE</code>; old v1 clients (<code>x402-fetch</code>, <code>x402-axios</code>) send <code>X-PAYMENT</code> with network <code>"base"</code>. A v2-only server treats a v1 payment as no payment. Say so in your 402, or tell buyers to use <code>@x402/fetch</code> or <code>@x402/axios</code>.</li>
@@ -100,7 +80,7 @@
     <li><b>A proxy or gateway in front</b> that strips unknown headers, or a cache that answers the second request with the first 402.</li>
   </ul>
 
-  <h2>4. Does the facilitator verify and settle it?</h2>
+  <h2 id="4-does-the-facilitator-verify-and-settle">4. Does the facilitator verify and settle it?</h2>
   <p>Your server hands the payment to a facilitator, which checks it (<code>/verify</code>) and puts it on-chain (<code>/settle</code>). When that fails, the 402 or the <code>PAYMENT-RESPONSE</code> header carries an error reason from the spec. The ones that point straight at the cause:</p>
   <div class="tbl"><table>
     <tr><th>Error reason</th><th>Usually means</th></tr>
@@ -114,7 +94,7 @@
   </table></div>
   <p>Network-specific ones I see often: on Solana, PayAI rejects payments from Phantom, which adds Lighthouse instructions before the transfer (<code>invalid_exact_svm_smart_wallet_program_not_allowed</code>); agents, Solflare and Backpack work.</p>
 
-  <h2>5. Does your route answer after settling?</h2>
+  <h2 id="5-does-your-route-answer-after-settling">5. Does your route answer after settling?</h2>
   <p>The worst failure for a buyer: the payment settled and the answer was an error. In x402 Doctor's spot-buy of 18 October, 3 of 27 purchases ended that way (404, 404, and a 400 for a missing parameter). Two fixes:</p>
   <ul>
     <li><b>Validate input before you settle.</b> If the request can't be answered, answer 400 before the payment is settled, so nothing is charged.</li>
@@ -122,7 +102,7 @@
   </ul>
   <p>When a buyer says they paid and got nothing, ask for the <code>PAYMENT-RESPONSE</code> header and paste it into <a href="https://x402-doctor.fizzl.eu/settlement">x402 Doctor's free payment-proof check</a>: it shows which transaction it points to, whether that transaction succeeded on-chain, and which USDC moved from whom to whom.</p>
 
-  <h2>Tools, by step</h2>
+  <h2 id="tools-by-step">Tools, by step</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>Steps</th><th>Cost</th></tr>
     <tr><td><a href="https://x402-doctor.fizzl.eu">x402 Doctor web check</a> (mine); CLI <code>npx github:Fizzl13/x402-doctor &lt;url&gt;</code>; GitHub Action <code>Fizzl13/x402-doctor-action@v1</code></td><td>1, 2, and readiness for steps 3 to 5 (HEAD, payTo on-chain, Bazaar example)</td><td>Free</td></tr>
@@ -132,15 +112,16 @@
     <tr><td>Your facilitator's <code>GET /supported</code> and logs</td><td>4</td><td>Free</td></tr>
   </table></div>
 
-  <h2>Questions</h2>
-  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Is there a tool to debug why my x402 payment endpoint fails?</h3>
+  <h2 id="questions">Questions</h2>
+  <h3 class="q">Is there a tool to debug why my x402 payment endpoint fails?</h3>
   <p>Yes. x402 Doctor's free web check at https://x402-doctor.fizzl.eu reads your 402 the way a paying agent does and gives each problem with the fix as code for your stack; it also runs as a CLI and a GitHub Action. Coinbase's free CDP validate API checks what the CDP Bazaar needs, and x402lint lints the 402 in CI. For a payment that settled but returned nothing, x402 Doctor's free payment-proof check reads the PAYMENT-RESPONSE header and shows the transaction on-chain.</p>
-  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Why does an agent get a 402 again after paying?</h3>
+  <h3 class="q">Why does an agent get a 402 again after paying?</h3>
   <p>Either the server never saw the payment (an x402 v1 client sends X-PAYMENT instead of PAYMENT-SIGNATURE, a browser is blocked by CORS, or a proxy strips the header), or the facilitator rejected it, and then the 402 carries an error reason such as insufficient_funds, invalid_network or an expired authorization.</p>
-  <h3 style="font-size:17px;text-transform:none;margin:22px 0 6px">Why does my x402 endpoint answer 200 or 401 instead of 402?</h3>
+  <h3 class="q">Why does my x402 endpoint answer 200 or 401 instead of 402?</h3>
   <p>The payment middleware runs after the route handler or after an API-key check, or its route key doesn't match the request's method and path. Register the payment middleware first: in x402 the payment is the authorization.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 
 

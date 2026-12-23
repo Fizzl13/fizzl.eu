@@ -17,41 +17,23 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "Red is a verdict, not a direction: how an AI agent fixes a red pre-sign check", "datePublished": "2026-11-03", "dateModified": "2026-11-03", "image": "https://fizzl.eu/guides/agent-fix-red-verdict/fix-red-poster.jpg", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/guides/agent-fix-red-verdict/", "about": ["AI agent security", "pre-sign check", "transaction security for AI agents", "x402", "presign-guard"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an AI agent do when a pre-sign check says red?", "acceptedAnswer": {"@type": "Answer", "text": "Not retry the same request, and not sign. With presign-guard, read each reason's fix: with retry \"change\", rebuild the request as the fix says and check it again, signing only on green; with \"elsewhere\" or \"ask\", use another contract, pool or site, or ask the user; with \"never\", don't sign at all."}}, {"@type": "Question", "name": "Does the fix change the verdict?", "acceptedAnswer": {"@type": "Answer", "text": "No. The verdict is the check's. The fix is advice for the next attempt, and the rebuilt request goes through the full check again."}}, {"@type": "Question", "name": "Does a green verdict mean the transaction is safe?", "acceptedAnswer": {"@type": "Answer", "text": "It means nothing wrong was found in what was checked. Every presign-guard answer lists checked and not_checked: what ran, what couldn't run this time (checks_complete is then false), which fields were missing (send names them) and what is out of scope."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The quick verdict (POST /v1/check/quick) is free, 10 calls an hour. The full answer with the reasons, the details and the fix (POST /v1/check) is $0.01 per check, paid by the agent over x402 or MPP. No account or API key."}}, {"@type": "Question", "name": "Which chains does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Every chain presign-guard checks: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Monad, X Layer and Robinhood Chain, plus Solana, the XRP Ledger, Algorand, Stellar and NEAR, over HTTP and MCP."}}]}
 </script>
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-2px;line-height:1.02;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc h3{font-size:17px;text-transform:none;margin:22px 0 6px}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc p{margin:0 0 14px}
-.doc ul,.doc ol{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc pre{background:rgba(3,14,15,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-.meta{font-size:14px;color:var(--muted);margin-bottom:26px}
-.vid{width:100%;border-radius:16px;border:1px solid var(--line);margin:8px 0 26px;background:#000;aspect-ratio:16/9}
-.r{color:#ff6b6b}.g{color:var(--mint)}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-the-answer-looks-like">What the answer looks like</a></li><li><a href="#four-kinds-of-retry">Four kinds of retry</a></li><li><a href="#a-retry-loop-for-your-agent">A retry loop for your agent</a></li><li><a href="#and-green-read-what-it-covered">And green? Read what it covered</a></li><li><a href="#what-it-covers">What it covers</a></li><li><a href="#try-it">Try it</a></li><li><a href="#questions">Questions</a></li><li><a href="#how-i-checked-first">How I checked "first"</a></li></ol></div>
 <main class="doc">
-  <p style="margin:0 0 18px;font-size:15px"><a href="/research/" style="color:var(--mint);text-decoration:none">← All research and guides</a></p>
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">Agent guide · November 2026</div>
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">Agent guide · November 2026</div>
   <h1>Red is a verdict. <span>Your agent needs a direction.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · presign-guard, named below, is mine</p>
 
@@ -61,7 +43,7 @@
   <p>Most pre-sign checks stop there: approve or deny; approve, warn or block; a score. That verdict matters, because it keeps the agent from signing something dangerous. But an agent that only hears "stop" does one of two things: it tries the same request again, or it gives up and hands the problem back to a person. m4lkxx's piece on <a href="https://x.com/m4lkxx/status/2114338456750997922" target="_blank" rel="noopener">harnesses, loops and graphs</a> puts it in one line: <i>red is not feedback, it is a verdict.</i> Feedback says what is wrong, where, and what to try next.</p>
   <p>So I changed what presign-guard answers. Since 3 November 2026, every orange or red reason it returns carries a <b>fix</b>: what to change to get to <b class="g">green</b>. As far as I could find, it is the first pre-sign check for AI agents that does this.</p>
 
-  <h2>What the answer looks like</h2>
+  <h2 id="what-the-answer-looks-like">What the answer looks like</h2>
   <p>A real Uniswap v4 swap on Base with no minimum anywhere in the transaction (no <code>amountOutMinimum</code>, no <code>TAKE_ALL</code> minimum, no <code>SWEEP</code> amountMin), checked with <code>POST https://presign-guard.fizzl.eu/v1/check</code>. Shortened: the info reasons and the subject are left out.</p>
   <pre><code>{
   "verdict": "orange",
@@ -80,7 +62,7 @@
 }</code></pre>
   <p>Each fix has <code>expected</code> (what a safe request looks like), <code>saw</code> (what this one does), <code>change</code> (what to do), <code>set</code> (the field to set, where there is one) and <code>retry</code>. The whole answer gets <code>fixable: true</code> when every orange and red reason can be changed away.</p>
 
-  <h2>Four kinds of retry</h2>
+  <h2 id="four-kinds-of-retry">Four kinds of retry</h2>
   <div class="tbl"><table>
     <tr><th>retry</th><th>Meaning</th><th>Examples</th></tr>
     <tr><td><code>change</code></td><td>The request can be rebuilt into a green one. Apply the change and check again.</td><td>An exact approval amount instead of unlimited; an expiry within the hour; the seller's own payTo and amount from its 402; the real token instead of a copy; a swap minimum.</td></tr>
@@ -89,7 +71,7 @@
     <tr><td><code>never</code></td><td>Don't sign. No version of this is safe.</td><td>A sanctioned address, a phishing site, a signature that lets a plain wallet take your tokens, a honeypot token.</td></tr>
   </table></div>
 
-  <h2>A retry loop for your agent</h2>
+  <h2 id="a-retry-loop-for-your-agent">A retry loop for your agent</h2>
   <pre><code>let req = buildRequest();
 for (let i = 0; i &lt; 3; i++) {
   const r = await check(req);                 // POST /v1/check
@@ -100,7 +82,7 @@ for (let i = 0; i &lt; 3; i++) {
 return askUser();                              // the same result twice: stop retrying</code></pre>
   <p>Two rules make it safe. The fix never changes the verdict: every rebuilt request is checked again in full, and only green gets signed. And when the same request comes back the same way twice, stop: more attempts won't help, the missing piece is something the agent can't change.</p>
 
-  <h2>And green? Read what it covered</h2>
+  <h2 id="and-green-read-what-it-covered">And green? Read what it covered</h2>
   <p>The same problem has a mirror image. A green check is easy to over-read: it means nothing wrong was found <i>in what was checked</i>, never more. Addy Osmani put it in one line in <a href="https://x.com/addyosmani/status/2117512471930167377" target="_blank" rel="noopener">his piece on critical thinking with agents</a>: <i>a green check means one thing. What did it check? What did it not check?</i></p>
   <p>So every presign-guard answer now also says that, green or not:</p>
   <pre><code>"checks_complete": true,
@@ -117,7 +99,7 @@ return askUser();                              // the same result twice: stop re
   <p>Each <code>not_checked</code> item says why: <code>unavailable</code> (a source didn't answer this time, and <code>checks_complete</code> turns false), <code>not_sent</code> (the request lacks a field; <code>send</code> names it, so the agent can ask again for a fuller check) or <code>out_of_scope</code> (something presign-guard doesn't check, and what does). An agent that reads it can treat a green with <code>checks_complete: false</code> as a green on less than usual: ask again, or keep the amount small.</p>
   <p>x402 Doctor's pre-payment check, for the seller side, answers the same way. Its "go" lists what it read and leaves two things out of scope every time: whether the seller answers your own request (Doctor doesn't pay), and what your agent signs to pay (that is presign-guard's job).</p>
 
-  <h2>What it covers</h2>
+  <h2 id="what-it-covers">What it covers</h2>
   <ul>
     <li><b>Allowances and signatures:</b> exact amounts instead of unlimited, an expiry within the hour, the canonical Permit2 contract, one NFT instead of a whole collection, personal_sign or typed data instead of <code>eth_sign</code>.</li>
     <li><b>Tokens:</b> the real contract for a copy (<code>set.token</code>); honeypots and scam airdrops are <code>never</code>.</li>
@@ -128,7 +110,7 @@ return askUser();                              // the same result twice: stop re
   </ul>
   <p>It runs on every chain presign-guard checks: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Monad, X Layer and Robinhood Chain, plus Solana, the XRP Ledger, Algorand, Stellar and NEAR, over HTTP and over MCP.</p>
 
-  <h2>Try it</h2>
+  <h2 id="try-it">Try it</h2>
   <p>The quick verdict is free (10 calls an hour) and returns only green, orange or red:</p>
   <pre><code>curl -s https://presign-guard.fizzl.eu/v1/check/quick -H 'content-type: application/json' \
   -d '{"type":"approval","chainId":8453,"token":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","spender":"0x6ff5693b99212da76ad316178a184ab56d299b43","amount":"115792089237316195423570985008687907853269984665640564039457584007913129639935"}'</code></pre>
@@ -136,7 +118,7 @@ return askUser();                              // the same result twice: stop re
   <pre><code>claude mcp add --transport http presign-guard https://presign-guard.fizzl.eu/mcp</code></pre>
   <p>More on the check itself: <a href="https://presign-guard.fizzl.eu/">presign-guard.fizzl.eu</a> and its <a href="https://presign-guard.fizzl.eu/llms.txt">llms.txt</a>.</p>
 
-  <h2>Questions</h2>
+  <h2 id="questions">Questions</h2>
   <h3>What should an AI agent do when a pre-sign check says red?</h3>
   <p>Not retry the same request, and not sign. Read each reason's fix: with retry <code>change</code>, rebuild the request as the fix says and check it again, signing only on green; with <code>elsewhere</code> or <code>ask</code>, use another contract, pool or site, or ask the user; with <code>never</code>, don't sign at all.</p>
   <h3>Does the fix change the verdict?</h3>
@@ -146,10 +128,11 @@ return askUser();                              // the same result twice: stop re
   <h3>What does it cost?</h3>
   <p>The quick verdict is free, 10 calls an hour. The full answer with the reasons, the details and the fix is $0.01 per check, paid by the agent over x402 or MPP.</p>
 
-  <h2>How I checked "first"</h2>
+  <h2 id="how-i-checked-first">How I checked "first"</h2>
   <p>Before writing "as far as I could find, the first", I looked at what other pre-sign and transaction checks for agents return, from their public pages on 3 November 2026: approve or deny with a simulation and balance changes, a verdict with threat data, or approve, warn or block with a score and an explanation. None of them, as described, returns what to change to get an approval. If you know one that does, tell me at <a href="mailto:frits@fizzl.eu">frits@fizzl.eu</a> and I will correct this page.</p>
-  <p style="margin-top:44px;font-size:15px"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
 </main>
+</div>
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>

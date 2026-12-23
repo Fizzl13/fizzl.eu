@@ -22,6 +22,7 @@ RULES = [
     (['llms.txt', 'llms-full.txt'], r'in the latest scan, about (?P<n>' + NUM[1:-1] + r'),', 'round'),
     (['sanctions/index.html'], r'the ~(?P<n>' + NUM[1:-1] + r') x402 and MPP endpoints', 'round'),
     (['guides/x402-endpoint-checkers/index.html'], r'daily scan of about (?P<n>' + NUM[1:-1] + r') paid endpoints', 'round'),
+    (['research/index.html'], r'about <span class="sum">(?P<n>' + NUM[1:-1] + r')</span> paid x402 endpoints', 'round'),
 ]
 
 
