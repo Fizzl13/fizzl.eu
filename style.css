@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}
 .page{min-height:100vh;position:relative;overflow:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.10;background-image:linear-gradient(rgba(97,245,195,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(97,245,195,.18) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(#000,transparent 88%)}
 
-.hero{min-height:790px;position:relative;padding:150px 5% 90px;overflow:hidden;display:flex;align-items:center;background:#020708 url('globe-poster.jpg?v=20261222') center/cover no-repeat}
+.hero{min-height:790px;position:relative;padding:150px 5% 90px;overflow:hidden;display:flex;align-items:center;background:#020708 url('globe-poster.webp?v=1') center/cover no-repeat}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,7,8,.78) 0%,rgba(2,7,8,.52) 38%,rgba(2,7,8,.15) 72%,rgba(2,7,8,.48) 100%),linear-gradient(180deg,rgba(2,7,8,.42),rgba(2,7,8,.12) 45%,rgba(2,7,8,.72) 100%);z-index:1}
 .globe-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.72;mix-blend-mode:screen;filter:saturate(1.08) contrast(1.05);z-index:0;pointer-events:none}
 .globe-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}.globe-canvas.on{opacity:.95}.hero:has(.globe-canvas.on){background-image:none}

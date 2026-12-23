@@ -41,6 +41,9 @@ jobs:
           test -s _site/llms-full.txt
           # The endpoint count in the present-tense pages: the latest scan's, not the one written in the file.
           python3 .github/live-counts.py _site
+          # Quick to load: the pages ask for their scripts and styles by a name with a hash in it, and _hashed/_site/ gets
+          # those copies, also compressed (used by .htaccess).
+          python3 .github/speed.py _hashed _site
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
       # apt can fail when the runner can't reach Ubuntu's mirrors (11 Nov 2026: security.ubuntu.com didn't resolve for
@@ -66,13 +69,15 @@ jobs:
           lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
             set sftp:auto-confirm yes; set cmd:fail-exit no; set net:max-retries 2;
             cd '${SITE_DIR:-/}'; get .htaccess -o _backup/.htaccess; bye" || true
-          if [ -f _backup/.htaccess ]; then echo "Server .htaccess found ($(wc -l < _backup/.htaccess) lines):"; cat _backup/.htaccess; else echo "No .htaccess on the server yet."; : > _backup/.htaccess; fi
+          # The server has one. Without it the previous rules can't go back later, so stop before anything is uploaded.
+          [ -s _backup/.htaccess ] || { echo "::error::Could not read the server's .htaccess; nothing uploaded."; exit 1; }
+          echo "Server .htaccess found ($(wc -l < _backup/.htaccess) lines):"; cat _backup/.htaccess
           sed '/^# BEGIN fizzl.eu deploy/,/^# END fizzl.eu deploy/d' _backup/.htaccess > _site/.htaccess
           [ -s _site/.htaccess ] && echo >> _site/.htaccess
           cat .htaccess >> _site/.htaccess
           echo "--- .htaccess to upload:"; cat _site/.htaccess
 
-      - name: Upload over SFTP (never deletes)
+      - name: Upload everything but the pages over SFTP (never deletes)
         env:
           HOST: ${{ secrets.STRATO_SFTP_HOST }}
           USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
@@ -80,17 +85,59 @@ jobs:
           SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
         run: |
           test -n "$HOST" && test -n "$USER_NAME" && test -n "$LFTP_PASSWORD" || { echo "::error::Set the STRATO_SFTP_* repository secrets first."; exit 1; }
-          # The pages go last: a visitor who gets a new page before its pictures and styles are there makes Strato keep
-          # those "not found" answers for days. For the same reason: stop when the first pass fails, and overwrite a file
-          # in place instead of removing it first.
+          # The order matters, and it stops when a part fails:
+          # 1. The scripts and styles with a hash in their name, only the ones that aren't there yet. Old ones stay on
+          #    the server: they are small, and a page that is still open may ask for them.
+          # 2. Everything else but the pages, .htaccess too. Then a check of 1 (next step).
+          # 3. The pages, when all they ask for is there: Strato keeps a "not found" for days.
+          # Every file goes up under a temporary name and takes its place when it is complete (use-temp-file), so a
+          # visitor, or a connection that drops, never leaves half a file.
           lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             set net:timeout 30;
             set cmd:fail-exit yes;
             set xfer:make-backup no;
-            mirror --reverse --overwrite --verbose --parallel=3 --exclude-glob '*.html' _site '${SITE_DIR:-/}';
-            mirror --reverse --overwrite --verbose --parallel=3 _site '${SITE_DIR:-/}';
+            set xfer:use-temp-file yes;
+            mirror --reverse --only-missing --verbose --parallel=3 _hashed/_site '${SITE_DIR:-/}';
+            mirror --reverse --verbose --parallel=3 --exclude-glob '*.html' _site '${SITE_DIR:-/}';
+            bye" || { echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; exit 1; } # .htaccess may be up already, unchecked
+
+      - name: Check the compressed scripts and styles
+        run: |
+          # A browser that takes gzip and one that doesn't must both end up with the same style and script, with the right
+          # type, at the very address the pages ask for (Strato keeps copies of its own). If not, the previous .htaccess
+          # goes back (last step) and the pages stay the old ones. It stops at the first one that is wrong: every second of
+          # looking on is a second with a broken site.
+          sleep 3
+          for f in $(cd _hashed/_site && ls style.*.css menu.*.js); do
+            want=$(sha256sum < "_hashed/_site/$f")
+            for how in --compressed --no-compressed --no-compressed --compressed; do
+              : > _got
+              type=$(curl -fsS -m 30 --retry 3 --retry-all-errors --retry-delay 2 $how -o _got -w '%{content_type}' "https://fizzl.eu/$f" || true)
+              case "$f $type" in *.css\ text/css*|*.js\ *javascript*) ;; *) type=wrong;; esac
+              if [ "$(sha256sum < _got)" = "$want" ] && [ "$type" != wrong ]; then echo "OK   $f $how"; else echo "::error::fizzl.eu/$f $how is not the file in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; exit 1; fi
+            done
+            head=$(curl -sS -m 30 -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/$f" | tr -d '\r' | grep -iE '^(content-encoding|content-length|content-type|cache-control|vary):' | tr '\n' ' ' || true)
+            echo "     $head"
+            case "$head" in *gzip*) ;; *) echo "::warning::fizzl.eu/$f is served, but not compressed";; esac
+          done
+
+      - name: Upload the pages over SFTP
+        env:
+          HOST: ${{ secrets.STRATO_SFTP_HOST }}
+          USER_NAME: ${{ secrets.STRATO_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
+          SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
+        run: |
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 2;
+            set net:timeout 30;
+            set cmd:fail-exit yes;
+            set xfer:make-backup no;
+            set xfer:use-temp-file yes;
+            mirror --reverse --verbose --parallel=3 --include-glob '*.html' _site '${SITE_DIR:-/}';
             bye"
 
       - name: Check that fizzl.eu serves the new files
@@ -99,13 +146,15 @@ jobs:
           fail=0
           for f in index.html style.css $(cd _site && ls page.css doc.css 2>/dev/null) tools.js; do
             want=$(sha256sum "_site/$f" | cut -d' ' -f1)
-            got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
+            got=$(curl -fsS -m 30 --retry 3 --retry-all-errors --retry-delay 2 "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
             if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi
           done
           # The https redirect: http and www must redirect, https must load without a redirect.
-          code_https=$(curl -s -o /dev/null -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA")
-          loc_http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA")
-          loc_www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA")
+          # "|| true": without an answer at all (000) the step must go on, so the previous .htaccess can go back.
+          # "-o _got": with /dev/null curl gives up, without a code, when it tries again after an error page.
+          code_https=$(curl -s -m 30 --retry 3 --retry-all-errors --retry-delay 2 -o _got -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          loc_http=$(curl -s -m 30 -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA" || true)
+          loc_www=$(curl -s -m 30 -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.fizzl.eu/?deploy=$GITHUB_SHA" || true)
           echo "https://fizzl.eu      -> $code_https"
           echo "http://fizzl.eu       -> $loc_http"
           echo "https://www.fizzl.eu  -> $loc_www"
@@ -131,12 +180,11 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
           SITE_DIR: ${{ secrets.STRATO_SITE_DIR }}
         run: |
-          if [ -s _backup/.htaccess ]; then
-            lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; put _backup/.htaccess -o .htaccess; bye"
-            echo "Restored the previous .htaccess."
-          else
-            lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "set sftp:auto-confirm yes; cd '${SITE_DIR:-/}'; rm .htaccess; bye"
-            echo "Removed the new .htaccess (there was none before)."
-          fi
+          # In place, not under a temporary name, so the file is never gone. And it gives up after a few tries: when the
+          # server can't be reached, the job must end.
+          lftp --env-password -u "$USER_NAME" -p 22 "sftp://$HOST" -e "
+            set sftp:auto-confirm yes; set cmd:fail-exit yes; set net:max-retries 5; set net:reconnect-interval-base 10; set net:timeout 30;
+            cd '${SITE_DIR:-/}'; put _backup/.htaccess -o .htaccess; bye"
+          echo "Restored the previous .htaccess."
           sleep 3
           echo "https://fizzl.eu now -> $(curl -s -o /dev/null -w '%{http_code}' https://fizzl.eu/)"

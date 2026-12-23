@@ -19,9 +19,11 @@ Plain static files, no build step:
 | `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
 | `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |
 
-The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.jpg`; both are rendered from `video/` (see its README).
+The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.webp`; both are rendered from `video/` (see its README).
 
 Hosted on Strato (web space folder `CV-website`). Every merge to `main` deploys automatically: `.github/workflows/deploy.yml` uploads the site over SFTP (it never deletes files on the server) and then checks that fizzl.eu serves the new files. It needs the `STRATO_SFTP_*` repository secrets described at the top of that file.
+
+The deploy also makes the pages quick to load (`.github/speed.py`, on its own copy of the files). Every script and style a page asks for gets a copy with its content's hash in the name, `style.1f0c9b2a7d.css`, and a compressed one next to it; the page asks for that name, and `.htaccess` lets browsers keep it for a year. So the `?v=` numbers on scripts and styles in the pages here no longer need raising. The files under their own name are uploaded as they are (`concordium/ccd-live.js` loads its vendor script that way). The upload goes in this order: the files with a hash (only new ones), everything else with `.htaccess`, a check of a style and a script with and without gzip, and the pages last. Each file goes up under a temporary name and takes its place when it is complete. If the check fails, the previous `.htaccess` goes back and the pages stay the old ones.
 
 `.htaccess` redirects http and www to https://fizzl.eu and sets HSTS and a few security headers. The deploy merges it into the server's own `.htaccess` (only the marked block is replaced), checks that https still loads and http redirects, and puts the previous `.htaccess` back if https breaks.
 

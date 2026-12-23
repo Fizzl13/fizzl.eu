@@ -1,5 +1,5 @@
 // The hero globe, drawn in the browser with Three.js: the Earth as dots of light (land only), lit from one side, with an
-// atmosphere, and agent payments that fly between cities as comets and land with a ripple. globe-poster.jpg shows the
+// atmosphere, and agent payments that fly between cities as comets and land with a ripple. globe-poster.webp shows the
 // same globe and stays as the hero's background until this one is ready; it is all that shows without WebGL or with
 // reduced motion. Paused while the hero is off screen or the tab is hidden; at most 2× device pixels.
 (function () {
