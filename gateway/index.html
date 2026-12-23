@@ -32,7 +32,7 @@
 .sell-hero>img{display:block;width:100%;height:auto;margin-top:-18px}
 .check{display:flex;gap:10px;max-width:640px}
 .check input{flex:1;min-width:0;min-height:54px;padding:0 22px;border:1px solid rgba(97,245,195,.35);border-radius:999px;background:var(--panel);color:var(--text);font:400 17px/1.2 "IBM Plex Sans",system-ui,sans-serif}
-.check input::placeholder{color:#8a9a96}.check .btn{min-height:54px;padding:0 26px;cursor:pointer;white-space:nowrap}.check .btn[disabled]{opacity:.65;cursor:progress}
+.check input::placeholder{color:#8a9a96}.check .btn{min-height:54px;padding:0 26px;cursor:pointer;white-space:nowrap}
 .check-note{max-width:640px;margin:14px 0 0;color:var(--soft-text);font-size:15px}
 .check-note button{padding:4px 0;border:0;background:none;color:var(--mint);font:inherit;font-weight:500;cursor:pointer}.check-note button:hover{text-decoration:underline}
 .answer{max-width:640px;margin-top:22px;padding:22px 24px 24px;border:1px solid var(--hair);border-left:3px solid var(--tone,var(--mint));border-radius:18px;background:var(--panel)}
@@ -75,23 +75,23 @@
   <div>
     <h1>Would an AI agent <span>pay you?</span></h1>
     <p class="lead">Paste the address of your paid API. x402 Doctor calls it the way a buying agent does and tells you what that agent sees. Nothing is paid.</p>
-    <form class="check" id="checkForm">
-      <input id="checkUrl" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="2000" required aria-label="Address of your paid API" placeholder="https://api.example.com/paid-route">
+    <form class="check" id="checkForm" action="https://x402-doctor.fizzl.eu/" method="get">
+      <input id="checkUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="2000" required aria-label="Address of your paid API" placeholder="https://api.example.com/paid-route">
       <button class="btn primary" type="submit" id="checkGo">Check it free</button>
     </form>
     <p class="check-note">Up to 10 checks a minute, no account. No API at hand? <button type="button" id="checkMine">Try one of mine</button></p>
-    <div class="answer" id="answer" role="status" hidden></div>
+    <div role="status"><div class="answer" id="answer" hidden></div></div>
   </div>
   <img src="/media/sellers-stall.webp?v=1" width="1100" height="1100" alt="A small robot holds up a dollar coin at a market stall" decoding="async">
 </header>
 
 <section id="why">
   <h2>Why agents walk away</h2>
-  <p class="intro">x402 Doctor checked <b id="whyAll">64,808</b> paid endpoints on <span id="whyDay">23 December 2026</span>. At <b id="whyBad">7,836</b> of them an agent can’t pay, or has a reason to hesitate. These are the most common reasons; an endpoint can have more than one.</p>
+  <p class="intro">x402 Doctor checked <b id="whyAll">64,808</b> paid endpoints on <span id="whyDay">23 December 2026</span>. At <b id="whyBad">7,836</b> of them an agent can’t pay, or has a reason to hesitate. These are the most common reasons; an endpoint can count more than once.</p>
   <ul class="why-list" id="whyList">
       <li data-why="gateway_only"><div class="why-top"><h3>Only payable through Circle</h3><b>2,439</b></div><div class="why-bar"><i style="--w:1.000"></i></div><p>The buyer first has to put USDC in Circle’s Gateway and pay with Circle’s client. Add a plain USDC option next to it.</p></li>
+      <li data-why="offline"><div class="why-top"><h3>Offline, broken or retired</h3><b>1,870</b></div><div class="why-bar"><i style="--w:0.767"></i></div><p>No answer, a server error, hosting that was switched off, or an address you retired. A free server that sleeps can time out on the first call.</p></li>
       <li data-why="no_402"><div class="why-top"><h3>No price comes back</h3><b>1,491</b></div><div class="why-bar"><i style="--w:0.611"></i></div><p>The URL answers, but never asks for money. Look at the method first, and at the example input: does it refuse that?</p></li>
-      <li data-why="offline"><div class="why-top"><h3>Offline or broken</h3><b>1,450</b></div><div class="why-bar"><i style="--w:0.595"></i></div><p>No answer, a server error, or hosting that was switched off. A free server that sleeps can time out on the first call.</p></li>
       <li data-why="resource_mismatch"><div class="why-top"><h3>The payment names another URL</h3><b>863</b></div><div class="why-bar"><i style="--w:0.354"></i></div><p>A careful agent won’t sign for a different URL than the one it called. Name the exact URL you sell.</p></li>
       <li data-why="price"><div class="why-top"><h3>The price is a surprise</h3><b>448</b></div><div class="why-bar"><i style="--w:0.184"></i></div><p>Far more than most paid APIs ask, or more than you advertise. An agent’s spending limit can refuse it.</p></li>
       <li data-why="terms"><div class="why-top"><h3>The terms don’t add up</h3><b>370</b></div><div class="why-bar"><i style="--w:0.152"></i></div><p>The header asks one thing and the body another, or no option can be paid. Send the same terms in both.</p></li>
@@ -132,7 +132,7 @@
       <p>Say in one sentence what the tool should do. Agents build and test it, a judge agent has to approve it, and it goes on sale.</p>
       <ul>
         <li><a href="https://forge.fizzl.eu/#order" target="_blank" rel="noopener"><span>Your own tool; every paid call goes to you</span><b>$1.00</b></a></li>
-        <li><a href="https://forge.fizzl.eu/upgrade" target="_blank" rel="noopener"><span>Your existing tool made bigger (JS or TS)</span><b>$15 or $30</b></a></li>
+        <li><a href="https://forge.fizzl.eu/upgrade" target="_blank" rel="noopener"><span>Your own JS or TS tool made bigger, if it needs no network or keys</span><b>$15 or $30</b></a></li>
       </ul>
       <div class="by">x402 Forge</div>
     </article>
@@ -142,7 +142,7 @@
 <section id="trust">
   <h2>Be the seller agents pick</h2>
   <div class="trust">
-    <div><h3>On the record</h3><p>x402 Doctor checks every paid endpoint it knows once a day. Agents can read that record before they pay. Not in it yet? Add yours, free.</p><a href="https://x402-doctor.fizzl.eu/trust" target="_blank" rel="noopener">Find or add your API ↗</a></div>
+    <div><h3>On the record</h3><p>x402 Doctor checks tens of thousands of paid endpoints every day. Agents can read that record before they pay. Not in it yet? Add yours, free for up to 25 endpoints a site.</p><a href="https://x402-doctor.fizzl.eu/trust" target="_blank" rel="noopener">Find or add your API ↗</a></div>
     <div><h3>A badge that updates itself</h3><p>It shows on how many of the last 30 days an agent could pay you. This one is live, for one of my own tools:</p><img class="badge" src="https://x402-doctor.fizzl.eu/badge.svg?url=https%3A%2F%2Fforge.fizzl.eu%2Fp%2Fbtw-nl" width="197" height="24" alt="x402 badge: the days in the last 30 on which this tool could be paid" loading="lazy"><a href="https://x402-doctor.fizzl.eu/sellers" target="_blank" rel="noopener">Get your badge ↗</a></div>
     <div><h3>A message when it breaks</h3><p>Your endpoint is called every hour, the way an agent does it. When agents can’t pay any more, you get a message. One endpoint is free.</p><a href="https://wallet.fizzl.eu/#/account" target="_blank" rel="noopener">Watch my API ↗</a></div>
     <div><h3>Found by Fizzl Buy</h3><p>Agents tell Fizzl Buy what they need in plain words. It buys from sellers that x402 Doctor has seen working day after day.</p><a href="https://buy.fizzl.eu/" target="_blank" rel="noopener">See how agents buy ↗</a></div>
@@ -154,7 +154,7 @@
   <div class="qa">
     <details><summary>What is x402?</summary><p>An open standard for paying on the web. Your API answers with a price, the agent signs a payment in digital dollars and gets its answer. No account and no API key.</p></details>
     <details><summary>Does Fizzl hold my money?</summary><p>No. A payment goes from the agent’s wallet straight to yours.</p></details>
-    <details><summary>Do I need MPP too?</summary><p>MPP is the payment protocol by Stripe and Tempo. Start with x402: of the 64,808 paid endpoints in the scan of 23 December 2026, 64,352 ask for x402 and 456 only for MPP. The check above reads both.</p></details>
+    <details><summary>Do I need MPP too?</summary><p>MPP is the payment protocol by Stripe and Tempo. Start with x402: of the 64,808 paid endpoints in the scan of 23 December 2026, 64,352 are listed for x402 and 456 for MPP. The check above reads both.</p></details>
     <details><summary>I sell through Cloudflare, AWS, Stripe or Circle</summary><p>The check reads those too. <a href="https://x402-doctor.fizzl.eu/sellers" target="_blank" rel="noopener">The page for sellers on x402 Doctor</a> says what to watch for with each of them.</p></details>
   </div>
 </section>
