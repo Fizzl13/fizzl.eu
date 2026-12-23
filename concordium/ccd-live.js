@@ -322,6 +322,7 @@
 
   async function verify(url) {
     const go = $('v-go');
+    if (go.disabled) return;   // one check at a time
     go.disabled = true;
     steps.hidden = false; steps.textContent = '';
     out.textContent = '';
@@ -416,11 +417,18 @@
   if (form) {
     form.addEventListener('submit', (e) => { e.preventDefault(); const u = $('v-url').value.trim(); if (u) verify(u); });
     for (const b of document.querySelectorAll('#v-chips button')) b.addEventListener('click', () => {
+      if ($('v-go').disabled) return;
       for (const o of document.querySelectorAll('#v-chips button')) o.classList.toggle('active', o === b);
       $('v-url').value = b.dataset.url;
       verify(b.dataset.url);
     });
   }
 
-  loadAnchors();
+  // A link to a folded part opens it, and finds it again once the table above it is filled in (not when the visitor already moved).
+  let moved = false;
+  for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  const linked = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; return t; };
+  addEventListener('hashchange', linked);
+  linked();
+  loadAnchors().finally(() => { const t = !moved && linked(); if (t) t.scrollIntoView(); });
 })();

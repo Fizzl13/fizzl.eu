@@ -120,7 +120,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const NODES = {
       agent: { t: 'AI agent', s: 'wants an answer', k: 'Buyer' },
-      seller: { t: 'Paid API', s: 'x402, badge in its card', k: 'Seller' },
+      seller: { t: 'Paid API', s: 'x402, badge in its card', st: 'badge in its card', k: 'Seller' },
       doctor: { t: 'x402 Doctor', s: 'checks the seller', k: 'Check' },
       registry: { t: 'Agent Registry', s: 'Concordium mainnet', k: 'Identity' },
       phone: { t: "Owner's phone", s: 'Concordium app', k: 'Approve' },
@@ -129,7 +129,7 @@
     };
     const LAYOUTS = {
       wide: { w: 1010, h: 520, bw: 180, bh: 104, at: { doctor: [300, 30], registry: [580, 30], agent: [30, 208], seller: [800, 208], phone: [300, 386], facilitator: [580, 386], chain: [800, 386] } },
-      tall: { w: 420, h: 712, bw: 172, bh: 104, at: { doctor: [12, 46], registry: [236, 46], agent: [12, 228], seller: [236, 228], phone: [12, 410], chain: [236, 410], facilitator: [124, 592] } },
+      tall: { w: 420, h: 712, bw: 186, bh: 104, at: { doctor: [4, 46], registry: [230, 46], agent: [4, 228], seller: [230, 228], phone: [4, 410], chain: [230, 410], facilitator: [117, 592] } },
     };
     const STEPS = [
       { a: 'seller', b: 'agent', p: 'check', tag: '402 · $0.05 in CCD', text: 'The seller answers 402: pay about 5 cents in CCD, with a Verified by Concordium badge in its card.' },
@@ -146,8 +146,11 @@
     const tabs = document.querySelectorAll('.flow-tabs button');
     let L, rects, edges, packet, tag, tagText, tagBox, step = -1, running = false, timer = 0, raf2 = 0;
     const el = (n, attrs, parent) => { const e = document.createElementNS(NS, n); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+    // The wide picture needs about 850 px for its labels to stay readable; below that the boxes stand under each other.
+    const room = () => svg.parentElement.clientWidth;
     function build() {
-      const tall = svg.clientWidth < 640;
+      const tall = room() < 900;
+      svg.classList.toggle('tall', tall);
       L = tall ? LAYOUTS.tall : LAYOUTS.wide;
       svg.setAttribute('viewBox', `0 0 ${L.w} ${L.h}`);
       svg.textContent = '';
@@ -160,7 +163,7 @@
         const n = NODES[id];
         el('text', { x: x + 16, y: y + 26, class: 'k' }, g).textContent = n.k;
         el('text', { x: x + 16, y: y + 56, class: 't' }, g).textContent = n.t;
-        el('text', { x: x + 16, y: y + 80, class: 's' }, g).textContent = n.s;
+        el('text', { x: x + 16, y: y + 80, class: 's' }, g).textContent = (tall && n.st) || n.s;
       }
       edges = STEPS.map((s) => {
         const [p, q] = ends(rects[s.a], rects[s.b]);
@@ -189,9 +192,10 @@
       edges.forEach((e, j) => { e.line.classList.toggle('on', j === i); e.line.classList.toggle('done', j < i); });
       $('flow-text').textContent = s.text;
       for (const c of document.querySelectorAll('#flow [data-phase]')) c.classList.toggle('on', c.dataset.phase === s.p);
+      for (const b of tabs) b.setAttribute('aria-pressed', String(b.dataset.phase === s.p));
       const e = edges[i];
       tagText.textContent = s.tag;
-      const w = Math.max(90, s.tag.length * 7.4 + 24);
+      const w = Math.max(90, s.tag.length * (L === LAYOUTS.tall ? 8.5 : 7.4) + 24);
       // The label sits on the line. On a phone two boxes stand close together: there it goes above or below them.
       const flat = Math.abs(e.p[1] - e.q[1]) < 30, tight = flat && Math.abs(e.p[0] - e.q[0]) < w + 12;
       const mx = Math.max(w / 2 + 4, Math.min(L.w - w / 2 - 4, (e.p[0] + e.q[0]) / 2));
@@ -218,8 +222,8 @@
       timer = setTimeout(loop, next === STEPS.length - 1 ? 4200 : 2900);
     }
     build();
-    let lastW = svg.clientWidth;
-    window.addEventListener('resize', () => { if (Math.abs(svg.clientWidth - lastW) > 40) { lastW = svg.clientWidth; build(); if (step >= 0) show(step); } });
+    let lastW = room();
+    window.addEventListener('resize', () => { if (Math.abs(room() - lastW) > 40) { lastW = room(); build(); if (step >= 0) show(step); } });
     if (reduce) show(0);
     new IntersectionObserver((e) => {
       const vis = e[0].isIntersecting;

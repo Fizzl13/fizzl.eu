@@ -28,12 +28,14 @@
 
 /* One payment */
 .flow-wrap{margin-top:40px;padding:24px 28px 0;overflow:hidden}
-#flow-svg{display:block;width:100%;height:auto}
+#flow-svg{display:block;width:100%;height:auto}#flow-svg.tall{max-width:480px;margin:0 auto}
+.fold[id]{scroll-margin-top:90px}
 #flow-svg .node rect{fill:#0a1c1b;stroke:rgba(97,245,195,.22);stroke-width:1.5;transition:stroke .3s,fill .3s}
 #flow-svg .node.on rect{stroke:var(--mint);fill:#0d2a25}
 #flow-svg .node .t{fill:var(--text);font:600 19px "IBM Plex Sans",Arial,sans-serif}
 #flow-svg .node .s{fill:var(--soft-text);font:400 14px "IBM Plex Sans",Arial,sans-serif}
 #flow-svg .node .k{fill:var(--mint);font:500 14px "IBM Plex Sans",Arial,sans-serif}
+#flow-svg.tall .node .k,#flow-svg.tall .node .s,#flow-svg.tall .tag text{font-size:16.5px}
 #flow-svg .edge{stroke:rgba(97,245,195,.14);stroke-width:2;fill:none}
 #flow-svg .edge.on{stroke:var(--mint);stroke-width:2.5;stroke-dasharray:6 6;animation:ccdDash .6s linear infinite}
 #flow-svg .edge.done{stroke:rgba(97,245,195,.38)}
@@ -143,6 +145,7 @@
   .ccd .side,.lockpeek,.proof{grid-template-columns:minmax(0,1fr)}
   .next li{grid-template-columns:minmax(0,1fr)}
   .bar-row{grid-template-columns:minmax(0,1fr)}
+  .flow-cap{min-height:176px;align-content:start}
   .ccd .tool-hero>img{width:min(280px,72%)}
 }
 @media(max-width:560px){
@@ -152,4 +155,5 @@
   .kpi b{font-size:27px;white-space:nowrap}.rec{grid-template-columns:minmax(0,1fr);gap:2px}.rec>div:nth-child(even){margin-bottom:10px}
   .ladder li{grid-template-columns:52px 1fr}.ladder-wrap,.bytes-wrap{padding:14px 10px}
 }
+@media(max-width:360px){.flow-cap{min-height:240px}.kpi{padding-right:10px}.kpi b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.ccd .pulse,#flow-svg .edge.on{animation:none}.bt i,.stamp,.checks li,.seg,.ladder li{transition:none}}

@@ -655,7 +655,7 @@
     const proves = el('ul', 'ticks proves');
     const grid = el('div', 'txs');
     sec.append(h, c.verdictEl, el('p', 'lead', c.lead));
-    if (c.collapsed) sec.append(proves, grid);
+    if (c.collapsed) { sec.append(proves, grid); c.moreEl = sec; }
     else {
       const more = el('details', 'more');
       const n = c.txs.length;
@@ -875,6 +875,17 @@
     }
   }
 
+  // A link to one claim (#testnet, #outside…): its place settles only when everything above it is filled in. Not for a
+  // visitor who already moved.
+  let moved = false;
+  for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  function toLinked() {
+    const t = !moved && location.hash && document.getElementById(location.hash.slice(1));
+    if (!t) return;
+    if (t.tagName === 'DETAILS') t.open = true;
+    t.scrollIntoView();
+  }
+
   let running = false;
   async function run() {
     if (running) return;
@@ -904,6 +915,7 @@
     renderSummary(true, performance.now() - t0);
     $('again').disabled = false;
     running = false;
+    toLinked();
   }
 
   $('again').addEventListener('click', () => { run(); });

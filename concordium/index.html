@@ -58,7 +58,7 @@
     <div class="flow-wrap panel">
       <svg id="flow-svg" role="img" aria-label="One x402 payment on Concordium: the agent checks the seller, the owner approves, the fee is sponsored, and the chain holds the receipt."></svg>
       <div class="flow-cap">
-        <div class="flow-tabs" role="group" aria-label="Jump to a part of the payment"><button type="button" class="on" data-phase="check">Check</button><button type="button" data-phase="pay">Pay</button><button type="button" data-phase="prove">Prove</button></div>
+        <div class="flow-tabs" role="group" aria-label="Jump to a part of the payment"><button type="button" class="on" aria-pressed="true" data-phase="check">Check</button><button type="button" aria-pressed="false" data-phase="pay">Pay</button><button type="button" aria-pressed="false" data-phase="prove">Prove</button></div>
         <p id="flow-text">The seller answers 402: pay about 5 cents in CCD, with a Verified by Concordium badge in its card.</p>
       </div>
     </div>
@@ -194,7 +194,7 @@
     <p class="intro">Dates are from Concordium's roadmap of November 2026.</p>
     <ol class="next">
       <li><time>Dec 2026</time><b>Domain Verification</b><span>x402 Doctor already ties a seller to its site: the seller's anchored card must list the endpoint's origin. Concordium's domain proof becomes a second source for that check.</span></li>
-      <li><time>Jan 2027</time><b>Verify &amp; Pay for agents</b><span>The buyer already proves facts from the owner's identity before paying.</span></li>
+      <li><time>Jan 2027</time><b>Verify &amp; Pay for agents</b><span>The buyer already proves facts from the owner's identity before paying, also when the payment itself is on Base, Solana or Stellar.</span></li>
       <li><time>Feb 2027</time><b>Concordium Signer</b><span>The agent already holds no key; the owner approves in the Concordium wallet or app.</span></li>
       <li><time>No date yet</time><b>Protocol-Level Locks</b><span>Already simulated in the Agent Wallet. Paid for nothing at a verified seller: $0.02 lost today, $0 with a lock.</span></li>
       <li><time>No date yet</time><b>EURQ on mainnet</b><span>It is on testnet now. My facilitator takes any protocol-level token by its id, so a seller can add EURQ as soon as it is on mainnet, with no code changes. Until then my services take CCD: StablR's USDR, the only US dollar token there, lost its peg in May 2026.</span></li>
