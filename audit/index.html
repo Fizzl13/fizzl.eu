@@ -29,7 +29,7 @@
 .aud code{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:#dcf7ee}
 .aud :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .aud .hero-a{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:0 48px;padding:120px var(--pad) 0}
-.aud .hero-a .lead{max-width:32em;margin:24px 0 28px;color:#cbd6d3;font-size:clamp(18px,1.5vw,20px);line-height:1.55}
+.aud .hero-a .lead{max-width:32em;margin:24px 0 28px;text-wrap:pretty;color:#cbd6d3;font-size:clamp(18px,1.5vw,20px);line-height:1.55}
 .aud .hero-a img{display:block;width:min(100%,370px);height:auto;margin:0 auto}
 .aud .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:28px 0 0;padding:0;list-style:none;color:var(--soft-text);font-size:16px}.aud .facts b{color:var(--mint);font-weight:600}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
@@ -131,7 +131,7 @@
       <div>
         <h4>The fix</h4>
         <p>Add the fee payer address of the facilitator that settles for you to that option:</p>
-        <pre tabindex="0"><code>"extra": {
+        <pre tabindex="0" role="region" aria-label="Example fix"><code>"extra": {
   "feePayer": "&lt;address&gt;"
 }</code></pre>
       </div>
@@ -145,7 +145,7 @@
       <li><b>Every payment option</b>Each network and token, tried against the facilitators that settle it.</li>
       <li><b>Price</b>The amount against your listing; spending guards refuse a higher price.</li>
       <li><b>Payout address</b>Valid for its network, and screened against the OFAC sanctions list.</li>
-      <li><b>Resource URL</b>The payment must name the URL that was called, or careful agents won’t sign.</li>
+      <li><b>Resource URL</b>Your 402 must name the URL that was called, or careful agents won’t sign.</li>
       <li><b>What buyers do with it</b>x402 clients, agent wallets and pre-payment checks: which would pay, which would refuse, and why.</li>
     </ul>
     <p class="intro">In the scan of 23 December 2026, x402 Doctor found a reason not to pay, or to hesitate, at <b>7,836</b> of <b>64,808</b> paid endpoints. <a href="/gateway/#why">See the most common reasons</a>.</p>
@@ -192,9 +192,9 @@
       <details><summary>Which networks and protocols do you check?</summary><p>x402 on Base, Solana, Polygon, Arbitrum, Optimism, Avalanche, X Layer, Monad, Celo, TRON, the XRP Ledger, Algorand and Stellar, and MPP (Stripe and Tempo) challenges.</p></details>
       <details><summary>What is the trust badge?</summary><p>A small badge from x402 Doctor for your site or docs, showing that your endpoint passes the daily check. It updates itself, so buyers see the current state.</p></details>
       <details><summary>How long does it take?</summary><p>You get the report within 3 working days after you and I have agreed on the scope. For Audit + fixes, the changes follow once you have given me access to the repository, or you apply the patch yourself.</p></details>
-      <details><summary>Can I try something for free first?</summary><p>Yes: the <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> shows what it finds for one URL. The audit goes further: every route, the buyer's side, and a fix list you can act on.</p></details>
+      <details><summary>Can I try something for free first?</summary><p>Yes: the <a href="https://x402-doctor.fizzl.eu/">free check on x402 Doctor</a> shows what it finds for one URL. The audit goes further: every route, the buyer’s side, and a fix list you can act on.</p></details>
     </div>
-    <p class="fineprint">The checks in your report are the ones buyers’ agents run against you: I also make <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, which checks paid endpoints every day, <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, which checks what an agent is about to sign, and the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>.</p>
+    <p class="fineprint">The checks in your report are the ones buyers’ agents run against you: I also make <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, which checks paid endpoints every day, <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, which checks what an agent is about to sign, the <a href="https://wallet.fizzl.eu/">Fizzl Agent Wallet</a>, and facilitators that settle payments on Solana, NEAR and Concordium.</p>
   </section>
 
 </main>
