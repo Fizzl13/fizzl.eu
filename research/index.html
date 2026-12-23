@@ -32,11 +32,11 @@
     <div>
       <h1>Research and guides <span>on agent payments</span></h1>
       <p class="lead2">What I learn from checking about <span class="sum">65,000</span> paid x402 endpoints every day and from testing AI agents with a wallet. Plus step-by-step guides for sellers and agent builders.</p>
-      <div class="jump"><a href="#research">Research (25)</a><a href="#guides">Guides (17)</a><a href="#live">Live tests and data</a><input class="find" id="find" type="search" placeholder="Search, for example Stellar or refund" aria-label="Search the articles"></div>
-      <p class="none" id="none" role="status">No article matches that. Try another word.</p>
+      <div class="jump"><a href="#research">Research (25)</a><a href="#guides">Guides (17)</a><a href="#live">Live tests and data</a></div>
     </div>
     <img src="/media/research-books.webp?v=1" width="1000" height="1000" alt="A small robot with a magnifying glass on a stack of books" decoding="async">
   </header>
+  <div class="seek" role="search"><input class="find" id="find" type="search" placeholder="Search, for example Stellar or refund" aria-label="Search the articles"><p class="none" id="none" role="status">No article matches that. Try another word.</p></div>
   <div class="grp">
     <div><h2 id="research">Research</h2><p class="sub">Data and tests: what happens when AI agents pay. Newest first.</p></div>
     <ul class="list">
@@ -104,7 +104,7 @@
 <script>
 // Filter the lists as you type; a group with no match is hidden.
 (() => {
-  const box = document.getElementById("find"), none = document.getElementById("none");
+  const box = document.getElementById("find"), seek = box.parentNode, none = document.getElementById("none");
   box.addEventListener("input", () => {
     const q = box.value.trim().toLowerCase();
     let shown = 0;
@@ -114,6 +114,8 @@
       g.hidden = !n; shown += n;
     });
     none.style.display = shown ? "none" : "block";
+    // Keep the results in view: with the box low on the screen, the first match would fall below it.
+    if (q && seek.getBoundingClientRect().top > innerHeight * 0.35) seek.scrollIntoView({ block: "start" });
   });
 })();
 </script>

@@ -24,6 +24,9 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an agent loop?", "acceptedAnswer": {"@type": "Answer", "text": "An AI agent that a schedule or an event starts again and again, without a person starting each run: a nightly triage job, an agent that answers every new issue, a bot that checks a price every 15 minutes. The Loop Engineering study (arXiv:2608.21884) found 217 of them in 36,645 GitHub repositories."}}, {"@type": "Question", "name": "Why is a token budget not enough when an agent can pay?", "acceptedAnswer": {"@type": "Answer", "text": "A token budget limits what the model costs you. A loop that pays sellers spends money on every call, outside the model provider's bill, and a payment can't be refunded by stopping the loop. The limit has to sit where the payment is signed: per payment, per day, and across runs, so a restart or a new scheduled run doesn't reset it."}}, {"@type": "Question", "name": "How do I stop an agent loop from paying twice?", "acceptedAnswer": {"@type": "Answer", "text": "Give each purchase one payment identifier (x402's payment-identifier extension) and reuse it on a retry, so the seller treats the retry as the same purchase. When a seller took the money and gave no answer, stop and tell the owner instead of paying again. When an agent hands work to sub-agents, reserve the budget before it spawns them, so they can't all spend the same remaining amount at once."}}]}
 </script>
+<style>
+.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <div class="grid"></div><div class="page">

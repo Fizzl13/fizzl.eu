@@ -17,30 +17,16 @@
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../style.css?v=30">
-<style>
-.doc{max-width:860px;margin:0 auto;padding:140px 5% 60px;position:relative;z-index:2}
-.doc h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1;text-transform:none;margin-bottom:18px}
-.doc h1 span{color:var(--mint);-webkit-text-stroke:0}
-.doc h2{font-size:24px;text-transform:none;margin:44px 0 12px;color:var(--mint)}
-.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.7}
-.doc ul{padding-left:20px}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dff}
-.doc pre{background:rgba(3,14,15,.85);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:14px 0}
-.doc pre code{font-size:13.5px;line-height:1.6}
-.doc table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-.doc th,.doc td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--muted)}
-.doc th{color:inherit;font-weight:600}
-.doc a{color:var(--mint)}
-.tbl{overflow-x:auto}
-@media(max-width:520px){.doc{padding:110px 16px 40px}}
-</style>
+<link rel="stylesheet" href="../doc.css?v=1">
 </head>
 <body>
 <div class="grid"></div><div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
 
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#why-not-the-free-reputation-apis">Why not the free reputation APIs?</a></li><li><a href="#sellers">For sellers: screen the payer before you settle</a></li><li><a href="#agents">For agents that pay: never pay a sanctioned seller</a></li><li><a href="#screen">One address: GET /v1/screen ($0.01)</a></li><li><a href="#list">The list: GET /v1/sanctions (free)</a></li><li><a href="#what-it-covers-and-what-it-doesnt">What it covers, and what it doesn't</a></li><li><a href="#more">More</a></li></ol></div>
 <main class="doc">
-  <div class="ag-pill" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--mint);margin-bottom:22px">OFAC SDN screening</div>
+  <div class="ag-pill">OFAC SDN screening</div>
   <h1>Don't take money from, or send it to, a <span>sanctioned wallet</span></h1>
   <p>x402 payments arrive from wallets you know nothing about, and agents pay addresses they have never seen. The US Treasury publishes the crypto addresses of sanctioned people and organisations in the OFAC SDN list. Fizzl screens against it on both sides of an x402 payment, on every chain the list covers.</p>
   <ul>
@@ -49,13 +35,13 @@
     <li><b>One address:</b> <a href="#screen"><code>GET /v1/screen</code></a>, $0.01 over x402, any chain.</li>
     <li><b>The list itself:</b> <a href="#list">free open data</a>, refreshed every 6 hours.</li>
   </ul>
-  <video controls playsinline preload="none" poster="https://presign-guard.fizzl.eu/media/sanctions.jpg" width="1920" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#020708;margin:28px 0 6px">
+  <video controls playsinline preload="none" poster="https://presign-guard.fizzl.eu/media/sanctions.jpg" width="1920" height="1080" class="vid">
     <source src="https://presign-guard.fizzl.eu/media/sanctions.mp4" type="video/mp4">
     <a href="https://presign-guard.fizzl.eu/media/sanctions.mp4">Watch the 60-second video</a>
   </video>
-  <p style="font-size:14px">The whole story in 60 seconds: a Tron address of Bank Markazi comes back red while GoPlus says <code>sanctioned: 0</code>, vitalik.eth green, a Lazarus Group address red.</p>
+  <p>The whole story in 60 seconds: a Tron address of Bank Markazi comes back red while GoPlus says <code>sanctioned: 0</code>, vitalik.eth green, a Lazarus Group address red.</p>
 
-  <h2>Why not the free reputation APIs?</h2>
+  <h2 id="why-not-the-free-reputation-apis">Why not the free reputation APIs?</h2>
   <p>The usual free source, GoPlus, answers <code>sanctioned: 0</code> for OFAC-listed addresses outside EVM. Three examples, all on the SDN list:</p>
   <div class="tbl"><table>
     <tr><th>Address</th><th>Chain</th><th>SDN entry</th><th>GoPlus</th></tr>
@@ -126,14 +112,14 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
   ]
 }</code></pre>
 
-  <h2>What it covers, and what it doesn't</h2>
+  <h2 id="what-it-covers-and-what-it-doesnt">What it covers, and what it doesn't</h2>
   <ul>
     <li>An exact match against every digital currency address OFAC publishes in the SDN list.</li>
     <li>Not covered: addresses of sanctioned persons that OFAC has not published, indirect exposure (money that passed through a listed wallet), and lists other than OFAC SDN.</li>
     <li>This is a tool, not legal advice.</li>
   </ul>
 
-  <h2>More</h2>
+  <h2 id="more">More</h2>
   <ul>
     <li><a href="https://presign-guard.fizzl.eu/">presign-guard</a>: safety checks for agents that pay and sign</li>
     <li><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>: is this x402 API safe to pay, and why is my 402 broken</li>
@@ -141,6 +127,7 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
     <li><a href="https://fizzl.eu/agents/">The Fizzl agent wallet</a>: spending limits your agent can't talk its way past</li>
   </ul>
 </main>
+</div>
 
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
