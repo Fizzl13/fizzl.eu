@@ -21,7 +21,7 @@
 .home .hero .actions .btn{width:auto;min-height:52px;padding:0 28px;font-size:16px;letter-spacing:0;white-space:nowrap}
 .hero-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:24px;font-size:16px}.hero-more a{color:var(--mint);font-weight:500}.hero-more a:hover{text-decoration:underline}
 .home .like-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:#f4f8f7;font:500 15px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0}.home .like-btn[hidden]{display:none}.home .like-btn:hover{border-color:var(--mint)}
-.home .globe-touch{display:block;position:relative;inset:auto;z-index:2;justify-self:center;width:min(100%,620px,78vh);height:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:url("globe-poster.jpg?v=20261222") 75.6% 50%/auto 124% no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
+.home .globe-touch{display:block;position:relative;inset:auto;z-index:2;justify-self:center;width:min(100%,620px,78vh);height:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:url("globe-poster.webp?v=1") 75.6% 50%/auto 124% no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
 .home .globe-touch:active{cursor:grabbing}
 .home .hero:has(.globe-canvas.on) .globe-touch{background:none}
 .home .globe-canvas.on{opacity:1}

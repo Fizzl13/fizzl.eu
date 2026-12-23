@@ -1,4 +1,4 @@
-// Makes ../globe-poster.jpg from ../globe.js itself, so the still and the moving globe are the same.
+// Makes ../globe-poster.webp from ../globe.js itself, so the still and the moving globe are the same.
 //   npm i playwright && node video/poster.mjs        (needs ffmpeg on the PATH, or FFMPEG=/path/to/ffmpeg)
 import { readFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -15,5 +15,5 @@ await page.addScriptTag({ content: readFileSync(here('../globe.js'), 'utf8') });
 await page.waitForFunction('window.done', null, { timeout: 60000 });
 await page.screenshot({ path: here('poster.png') });
 await browser.close();
-execFileSync(process.env.FFMPEG || 'ffmpeg', ['-y', '-loglevel', 'error', '-i', here('poster.png'), '-q:v', '4', here('../globe-poster.jpg')]);
+execFileSync(process.env.FFMPEG || 'ffmpeg', ['-y', '-loglevel', 'error', '-i', here('poster.png'), '-c:v', 'libwebp', '-quality', '65', '-compression_level', '6', '-preset', 'picture', here('../globe-poster.webp')]);
 rmSync(here('poster.png'));

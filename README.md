@@ -19,9 +19,11 @@ Plain static files, no build step:
 | `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
 | `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |
 
-The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.jpg`; both are rendered from `video/` (see its README).
+The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.webp`; both are rendered from `video/` (see its README).
 
 Hosted on Strato (web space folder `CV-website`). Every merge to `main` deploys automatically: `.github/workflows/deploy.yml` uploads the site over SFTP (it never deletes files on the server) and then checks that fizzl.eu serves the new files. It needs the `STRATO_SFTP_*` repository secrets described at the top of that file.
+
+The deploy also makes the pages quick to load (`.github/speed.py`, on its own copy of the files): every `<script src>` and `<link href>` to a file of ours gets that file's hash as `?v=`, and every script and style a compressed copy (`style.css.gz`), which `.htaccess` hands out. A browser may keep a file with a `?v=` for a year. So the numbers in the pages here no longer need raising; a script that another script loads by itself does need a new `?v=` when it changes. The deploy checks that a browser with and one without gzip get the same style; if not, the previous `.htaccess` goes back.
 
 `.htaccess` redirects http and www to https://fizzl.eu and sets HSTS and a few security headers. The deploy merges it into the server's own `.htaccess` (only the marked block is replaced), checks that https still loads and http redirects, and puts the previous `.htaccess` back if https breaks.
 

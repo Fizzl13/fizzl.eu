@@ -14,7 +14,7 @@ node render.mjs             # writes ../bg-video.mp4 and poster.png (frame 0)
 
 ## Hero globe and its still
 
-The home page draws the globe live (`../globe.js`). Its still, `globe-poster.jpg`, now comes from that same script: `node video/poster.mjs`; raise the `?v=` in `style.css` after making a new one. Which dots are land is worked out by `globe-mask.mjs` from Natural Earth coastlines (public domain) and pasted into `globe.js`.
+The home page draws the globe live (`../globe.js`). Its still, `globe-poster.webp`, comes from that same script: `node video/poster.mjs`; raise the `?v=` in `style.css`, `home.css` and `index.html` (the same number in all three) after making a new one. Which dots are land is worked out by `globe-mask.mjs` from Natural Earth coastlines (public domain) and pasted into `globe.js`.
 
 ## Link preview image
 

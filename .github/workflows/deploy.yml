@@ -41,6 +41,8 @@ jobs:
           test -s _site/llms-full.txt
           # The endpoint count in the present-tense pages: the latest scan's, not the one written in the file.
           python3 .github/live-counts.py _site
+          # Quick to load: every page's scripts and styles get their hash as version, and a compressed copy.
+          python3 .github/speed.py _site
           echo "Files to upload:"; (cd _site && find . -type f | sort)
 
       # apt can fail when the runner can't reach Ubuntu's mirrors (11 Nov 2026: security.ubuntu.com didn't resolve for
@@ -102,6 +104,16 @@ jobs:
             got=$(curl -fsS "https://fizzl.eu/$f?deploy=$GITHUB_SHA" | sha256sum | cut -d' ' -f1)
             if [ "$want" = "$got" ]; then echo "OK   $f"; else echo "::error::fizzl.eu/$f differs from the repository"; fail=1; fi
           done
+          # The compressed copies: a browser that takes gzip and one that doesn't must both end up with the same style, in
+          # either order (Strato keeps copies of its own). If not, the previous .htaccess goes back (last step).
+          want=$(sha256sum _site/style.css | cut -d' ' -f1)
+          for turn in 1 2; do
+            for how in --compressed --no-compressed; do
+              got=$(curl -fsS $how "https://fizzl.eu/style.css?deploy=$GITHUB_SHA-gz$turn" | sha256sum | cut -d' ' -f1)
+              if [ "$got" = "$want" ]; then echo "OK   style.css $how"; else echo "::error::fizzl.eu/style.css $how is not the style in the repository"; echo "HTACCESS_BROKEN=1" >> "$GITHUB_ENV"; fail=1; fi
+            done
+          done
+          curl -sS -H 'accept-encoding: gzip' -o /dev/null -D - "https://fizzl.eu/style.css?deploy=$GITHUB_SHA-gz1" | tr -d '\r' | grep -iE '^(content-encoding|content-length|cache-control|vary):' || true
           # The https redirect: http and www must redirect, https must load without a redirect.
           code_https=$(curl -s -o /dev/null -w '%{http_code}' "https://fizzl.eu/?deploy=$GITHUB_SHA")
           loc_http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://fizzl.eu/?deploy=$GITHUB_SHA")

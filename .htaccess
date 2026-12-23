@@ -1,6 +1,7 @@
 # BEGIN fizzl.eu deploy (managed by GitHub Fizzl13/fizzl.eu; merged into the server's .htaccess)
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteBase /
 # www.fizzl.eu -> https://fizzl.eu
 RewriteCond %{HTTP_HOST} ^www\.fizzl\.eu$ [NC]
 RewriteRule ^ https://fizzl.eu%{REQUEST_URI} [R=301,L]
@@ -9,6 +10,17 @@ RewriteCond %{HTTP_HOST} ^fizzl\.eu$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://fizzl.eu%{REQUEST_URI} [R=301,L]
+# A script or style asked for with a version (?v=…): its address changes when the file does (.github/speed.py), so a
+# browser may keep it.
+RewriteCond %{QUERY_STRING} (^|&)v=[^&]
+RewriteRule \.(js|css)(\.gz)?$ - [E=FIZZL_VERSION:1]
+# Strato compresses pages, but not scripts and styles: the deploy puts a compressed copy next to each one, and
+# browsers that take gzip get that copy.
+<IfModule mod_headers.c>
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteRule ^(.+\.(js|css|svg))$ $1.gz [L]
+</IfModule>
 </IfModule>
 <IfModule mod_headers.c>
 # Browsers only honour HSTS over https; one year, fizzl.eu only (no includeSubDomains, no preload).
@@ -18,12 +30,35 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 # The Digital Twin can be asked by voice, so the microphone stays allowed for this site itself.
 Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
-# Pages, scripts and styles: always ask the server first (a cheap 304 when unchanged), so an update shows
-# right away instead of a browser keeping an old script for days. Videos, images and fonts may be cached.
-<FilesMatch "\.(html?|js|css|txt|xml|md)$">
+# The compressed copies: the type of the file itself, and "this depends on what the browser takes" on both.
+<FilesMatch "\.(js|css|svg)(\.gz)?$">
+Header merge Vary "Accept-Encoding"
+</FilesMatch>
+<IfModule mod_mime.c>
+RemoveEncoding .gz
+</IfModule>
+<FilesMatch "\.(js|css|svg)\.gz$">
+Header set Content-Encoding "gzip"
+</FilesMatch>
+<FilesMatch "\.js\.gz$">
+ForceType text/javascript
+</FilesMatch>
+<FilesMatch "\.css\.gz$">
+ForceType text/css
+</FilesMatch>
+<FilesMatch "\.svg\.gz$">
+ForceType image/svg+xml
+</FilesMatch>
+# Pages, and scripts and styles without a version: always ask the server first (a cheap 304 when unchanged), so an
+# update shows right away instead of a browser keeping an old script for days. With a version they may stay for a
+# year. Videos, pictures and fonts: a week.
+<FilesMatch "\.(html?|js|css|txt|xml|md)(\.gz)?$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
-<FilesMatch "\.(mp4|webm|woff2|jpg|png|svg)$">
+<FilesMatch "\.(js|css)(\.gz)?$">
+Header set Cache-Control "public, max-age=31536000, immutable" env=FIZZL_VERSION
+</FilesMatch>
+<FilesMatch "\.(mp4|webm|woff2|webp|jpg|png|svg)(\.gz)?$">
 Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
 </IfModule>
