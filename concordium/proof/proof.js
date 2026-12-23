@@ -451,6 +451,7 @@
   function verdict(c) {
     const b = c.bucket;
     const v = c.verdictEl;
+    if (b.done && b.fail && c.moreEl) c.moreEl.open = true;
     v.className = `verdict ${b.done ? (b.fail ? 'n' : 'y') : 'wait'}`;
     const parts = [];
     if (c.txs.length) parts.push(`${c.txs.length} transaction${c.txs.length > 1 ? 's' : ''}`);
@@ -590,6 +591,12 @@
     return null;
   }
 
+  // One CBOR text string that starts as another kind of Fizzl line: {"FZDL":… or {"FZIS":…
+  function otherAnchor(hex) {
+    if (typeof hex !== 'string' || !/^78([0-9a-f]{2})+$/i.test(hex)) return false;
+    return /^\{"FZ(DL|IS)":\d+,/.test(new TextDecoder().decode(hexToBytes(hex.toLowerCase()).slice(2)));
+  }
+
   async function anchorChecks(proves, grid, bucket) {
     const card = el('article', 'tx live-card wide');
     const head = el('div', 'tx-h');
@@ -599,9 +606,11 @@
     card.append(head, strip, facts);
     grid.append(card);
     try {
-      const res = await fetch(`${PROXY}/v1/accTransactions/${ANCHOR_ACCOUNT}?order=d&limit=100`, { headers: { accept: 'application/json' } });
+      const res = await fetch(`${PROXY}/v1/accTransactions/${ANCHOR_ACCOUNT}?order=d&limit=1000`, { headers: { accept: 'application/json' } });
       const body = await res.json();
-      const reg = (body.transactions || []).filter((t) => t.details && t.details.type === 'registerData' && t.details.outcome === 'success');
+      // The account also registers other daily roots: deliveries (FZDL, from 17 Dec 2026) and Ichimoku signals (FZIS).
+      // They are not Trust Index anchors, so they are left out here; anything else that isn't a valid one still fails.
+      const reg = (body.transactions || []).filter((t) => t.details && t.details.type === 'registerData' && t.details.outcome === 'success' && !otherAnchor(t.details.registeredData));
       const parsed = reg.map((t) => ({ a: parseAnchor(t.details.registeredData), tx: t.transactionHash, time: t.blockTime }));
       const good = parsed.filter((p) => p.a);
       const byDay = new Map();
@@ -634,7 +643,8 @@
     }
   }
 
-  // One claim: its verdict, what it proves (always shown), and the transactions behind it (on request).
+  // One claim: its verdict in a sentence, and on request what was checked and the transactions behind it. A claim that
+  // does not fully hold opens by itself (see verdict).
   function claimShell(c) {
     const sec = el(c.collapsed ? 'details' : 'section', 'pclaim');
     sec.id = c.id;
@@ -644,14 +654,15 @@
     c.verdictEl = el('div', 'verdict wait', 'Checking…');
     const proves = el('ul', 'ticks proves');
     const grid = el('div', 'txs');
-    sec.append(h, c.verdictEl, el('p', 'lead', c.lead), proves);
-    if (c.collapsed) sec.append(grid);
+    sec.append(h, c.verdictEl, el('p', 'lead', c.lead));
+    if (c.collapsed) { sec.append(proves, grid); c.moreEl = sec; }
     else {
       const more = el('details', 'more');
       const n = c.txs.length;
-      more.append(el('summary', '', n ? `Show the ${n > 1 ? `${n} transactions` : 'transaction'} and every check` : 'Show the anchors'), grid);
+      more.append(el('summary', '', n ? `Show the ${n > 1 ? `${n} transactions` : 'transaction'} and every check` : 'Show the anchors'), proves, grid);
       if (c.anchors) more.open = true;
       sec.append(more);
+      c.moreEl = more;
     }
     return { sec, proves, grid };
   }
@@ -864,6 +875,17 @@
     }
   }
 
+  // A link to one claim (#testnet, #outside…): its place settles only when everything above it is filled in. Not for a
+  // visitor who already moved, nor after a reload or Back: the browser then puts them back where they were.
+  let moved = (performance.getEntriesByType('navigation')[0] || {}).type !== 'navigate';
+  for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  function toLinked() {
+    const t = !moved && location.hash && document.getElementById(location.hash.slice(1));
+    if (!t) return;
+    if (t.tagName === 'DETAILS') t.open = true;
+    t.scrollIntoView();
+  }
+
   let running = false;
   async function run() {
     if (running) return;
@@ -893,6 +915,7 @@
     renderSummary(true, performance.now() - t0);
     $('again').disabled = false;
     running = false;
+    toLinked();
   }
 
   $('again').addEventListener('click', () => { run(); });

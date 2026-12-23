@@ -1,12 +1,12 @@
 // fizzl.eu/concordium: the motion. A Merkle tree that grows into a block on a chain (the hero), one payment as an
-// animated flow (check, pay, prove), sections that fade in, numbers that count up, and bars that fill. All of it
+// animated flow (check, pay, prove), numbers that count up, and bars that fill. All of it
 // stops with prefers-reduced-motion and pauses while out of sight.
 (function () {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
   const MINT = '97,245,195';
 
-  // ---- Reveal on scroll, count-ups, bars -------------------------------------------------------------------------
+  // ---- Count-ups, bars -------------------------------------------------------------------------
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
   function countUp(el) {
     const to = Number(el.dataset.count);
@@ -15,6 +15,7 @@
     const dur = to > 1000 ? 1600 : 1100;
     const step = (t) => {
       const k = Math.min(1, (t - t0) / dur);
+      if (Number(el.dataset.count) !== to) return; // ccd-live.js has put today's number there meanwhile
       el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(step);
     };
@@ -31,149 +32,85 @@
       for (const i of el.querySelectorAll('.bt i[data-w]')) i.style.width = `${i.dataset.w}%`;
       el.dispatchEvent(new CustomEvent('ccd:seen'));
     }
-  }, { threshold: 0.15 });
+  }, { rootMargin: '0px 0px -15% 0px' });
   for (const el of document.querySelectorAll('.rv')) seen.observe(el);
 
-  // ---- Hero: a Merkle tree whose root rises into Concordium (its official white symbol, left exactly as it is, with
-  // its clear space kept free: nothing is drawn over or near it) -------------------------------------------------
+  // ---- Hero: a Merkle tree whose root rises towards Concordium's mark, which stands above this canvas with its clear
+  // space kept free (BRAND.md): the block fades out before the top edge ----------------------------------------------
   const canvas = $('hero-tree');
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, dpr = 1, nodes = [], mark = null, visible = true, raf = 0;
-    const LEAVES = 16;
-    const HEX = '0123456789abcdef';
-    const rndHex = (n) => Array.from({ length: n }, () => HEX[(Math.random() * 16) | 0]).join('');
+    const LEAVES = 16, LEVELS = Math.log2(LEAVES) + 1, CYCLE = 7200;
+    let W = 0, H = 0, nodes = [], visible = true, raf = 0;
+    const start = performance.now();
     function layout() {
-      const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const wide = W > 860;
-      // Concordium's mark, where it is on screen: the tree hangs centred under it, below its clear space and caption.
-      const m = $('anchor-mark');
-      mark = null;
-      if (wide && m && m.offsetParent) {
-        const mr = m.getBoundingClientRect();
-        const cap = m.querySelector('figcaption');
-        const bottom = Math.max(mr.bottom, cap ? cap.getBoundingClientRect().bottom : 0);
-        mark = { cx: mr.left - r.left + mr.width / 2, bottom: bottom - r.top };
-      }
-      const span = Math.min(W * 0.44, 660);
-      const x0 = mark ? mark.cx - span / 2 : W * 0.06, x1 = mark ? mark.cx + span / 2 : W * 0.94;
-      const yLeaf = H * (wide ? 0.88 : 0.9), yRoot = mark ? Math.min(mark.bottom + 60, H * 0.56) : H * 0.26;
-      nodes = [];
-      let level = Array.from({ length: LEAVES }, (_, i) => ({ x: x0 + (x1 - x0) * (i + 0.5) / LEAVES, y: yLeaf, l: 0, label: rndHex(4) }));
-      nodes.push(level);
-      let l = 0;
-      while (level.length > 1) {
-        l++;
+      const yLeaf = H - 12, yRoot = H * 0.34;
+      let level = Array.from({ length: LEAVES }, (_, i) => ({ x: 8 + (W - 16) * (i + 0.5) / LEAVES, y: yLeaf }));
+      nodes = [level];
+      for (let l = 1; level.length > 1; l++) {
         const next = [];
-        for (let i = 0; i < level.length; i += 2) {
-          const a = level[i], b = level[i + 1];
-          next.push({ x: (a.x + b.x) / 2, y: yLeaf - (yLeaf - yRoot) * (l / Math.log2(LEAVES)), l, kids: [a, b], label: rndHex(4) });
-        }
+        for (let i = 0; i < level.length; i += 2) next.push({ x: (level[i].x + level[i + 1].x) / 2, y: yLeaf - (yLeaf - yRoot) * (l / (LEVELS - 1)), kids: [level[i], level[i + 1]] });
         nodes.push(next);
         level = next;
       }
     }
-    const CYCLE = 7200;
-    const LEVELS = Math.log2(LEAVES) + 1;
-    let start = performance.now(), lastCycle = -1;
-    function frame(now) {
-      raf = 0;
-      if (!visible) return;
-      const t = ((now - start) % CYCLE) / CYCLE;
-      const cycle = Math.floor((now - start) / CYCLE);
-      if (cycle !== lastCycle) {
-        if (lastCycle >= 0) for (const lv of nodes) for (const n of lv) n.label = rndHex(4);
-        lastCycle = cycle;
-      }
-      draw(t);
-      raf = requestAnimationFrame(frame);
-    }
+    const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+    const clamp = (k) => Math.max(0, Math.min(1, k));
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
-      const wide = W > 860;
-      const growEnd = 0.62; // levels light up from leaves to root in [0, growEnd]
-      const lvT = (l) => (l / (LEVELS - 1)) * growEnd;
-      // Edges
-      for (let l = 1; l < nodes.length; l++) {
-        for (const n of nodes[l]) {
-          for (const k of n.kids) {
-            const k0 = lvT(l - 1), k1 = lvT(l);
-            const p = Math.max(0, Math.min(1, (t - k0) / (k1 - k0)));
-            ctx.strokeStyle = `rgba(${MINT},0.10)`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.lineTo(n.x, n.y); ctx.stroke();
-            if (p > 0) {
-              ctx.strokeStyle = `rgba(${MINT},${0.55 * (t > 0.92 ? (1 - t) / 0.08 : 1)})`;
-              ctx.lineWidth = 1.6;
-              ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.lineTo(k.x + (n.x - k.x) * p, k.y + (n.y - k.y) * p); ctx.stroke();
-            }
-          }
+      const growEnd = 0.62, lvT = (l) => (l / (LEVELS - 1)) * growEnd; // levels light up from the leaves to the root
+      const fade = t > 0.92 ? (1 - t) / 0.08 : 1;
+      for (let l = 1; l < nodes.length; l++) for (const n of nodes[l]) for (const k of n.kids) {
+        const p = clamp((t - lvT(l - 1)) / (lvT(l) - lvT(l - 1)));
+        ctx.strokeStyle = `rgba(${MINT},0.16)`; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+        if (p > 0) {
+          ctx.strokeStyle = `rgba(${MINT},${0.7 * fade})`; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.lineTo(k.x + (n.x - k.x) * p, k.y + (n.y - k.y) * p); ctx.stroke();
         }
       }
-      // Nodes
-      ctx.font = '10px ui-monospace, Menlo, monospace';
-      ctx.textAlign = 'center';
-      for (let l = 0; l < nodes.length; l++) {
+      for (let l = 0; l < nodes.length; l++) for (const n of nodes[l]) {
         const on = t >= lvT(l);
-        const fade = t > 0.92 ? (1 - t) / 0.08 : 1;
-        for (const n of nodes[l]) {
-          const isRoot = l === nodes.length - 1;
-          const r = isRoot ? 7 : l === 0 ? 3 : 4;
-          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = on ? `rgba(${MINT},${(isRoot ? 1 : 0.85) * fade + 0.15})` : `rgba(${MINT},0.18)`;
-          if (on && isRoot) { ctx.shadowColor = `rgba(${MINT},0.9)`; ctx.shadowBlur = 22; }
-          ctx.fill(); ctx.shadowBlur = 0;
-          if (on && (wide || l > 1)) {
-            ctx.fillStyle = `rgba(${MINT},${0.45 * fade})`;
-            ctx.fillText(n.label, n.x, n.y + (l === 0 ? 16 : -10));
-          }
+        ctx.beginPath(); ctx.arc(n.x, n.y, l === LEVELS - 1 ? 9 : l === 0 ? 5 : 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#020708'; ctx.fill();
+        ctx.fillStyle = `rgba(${MINT},${on ? 0.8 * fade + 0.2 : 0.2})`; ctx.fill();
+      }
+      // The day's root becomes a block and rises towards Concordium.
+      const root = nodes[LEVELS - 1][0], k = clamp((t - growEnd) / 0.26);
+      if (k > 0) {
+        const y = root.y - 17 + (2 - (root.y - 17)) * easeOut(k), a = 1 - clamp((k - 0.7) / 0.3);
+        if (a > 0.02) {
+          ctx.fillStyle = `rgba(10,28,27,${a})`; ctx.strokeStyle = `rgba(${MINT},${a})`; ctx.lineWidth = 2;
+          roundRect(root.x - 46, y, 92, 34, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = `rgba(${MINT},${a})`; ctx.font = '500 14px "IBM Plex Sans", Arial, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('today', root.x, y + 22);
         }
       }
-      // The day's root becomes a block ("FZTI") and rises into Concordium: on a wide screen up to the edge of the clear
-      // space under Concordium's mark, where it fades as it is registered; on a phone up and out of the picture.
-      const root = nodes[nodes.length - 1][0];
-      const bw = wide ? 74 : 58, bh = wide ? 34 : 28;
-      const yTop = mark ? mark.bottom + 8 : H * 0.06;
-      ctx.strokeStyle = `rgba(${MINT},0.16)`; ctx.lineWidth = 1;
-      ctx.setLineDash([3, 5]);
-      ctx.beginPath(); ctx.moveTo(root.x, root.y - 8); ctx.lineTo(root.x, yTop); ctx.stroke();
-      ctx.setLineDash([]);
-      const moveT = Math.max(0, Math.min(1, (t - growEnd) / 0.26));
-      if (moveT > 0) {
-        const y = root.y - bh / 2 + (yTop - (root.y - bh / 2)) * easeOut(moveT);
-        const fade = 1 - Math.max(0, Math.min(1, (moveT - 0.7) / 0.3));
-        drawBlock(root.x - bw / 2, y, bw, bh, { hash: 'FZTI' }, 0.95 * fade, fade > 0.3, false);
-      }
-    }
-    const easeOut = (k) => 1 - Math.pow(1 - k, 3);
-    function drawBlock(x, y, w, h, b, alpha, hot, landed) {
-      if (alpha <= 0.02) return;
-      ctx.fillStyle = `rgba(4,22,22,${Math.max(0.2, alpha)})`;
-      ctx.strokeStyle = `rgba(${MINT},${hot ? 0.95 : Math.max(0.15, alpha)})`;
-      ctx.lineWidth = hot ? 1.6 : 1;
-      if (hot) { ctx.shadowColor = `rgba(${MINT},0.6)`; ctx.shadowBlur = landed ? 18 : 10; }
-      roundRect(x, y, w, h, 6); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = `rgba(${MINT},${hot ? 1 : Math.max(0.25, alpha)})`;
-      ctx.font = `${Math.max(8, h * 0.32)}px ui-monospace, Menlo, monospace`;
-      ctx.textAlign = 'center';
-      ctx.fillText(b.hash, x + w / 2, y + h * 0.62);
     }
     function roundRect(x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
       ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
+    function frame(now) {
+      raf = 0;
+      if (!visible) return;
+      draw(((now - start) % CYCLE) / CYCLE);
+      raf = requestAnimationFrame(frame);
+    }
+    const wake = () => { if (visible && !raf) raf = requestAnimationFrame(frame); };
+    let onScreen = true;
     layout();
     window.addEventListener('resize', () => { layout(); if (reduce) draw(0.7); });
     if (reduce) draw(0.7);
     else {
-      new IntersectionObserver((e) => { visible = e[0].isIntersecting && !document.hidden; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(canvas);
-      document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && !raf) raf = requestAnimationFrame(frame); });
-      raf = requestAnimationFrame(frame);
+      new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; visible = onScreen && !document.hidden; wake(); }).observe(canvas);
+      document.addEventListener('visibilitychange', () => { visible = onScreen && !document.hidden; wake(); });
+      wake();
     }
   }
 
@@ -183,7 +120,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const NODES = {
       agent: { t: 'AI agent', s: 'wants an answer', k: 'Buyer' },
-      seller: { t: 'Paid API', s: 'x402, badge in its card', k: 'Seller' },
+      seller: { t: 'Paid API', s: 'x402, badge in its card', st: 'badge in its card', k: 'Seller' },
       doctor: { t: 'x402 Doctor', s: 'checks the seller', k: 'Check' },
       registry: { t: 'Agent Registry', s: 'Concordium mainnet', k: 'Identity' },
       phone: { t: "Owner's phone", s: 'Concordium app', k: 'Approve' },
@@ -192,29 +129,31 @@
     };
     const LAYOUTS = {
       wide: { w: 1010, h: 520, bw: 180, bh: 104, at: { doctor: [300, 30], registry: [580, 30], agent: [30, 208], seller: [800, 208], phone: [300, 386], facilitator: [580, 386], chain: [800, 386] } },
-      tall: { w: 420, h: 680, bw: 172, bh: 104, at: { doctor: [12, 14], registry: [236, 14], agent: [12, 196], seller: [236, 196], phone: [12, 378], chain: [236, 378], facilitator: [124, 560] } },
+      tall: { w: 420, h: 712, bw: 186, bh: 104, at: { doctor: [4, 46], registry: [230, 46], agent: [4, 228], seller: [230, 228], phone: [4, 410], chain: [230, 410], facilitator: [117, 592] } },
     };
     const STEPS = [
-      { a: 'seller', b: 'agent', p: 'check', tag: '402 · 16 CCD', text: 'The seller answers 402: pay 16 CCD (about 5 cents), with a Verified by Concordium badge in its card.' },
+      { a: 'seller', b: 'agent', p: 'check', tag: '402 · $0.05 in CCD', text: 'The seller answers 402: pay about 5 cents in CCD, with a Verified by Concordium badge in its card.' },
       { a: 'agent', b: 'doctor', p: 'check', tag: 'is this seller real?', text: 'Before paying, the agent asks x402 Doctor: is this seller who its badge says?' },
       { a: 'doctor', b: 'registry', p: 'check', tag: 'badge · card hash · payTo', text: "Doctor reads Concordium's Agent Registry: is the agent Active, is this the card pinned on chain, is the payTo bound to the agent?" },
       { a: 'registry', b: 'doctor', p: 'check', tag: 'Active ✓ hash ✓ payTo ✓', text: 'The registry answers: Active, the card hash matches the chain, the payTo is the key the agent bound.' },
       { a: 'doctor', b: 'agent', p: 'check', tag: 'go ✓', text: 'Doctor says go. A copied card, a revoked agent or a swapped payout would have been a clear "don\'t pay".' },
-      { a: 'agent', b: 'phone', p: 'pay', tag: 'approve 16 CCD?', text: "The agent holds no key. The owner gets the payment on the phone and approves it in the Concordium app." },
-      { a: 'phone', b: 'facilitator', p: 'pay', tag: 'signed transfer, fee sponsored', text: 'The signed CCD transfer goes to the facilitator, which pays the fee: the buyer pays only the 16 CCD.' },
+      { a: 'agent', b: 'phone', p: 'pay', tag: 'approve $0.05?', text: "The agent holds no key. The owner gets the payment on the phone and approves it in the Concordium app." },
+      { a: 'phone', b: 'facilitator', p: 'pay', tag: 'signed transfer, fee sponsored', text: 'The signed CCD transfer goes to the facilitator, which pays the fee: the buyer pays only the price.' },
       { a: 'facilitator', b: 'chain', p: 'pay', tag: 'sponsored · fee paid', text: 'The facilitator signs as sponsor, pays the fee, and the transfer is finalized on Concordium mainnet.' },
       { a: 'chain', b: 'seller', p: 'prove', tag: 'paid · memo = receipt', text: "The seller is paid. The memo is the fingerprint of the receipt: what was bought, for how much, from whom." },
       { a: 'seller', b: 'agent', p: 'prove', tag: 'answer + receipt', text: "The answer arrives with a receipt the chain can prove. A complaint about this seller now counts only from people who really paid it." },
     ];
-    const PHASES = { check: 'Check', pay: 'Pay', prove: 'Prove' };
+    const tabs = document.querySelectorAll('.flow-tabs button');
     let L, rects, edges, packet, tag, tagText, tagBox, step = -1, running = false, timer = 0, raf2 = 0;
     const el = (n, attrs, parent) => { const e = document.createElementNS(NS, n); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+    // The wide picture needs about 850 px for its labels to stay readable; below that the boxes stand under each other.
+    const room = () => svg.parentElement.clientWidth;
     function build() {
-      const tall = svg.clientWidth < 640;
+      const tall = room() < 900;
+      svg.classList.toggle('tall', tall);
       L = tall ? LAYOUTS.tall : LAYOUTS.wide;
       svg.setAttribute('viewBox', `0 0 ${L.w} ${L.h}`);
       svg.textContent = '';
-      el('title', {}, svg).textContent = 'One x402 payment on Concordium: check the seller, pay with the fee sponsored, prove it on chain';
       const gEdges = el('g', {}, svg), gNodes = el('g', {}, svg);
       rects = {};
       for (const [id, [x, y]] of Object.entries(L.at)) {
@@ -224,7 +163,7 @@
         const n = NODES[id];
         el('text', { x: x + 16, y: y + 26, class: 'k' }, g).textContent = n.k;
         el('text', { x: x + 16, y: y + 56, class: 't' }, g).textContent = n.t;
-        el('text', { x: x + 16, y: y + 80, class: 's' }, g).textContent = n.s;
+        el('text', { x: x + 16, y: y + 80, class: 's' }, g).textContent = (tall && n.st) || n.s;
       }
       edges = STEPS.map((s) => {
         const [p, q] = ends(rects[s.a], rects[s.b]);
@@ -251,15 +190,16 @@
       const s = STEPS[i];
       for (const n of svg.querySelectorAll('.node')) n.classList.toggle('on', n.dataset.id === s.a || n.dataset.id === s.b);
       edges.forEach((e, j) => { e.line.classList.toggle('on', j === i); e.line.classList.toggle('done', j < i); });
-      const ph = $('flow-phase');
-      ph.textContent = PHASES[s.p];
-      ph.className = `phase ${s.p}`;
       $('flow-text').textContent = s.text;
-      for (const c of document.querySelectorAll('#flow .card')) c.classList.toggle('on', c.dataset.phase === s.p);
+      for (const c of document.querySelectorAll('#flow [data-phase]')) c.classList.toggle('on', c.dataset.phase === s.p);
+      for (const b of tabs) b.setAttribute('aria-pressed', String(b.dataset.phase === s.p));
       const e = edges[i];
       tagText.textContent = s.tag;
-      const mx = (e.p[0] + e.q[0]) / 2, my = (e.p[1] + e.q[1]) / 2;
-      const w = Math.max(90, s.tag.length * 7.4 + 24);
+      const w = Math.max(90, s.tag.length * (L === LAYOUTS.tall ? 8.5 : 7.4) + 24);
+      // The label sits on the line. On a phone two boxes stand close together: there it goes above or below them.
+      const flat = Math.abs(e.p[1] - e.q[1]) < 30, tight = flat && Math.abs(e.p[0] - e.q[0]) < w + 12;
+      const mx = Math.max(w / 2 + 4, Math.min(L.w - w / 2 - 4, (e.p[0] + e.q[0]) / 2));
+      const my = (e.p[1] + e.q[1]) / 2 + (tight ? (e.q[0] > e.p[0] ? -1 : 1) * (L.bh / 2 + 24) : 0);
       tagBox.setAttribute('x', mx - w / 2); tagBox.setAttribute('y', my - 14); tagBox.setAttribute('width', w);
       tagText.setAttribute('x', mx); tagText.setAttribute('y', my + 5);
       tag.setAttribute('opacity', 1);
@@ -282,15 +222,15 @@
       timer = setTimeout(loop, next === STEPS.length - 1 ? 4200 : 2900);
     }
     build();
-    let lastW = svg.clientWidth;
-    window.addEventListener('resize', () => { if (Math.abs(svg.clientWidth - lastW) > 40) { lastW = svg.clientWidth; build(); if (step >= 0) show(step); } });
+    let lastW = room();
+    window.addEventListener('resize', () => { if (Math.abs(room() - lastW) > 40) { lastW = room(); build(); if (step >= 0) show(step); } });
     if (reduce) show(0);
     new IntersectionObserver((e) => {
       const vis = e[0].isIntersecting;
       if (vis && !running && !reduce) { running = true; loop(); }
       if (!vis && running) { running = false; clearTimeout(timer); }
     }, { threshold: 0.3 }).observe(svg);
-    // Tap a card to jump to that part of the flow.
-    for (const c of document.querySelectorAll('#flow .card')) c.addEventListener('click', () => { const i = STEPS.findIndex((s) => s.p === c.dataset.phase); if (i >= 0) { step = i - 1; if (!running) show(i); else loop(); } });
+    // The buttons under the picture jump to that part of the payment.
+    for (const b of tabs) b.addEventListener('click', () => { const i = STEPS.findIndex((s) => s.p === b.dataset.phase); if (running) { step = i - 1; loop(); } else show(i); });
   }
 })();

@@ -52,7 +52,7 @@
 
   // The day's first exact FZIS line on chain, or null.
   async function onChain(day) {
-    const res = await fetch(`${PROXY}/v1/accTransactions/${ACCOUNT}?order=d&limit=200`);
+    const res = await fetch(`${PROXY}/v1/accTransactions/${ACCOUNT}?order=d&limit=1000`);
     if (!res.ok) throw new Error(`wallet proxy HTTP ${res.status}`);
     const body = await res.json();
     for (const t of [...(body.transactions || [])].reverse()) {

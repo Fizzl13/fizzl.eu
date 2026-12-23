@@ -10,46 +10,52 @@
 <link rel="canonical" href="https://fizzl.eu/concordium/signals/">
 <link rel="icon" type="image/png" href="/logo-512.png">
 <link rel="stylesheet" href="../../style.css?v=30">
-<link rel="stylesheet" href="../ccd.css?v=30">
-<style>
-.pf{max-width:980px;margin:0 auto;padding:120px max(5%,16px) 70px;position:relative;z-index:2}
-.pf h1{font-size:clamp(30px,4.2vw,52px);letter-spacing:-2px;line-height:1.05;text-transform:none;margin:0 0 16px;text-wrap:balance}
-.pf .lead{color:var(--muted);font-size:16px;line-height:1.7;max-width:740px;margin:0 0 18px}
-.pf a{color:var(--mint)}
-.pf code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#dff;overflow-wrap:anywhere}
-.pf textarea{width:100%;min-height:180px;box-sizing:border-box;background:rgba(3,14,15,.72);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
-.pf textarea:focus{outline:none;border-color:var(--mint)}
-.pf .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 24px}
-.pf button{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
-.pf button.go{border-color:var(--mint);color:var(--mint)}
-.pf button:disabled{opacity:.5;cursor:default}
-.dchecks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.dchecks li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(3,14,15,.5)}
-.dchecks .m{font-weight:700;font-size:18px;line-height:1.2}
-.dchecks .ok .m{color:var(--mint)}.dchecks .bad{border-color:#ff6b6b}.dchecks .bad .m{color:#ff6b6b}.dchecks .wait .m{color:var(--muted)}
-.dchecks .t{font-size:15px;line-height:1.5}.dchecks .d{color:var(--muted);font-size:14px;line-height:1.6;margin-top:4px}
-.verdict{margin:22px 0 0;border:1px solid var(--mint);border-radius:18px;padding:18px 22px;font-size:17px;line-height:1.5}
-.verdict.bad{border-color:#ff6b6b}
-.how{margin-top:34px;color:var(--muted);font-size:14px;line-height:1.7}
-</style>
+<link rel="stylesheet" href="../../page.css?v=1">
+<link rel="stylesheet" href="../ccd.css?v=31">
 </head>
-<body class="ccd">
+<body class="pg ccd">
+<div class="page">
 <nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more on"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a class="on" aria-current="page" href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
-<main class="pf">
-  <div class="pill"><span class="pulse" aria-hidden="true"></span>Checked in your browser</div>
-  <h1>Were the day's picks fixed when I say they were?</h1>
-  <p class="lead">Every day Ichimoku Signal picks four lists: the public top 3 of its <a href="https://ichimoku-signal.fizzl.eu/track-record">paper track record</a>, and three private lists (04:00 UTC, a wider top 10 and a 1-hour list). Each list is fixed at pick time as a fingerprint: <code>sha256</code> of the picks with a random salt. The same afternoon the day's four fingerprints go on Concordium mainnet as one Merkle root. This page recomputes that root in your browser and reads it on chain; after 24 hours it also recomputes the top 3's fingerprint from its revealed picks.</p>
-  <label for="day" class="lead" style="display:block;margin:0 0 6px">Day (UTC)</label>
-  <input id="day" type="date" style="background:rgba(3,14,15,.72);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:15px ui-monospace,SFMono-Regular,Menlo,monospace">
-  <div class="row"><button class="go" id="check" type="button">Check</button></div>
-  <ol class="dchecks" id="checks" aria-live="polite"></ol>
-  <div id="verdict" hidden></div>
-  <div class="how">
-    <p><b>How it is checked.</b> Each list's fingerprint is <code>sha256(JSON.stringify({ salt, picks }))</code>, made when the list was picked. Each leaf is <code>sha256(0x00 || JSON [list, fingerprint])</code>; nodes are <code>sha256(0x01 || left || right)</code>, lists sorted by name, an odd node moves up (the same scheme as the Trust Index and the delivery records). The root is registered on Concordium mainnet by the account <code>3t4YnWTT…</code> as <code>{"FZIS":1,…}</code>, from about 12:35 UTC. The private lists only show their fingerprint, which reveals nothing; it fixes when they were picked. The day's data comes from <a href="https://ichimoku-signal.fizzl.eu/track-record">ichimoku-signal.fizzl.eu/track-record/anchor/&lt;day&gt;</a>; the chain is read from Concordium's wallet proxy.</p>
+<header class="pg-hero tool-hero">
+  <div>
+    <h1>Were the day's picks fixed <span>when I say they were?</span></h1>
+    <p class="lead">Ichimoku Signal fixes its picks as fingerprints before anyone knows how they turn out, and puts the day's root on Concordium mainnet the same day. Your browser recomputes that root and reads it on chain. After 24 hours it also recomputes the public top 3 from its revealed picks.</p>
   </div>
+  <img src="/media/concordium-signals.webp?v=1" width="1000" height="1000" alt="A price chart with candles, closed off by a mint padlock" decoding="async">
+</header>
+
+<main>
+  <section aria-label="Check a day">
+    <div class="panel work" style="margin-top:0">
+      <label for="day">Day (UTC)</label>
+      <div class="row"><input id="day" type="date"><button class="go" id="check" type="button">Check</button></div>
+      <ol class="dchecks" id="checks" aria-live="polite"></ol>
+      <div id="verdict" hidden></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it is checked</h2>
+    <div class="three tops lit">
+      <div>
+        <h3>A fingerprint per list</h3>
+        <p class="txt">Four lists a day: the public top 3 of the <a href="https://ichimoku-signal.fizzl.eu/track-record">paper track record</a>, and three private ones (04:00 UTC, a wider top 10 and a 1-hour list). Each is fixed when it is picked as <code>sha256(JSON.stringify({ salt, picks }))</code>. A private list only shows its fingerprint, which reveals nothing; it fixes when it was picked.</p>
+      </div>
+      <div>
+        <h3>The day's root</h3>
+        <p class="txt">Each leaf is <code>sha256(0x00 || JSON [list, fingerprint])</code>. Nodes are <code>sha256(0x01 || left || right)</code>, lists sorted by name; an odd node moves up. The same scheme as the Trust Index and the delivery records. The day's data comes from <a href="https://ichimoku-signal.fizzl.eu/track-record">Ichimoku Signal</a>.</p>
+      </div>
+      <div>
+        <h3>On Concordium</h3>
+        <p class="txt">The account <code>3t4YnWTT…</code> registers the root on mainnet as <code>{"FZIS":1,…}</code>, from about 12:35 UTC. Your browser reads it from Concordium's wallet proxy.</p>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="../">Concordium</a> &nbsp; <a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a></div></footer>
-<script src="signals.js?v=20261217"></script>
+</div>
+<script src="signals.js?v=20261223"></script>
 <script src="/menu.js?v=30"></script>
 </body>
 </html>
