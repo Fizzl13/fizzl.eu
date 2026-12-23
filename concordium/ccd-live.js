@@ -81,7 +81,7 @@
   async function loadAnchors() {
     const tbody = $('anchors');
     try {
-      const { ok, body } = await getJson(`${PROXY}/v1/accTransactions/${ACCOUNT}?order=d&limit=60`);
+      const { ok, body } = await getJson(`${PROXY}/v1/accTransactions/${ACCOUNT}?order=d&limit=1000`);
       if (!ok) throw new Error('wallet proxy');
       const seen = new Set();
       const rows = [];
@@ -363,7 +363,7 @@
       const x = onChain.hex;
       let rootSeg;
       if (onChain.version >= 2) {
-        $('v-bytes-h').textContent = onChain.version >= 3 ? `ON CHAIN: THE ANCHOR TRANSACTION, ONE JSON TEXT (${x.length / 2} BYTES)` : `ON CHAIN: THE ANCHOR TRANSACTION, ONE LINE OF TEXT (${x.length / 2} BYTES)`;
+        $('v-bytes-h').textContent = onChain.version >= 3 ? `On chain: the anchor transaction, one JSON text (${x.length / 2} bytes)` : `On chain: the anchor transaction, one line of text (${x.length / 2} bytes)`;
         seg('CBOR', x.slice(0, 4), `a text string of ${parseInt(x.slice(2, 4), 16)} bytes`);
         await sleep(180);
         seg('FORMAT', '', `the x402 Trust Index, version ${onChain.version}`, '', onChain.version >= 3 ? `"FZTI": ${onChain.version}, "index": "x402 Trust Index"` : 'FZTI/2 x402 Trust Index');
@@ -380,7 +380,7 @@
         }
         seg('VERIFY', '', 'where to check it', '', 'fizzl.eu/concordium');
       } else {
-        $('v-bytes-h').textContent = 'ON CHAIN: THE 45 BYTES OF THE ANCHOR TRANSACTION (VERSION 1)';
+        $('v-bytes-h').textContent = 'On chain: the 45 bytes of the anchor transaction (version 1)';
         seg('MAGIC', x.slice(0, 8), '"FZTI": the x402 Trust Index');
         await sleep(180);
         seg('VERSION', x.slice(8, 10), 'version 1');
