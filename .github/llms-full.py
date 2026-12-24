@@ -11,7 +11,7 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-BLOCK = {'p', 'div', 'h1', 'h2', 'h3', 'ul', 'ol', 'table', 'pre', 'section'}
+BLOCK = {'p', 'div', 'h1', 'h2', 'h3', 'ul', 'ol', 'table', 'pre', 'section', 'figcaption'}
 
 
 class Markdown(HTMLParser):
