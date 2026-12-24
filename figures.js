@@ -7,7 +7,8 @@
 //   gets a glass of its own, with class "hollow" the bubbles are empty.
 // rows:  every legend line is a row of data-of bubbles, data-n of them filled.
 // morse: spells data-text in Morse code.
-// The other kinds (sizes, bars, dots, split, keys) are HTML and doc.css alone; this file only starts them when they come into view.
+// route: .stops are the steps, and every line of .lanes ends at step data-to; data-past: the steps it doesn't need.
+// The other kinds (sizes, bars, dots, split, keys, grid, classes, nest) are HTML and doc.css alone; this file only starts them when they come into view.
 // Without this file the legend and the caption still say it all.
 (() => {
   const figs = [...document.querySelectorAll("figure.pic")];
@@ -197,7 +198,31 @@
     fig.prepend(out);
   }
 
-  const KINDS = { field, rows, morse };
+  function route(fig) {
+    const n = fig.querySelectorAll(".stops li").length, lanes = [...fig.querySelectorAll(".lanes li")];
+    fig.style.setProperty("--n", n);
+    let on = false;
+    lanes.forEach((li, i) => {
+      const to = Number(li.dataset.to), past = (li.dataset.past || "").split(" ").map(Number), track = el("span", "track");
+      track.setAttribute("aria-hidden", "true"); // the line itself says it
+      for (let k = 1; k <= n; k++) {
+        const stop = el("i", k > to ? "" : past.includes(k) ? "past" : "on");
+        stop.textContent = k; stop.style.setProperty("--k", k - 1); track.append(stop);
+      }
+      track.append(el("span", "ball"));
+      li.style.setProperty("--to", to); li.style.setProperty("--i", i);
+      li.append(track);
+      const again = () => {
+        if (!on || still.matches) return;
+        li.style.setProperty("--i", 0); li.classList.remove("go"); void track.offsetWidth; li.classList.add("go");
+      };
+      li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") again(); });
+      li.addEventListener("click", again);
+    });
+    return () => { on = true; for (const li of lanes) li.classList.add("go"); };
+  }
+
+  const KINDS = { field, rows, morse, route };
   const starts = new Map(figs.map((fig) => [fig, KINDS[fig.dataset.pic]?.(fig)]));
   for (const fig of figs) fig.classList.add("ready");
   const show = (fig, atOnce) => { fig.classList.add("in"); starts.get(fig)?.(atOnce); };

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/claude-managed-agents-payments/">
 <meta property="og:title" content="Give a Claude Managed Agent a check before it pays">
 <meta property="og:description" content="Two MCP servers, one permission policy and a vault credential: a pre-pay check for agents that run on Claude Managed Agents.">
-<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=5">
+<meta property="og:image" content="https://fizzl.eu/media/guides/claude-managed-agents-payments.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../style.css?v=30">
 <link rel="stylesheet" href="../../doc.css?v=1">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Give a Claude Managed Agent a check before it pays", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}, "image": "https://fizzl.eu/og-image.jpg?v=5", "mainEntityOfPage": "https://fizzl.eu/guides/claude-managed-agents-payments/"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Give a Claude Managed Agent a check before it pays", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}, "image": "https://fizzl.eu/media/guides/claude-managed-agents-payments.jpg?v=1", "mainEntityOfPage": "https://fizzl.eu/guides/claude-managed-agents-payments/"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a Claude Managed Agent use an MCP server that needs no key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Declare it in the agent's mcp_servers with type url, a name and the URL, and add an mcp_toolset for it. Without a matching vault credential the connection is made unauthenticated, which is all presign-guard's and x402 Doctor's free endpoints need."}}, {"@type": "Question", "name": "How does a Managed Agent pay for a paid MCP tool?", "acceptedAnswer": {"@type": "Answer", "text": "Not inside the tool call: the agent can't sign an x402 payment there. Buy a prepaid credit pack once, put the credit key in a vault as a static_bearer credential for the server's URL, and attach the vault to the session. The key is sent as Authorization: Bearer and each paid tool call is paid from the credits."}}, {"@type": "Question", "name": "Should the check tools run without asking?", "acceptedAnswer": {"@type": "Answer", "text": "The free checks only read and cost nothing, so always_allow is reasonable for them. Keep the payment itself behind approval: always_ask on an MCP payment tool, or a custom tool your own application runs and can refuse."}}, {"@type": "Question", "name": "Does this replace Anthropic's own session review and risk detection?", "acceptedAnswer": {"@type": "Answer", "text": "No, it sits before it. Session review looks at what the agent did; a pre-pay check looks at the seller and the transaction before the agent signs, while it can still say no."}}, {"@type": "Question", "name": "Can a Managed Agent keep working while a payment waits for the owner's approval?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with async tools switched on for the session (async_tools enabled). Make the payment tool safe to call twice: one payment key per purchase, never a second payment with the same key, and the approval enforced in your own code, because Claude can in rare cases call the same tool again."}}]}
@@ -36,6 +36,17 @@
   <div class="ag-pill">Agent guide · December 2026</div>
   <h1>Give a Claude Managed Agent <span>a check before it pays.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 9 December 2026 · presign-guard, x402 Doctor and the Agent Wallet, named below, are mine</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>The agent finds a seller</li><li>x402 Doctor checks the seller</li><li>presign-guard checks the signature</li><li>Your application decides</li><li>Paid</li></ol>
+    <ul class="lanes">
+      <li class="k4" data-to="2"><span class="say"><b>no_go</b> don't pay this seller<span class="hid end"> (ends at step 2: x402 Doctor checks the seller)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>Red</b> don't sign this payment<span class="hid end"> (ends at step 3: presign-guard checks the signature)</span></span></li>
+      <li class="k3" data-to="4"><span class="say"><b>The owner says no</b> your application runs the payment, so it can refuse<span class="hid end"> (ends at step 4: Your application decides)</span></span></li>
+      <li class="k1" data-to="5"><span class="say"><b>go, green and a yes</b> from the owner<span class="hid end"> (gets to the end: Paid)</span></span></li>
+    </ul>
+    <figcaption>The two checks only read, so they run without asking. The payment runs in your own application, and the wallet key never enters the sandbox.</figcaption>
+  </figure>
 
   <p>Claude Managed Agents run the agent loop for you, in Anthropic's cloud or in a sandbox you host. They now come with vaults for credentials, a pause switch and a daily review of sessions for risk. That review looks back at what an agent did. When the agent can pay, you also want a check <i>before</i> it signs: is this seller who it says it is, is the price what it advertised, does this transaction do what the agent thinks?</p>
   <p>This guide adds two MCP servers that do that: <a href="https://presign-guard.fizzl.eu">presign-guard</a> (what is about to be signed) and <a href="https://x402-doctor.fizzl.eu">x402 Doctor</a> (the x402 endpoint about to be paid). The free tools need no key and allow 10 calls an hour. The full checks are paid from a prepaid credit pack that sits in a vault.</p>
@@ -155,5 +166,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/agent-wallet-daily-limit-approval/">
 <meta property="og:title" content="Agent wallets with a daily limit and your approval, compared">
 <meta property="og:description" content="Limits per payment and per day, approval on your phone or in your own wallet: three agent wallets side by side.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/agent-wallet-daily-limit-approval.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,16 @@
   <div class="ag-pill">Agent wallets · December 2026</div>
   <h1>An AI agent wallet with a daily limit <span>and your approval for each payment, compared.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · I make one of these wallets (the Fizzl Agent Wallet), so read the comparison with that in mind</p>
+
+  <figure class="pic" data-pic="grid">
+    <table class="marks" style="--cols:3">
+      <tr><th>Wallet</th><th>Pays alone, within a limit</th><th>You sign every payment</th><th>Above the limit, it asks you</th></tr>
+      <tr><th>Fizzl Agent Wallet (mine)</th><td><i class="ball k2" style="--i:0"><span class="hid">yes</span></i></td><td><i class="ball k3" style="--i:1"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:2"><span class="hid">yes</span></i></td></tr>
+      <tr><th>PayAgentic</th><td><i class="ball k2" style="--i:3"><span class="hid">yes</span></i></td><td><i class="ball k3" style="--i:4"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:5"><span class="hid">no</span></i></td></tr>
+      <tr><th>Coinbase Wallet MCP</th><td><i class="ball k2" style="--i:6"><span class="hid">yes</span></i></td><td><i class="ball k3" style="--i:7"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:8"><span class="hid">no</span></i></td></tr>
+    </table>
+    <figcaption>From each wallet's own documentation, 16 December 2026. PayAgentic denies a payment above its policy. In Coinbase's wallet, approving each payment and a limit for the agent are two separate modes.</figcaption>
+  </figure>
 
   <p>Two controls make an agent's wallet safe to fund: a <b>limit</b> it can't pass (per payment and per day, enforced in code before a signature exists) and <b>your approval</b> where it matters. The wallets below put them together in different ways. Why a limit in a prompt isn't a limit, and the checklist I use, is in <a href="/research/ai-agent-wallet-daily-limit-approval-october-2026/">How to let an AI agent pay without handing it your money</a>.</p>
 
@@ -90,5 +100,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/buy-any-x402-api-check-answer/">
 <meta property="og:title" content="Services that buy from an x402 API for your agent and check the answer, compared">
 <meta property="og:description" content="By task or by URL, with a check of what came back: four ways to let a service do the buying.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/buy-any-x402-api-check-answer.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,17 @@
   <div class="ag-pill">x402 guide · December 2026</div>
   <h1>Let a service buy from an x402 API <span>for your agent, and check the answer.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · I make three of these (Fizzl Buy, Fizzl Pay and x402 Doctor), so read the comparison with that in mind</p>
+
+  <figure class="pic" data-pic="grid">
+    <table class="marks" style="--cols:3">
+      <tr><th>Service</th><th>You give a task</th><th>You give a URL</th><th>It judges the answer</th></tr>
+      <tr><th>Fizzl Buy (mine)</th><td><i class="ball k2" style="--i:0"><span class="hid">yes</span></i></td><td><i class="ball k3 no" style="--i:1"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:2"><span class="hid">yes</span></i></td></tr>
+      <tr><th>Fizzl Pay (mine)</th><td><i class="ball k2 no" style="--i:3"><span class="hid">no</span></i></td><td><i class="ball k3" style="--i:4"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:5"><span class="hid">yes</span></i></td></tr>
+      <tr><th>Agent402 route-and-execute</th><td><i class="ball k2" style="--i:6"><span class="hid">yes</span></i></td><td><i class="ball k3 no" style="--i:7"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:8"><span class="hid">no</span></i></td></tr>
+      <tr><th>x402 Doctor delivery check (mine)</th><td><i class="ball k2 no" style="--i:9"><span class="hid">no</span></i></td><td><i class="ball k3" style="--i:10"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:11"><span class="hid">yes</span></i></td></tr>
+    </table>
+    <figcaption>From each service's own documentation, 16 December 2026. Agent402 marks the answer as untrusted content; I found no judgment of the answer in its documentation.</figcaption>
+  </figure>
 
   <p>An agent that needs a price, a forecast or a search result it doesn't have can pay an x402 API for it. But which of tens of thousands of paid endpoints delivers, at a fair price, and is what came back what was paid for? A buying service answers that for the agent. They differ in two ways: do you give it a <b>task</b> or a <b>URL</b>, and what does it <b>check</b> about the answer?</p>
 
@@ -95,5 +106,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

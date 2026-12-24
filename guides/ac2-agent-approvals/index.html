@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/ac2-agent-approvals/">
 <meta property="og:title" content="Approve AI agent payments in your own wallet with AC2">
 <meta property="og:description" content="Your agent pays on its own within a budget. Above the limit it asks you in AC2 Wallet, and pays only with your signed approval.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/ac2-agent-approvals.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -39,6 +39,17 @@
   <div class="ag-pill">Agent wallet guide · October 2026</div>
   <h1>Approve AI agent payments <span>in your own wallet, with AC2.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 18 October 2026 · tested end to end on Windows with AC2 Wallet on iOS</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>The agent wants to pay</li><li>Your limits</li><li>Your phone</li><li>Your signature is checked</li><li>Paid</li></ol>
+    <ul class="lanes">
+      <li class="k1" data-to="5" data-past="3 4"><span class="say"><b>Within your limits</b> the agent pays on its own<span class="hid end"> (gets to the end: Paid)</span></span></li>
+      <li class="k1" data-to="5"><span class="say"><b>Above them, and you approve</b> with your passkey<span class="hid end"> (gets to the end: Paid)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>You decline</b> or don't answer within 10 minutes<span class="hid end"> (ends at step 3: Your phone)</span></span></li>
+      <li class="k4" data-to="4"><span class="say"><b>Signed with another key</b> than yours<span class="hid end"> (ends at step 4: Your signature is checked)</span></span></li>
+    </ul>
+    <figcaption>How far a payment gets. Above your limits it goes past your phone, and only your own signature lets it through.</figcaption>
+  </figure>
 
   <p>An AI agent that pays for APIs needs a budget it can spend without asking, and a way to ask you when it wants more. Most agent wallets ask with a button in a chat app. Anyone with that chat account, or the bot's token, can press it, and afterwards nothing proves who did.</p>
   <p><a href="https://github.com/algorandfoundation/ac2">AC2</a> (Agentic Communication and Control), an open protocol from the Algorand Foundation, makes the approval a signature. The agent asks, your wallet app on your phone shows the request, you approve with a passkey, and your Algorand account signs. My open-source agent wallet, <a href="https://www.npmjs.com/package/presign-guard-wallet">presign-guard-wallet</a>, uses it for payments above the limit: the agent pays only after it has checked that the signature is yours, and keeps the signed approval with the payment as proof.</p>
@@ -161,5 +172,6 @@ expires: 2026-10-18T16:10:00.000Z</code></pre>
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

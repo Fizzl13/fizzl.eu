@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/check-before-agent-signs/">
 <meta property="og:title" content="Check a transaction or token before your AI agent signs, compared">
 <meta property="og:description" content="Who gets the value, what it approves, whether the token is a trap, and whether the payee is sanctioned: two pre-sign checks side by side.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/check-before-agent-signs.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,15 @@
   <div class="ag-pill">x402 guide · December 2026</div>
   <h1>Check a transaction or token <span>before your AI agent signs.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · I make one of these tools (presign-guard), so read the comparison with that in mind</p>
+
+  <figure class="pic" data-pic="grid">
+    <table class="marks" style="--cols:6">
+      <tr><th>Tool</th><th>EVM</th><th>Solana</th><th>XRP Ledger</th><th>Algorand</th><th>Tron</th><th>Bitcoin</th></tr>
+      <tr><th>presign-guard (mine)</th><td><i class="ball k1" style="--i:0"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:1"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:2"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:3"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:4"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:5"><span class="hid">no</span></i></td></tr>
+      <tr><th>x402check</th><td><i class="ball k1" style="--i:6"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:7"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:8"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:9"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:10"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:11"><span class="hid">yes</span></i></td></tr>
+    </table>
+    <figcaption>The chains each tool names in its own documentation, 16 December 2026. For x402check these are the chains it screens the other side on; it simulates transactions on EVM chains.</figcaption>
+  </figure>
 
   <p>An agent that holds a key will be asked to sign things it didn't design: a swap built by a router, a token approval, a <code>transferWithAuthorization</code> for an x402 payment, a typed-data message on a web page. Once it is signed, it is out of your hands. A check before the signature asks four questions:</p>
   <ul>
@@ -92,5 +101,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

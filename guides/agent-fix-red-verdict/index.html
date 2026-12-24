@@ -37,6 +37,18 @@
   <h1>Red is a verdict. <span>Your agent needs a direction.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 3 November 2026 · presign-guard, named below, is mine</p>
 
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>A request</li><li>The check</li><li>The fix</li><li>Checked again</li><li>Signed</li></ol>
+    <ul class="lanes">
+      <li class="k1" data-to="5" data-past="3 4"><span class="say"><b>Green</b> nothing to change<span class="hid end"> (gets to the end: Signed)</span></span></li>
+      <li class="k1" data-to="5"><span class="say"><b>Change</b> rebuilt with the fix, and green the second time<span class="hid end"> (gets to the end: Signed)</span></span></li>
+      <li class="k3" data-to="3"><span class="say"><b>Ask</b> only the user can decide<span class="hid end"> (ends at step 3: The fix)</span></span></li>
+      <li class="k2" data-to="3"><span class="say"><b>Elsewhere</b> another contract, pool or site is needed<span class="hid end"> (ends at step 3: The fix)</span></span></li>
+      <li class="k4" data-to="2"><span class="say"><b>Never</b> no version of this is safe<span class="hid end"> (ends at step 2: The check)</span></span></li>
+    </ul>
+    <figcaption>The four kinds of retry, and a green one for comparison. A rebuilt request is checked again in full, and only green gets signed.</figcaption>
+  </figure>
+
   <video class="vid" src="fix-red.mp4" poster="fix-red-poster.jpg" controls playsinline preload="none"></video>
 
   <p>An AI agent is about to sign a transaction. It asks a security check first, and gets back one word: <b class="r">red</b>. Then what?</p>
@@ -138,5 +150,6 @@ return askUser();                              // the same result twice: stop re
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

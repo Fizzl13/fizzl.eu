@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/x402-endpoint-checkers/">
 <meta property="og:title" content="Tools to check an x402 endpoint before an AI agent pays, compared">
 <meta property="og:description" content="Eight tools, three different questions: is the 402 well-formed, is it safe to pay, and does the seller deliver.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/x402-endpoint-checkers.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,21 @@
   <div class="ag-pill">x402 guide · December 2026</div>
   <h1>Tools to check an x402 endpoint <span>before an AI agent pays, compared.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked 18 October 2026, updated 16 December 2026 (402xAgent added) · I make one of these tools (x402 Doctor), so read the comparison with that in mind</p>
+
+  <figure class="pic" data-pic="grid">
+    <table class="marks" style="--cols:3">
+      <tr><th>Tool</th><th>Is the 402 well-formed?</th><th>Is it safe to pay?</th><th>Does the seller deliver?</th></tr>
+      <tr><th>Coinbase CDP validate</th><td><i class="ball k2" style="--i:0"><span class="hid">yes</span></i></td><td><i class="ball k3 no" style="--i:1"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:2"><span class="hid">no</span></i></td></tr>
+      <tr><th>x402lint</th><td><i class="ball k2" style="--i:3"><span class="hid">yes</span></i></td><td><i class="ball k3 no" style="--i:4"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:5"><span class="hid">no</span></i></td></tr>
+      <tr><th>x402 Seller Kit checker</th><td><i class="ball k2" style="--i:6"><span class="hid">yes</span></i></td><td><i class="ball k3 no" style="--i:7"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:8"><span class="hid">no</span></i></td></tr>
+      <tr><th>x402station</th><td><i class="ball k2 no" style="--i:9"><span class="hid">no</span></i></td><td><i class="ball k3" style="--i:10"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:11"><span class="hid">no</span></i></td></tr>
+      <tr><th>402xAgent spot check</th><td><i class="ball k2 no" style="--i:12"><span class="hid">no</span></i></td><td><i class="ball k3" style="--i:13"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:14"><span class="hid">no</span></i></td></tr>
+      <tr><th>Settled</th><td><i class="ball k2 no" style="--i:15"><span class="hid">no</span></i></td><td><i class="ball k3" style="--i:16"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:17"><span class="hid">yes</span></i></td></tr>
+      <tr><th>Cortx (BankrBot)</th><td><i class="ball k2 no" style="--i:18"><span class="hid">no</span></i></td><td><i class="ball k3 no" style="--i:19"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:20"><span class="hid">yes</span></i></td></tr>
+      <tr><th>x402 Doctor (mine)</th><td><i class="ball k2" style="--i:21"><span class="hid">yes</span></i></td><td><i class="ball k3" style="--i:22"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:23"><span class="hid">yes</span></i></td></tr>
+    </table>
+    <figcaption>The questions each tool answers, from its own site and documentation, October and December 2026.</figcaption>
+  </figure>
 
   <p>An x402 endpoint answers <code>402 Payment Required</code> and asks for a stablecoin payment before it answers. Before an AI agent pays an endpoint it has never seen, there are three different questions to answer, and the tools below answer different ones:</p>
   <ul>
@@ -119,5 +134,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>
