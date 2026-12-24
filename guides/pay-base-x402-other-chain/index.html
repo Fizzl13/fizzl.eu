@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/pay-base-x402-other-chain/">
 <meta property="og:title" content="Pay any x402 endpoint on Base with the coin your agent already holds">
 <meta property="og:description" content="Your agent holds USDC on Solana, Polygon, Arbitrum, Avalanche, Monad, Algorand or Stellar, or RLUSD or XRP; the endpoint wants USDC on Base. Fizzl Pay checks it, pays it and returns the answer, for its price plus 2%.">
-<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=5">
+<meta property="og:image" content="https://fizzl.eu/media/guides/pay-base-x402-other-chain.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -37,6 +37,17 @@
   <h1>Pay any x402 endpoint on Base <span>with the coin your agent already holds.</span></h1>
   <p>USDC on Solana, Polygon, Arbitrum, Avalanche, Monad, Algorand or Stellar, RLUSD or XRP on the XRP Ledger, or USDC on Base itself: each of them pays every endpoint that takes USDC on Base.</p>
   <p class="meta">Frits Zwager, Fizzl · 26 November 2026 · Fizzl Pay, the service described here, is mine</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>The endpoint is checked</li><li>You get a quote</li><li>You pay on your chain</li><li>Fizzl pays on Base</li><li>The endpoint answers</li><li>Your payment settles</li></ol>
+    <ul class="lanes">
+      <li class="k4" data-to="1"><span class="say"><b>The check doesn't say go</b> you get the reason (422)<span class="hid end"> (ends at step 1: The endpoint is checked)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>The price went up</b> after the quote: ask again (409)<span class="hid end"> (ends at step 3: You pay on your chain)</span></span></li>
+      <li class="k4" data-to="5"><span class="say"><b>The endpoint doesn't deliver</b> your payment is never settled (502)<span class="hid end"> (ends at step 5: The endpoint answers)</span></span></li>
+      <li class="k1" data-to="6"><span class="say"><b>Delivered</b> you pay the quote<span class="hid end"> (gets to the end: Your payment settles)</span></span></li>
+    </ul>
+    <figcaption>Only the last one costs your agent anything. Fizzl pays the endpoint first, and your agent's payment settles last.</figcaption>
+  </figure>
 
   <p>Most paid x402 endpoints answer <code>402 Payment Required</code> with one option: USDC on Base. An agent whose money sits somewhere else (RLUSD on the XRP Ledger, USDC on Solana, Algorand or Stellar) can't pay them, even though the price is a cent. Bridging first costs more than the call, takes minutes, and leaves the agent holding a second wallet.</p>
   <p><b>Fizzl Pay</b> turns that around. The agent names the endpoint, pays Fizzl on its own chain, and Fizzl pays the endpoint on Base and hands back the answer. The fee is paid in the agent's own coin, and the endpoint is checked before anything is paid.</p>
@@ -137,5 +148,6 @@ const { answer, paid } = await res.json();
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

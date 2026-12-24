@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/agent-buys-paid-api/">
 <meta property="og:title" content="Let an AI agent buy a paid API it has never used, in one call">
 <meta property="og:description" content="Find the seller, fill in its input, check before paying, check the answer after: what it takes, and how Fizzl Buy does it for $0.02.">
-<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=5">
+<meta property="og:image" content="https://fizzl.eu/media/guides/agent-buys-paid-api.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,16 @@
   <div class="ag-pill">x402 guide · October 2026</div>
   <h1>Let an AI agent buy a paid API <span>it has never used, in one call.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 23 October 2026 · Fizzl Buy, the service described here, is mine</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>Search</li><li>Track record</li><li>Fill in the input</li><li>Check before paying</li><li>Pay</li><li>Check the answer</li></ol>
+    <ul class="lanes">
+      <li class="k4" data-to="4"><span class="say"><b>The first seller</b> has a payout address that can't receive, so it isn't paid<span class="hid end"> (ends at step 4: Check before paying)</span></span></li>
+      <li class="k4" data-to="6"><span class="say"><b>The second seller</b> is paid, but doesn't deliver<span class="hid end"> (ends at step 6: Check the answer)</span></span></li>
+      <li class="k1" data-to="6"><span class="say"><b>The third seller</b> delivers, and your agent pays $0.02<span class="hid end"> (gets to the end: Check the answer)</span></span></li>
+    </ul>
+    <figcaption>An example of one call. Fizzl Buy pays the sellers from its own wallet and tries at most three. When none delivers, your agent pays nothing.</figcaption>
+  </figure>
 
   <p>An agent that needs something it doesn't have, such as tomorrow's weather in Amsterdam, the BTC price or a web search, can now pay for it itself, per call, over x402: the API answers <code>402 Payment Required</code> with a price, the agent pays in a stablecoin and asks again. Paying is the easy part. The hard part is everything around it:</p>
   <ul>
@@ -126,5 +136,6 @@ const { answer, service, paid_usd, answer_check } = await res.json();</code></pr
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

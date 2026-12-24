@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/check-before-agent-signs/">
 <meta property="og:title" content="Check a transaction or token before your AI agent signs, compared">
 <meta property="og:description" content="Who gets the value, what it approves, whether the token is a trap, and whether the payee is sanctioned: two pre-sign checks side by side.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/check-before-agent-signs.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -37,6 +37,17 @@
   <h1>Check a transaction or token <span>before your AI agent signs.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked 16 December 2026 · I make one of these tools (presign-guard), so read the comparison with that in mind</p>
 
+  <figure class="pic" data-pic="grid">
+    <table class="marks" style="--cols:6">
+      <tr><th>Tool</th><th>EVM</th><th>Solana</th><th>XRP Ledger</th><th>Algorand</th><th>Tron</th><th>Bitcoin</th></tr>
+      <tr><th>presign-guard (mine)<span class="sub"> what you sign, simulated</span></th><td><i class="ball k1" style="--i:0"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:1"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:2"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:3"><span class="hid">yes</span></i></td><td><i class="ball k1 no" style="--i:4"><span class="hid">no</span></i></td><td><i class="ball k1 no" style="--i:5"><span class="hid">no</span></i></td></tr>
+      <tr><th>presign-guard (mine)<span class="sub"> who it goes to</span></th><td><i class="ball k1" style="--i:6"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:7"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:8"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:9"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:10"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:11"><span class="hid">yes</span></i></td></tr>
+      <tr><th>x402check<span class="sub"> what you sign, simulated</span></th><td><i class="ball k2" style="--i:12"><span class="hid">yes</span></i></td><td><i class="ball k2 no" style="--i:13"><span class="hid">no</span></i></td><td><i class="ball k2 no" style="--i:14"><span class="hid">no</span></i></td><td><i class="ball k2 no" style="--i:15"><span class="hid">no</span></i></td><td><i class="ball k2 no" style="--i:16"><span class="hid">no</span></i></td><td><i class="ball k2 no" style="--i:17"><span class="hid">no</span></i></td></tr>
+      <tr><th>x402check<span class="sub"> who it goes to</span></th><td><i class="ball k2" style="--i:18"><span class="hid">yes</span></i></td><td><i class="ball k2" style="--i:19"><span class="hid">yes</span></i></td><td><i class="ball k2 no" style="--i:20"><span class="hid">no</span></i></td><td><i class="ball k2 no" style="--i:21"><span class="hid">no</span></i></td><td><i class="ball k2" style="--i:22"><span class="hid">yes</span></i></td><td><i class="ball k2" style="--i:23"><span class="hid">yes</span></i></td></tr>
+    </table>
+    <figcaption>What each tool does per chain, by its own documentation, 16 December 2026. A full bubble is yes, an empty one is no. Simulated: the transaction is tried out first, to see what it would move. Who it goes to: is that address on a list? presign-guard also reads transactions on the XRP Ledger, field by field, but doesn't simulate them. On Solana, x402check's signer guard checks who gets the money.</figcaption>
+  </figure>
+
   <p>An agent that holds a key will be asked to sign things it didn't design: a swap built by a router, a token approval, a <code>transferWithAuthorization</code> for an x402 payment, a typed-data message on a web page. Once it is signed, it is out of your hands. A check before the signature asks four questions:</p>
   <ul>
     <li><b>Who ends up with the value?</b> The recipient the agent meant, or someone else (a simulation shows where the balances move).</li>
@@ -48,7 +59,7 @@
   <h2 id="at-a-glance">At a glance</h2>
   <div class="tbl"><table>
     <tr><th>Tool</th><th>Checks</th><th>Chains</th><th>Cost</th><th>How you use it</th></tr>
-    <tr><td><a href="https://presign-guard.fizzl.eu">presign-guard</a> (mine)</td><td>Transactions, approvals, Permit/Permit2/EIP-3009 signatures and messages; simulated balance changes; known drainers and sanctioned addresses; look-alike tokens; Uniswap v4 hooks; token safety; open approvals of a wallet; prompt injection in text the agent read</td><td>EVM chains, Solana, XRP Ledger, Algorand</td><td>Free quick verdict (10 an hour); full check $0.01; with explanation $0.03; credit packs from $0.0007 a check</td><td>HTTP API, MCP server, npm wallet libraries, agent skill</td></tr>
+    <tr><td><a href="https://presign-guard.fizzl.eu">presign-guard</a> (mine)</td><td>Transactions, approvals, Permit/Permit2/EIP-3009 signatures and messages; simulated balance changes; known drainers and sanctioned addresses; look-alike tokens; Uniswap v4 hooks; token safety; open approvals of a wallet; prompt injection in text the agent read</td><td>EVM chains, Solana, XRP Ledger, Algorand, Stellar; screening an address also on Tron and Bitcoin</td><td>Free quick verdict (10 an hour); full check $0.01; with explanation $0.03; credit packs from $0.0007 a check</td><td>HTTP API, MCP server, npm wallet libraries, agent skill</td></tr>
     <tr><td><a href="https://x402check.xyz">x402check</a></td><td>The counterparty against OFAC, MetaMask's phishing list, ScamSniffer and its own look-alike domain analysis; approvals granted to plain wallets; EVM simulation (<code>eth_simulateV1</code>); a watch for drainer infrastructure on Ethereum and Base; injected instructions</td><td>Screening: EVM, Solana, Tron, Bitcoin</td><td>$0.001 a check with prepaid credits, $0.005 with simulation; per call over x402 from $0.001 (Monad) to $0.009 (Arbitrum)</td><td>npm <code>@x402check/client</code> with signing guards, HTTP API, MCP server</td></tr>
   </table></div>
 
@@ -92,5 +103,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

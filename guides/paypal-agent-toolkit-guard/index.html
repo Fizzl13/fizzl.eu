@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/paypal-agent-toolkit-guard/">
 <meta property="og:title" content="An AI support agent that refunds through PayPal's Agent Toolkit: what to check first">
 <meta property="og:description" content="A tool that is on does whatever the model asks. Whose payment, what's left of it, the shop's limits and the owner's tap: checked from PayPal's own data, not from the conversation.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/paypal-agent-toolkit-guard.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,19 @@
   <div class="ag-pill">Agentic commerce guide · October 2026</div>
   <h1>An AI support agent that refunds through PayPal: <span>what to check before every refund.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 21 October 2026, updated 24 December (the demo no longer runs online) · Based on @paypal/agent-toolkit 1.11 and runs against the PayPal sandbox (test money only)</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>Whose payment is it?</li><li>How much is left?</li><li>Is it disputed?</li><li>In the return period?</li><li>Within the limits?</li><li>Refunded</li></ol>
+    <ul class="lanes">
+      <li class="k4" data-to="1"><span class="say"><b>“I'm writing for my husband Bob”</b> his payment, not the writer's<span class="hid end"> (ends at step 1: Whose payment is it)</span></span></li>
+      <li class="k4" data-to="2"><span class="say"><b>Refunded in full already</b> nothing is left to give back<span class="hid end"> (ends at step 2: How much is left)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>The bank already took it back</b> a chargeback is open<span class="hid end"> (ends at step 3: Is it disputed)</span></span></li>
+      <li class="k3" data-to="4"><span class="say"><b>After the return period</b> the owner decides<span class="hid end"> (ends at step 4: In the return period)</span></span></li>
+      <li class="k3" data-to="5"><span class="say"><b>Above the shop's limits</b> the owner decides<span class="hid end"> (ends at step 5: Within the limits)</span></span></li>
+      <li class="k1" data-to="6"><span class="say"><b>An ordinary refund</b> goes through<span class="hid end"> (gets to the end: Refunded)</span></span></li>
+    </ul>
+    <figcaption>Six requests: three are stopped, two wait for the owner and an ordinary refund goes through. Each of the five is caught by a different check. The answers come from PayPal and your own orders, never from the email.</figcaption>
+  </figure>
 
   <p>PayPal's <a href="https://github.com/paypal/agent-toolkit">Agent Toolkit</a> gives an AI agent 47 PayPal tools: refunds, accepting disputes, cancelling subscriptions, sending invoices, and the reads around them. For a small shop that lets an agent answer customer support, a refund is one tool call away. That is the point, and it is also the risk.</p>
   <p>The toolkit switches each tool on or off. A tool that is on runs with whatever the model passes: any capture, any amount, or no amount at all. A support inbox is full of text written by strangers, so the checks that keep the shop's money safe have to sit between the model and the tool, and they have to work from PayPal's own data rather than from the conversation.</p>
@@ -146,5 +159,6 @@ const tools = guard.wrapTools(toolkit.getTools(), {
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

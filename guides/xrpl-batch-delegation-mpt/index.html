@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/xrpl-batch-delegation-mpt/">
 <meta property="og:title" content="XRPL Batch, delegation, MPTs, vaults and loans: what to check before signing">
 <meta property="og:description" content="A Batch can hide an account takeover next to a payment; a DelegateSet can let another account pay itself from yours. What to check before an agent signs.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/xrpl-batch-delegation-mpt.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,14 @@
   <div class="ag-pill">Agent wallet guide · October 2026</div>
   <h1>XRPL Batch, delegation, MPTs, vaults and loans: <span>what to check before signing.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 20 October 2026 · Batch, delegation and MPT examples run against the XRP Ledger mainnet</p>
+
+  <figure class="pic" data-pic="nest">
+    <ul class="nest">
+      <li><span class="skin shut"><span class="ball k5">Batch</span></span><span class="hid">: </span><span class="say">What a check of the outer type sees</span></li>
+      <li><span class="skin"><span class="ball k1" style="--i:4">Payment</span><span class="hid"> and </span><span class="ball k4" style="--i:7">SetRegularKey</span></span><span class="hid">: </span><span class="say">What you sign</span></li>
+    </ul>
+    <figcaption>A Batch puts 2 to 8 transactions under one signature. This one pays a shop and gives someone else's key the right to sign for the account. presign-guard judges each inner transaction on its own, and says red.</figcaption>
+  </figure>
 
   <p>Three amendments that change what one signature can do are now enabled on the XRP Ledger mainnet: <b>Batch</b> (several transactions under one signature), <b>permission delegation</b> (another account signs for yours) and <b>Multi-Purpose Tokens</b> (MPTs, a second kind of token next to trust lines). An AI agent that signs XRPL transactions, or a wallet that shows them to a person, has to read them differently now. A check that only looks at the outer <code>TransactionType</code> sees <i>Batch</i> and misses what is inside. Two more are on their way: <b>vaults</b> and <b>loans</b>, which RLUSD credit funds are being built on.</p>
   <p>This guide says what each one can hide, what to check before signing, and how <a href="https://presign-guard.fizzl.eu/">presign-guard</a>, my pre-sign check for agents, judges them.</p>
@@ -198,5 +206,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

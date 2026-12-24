@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/x402-endpoint-fails/">
 <meta property="og:title" content="Why does my x402 endpoint fail? A debugging checklist">
 <meta property="og:description" content="Five steps between the agent, your server and the facilitator: what each failure looks like, the fix, and a free tool for each.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/x402-endpoint-fails.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,19 @@
   <div class="ag-pill">x402 guide · November 2026</div>
   <h1>Why does my x402 endpoint fail? <span>A debugging checklist.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 1 November 2026 · I make x402 Doctor, one of the tools named here</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>The URL answers 402</li><li>A client accepts it</li><li>The payment arrives</li><li>It is verified and settled</li><li>Your route answers</li><li>The agent has its answer</li></ol>
+    <ul class="lanes">
+      <li class="k4" data-to="1"><span class="say"><b>404, 401 or a login page</b> or 200, for free<span class="hid end"> (ends at step 1: The URL answers 402)</span></span></li>
+      <li class="k4" data-to="2"><span class="say"><b>The client throws</b> before it signs<span class="hid end"> (ends at step 2: A client accepts it)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>A new 402</b> with nothing settled<span class="hid end"> (ends at step 3: The payment arrives)</span></span></li>
+      <li class="k4" data-to="4"><span class="say"><b>A 402 with a reason</b> such as insufficient_funds<span class="hid end"> (ends at step 4: It is verified and settled)</span></span></li>
+      <li class="k4" data-to="5"><span class="say"><b>Paid, then a 400, 404 or 500</b> and no answer<span class="hid end"> (ends at step 5: Your route answers)</span></span></li>
+      <li class="k1" data-to="6"><span class="say"><b>Paid and answered</b> as it should be<span class="hid end"> (gets to the end: The agent has its answer)</span></span></li>
+    </ul>
+    <figcaption>What the agent sees tells you which of the five steps broke; the sixth is the answer it paid for.</figcaption>
+  </figure>
 
   <p>An x402 payment is five steps between the agent, your server and a facilitator. When "the payment fails", one of those steps broke, and each one fails in its own way. Find the step first, then the fix. In the order a paying agent goes through them:</p>
 
@@ -129,5 +142,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

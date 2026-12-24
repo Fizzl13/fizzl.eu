@@ -124,18 +124,63 @@
 /* Morse code, letter by letter */
 .pic .morse{display:flex;flex-wrap:wrap;gap:22px 34px}.pic .word{display:flex;flex-wrap:wrap;gap:16px}.pic .letter{display:grid;gap:12px;justify-items:center}.pic .code{display:flex;gap:5px;align-items:center;min-height:16px}
 .pic .code i{width:14px;height:14px;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 55%),var(--k1)}.pic .code i.long{width:36px}.pic .letter b{color:var(--k3);font:600 30px/1 "IBM Plex Mono",ui-monospace,monospace}
+/* route: how far each of them gets along the steps (figures.js draws the track; --to is the step where it ends) */
+.pic[data-pic=route]{container-type:inline-size}
+.doc .pic .stops,.doc .pic .lanes,.doc .pic .fams,.doc .pic .nest{margin:0;padding:0;list-style:none}
+.doc .pic .stops{display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:18px;counter-reset:stop}.doc .pic .stops li{display:flex;align-items:center;gap:8px;margin:0;padding:0;color:var(--read);font-size:15px;line-height:1.3;counter-increment:stop}
+.pic .stops li::before{content:counter(stop);flex:none;width:22px;height:22px;border:1.5px solid rgba(97,245,195,.4);border-radius:50%;color:var(--mint);font:500 13px/22px "IBM Plex Sans",Arial,sans-serif;text-align:center}
+.doc .pic .lanes li{margin:0;padding:14px 0 12px;border-top:1px solid var(--hair)}.doc .pic .lanes li:last-child{padding-bottom:0}.pic .lanes .say{display:block;color:var(--soft-text);font-size:16px;line-height:1.35}.doc .pic .lanes b{color:var(--text);font:600 19px/1.2 "IBM Plex Sans Condensed",Arial,sans-serif}
+.pic .track{--half:calc(50%/var(--n));position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center;height:36px;margin-top:8px}
+.pic .track::before,.pic .track::after{content:"";position:absolute;left:var(--half);top:50%;height:4px;margin-top:-2px;border-radius:2px}
+.pic .track::before{right:var(--half);background:rgba(244,248,247,.1)}.pic .track::after{width:calc((var(--to) - 1)*100%/var(--n));background:linear-gradient(90deg,color-mix(in srgb,var(--c) 25%,transparent),var(--c));transform-origin:0 50%}
+.pic .track i{position:relative;z-index:1;justify-self:center;width:20px;height:20px;border-radius:50%;background:#0d2320;box-shadow:inset 0 0 0 2px rgba(244,248,247,.2);color:var(--soft-text);font:500 13px/20px "IBM Plex Sans",Arial,sans-serif;text-align:center}
+.pic .track i.on{box-shadow:inset 0 0 0 2px var(--c);color:var(--text)}.pic .track i.past{background:none;box-shadow:none;color:transparent}
+.pic .track .ball{position:absolute;z-index:2;left:calc((var(--to) - .5)*100%/var(--n));top:0;width:36px;margin-left:-18px}
+.pic .track .ball::after{content:"";position:absolute;inset:-1px;border:2px solid var(--c);border-radius:50%;opacity:0}
+@container (min-width:640px){
+  .doc .pic .stops{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin-left:calc(34% + 24px);align-items:end}.doc .pic .stops li{flex-direction:column;gap:9px;padding:0 5px;text-align:center}.pic .stops li::before{order:1}
+  .doc .pic .lanes li,.doc .pic .lanes li:last-child{display:grid;grid-template-columns:34% minmax(0,1fr);gap:0 24px;align-items:center;padding:11px 0}.doc .pic .lanes li:last-child{padding-bottom:0}.pic .track{margin:0}.pic .track i{width:12px;height:12px;color:transparent!important}
+}
+@media(scripting:none){.pic .hid.end{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}} /* no script, no track: the step where it ends in words */
+/* grid: which of them does what */
+.pic .marks{table-layout:fixed;border-collapse:separate;border-spacing:0}.doc .pic .marks th,.doc .pic .marks td{min-width:0;padding:10px 8px;border-bottom:1px solid var(--hair);text-align:center;vertical-align:middle}.doc .pic .marks tr:first-child th{padding-bottom:14px;color:var(--soft-text);font-size:15px;line-height:1.3;vertical-align:bottom;overflow-wrap:normal}
+.doc .pic .marks th:first-child{width:34%;padding-left:0;text-align:left}.doc .pic .marks tr:not(:first-child) th{color:var(--text);font:600 19px/1.2 "IBM Plex Sans Condensed",Arial,sans-serif}.doc .pic .marks tr:last-child>*{border-bottom:0}.doc .pic .marks .sub{display:block;margin-top:3px;color:var(--soft-text);font:400 15px/1.3 "IBM Plex Sans",Arial,sans-serif}
+.pic .marks .ball{width:32px;margin:0 auto}@media(min-width:641px) and (max-width:900px){.doc .pic .marks th:first-child{width:29%}.doc .pic .marks tr:first-child th{padding-inline:4px;font-size:14px}}.pic .ball.no{background:none;border:2px solid rgba(111,143,136,.75)}
+/* classes: bubbles with a name, each a link to its row */
+.doc .pic .fams{margin-top:26px}.doc .pic .fams li{display:grid;grid-template-columns:34% minmax(0,1fr);gap:8px 24px;align-items:center;margin:0;padding:14px 0;border-top:1px solid var(--hair)}.doc .pic .fams li:last-child{padding-bottom:0}.pic .fams .say{color:var(--soft-text);font-size:16px;line-height:1.35}.doc .pic .fams b{display:block;color:var(--text);font:600 19px/1.2 "IBM Plex Sans Condensed",Arial,sans-serif}
+.pic .set{display:flex;flex-wrap:wrap;gap:8px}.doc .pic .set .ball{display:grid;place-items:center;width:50px;color:#04110f;font:600 17px/1 "IBM Plex Sans Condensed",Arial,sans-serif;text-decoration:none}.doc .pic .set .ball:hover,.doc .pic .set .ball:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.doc tr[id]{scroll-margin-top:90px}.doc tr:target>td{background:rgba(97,245,195,.1)}
+/* nest: what is inside */
+.doc .pic .nest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.doc .pic .nest li{display:grid;justify-items:center;gap:16px;margin:0;padding:0;text-align:center}.pic .nest .say{color:var(--text);font:600 20px/1.2 "IBM Plex Sans Condensed",Arial,sans-serif}
+.pic .skin{position:relative;display:flex;align-items:center;justify-content:center;gap:3%;width:min(100%,290px);min-width:0;box-sizing:border-box;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 60% 62%,rgba(97,245,195,.03) 30%,rgba(97,245,195,.16) 100%);box-shadow:inset 0 0 0 2px rgba(97,245,195,.55)}.pic .skin.shut{background:none;box-shadow:none}
+.pic .skin .ball{display:grid;place-items:center;width:43%;color:#04110f;font:600 clamp(13px,1.4vw,17px)/1.1 "IBM Plex Sans Condensed",Arial,sans-serif}.pic .skin.shut .ball{width:100%;font-size:clamp(26px,3vw,34px)}
+/* on paper too when the browser leaves backgrounds out: without them a full bubble is gone and an empty one is not */
+.pic *,.pic *::before,.pic *::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{.doc .pic *{color:#10201d!important}}
 /* it comes in once, when it is in view */
 @media screen and (prefers-reduced-motion:no-preference){
   .pic.ready .ball,.pic.ready .row i,.pic.ready .code i,.pic.ready .letter b{opacity:0;transform:scale(.2)}.pic.ready .bar i{transform:scaleX(0)}.pic.ready .glass span{opacity:0;transform:translateY(24px)}
   .pic.in .ball{opacity:1;transform:none;transition:opacity .4s,transform .9s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i,0)*110ms)}
   .pic.in .row i{opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*22ms)}
+  /* along a route: .24 s a step, one lane after the other */
+  .pic.ready .lanes li{--wait:calc(var(--i)*.4s)}
+  .pic.ready .track::after{transform:scaleX(0)}.pic.ready .track .ball{left:calc(50%/var(--n));transition:none}
+  .pic.ready .track i.on{box-shadow:inset 0 0 0 2px rgba(244,248,247,.2);color:var(--soft-text)}
+  .pic.in .lanes .go .track::after{transform:none;transition:transform calc((var(--to) - 1)*.24s) linear calc(var(--wait) + .3s)}
+  .pic.in .lanes .go .track i.on{box-shadow:inset 0 0 0 2px var(--c);color:var(--text);transition:all .15s calc(var(--wait) + .3s + var(--k)*.24s)}
+  .pic.in .lanes .go .track .ball{left:calc((var(--to) - .5)*100%/var(--n));transition:opacity .2s var(--wait),transform .5s cubic-bezier(.2,1.5,.4,1) var(--wait),left calc((var(--to) - 1)*.24s) linear calc(var(--wait) + .3s)}
+  .pic.in .lanes .go .track .ball::after{animation:pic-ring .7s ease-out calc(var(--wait) + .3s + (var(--to) - 1)*.24s) both}
+  .pic.in .set .ball{transition-delay:calc(var(--i)*35ms)}.pic.in .marks .ball{transition-delay:calc(var(--i)*45ms)}
   .pic.in .code i,.pic.in .letter b{opacity:1;transform:none;transition:opacity .15s,transform .25s;transition-delay:calc(var(--i)*34ms)}
   .pic.in .bar i{transform:none;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
   .pic.in .glass span{opacity:1;transform:none;transition:opacity .4s,transform .7s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--i,0)*130ms)}
 }
+@keyframes pic-ring{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.9)}}
 @media(max-width:640px){
-  .doc .pic{--pad:18px;margin-bottom:32px;border-radius:18px}.doc .pic .key{gap:12px 22px}.pic.keys-of .row i{--ball:28px}
+  .doc .pic{--pad:18px;margin-bottom:32px;border-radius:18px}.doc .pic .key{gap:12px 22px}.pic.keys-of .row{gap:6px}.pic.keys-of .row i{--ball:min(28px,(100cqi - 48px)/9)}
   .pic .holders,.pic .holders tbody{display:block}.pic .holders tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--hair)}.pic .holders tr:last-child{border-bottom:0}.doc .pic .holders th,.doc .pic .holders td{padding:10px 4px;border-bottom:0}.doc .pic .holders th:first-child{grid-column:1/-1;width:auto;padding:14px 0 2px}.doc .pic .holders tr:first-child th:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
   .doc .pic[data-pic=sizes] .key{gap:8px 6px}.doc .pic[data-pic=sizes] .key li{font-size:14px}.doc .pic[data-pic=sizes] .key b{font-size:19px}.doc .pic[data-pic=sizes].many .key{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+  .pic .marks,.pic .marks tbody{display:block}.pic .marks tr{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));border-bottom:1px solid var(--hair)}.pic .marks tr:last-child{border-bottom:0}.doc .pic .marks th,.doc .pic .marks td{padding:8px calc(18px/var(--cols)) 12px;border-bottom:0}.doc .pic .marks tr:last-child td{padding-bottom:0}.doc .pic .marks tr:first-child th{padding:0 calc(36px/var(--cols) - 6px) 12px;font:500 clamp(13px,3.6vw,14px)/1.2 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.02em}.doc .pic .marks .sub{display:inline;font-size:16px}
+  .doc .pic .marks tr:not(:first-child) th:first-child{grid-column:1/-1;width:auto;padding:12px 0 0}.doc .pic .marks tr:first-child th:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .doc .pic .fams li{grid-template-columns:minmax(0,1fr)}.pic .set{gap:7px}.doc .pic .set .ball{width:46px}.doc .pic .nest{grid-template-columns:minmax(0,1fr);gap:26px}.pic .skin{width:230px}
   .pic .glass{height:260px}.pic .morse{gap:18px 26px}.pic .word{gap:12px}.pic .code i{width:11px;height:11px}.pic .code i.long{width:27px}.pic .letter b{font-size:24px}
 }

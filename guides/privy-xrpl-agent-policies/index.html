@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/privy-xrpl-agent-policies/">
 <meta property="og:title" content="Privy XRPL wallets for AI agents: what the policy checks, and what it lets through">
 <meta property="og:description" content="Privy's XRPL policies read Payment, OfferCreate, OfferCancel and TrustSet. Policies copied from the old denylist example, with its unconditional ALLOW, let a Check to a sanctioned address or a new regular key through; Privy fixed the example on 22 October. A tighter policy, and a check before signing.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/privy-xrpl-agent-policies.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,15 @@
   <div class="ag-pill">Agent wallet guide · October 2026</div>
   <h1>Privy XRPL wallets for AI agents: <span>what the policy checks, and what it lets through.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 21 October 2026, updated 22 October · Based on Privy's XRPL documentation; verdicts from presign-guard against the XRP Ledger mainnet</p>
+
+  <figure class="pic keys-of" data-pic="rows">
+    <ul class="key">
+      <li data-n="1" data-of="9" class="k3"><b>1 of 9</b> refused by Privy's old denylist example</li>
+      <li data-n="9" data-of="9" class="k1"><b>9 of 9</b> refused by the example Privy has now, since 22 October 2026</li>
+      <li data-n="9" data-of="9" class="k1"><b>9 of 9</b> red in presign-guard</li>
+    </ul>
+    <figcaption>Nine transactions that send money to a sanctioned address or hand the account over. The first two rows follow the rules in Privy's documentation; I did not send these through a Privy app.</figcaption>
+  </figure>
 
   <p class="fig" style="padding:18px 20px;background:var(--panel)"><b>Update, 22 October 2026:</b> Privy changed its denylist example the day after I reported the gap. Its fallback rule is now "Allow other Payments", limited to <code>TransactionType</code> <code>Payment</code>, with a new warning: <i>"A <code>Payment.Destination</code> denylist only screens <code>Payment</code> transactions. … Never pair a denylist with an unconditional <code>ALLOW</code>."</i> Thanks to the Privy team. Policies copied from the old example still have the gap described below, so check yours.</p>
 
@@ -160,5 +169,6 @@ const { data } = await privy.wallets().rpc(walletId, {
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

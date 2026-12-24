@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/guides/accept-usdc-near-x402/">
 <meta property="og:title" content="Accept USDC on NEAR with x402: a seller's guide">
 <meta property="og:description" content="Add a NEAR option to your x402 route: @x402/near, a facilitator that pays the gas, and the one-time USDC registration. Working code.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/guides/accept-usdc-near-x402.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,16 @@
   <div class="ag-pill">x402 guide · November 2026</div>
   <h1>Accept USDC on NEAR with x402. <span>A seller's guide.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · 19 November 2026 · I run x402 Doctor, whose facilitator is used in the example</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>Your 402 offers NEAR</li><li>The buyer signs one transfer</li><li>The facilitator checks it</li><li>Its relayer pays the gas</li><li>USDC in your account</li></ol>
+    <ul class="lanes">
+      <li class="k1" data-to="5"><span class="say"><b>All in order</b> neither you nor the buyer needs NEAR for gas<span class="hid end"> (gets to the end: USDC in your account)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>Signed with a function-call key</b> only a full-access key counts<span class="hid end"> (ends at step 3: The facilitator checks it)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>Your account isn't registered on USDC</b> do that once, for about 0.00125 NEAR<span class="hid end"> (ends at step 3: The facilitator checks it)</span></span></li>
+    </ul>
+    <figcaption>How far a NEAR payment gets. What is refused at the check never goes on chain.</figcaption>
+  </figure>
 
   <p>x402 lets an AI agent pay for your API in the same request: your route answers <code>402 Payment Required</code> with a price, the agent pays and asks again, and gets the answer. Since the NEAR mechanism for x402's <code>exact</code> scheme (<code>@x402/near</code>), that payment can be USDC on NEAR. The buyer signs one transfer and a facilitator's relayer pays the gas, so nobody needs NEAR for gas.</p>
   <p>This guide adds a NEAR option to an Express route, step by step. The code below was run against a live facilitator on 19 November 2026; the 402 it printed is shown in step 3.</p>
@@ -135,5 +145,6 @@ app.listen(4021);</code></pre>
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>
