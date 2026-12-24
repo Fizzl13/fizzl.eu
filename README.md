@@ -17,6 +17,7 @@ Plain static files, no build step:
 | `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
 | `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
 | `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
+| `figures.js` | the picture a research article opens with, drawn from the numbers in its own legend (`<figure class="pic">`, right after the `.meta` line; the kinds are in the comment on top). Its share picture (1200×630) and the small one in the research list (672×420) are in `media/research/`, both made from that same figure |
 | `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |
 
 The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.webp`; both are rendered from `video/` (see its README).

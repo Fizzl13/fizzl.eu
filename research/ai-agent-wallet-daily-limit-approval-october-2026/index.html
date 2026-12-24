@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/ai-agent-wallet-daily-limit-approval-october-2026/">
 <meta property="og:title" content="How to let an AI agent pay without handing it your money">
 <meta property="og:description" content="Daily limits in code, your approval per payment, no keys at the provider: three wallet designs for AI agents compared, and a real test.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/ai-agent-wallet-daily-limit-approval-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -37,6 +37,17 @@
   <div class="ag-pill">Agent wallets · October 2026</div>
   <h1>How to let an AI agent pay <span>without handing it your money</span></h1>
   <p class="meta">Frits Zwager, Fizzl · with a purchase by Grok through the Fizzl Agent Wallet on 30 October 2026</p>
+
+  <figure class="pic" data-pic="keys">
+    <table class="holders">
+      <tr><th>Where the key is</th><th>Your agent</th><th>A provider</th><th>You</th></tr>
+      <tr><th scope="row">Key in the agent<small>a fooled agent can spend everything the key holds</small></th><td><i class="ball k4" style="--i:0" role="img" aria-label="the key"><svg viewBox="0 0 24 24" fill="none" stroke="#04110f" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="m11.6 11.6 8.4 8.4m-3.4-3.4 2.4-2.4"/></svg></i></td><td></td><td></td></tr>
+      <tr><th scope="row">Key at a provider<small>it can spend up to the policy, if the policy can't be changed</small></th><td></td><td><i class="ball k3" style="--i:2" role="img" aria-label="the key"><svg viewBox="0 0 24 24" fill="none" stroke="#04110f" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="m11.6 11.6 8.4 8.4m-3.4-3.4 2.4-2.4"/></svg></i></td><td></td></tr>
+      <tr><th scope="row">You keep the key, the agent asks<small>it can only ask: you see what and to whom first</small></th><td></td><td></td><td><i class="ball k1" style="--i:4" role="img" aria-label="the key"><svg viewBox="0 0 24 24" fill="none" stroke="#04110f" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="8" r="4.6"/><path d="m11.6 11.6 8.4 8.4m-3.4-3.4 2.4-2.4"/></svg></i></td></tr>
+    </table>
+    <figcaption>Three ways to give an agent a wallet. Whoever holds the key can spend the money, so that is the first thing to look at.</figcaption>
+  </figure>
+
   <p>An AI agent that can pay per call is useful: it buys a price, a forecast or a check the moment it needs one. It is also an easy target. A web page, a tweet or a tool answer can tell it to pay someone else, and on 4 May 2026 <a href="https://fizzl.eu/research/grok-wallet-morse-code-prompt-injection-2026/">a reply in Morse code on X</a> got an agent to carry out a transfer. So the question isn't whether the agent may pay, but who holds the key, where the limits live, and who says yes.</p>
 
   <div class="kpis">
@@ -113,5 +124,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

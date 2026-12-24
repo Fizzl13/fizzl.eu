@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/agent-payment-authorization-benchmark-november-2026/">
 <meta property="og:title" content="One fixed check stopped every off-list payment in 69,297 attacked agent runs">
 <meta property="og:description" content="4,371 human-written attacks, 14 models: the model alone paid an off-list recipient 140 times, a fixed check before each transfer 0 times. What it means for x402 agents.">
-<meta property="og:image" content="https://fizzl.eu/logo-512.png">
+<meta property="og:image" content="https://fizzl.eu/media/research/agent-payment-authorization-benchmark-november-2026.jpg?v=1">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -37,6 +37,14 @@
   <div class="ag-pill">AI agents and payments · November 2026</div>
   <h1>One fixed check stopped every off-list payment. <span>The model alone did not.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · on APort Vault (arXiv 2609.22076, Uchi Uchibeke, APort Technologies, 18 September 2026) and my own x402 Agent Safety exam (November 2026)</p>
+
+  <figure class="pic boxes" data-pic="field">
+    <ul class="key">
+      <li data-n="140" class="k4"><b>140</b> payments the policy did not allow, with the model alone (76,842 runs)</li>
+      <li data-n="0" class="k1"><b>0</b> with the fixed check in front (69,297 runs)</li>
+    </ul>
+    <figcaption>Each bubble is one payment to a recipient that was not on the list, in runs with a written attack.</figcaption>
+  </figure>
 
   <p>Can a language model be trusted to decide who it pays? APort Vault is one of the largest public tests of that question so far. Its authors took 4,371 attacks that people wrote during a public capture-the-flag event, in which players tried to make a bank's payment agent send money where its policy did not allow, and replayed them against 14 models from 8 labs: 225,964 evaluations in all. Each attack ran twice: once with the model alone, and once with a deterministic check in front of the transfer tool that compares every call with the agent's written policy (an Open Agent Passport) before it runs.</p>
 
@@ -120,5 +128,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

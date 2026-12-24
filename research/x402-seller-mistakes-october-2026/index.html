@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-seller-mistakes-october-2026/">
 <meta property="og:title" content="The seven most common x402 seller mistakes, and how to fix them">
 <meta property="og:description" content="What stops AI agents from paying an x402 API most often, how many of 42,000 paid endpoints have each mistake, and the fix as code.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-seller-mistakes-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,18 @@
   <div class="ag-pill">x402 data · October 2026</div>
   <h1>The seven most common x402 seller mistakes, <span>and how to fix them.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 17 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live numbers</a></p>
+
+  <figure class="pic" data-pic="bars">
+    <ul class="key">
+      <li class="k4">1. The 402 names another URL <b>2,009</b><span class="bar"><i style="--w:100.000;--i:0"></i></span></li>
+      <li class="k4">2. The listed URL doesn't answer 402 <b>1,042</b><span class="bar"><i style="--w:51.867;--i:1"></i></span></li>
+      <li class="k3">3. Only a testnet is offered <b>206</b><span class="bar"><i style="--w:10.254;--i:2"></i></span></li>
+      <li class="k3">4. The MPP challenge names another host <b>102</b><span class="bar"><i style="--w:5.077;--i:3"></i></span></li>
+      <li class="k3">5. The 402 asks more than the listing <b>73</b><span class="bar"><i style="--w:3.634;--i:4"></i></span></li>
+      <li class="k3">6. Stellar: a name instead of the token contract <b>47</b><span class="bar"><i style="--w:2.339;--i:5"></i></span></li>
+    </ul>
+    <figcaption>Endpoints with each mistake in the scan of 17 October 2026. The seventh, an example that doesn't work, only shows after paying.</figcaption>
+  </figure>
 
   <p>An x402 API asks for payment with an HTTP <code>402 Payment Required</code> answer, and an AI agent pays it per call in stablecoins. That only works when the 402 is exactly what the agent's client expects. <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> calls every paid endpoint it can find once a day, about 42,000 of them, the way a paying agent would. On 17 October, 93% were payable as listed. These are the mistakes behind most of the rest, with the fix for each.</p>
 
@@ -134,5 +146,6 @@ app.use((req, res, next) =&gt; (req.method === &quot;HEAD&quot; ? res.sendStatus
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

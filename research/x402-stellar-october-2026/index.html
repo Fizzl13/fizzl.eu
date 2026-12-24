@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-stellar-october-2026/">
 <meta property="og:title" content="x402 on Stellar: 631 paid endpoints, one big seller, and one mistake that blocks 7%">
 <meta property="og:description" content="91% of Stellar x402 endpoints come from one seller, every one also takes Base, and one asset-field mistake blocks 7%. With the fix.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-stellar-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -33,6 +33,15 @@
   <div class="ag-pill">x402 data · Stellar · October 2026</div>
   <h1>x402 on Stellar: 631 paid endpoints, <span>one big seller, and one mistake that blocks 7%.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 17 October 2026 · <a href="https://x402-doctor.fizzl.eu/stellar">every Stellar endpoint, live</a></p>
+
+  <figure class="pic" data-pic="field">
+    <ul class="key">
+      <li data-n="577" class="k1"><b>577</b> from one seller, all payable</li>
+      <li data-n="7" class="k2"><b>7</b> from four others, payable</li>
+      <li data-n="47" class="k4"><b>47</b> not payable: the asset is a name instead of the token contract</li>
+    </ul>
+    <figcaption>Each bubble is one of the 631 paid endpoints that offered USDC on Stellar.</figcaption>
+  </figure>
 
   <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins. On Stellar the agent pays in USDC through a Soroban token transfer that it signs, and a facilitator such as OpenZeppelin's Built on Stellar settles it and pays the network fee. x402 Doctor checks every paid endpoint it can find, every day, the way a paying agent would. This is what it sees on Stellar.</p>
 
@@ -126,5 +135,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

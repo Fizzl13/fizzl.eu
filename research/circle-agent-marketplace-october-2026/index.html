@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/circle-agent-marketplace-october-2026/">
 <meta property="og:title" content="Circle's Agent Marketplace: two-thirds of the listings take only Gateway payments">
 <meta property="og:description" content="68% of the 2,856 listings in Circle's x402 catalog can only be paid through Circle Gateway. A standard x402 client can pay 30%. With the fix for agents and sellers.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/circle-agent-marketplace-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -33,6 +33,16 @@
   <div class="ag-pill">x402 data · Circle Gateway · October 2026</div>
   <h1>Circle's Agent Marketplace: two-thirds of the listings <span>take only Gateway payments.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from Circle's catalog of 19 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">the x402 Trust Index</a></p>
+
+  <figure class="pic" data-pic="field" data-unit="10">
+    <ul class="key">
+      <li data-n="1935" class="k2"><b>1,935</b> take only Circle Gateway</li>
+      <li data-n="145" class="k3"><b>145</b> take Gateway and standard x402</li>
+      <li data-n="713" class="k1"><b>713</b> take only standard x402</li>
+      <li data-n="63" class="k5"><b>63</b> list no payment option</li>
+    </ul>
+    <figcaption>The 2,856 listings in Circle's catalog on 19 October 2026. Each bubble is 10 listings.</figcaption>
+  </figure>
 
   <p>Circle's Agent Marketplace lists paid APIs that AI agents can buy per call with x402. Many of them are paid through Circle Gateway: the agent pays from USDC it deposited in Circle's Gateway Wallet, signs off-chain, and Circle settles the payments in batches, without gas. That makes very small payments possible. But only a client built for Gateway can pay that way. A standard x402 client signs an ordinary USDC transfer, and a Gateway-only seller refuses it. Circle has just released skills that let Claude Code build such sellers, so I looked at who can pay the catalog today.</p>
 
@@ -117,5 +127,6 @@ const server = new x402ResourceServer([
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

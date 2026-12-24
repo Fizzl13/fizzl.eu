@@ -77,5 +77,64 @@
 .idx .list{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--hair)}.idx .list li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 22px;margin:0;padding:22px 0;border-top:1px solid var(--hair)}.idx .list li[hidden]{display:none}
 .idx .list time,.tag-live{color:var(--soft-text);font-size:15px;line-height:1.8;white-space:nowrap}.tag-live{color:var(--mint)}
 .idx .list a{color:var(--text);font:600 22px/1.22 "IBM Plex Sans Condensed",Arial,sans-serif;letter-spacing:-.005em;text-decoration:none}.idx .list a:hover{color:var(--mint)}.idx .list p{margin:7px 0 0;color:var(--soft-text);font-size:16px;line-height:1.55}
+.idx .list.seen li{grid-template-columns:168px minmax(0,1fr);gap:2px 28px;align-items:start}.idx .list.seen img{grid-row:1/3;width:100%;height:auto;margin-top:5px;border:1px solid var(--hair);border-radius:14px;transition:border-color .2s}.idx .list.seen time{grid-column:2;line-height:1.5}.idx .list.seen div{grid-column:2}.idx .list.seen li:hover img{border-color:rgba(97,245,195,.5)}
 .none{display:none}.seek .none{margin:18px 0 0 22px;color:var(--soft-text)}
 @media(max-width:900px){.idx-hero,.idx .grp{grid-template-columns:minmax(0,1fr)}.idx-hero img{width:min(320px,80%);margin:22px auto 0}.idx .list li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.idx .list.seen li{grid-template-columns:104px minmax(0,1fr);gap:2px 16px}.idx .list.seen div{display:contents}.idx .list.seen a{grid-column:2;align-self:start;font-size:19px}.idx .list.seen p{grid-column:1/-1}}
+
+/* the picture an article opens with: its own numbers (figures.js draws the bubbles; without it the legend says it all) */
+.doc .pic{--k1:#45dba8;--k2:#5b9df0;--k3:#f7b65c;--k4:#ff7261;--k5:#6f8f88;--c:var(--k1);--pad:28px;margin:0 0 40px;padding:var(--pad);border:1px solid var(--hair);border-radius:22px;background:radial-gradient(90% 120% at 50% 0,rgba(97,245,195,.07),transparent 70%),var(--panel)}
+.pic .k1{--c:var(--k1)}.pic .k2{--c:var(--k2)}.pic .k3{--c:var(--k3)}.pic .k4{--c:var(--k4)}.pic .k5{--c:var(--k5)}
+.pic-field{display:block;width:100%;touch-action:pan-y}
+.pic figcaption{margin:22px 0 0;max-width:720px;color:var(--soft-text);font-size:16px;line-height:1.55}
+.doc .pic .key{display:flex;flex-wrap:wrap;gap:12px 30px;margin:24px 0 0;padding:0;list-style:none}
+.doc .pic .key li{position:relative;flex:0 1 auto;max-width:330px;margin:0;padding:0 0 0 24px;color:var(--read);font-size:16px;line-height:1.4}.doc .pic .key li:only-child{max-width:none}
+.pic .key li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 9%,transparent 24%),var(--c)}
+.pic.hollow .key li::before{background:none;border:2px solid var(--c)}
+.doc .pic .key b{color:var(--text);font:600 22px/1.15 "IBM Plex Sans Condensed",Arial,sans-serif;margin-right:4px}
+/* a bubble made of CSS */
+.pic .ball,.pic .row i{display:block;border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.85) 0 5%,transparent 17%),radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--c) 45%,#fff) 0,var(--c) 42%,color-mix(in srgb,var(--c) 58%,#020c0c) 100%)}
+/* rows: so many of so many */
+.doc .pic[data-pic=rows] .key{display:grid;gap:22px;margin:0;container-type:inline-size}.doc .pic[data-pic=rows] .key li{max-width:none;padding:0}.pic[data-pic=rows] .key li::before{display:none}
+.pic .row{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.pic .row i{width:var(--ball,clamp(13px,(100cqi - (var(--max) - 1)*4px)/var(--max),30px));aspect-ratio:1}.pic .row i.no{background:none;border:1.5px solid color-mix(in srgb,var(--lost,var(--k4)) 85%,transparent)}
+.pic.keys-of .row{gap:8px}.pic.keys-of .row i{--ball:34px}.pic.keys-of .row i.no{--lost:var(--k5)}
+/* sizes: the surface of each bubble is its number (--d: the root of its part of the largest) */
+.doc .pic[data-pic=sizes] .key{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px 14px;align-items:end;margin:0}
+.doc .pic[data-pic=sizes] .key li{display:flex;flex-direction:column;align-items:center;max-width:none;padding:0;text-align:center;font-size:15px;align-self:stretch}
+.pic[data-pic=sizes] .key li::before{display:none}
+.pic .hold{display:flex;align-items:center;justify-content:center;width:100%;max-width:var(--most,230px);aspect-ratio:1}.pic .ball{width:max(4px,calc(var(--d)*100%));aspect-ratio:1}
+.doc .pic[data-pic=sizes] .key b{display:block;margin:8px 0 2px}.pic .key .head{grid-column:1/-1;align-items:flex-start!important;color:var(--soft-text)!important;font-size:16px!important}.pic .key .head:not(:first-child){margin-top:20px}
+/* bars */
+.doc .pic[data-pic=bars] .key{display:grid;gap:16px;margin:0}.doc .pic[data-pic=bars] .key li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;max-width:none;padding:0}.pic[data-pic=bars] .key li::before{display:none}
+.doc .pic[data-pic=bars] .key b{grid-column:2;grid-row:1;margin:0}.pic .bar{grid-column:1/-1;height:18px;border-radius:9px;background:rgba(244,248,247,.07)}
+.pic .bar i{display:block;width:max(4px,calc(var(--w)*1%));height:100%;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 46%),var(--c);transform-origin:0 50%}
+/* dots on a line from 0 to 100 */
+.doc .pic[data-pic=dots] .key{margin:0 0 22px}
+.pic .lines{display:grid;gap:26px;margin:0;padding:0 14px}.pic .lines div{display:grid;gap:12px}.pic .lines dt{color:var(--text);font-size:17px;font-weight:500;margin-left:-14px}
+.pic .lines dd{position:relative;height:46px;margin:0;border:0;background:linear-gradient(90deg,rgba(97,245,195,.2),rgba(97,245,195,.2)) 0 13px/100% 2px no-repeat}
+.pic .lines span{position:absolute;left:calc(var(--at)*1%);top:0;width:28px;margin-left:-14px;color:var(--text);font:600 17px/1 "IBM Plex Sans Condensed",Arial,sans-serif;text-align:center}.pic .lines span .ball{width:28px;margin-bottom:4px}@media(max-width:560px){.pic .lines .l{text-align:left}.pic .lines .r{text-align:right}}
+/* split: two glasses with the same layers */
+.pic .glasses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,6vw,60px)}.pic .glasses>div{text-align:center;color:var(--text);font:600 20px/1.2 "IBM Plex Sans Condensed",Arial,sans-serif}
+.pic .glass{display:flex;flex-direction:column-reverse;gap:2px;height:300px;margin-top:12px;overflow:hidden;border:1.5px solid rgba(244,248,247,.34);border-top:0;border-radius:6px 6px 30px 30px}
+.pic .glass span{display:flex;align-items:center;justify-content:center;flex:var(--w) 0 0;min-height:2px;background:linear-gradient(90deg,rgba(255,255,255,.26),transparent 22% 80%,rgba(0,0,0,.2)),var(--c);color:#04110f;font-size:19px}
+/* who holds the key */
+.pic .holders{width:100%;margin:0;border-collapse:separate;border-spacing:0}.doc .pic .holders th,.doc .pic .holders td{min-width:0;padding:14px 8px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--hair)}.pic .holders small{display:block;margin-top:3px;color:var(--soft-text);font-size:15px;font-weight:400;line-height:1.35}.doc .pic .holders th:first-child{width:44%;padding-left:0;text-align:left;color:var(--text);font-size:17px;font-weight:500}.doc .pic .holders tr:last-child>*{border-bottom:0}
+.pic .holders .ball{position:relative;width:46px;margin:0 auto}.pic .holders .ball svg{position:absolute;inset:11px;width:24px;height:24px}
+/* Morse code, letter by letter */
+.pic .morse{display:flex;flex-wrap:wrap;gap:22px 34px}.pic .word{display:flex;flex-wrap:wrap;gap:16px}.pic .letter{display:grid;gap:12px;justify-items:center}.pic .code{display:flex;gap:5px;align-items:center;min-height:16px}
+.pic .code i{width:14px;height:14px;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 55%),var(--k1)}.pic .code i.long{width:36px}.pic .letter b{color:var(--k3);font:600 30px/1 "IBM Plex Mono",ui-monospace,monospace}
+/* it comes in once, when it is in view */
+@media(prefers-reduced-motion:no-preference){
+  .pic.ready .ball,.pic.ready .row i,.pic.ready .code i,.pic.ready .letter b{opacity:0;transform:scale(.2)}.pic.ready .bar i{transform:scaleX(0)}.pic.ready .glass span{opacity:0;transform:translateY(24px)}
+  .pic.in .ball{opacity:1;transform:none;transition:opacity .4s,transform .9s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i,0)*110ms)}
+  .pic.in .row i{opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*22ms)}
+  .pic.in .code i,.pic.in .letter b{opacity:1;transform:none;transition:opacity .15s,transform .25s;transition-delay:calc(var(--i)*34ms)}
+  .pic.in .bar i{transform:none;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+  .pic.in .glass span{opacity:1;transform:none;transition:opacity .4s,transform .7s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--i,0)*130ms)}
+}
+@media(max-width:640px){
+  .doc .pic{--pad:18px;margin-bottom:32px;border-radius:18px}.doc .pic .key{gap:12px 22px}.pic.keys-of .row i{--ball:28px}
+  .pic .holders,.pic .holders tbody{display:block}.pic .holders tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--hair)}.pic .holders tr:last-child{border-bottom:0}.doc .pic .holders th,.doc .pic .holders td{padding:10px 4px;border-bottom:0}.doc .pic .holders th:first-child{grid-column:1/-1;width:auto;padding:14px 0 2px}.pic .holders tr:first-child th:first-child{display:none!important}
+  .doc .pic[data-pic=sizes] .key{gap:8px 6px}.doc .pic[data-pic=sizes] .key li{font-size:14px}.doc .pic[data-pic=sizes] .key b{font-size:19px}.doc .pic[data-pic=sizes].many .key{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+  .pic .glass{height:260px}.pic .morse{gap:18px 26px}.pic .word{gap:12px}.pic .code i{width:11px;height:11px}.pic .code i.long{width:27px}.pic .letter b{font-size:24px}
+}

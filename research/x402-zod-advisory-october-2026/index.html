@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-zod-advisory-october-2026/">
 <meta property="og:title" content="Every x402 project fails npm audit">
 <meta property="og:description" content="What the zod 3 advisory means for x402 sellers and buyers, why npm audit fix makes it worse, and what to do instead.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-zod-advisory-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,14 @@
   <div class="ag-pill">x402 security · October 2026</div>
   <h1>Every x402 project fails <span>npm audit</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked on 26 October 2026 against @x402/core 2.28.0, @coinbase/x402 2.1.0 and @coinbase/cdp-sdk 1.60.0 · updated 28 October 2026 for @x402/* 2.29.0 and 2 November 2026</p>
+
+  <figure class="pic" data-pic="sizes">
+    <ul class="key" style="--cols:2;--most:270px">
+      <li class="k1"><span class="hold"><i class="ball" style="--d:0.0805;--i:0"></i></span><b>2 MB</b>in: one array of a million bad items</li>
+      <li class="k4"><span class="hold"><i class="ball" style="--d:1.0000;--i:1"></i></span><b>309 MB</b>used: the memory zod 3 took to refuse it</li>
+    </ul>
+    <figcaption>Drawn to scale: the surface of each bubble is the number of megabytes.</figcaption>
+  </figure>
 
   <p>Run <code>npm audit</code> in any x402 seller or buyer today and it comes back red: a high advisory in zod, reached through <code>@x402/core</code>, <code>@x402/evm</code>, <code>@x402/extensions</code>, <code>@x402/mcp</code>, <code>@coinbase/x402</code> and <code>@coinbase/cdp-sdk</code>. The advice npm prints next to it would break your payments. I read where x402's own code actually uses zod, and measured what the bug does.</p>
 
@@ -142,5 +150,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

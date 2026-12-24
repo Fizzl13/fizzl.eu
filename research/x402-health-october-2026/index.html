@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-health-october-2026/">
 <meta property="og:title" content="I check 42,000 paid x402 endpoints every day: what works and what breaks">
 <meta property="og:description" content="93% payable, one seller with 41% of all endpoints, Base on 97%, a median price of $0.01, and the seller mistakes that break the rest.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-health-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -33,6 +33,15 @@
   <div class="ag-pill">x402 data · October 2026</div>
   <h1>I check 42,000 paid x402 endpoints every day. <span>Here's what works and what breaks.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 17 October 2026 · <a href="https://x402-doctor.fizzl.eu/trust">live numbers</a></p>
+
+  <figure class="pic" data-pic="field" data-unit="100">
+    <ul class="key">
+      <li data-n="46906" class="k1"><b>46,906</b> payable as listed</li>
+      <li data-n="2392" class="k3"><b>2,392</b> caution: some clients refuse</li>
+      <li data-n="1074" class="k4"><b>1,074</b> don't pay</li>
+    </ul>
+    <figcaption>The endpoints that answered on 17 October 2026. Each bubble is 100 of them.</figcaption>
+  </figure>
 
   <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins without an account or API key. Before an agent pays an endpoint it has never seen, it wants to know two things: will the payment go through, and will it get what it paid for? x402 Doctor checks that for every paid endpoint I can find, every day. This is what the October data shows.</p>
 
@@ -118,5 +127,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>
