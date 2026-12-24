@@ -14,6 +14,7 @@ Plain static files, no build step:
 | `process-agent.js` | the AI Process Agent demo |
 | `tools.js` | the live demos of the four x402 services (Tools for AI agents) |
 | `menu.js` | the menu: the "More" group on a wide screen; at 960px and below all links (marked `data-menu`) fold into a menu button |
+| `swarm-tab.js` | the tab on the right edge of the front page and the seller, wallet, start and sanctions pages that leads to x402 Doctor's payer check: a small swarm of wallets that opens under the mouse; where the margin is too narrow it takes a spot that covers no text or button (look: `.swarm-slot` and `.swarm-tab` in `style.css`) |
 | `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
 | `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
 | `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
