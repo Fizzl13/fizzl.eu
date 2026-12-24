@@ -38,7 +38,7 @@
     <li><b>Sellers:</b> refuse a payment from a listed wallet before it settles, with <a href="#sellers">one Express middleware</a>.</li>
     <li><b>Agents that pay:</b> the <a href="#agents">pre-payment checks</a> answer "do not pay" when the seller's payout address is listed.</li>
     <li><b>One address:</b> <a href="#screen"><code>GET /v1/screen</code></a>, $0.01 over x402, any chain.</li>
-    <li><b>The list itself:</b> <a href="#list">free open data</a>, refreshed every 6 hours.</li>
+    <li><b>The list itself:</b> <a href="#list">free open data</a>, refreshed every hour.</li>
   </ul>
   <video controls playsinline preload="none" poster="https://presign-guard.fizzl.eu/media/sanctions.jpg" width="1920" height="1080" class="vid">
     <source src="https://presign-guard.fizzl.eu/media/sanctions.mp4" type="video/mp4">
@@ -102,7 +102,7 @@ app.use(paymentMiddleware(routes, resourceServer)); // your existing x402 setup<
   <p>No list, no verdict: if the list can't be loaded, the answer is a 503 and nothing is charged.</p>
 
   <h2 id="list">The list: GET /v1/sanctions (free)</h2>
-  <p>Every digital currency address on the SDN list with its entry, as JSON, open to anyone (CORS on, cached for an hour, refreshed from the Treasury every 6 hours). Screen locally with it, in any language.</p>
+  <p>Every digital currency address on the SDN list with its entry, as JSON, open to anyone (CORS on, cached for an hour, refreshed from the Treasury every hour). Screen locally with it, in any language.</p>
 <pre><code>GET https://presign-guard.fizzl.eu/v1/sanctions
 
 {
