@@ -101,6 +101,7 @@ class Markdown(HTMLParser):
             md = re.sub(r' *\n *', '\n', md)
             md = re.sub(r'\[ ', '[', md)
             md = re.sub(r'\*\* ', '** ', md)
+            md = re.sub(r' : ', ': ', md)
             parts[i] = re.sub(r'\n{3,}', '\n\n', md)
         return '```'.join(parts).strip()
 
