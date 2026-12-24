@@ -1,15 +1,19 @@
 // A tab on the right edge with a small swarm of wallets in it: the way to x402 Doctor's payer check, where the whole swarm
 // is in 3D. Pointed at (or reached with the Tab key) it slides open, and the loose bubbles turn out to hang on one wallet
-// that filled them all. A tap goes straight there. On a narrow screen, where it would cover text, it only shows at the top of
-// the page. The look is in style.css (.swarm-tab); without this script the menu still has the link.
+// that filled them all. A tap goes straight there. Where the page's margin is wide enough it stays on the screen; on a
+// narrower one it takes a free spot at the edge, where it covers no text or button, and scrolls away with the page. The look
+// is in style.css (.swarm-slot, .swarm-tab); without this script the menu still has the link.
 (() => {
-  const tab = document.createElement("a");
-  tab.className = "swarm-tab";
+  const slot = document.createElement("div"), tab = document.createElement("a"), root = document.documentElement;
+  slot.className = "swarm-slot"; tab.className = "swarm-tab";
   tab.href = "https://x402-doctor.fizzl.eu/payer-check";
-  tab.innerHTML = '<canvas aria-hidden="true"></canvas><b class="swarm-name">Payer check</b><span class="swarm-copy"><strong>Is this wallet part of a swarm?</strong> <span>See in 3D who filled it with USDC. Free, 3 checks a day.</span> <i>Open the payer check →</i></span>';
-  document.body.append(tab);
+  tab.innerHTML = '<canvas aria-hidden="true"></canvas><b class="swarm-name" aria-hidden="true">Payer check</b><span class="swarm-copy"><strong>Is this wallet part of a swarm?</strong> <span>See in 3D who filled it with USDC on Base. Free, 3 checks a day.</span> <i>Open the payer check →</i></span>';
+  slot.append(tab);
+  // Right after the menu, so that the Tab key reaches it there and not at the end of the page.
+  const menu = document.querySelector(".page > nav");
+  if (menu) menu.after(slot); else document.body.append(slot);
   const canvas = tab.firstChild, c = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)");
-  let W = 0, H = 0, strip = 0, open = 0, last = 0, spin = 0, frame = 0;
+  let W = 0, H = 0, strip = 0, open = 0, last = 0, spin = 0, frame = 0, seen = true;
 
   // A glass bubble, drawn once: a bright rim, almost nothing inside, a glint.
   const bubble = (rim, heart = .1) => {
@@ -30,7 +34,7 @@
   });
 
   const size = () => {
-    const box = tab.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     W = box.width; H = box.height; strip = parseFloat(getComputedStyle(tab).getPropertyValue("--strip"));
     canvas.width = W * dpr; canvas.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
@@ -50,7 +54,7 @@
     }
     c.globalAlpha = 1;
   };
-  const wanted = () => tab.matches(":hover,:focus-visible") && matchMedia("(hover:hover)").matches;
+  const wanted = () => tab.matches(":focus-visible") || (tab.matches(":hover:not(.shut)") && matchMedia("(hover:hover)").matches);
   const step = (now) => {
     frame = 0;
     const dt = Math.min((now - last) / 1000, .1);
@@ -58,20 +62,57 @@
       last = now;
       open = Math.max(0, Math.min(1, open + (wanted() ? 1 : -1) * dt / .5));
       spin += dt * (.28 + .5 * open);
-      draw(now / 1000);
+      if (!root.classList.contains("menu-open")) draw(now / 1000);
     }
     run();
   };
-  const run = () => { if (!frame && !document.hidden && !still.matches && !tab.classList.contains("away")) frame = requestAnimationFrame(step); };
+  const run = () => { if (!frame && !document.hidden && !still.matches && seen) frame = requestAnimationFrame(step); };
   const quiet = () => { if (still.matches) { open = wanted() ? 1 : 0; draw(0); } };
-  size(); draw(0); run();
-  addEventListener("resize", () => { size(); draw(last / 1000); });
-  document.addEventListener("visibilitychange", run);
-  for (const on of ["pointerenter", "pointerleave", "focus", "blur"]) tab.addEventListener(on, () => { quiet(); run(); });
+  const redraw = () => { size(); if (still.matches) quiet(); else draw(last / 1000); };
 
-  const narrow = matchMedia("(max-width:1339px)");
-  const place = () => { tab.classList.toggle("away", narrow.matches && scrollY > innerHeight * .3); run(); };
-  addEventListener("scroll", place, { passive: true });
-  narrow.addEventListener("change", place);
+  // Free spots at the right edge, on a screen too narrow for a tab that stays: where in the first screens does no text, button
+  // or field reach the strip? Heights are from the top of the page.
+  const busy = (edge, deep) => {
+    const rows = [], add = (r) => { if (r.width && r.right > edge && r.bottom + scrollY > 0 && r.top + scrollY < deep) rows.push([r.top + scrollY, r.bottom + scrollY]); };
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let n; (n = texts.nextNode());) {
+      if (!n.data.trim() || slot.contains(n) || n.parentElement.closest("script,style,noscript")) continue;
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) add(r);
+    }
+    for (const x of document.querySelectorAll("a,button,input,select,textarea,summary,nav")) if (!slot.contains(x)) for (const r of x.getClientRects()) add(r);
+    return rows.sort((a, b) => a[0] - b[0]);
+  };
+  const free = (rows, high, from, to, near) => {
+    let best = null, top = from;
+    const gap = (end) => { if (end - top >= high) { const at = Math.max(top, Math.min(end - high, near - high / 2)); if (best === null || Math.abs(at + high / 2 - near) < Math.abs(best + high / 2 - near)) best = at; } };
+    for (const [a, b] of rows) { gap(Math.min(a - 8, to)); top = Math.max(top, b + 8); }
+    gap(to);
+    return best;
+  };
+  let was = "", stood = null;
+  const place = () => {
+    const wide = root.clientWidth, side = wide >= 1364;
+    slot.className = side ? "swarm-slot side" : "swarm-slot"; slot.hidden = false;
+    if (!side) {
+      const high = parseFloat(getComputedStyle(slot).getPropertyValue("--high")), screen = innerHeight, rows = busy(wide - (wide > 640 ? 46 : 40) - 8, screen * 3), near = stood ?? screen * .54; // where it stood, if that is still free
+      let at = free(rows, high, 0, screen, near);
+      if (at === null && (at = free(rows, 64, 0, screen, near)) !== null) slot.classList.add("small");
+      if (at === null) at = free(rows, high, 0, screen * 3, near);
+      slot.hidden = at === null; // the menu still has the link
+      slot.style.top = `${at}px`; stood = at === null ? null : at + (slot.classList.contains("small") ? 32 : high / 2);
+    } else { slot.style.top = ""; stood = null; }
+    const now = slot.className + wide;
+    if (now !== was && !slot.hidden) { was = now; redraw(); }
+    run();
+  };
   place();
+  let later = 0;
+  const soon = () => { clearTimeout(later); later = setTimeout(place, 150); };
+  addEventListener("resize", () => { stood = null; soon(); }); addEventListener("load", soon); document.fonts?.ready.then(soon); setTimeout(soon, 4000); // numbers that came in later
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(document.body);
+  if (window.IntersectionObserver) new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; run(); }).observe(slot);
+  document.addEventListener("visibilitychange", run);
+  for (const on of ["pointerenter", "pointerleave", "focus", "blur"]) tab.addEventListener(on, () => { tab.classList.remove("shut"); quiet(); run(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tab.matches(":hover")) { tab.classList.add("shut"); quiet(); } });
 })();

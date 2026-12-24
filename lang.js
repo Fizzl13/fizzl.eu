@@ -15,7 +15,7 @@
     "Payer check": "Payer check",
     "Who filled this wallet? In 3D": "Wie vulde deze wallet? In 3D",
     "Is this wallet part of a swarm?": "Hoort deze wallet bij een zwerm?",
-    "See in 3D who filled it with USDC. Free, 3 checks a day.": "Zie in 3D wie er USDC op zette. Gratis, 3 keer per dag.",
+    "See in 3D who filled it with USDC on Base. Free, 3 checks a day.": "Zie in 3D wie er op Base USDC op zette. Gratis, 3 keer per dag.",
     "Open the payer check →": "Open de payer check →",
     "Live charts and experiments": "Live grafieken en experimenten",
     "A payment in 3D, and more": "Een betaling in 3D, en meer",
