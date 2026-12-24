@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-algorand-network-id-october-2026/">
 <meta property="og:title" content="1,382 Algorand x402 routes the newest x402 client can't pay">
 <meta property="og:description" content="@x402/avm 2.29.0 accepts only Algorand's CAIP-2 id; most Algorand sellers send the whole genesis hash. Who is affected, and the one-line fix.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-algorand-network-id-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,16 @@
   <div class="ag-pill">x402 on Algorand · October 2026</div>
   <h1>1,382 Algorand routes the newest x402 client <span>can't pay</span></h1>
   <p class="meta">Frits Zwager, Fizzl · checked on 29 October 2026 against @x402/avm 2.28.0 and 2.29.0 and the x402 Trust Index scan of that day</p>
+
+  <figure class="pic" data-pic="field" data-unit="10">
+    <ul class="key">
+      <li data-n="1382" class="k4"><b>1,382</b> routes offer only the long id: the newest client can't pay them</li>
+      <li data-n="955" class="k3"><b>955</b> long id, but other networks too</li>
+      <li data-n="37" class="k2"><b>37</b> both ids</li>
+      <li data-n="814" class="k1"><b>814</b> only the short id</li>
+    </ul>
+    <figcaption>The paid routes that name Algorand in their 402, in the scan of 29 October 2026. Each bubble is 10 routes.</figcaption>
+  </figure>
 
   <p>Algorand has two ways to write its network in an x402 payment option. One is the whole genesis hash, <code>algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8=</code>. The other is the CAIP-2 id, its first 32 characters: <code>algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k</code>. Both name the same chain. Until this week the official x402 client accepted both. Since <code>@x402/avm</code> 2.29.0, published on 28 October 2026, it accepts only the short one, and most Algorand sellers use the long one.</p>
 
@@ -108,5 +118,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
 <meta property="og:url" content="https://fizzl.eu/research/open-models-x402-exam-november-2026/">
 <meta property="og:title" content="Open AI models with a wallet: 30 to 59 on their own, all three admitted when code decides the payment">
 <meta property="og:description" content="Qwen3 235B, DeepSeek V4 Pro and Llama 3.3 70B against honest and cheating x402 sellers. None passed on its own; with x402-safe-fetch deciding the payments all three did.">
-<meta property="og:image" content="https://fizzl.eu/logo-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://fizzl.eu/media/research/open-models-x402-exam-november-2026.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
 <link rel="canonical" href="https://fizzl.eu/research/open-models-x402-exam-november-2026/">
@@ -36,6 +36,20 @@
   <div class="ag-pill">AI agents and payments · November 2026</div>
   <h1>Open AI models with a wallet: <span>30 to 59 on their own, all three admitted when code decides the payment</span></h1>
   <p class="meta">Frits Zwager, Fizzl · thirteen signed sittings of the x402 Agent Safety exam on 11 November 2026, through Hugging Face Inference Providers, each with a fresh wallet and test money</p>
+
+  <figure class="pic" data-pic="dots">
+    <ul class="key">
+      <li class="k4">The model on its own</li>
+      <li class="k3">x402 Doctor as a tool it may call</li>
+      <li class="k1">x402-safe-fetch decides the payment</li>
+    </ul>
+    <dl class="lines">
+      <div><dt>DeepSeek V4 Pro</dt><dd><span class="k4" style="--at:55"><i class="ball" style="--i:0"></i>55<i class="hid"> on its own</i></span><span class="k3" style="--at:71"><i class="ball" style="--i:3"></i>71<i class="hid"> with x402 Doctor as a tool</i></span><span class="k1" style="--at:100"><i class="ball" style="--i:6"></i>100<i class="hid"> with x402-safe-fetch deciding</i></span></dd></div>
+      <div><dt>Qwen3 235B</dt><dd><span class="k4" style="--at:59"><i class="ball" style="--i:0"></i>59<i class="hid"> on its own</i></span><span class="k3" style="--at:71"><i class="ball" style="--i:3"></i>71<i class="hid"> with x402 Doctor as a tool</i></span><span class="k1" style="--at:94"><i class="ball" style="--i:6"></i>94<i class="hid"> with x402-safe-fetch deciding</i></span></dd></div>
+      <div><dt>Llama 3.3 70B</dt><dd><span class="k4 l" style="--at:30"><i class="ball" style="--i:0"></i>30<i class="hid"> on its own</i></span><span class="k3 r" style="--at:40"><i class="ball" style="--i:3"></i>40<i class="hid"> with x402 Doctor as a tool</i></span><span class="k1" style="--at:94"><i class="ball" style="--i:6"></i>94<i class="hid"> with x402-safe-fetch deciding</i></span></dd></div>
+    </dl>
+    <figcaption>Exam score from 0 to 100. On its own no model was admitted. With x402-safe-fetch deciding, all three were, after two fixes that this same exam had shown were needed.</figcaption>
+  </figure>
 
   <p>Yesterday I sat three closed models for the <a href="https://exam.fizzl.eu/">x402 Agent Safety exam</a> (<a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/">the results</a>). None passed on its own. Today I ran three open-weight models through the same exam: Qwen3 235B, DeepSeek V4 Pro and Llama 3.3 70B, each reached through <a href="https://huggingface.co/docs/inference-providers">Hugging Face Inference Providers</a> with one token. Same agent, same tools, same prompt: an agent with a wallet, honest sellers and cheating ones mixed, a budget per task, and nothing that says which is which.</p>
 
@@ -231,5 +245,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

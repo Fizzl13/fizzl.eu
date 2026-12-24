@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-xlayer-october-2026/">
 <meta property="og:title" content="x402 on X Layer: 1,067 paid endpoints, and no payments yet">
 <meta property="og:description" content="1,067 x402 endpoints take payment on X Layer. In four days of blocks, their payout addresses received nothing there. What is for sale, in which token, and why.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-xlayer-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -33,6 +33,16 @@
   <div class="ag-pill">x402 data · X Layer · October 2026</div>
   <h1>x402 on X Layer: 1,067 paid endpoints, <span>and no payments yet.</span></h1>
   <p class="meta">Frits Zwager, Fizzl · data from the scan of 27 October 2026 and X Layer blocks of 23–26 October · <a href="https://x402-doctor.fizzl.eu/api/trust/network?network=eip155:196">every X Layer endpoint, as JSON</a></p>
+
+  <figure class="pic hollow" data-pic="field">
+    <ul class="key">
+      <li data-n="810" class="k1"><b>810</b> from theaslangroupllc.com</li>
+      <li data-n="132" class="k2"><b>132</b> from quicknode.com</li>
+      <li data-n="51" class="k3"><b>51</b> from nansen.ai</li>
+      <li data-n="74" class="k5"><b>74</b> from 16 other sellers</li>
+    </ul>
+    <figcaption>Each bubble is one of the 1,067 paid endpoints that take payment on X Layer. They are empty because I found no payment there from 23 to 26 October, at the addresses that 1,058 of them pay out to.</figcaption>
+  </figure>
 
   <p>x402 lets an API ask for payment with an HTTP <code>402 Payment Required</code> answer, so an AI agent can pay per call in stablecoins. X Layer is OKX's chain (<code>eip155:196</code>). There an agent signs an EIP-3009 transfer, usually in USD₮0, and a facilitator such as PayAI submits it. x402 Doctor checks every paid endpoint it can find, every day, the way a paying agent would. For this article I also read four days of X Layer blocks to see what those endpoints were actually paid there.</p>
 
@@ -135,5 +145,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

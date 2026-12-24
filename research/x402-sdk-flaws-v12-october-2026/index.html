@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/research/x402-sdk-flaws-v12-october-2026/">
 <meta property="og:title" content="x402's critical SDK flaws, and what a check outside the agent stops">
 <meta property="og:description" content="What V12 found in the x402 SDKs, why npm audit stays silent, and how many endpoints ask more than the new $1 default cap.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-sdk-flaws-v12-october-2026.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -36,6 +36,18 @@
   <div class="ag-pill">x402 security · October 2026</div>
   <h1>x402's critical SDK flaws, and what a check <span>outside the agent</span> stops</h1>
   <p class="meta">Frits Zwager, Fizzl · 29 October 2026 · Trust Index numbers from the scan of 29 October 2026</p>
+
+  <figure class="pic many" data-pic="sizes">
+    <ul class="key" style="--cols:5">
+      <li class="head">Endpoints that ask per call:</li>
+      <li class="k1"><span class="hold"><i class="ball" style="--d:1.0000;--i:0"></i></span><b>15,518</b> above $0.01</li>
+      <li class="k1"><span class="hold"><i class="ball" style="--d:0.4564;--i:1"></i></span><b>3,232</b> above $0.10</li>
+      <li class="k4"><span class="hold"><i class="ball" style="--d:0.1879;--i:2"></i></span><b>548</b> above $1</li>
+      <li class="k4"><span class="hold"><i class="ball" style="--d:0.0782;--i:3"></i></span><b>95</b> above $10</li>
+      <li class="k4"><span class="hold"><i class="ball" style="--d:0.0300;--i:4"></i></span><b>14</b> above $100</li>
+    </ul>
+    <figcaption>Payable endpoints by what they ask per call. The coral ones ask more than the $1 that the newest SDK lets an agent pay without being told otherwise.</figcaption>
+  </figure>
 
   <p>On 22 October 2026 the security firm V12 published a review of the x402 SDKs: 25 flaws, three of them critical. The worst let a hostile API ask an agent that signs automatically for its whole balance of a supported token. All three were fixed on 18 August, but without a security advisory, so <code>npm audit</code> and Dependabot still show the old versions as clean. Here is what the flaws were, what I see in the x402 market, and what an independent check before signing does and doesn't stop.</p>
 
@@ -124,5 +136,6 @@
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>
