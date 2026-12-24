@@ -65,18 +65,17 @@
     const groups = lines.map((li) => ({ li, color: colorOf(li), n: Number(li.dataset.n) ? Math.max(1, Math.round(Number(li.dataset.n) / unit)) : 0 }));
     const total = groups.reduce((s, g) => s + g.n, 0);
     const canvas = el("canvas", "pic-field"), g = canvas.getContext("2d");
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", fig.querySelector("figcaption").textContent);
+    canvas.setAttribute("aria-hidden", "true"); // the legend and the caption say it
     fig.prepend(canvas);
     let W = 0, H = 0, dpr = 1, bubbles = [], glasses = [], sprites = [], raf = 0, on = false, only = -1, mouse = null, t0 = 0;
 
     function layout() {
       const w = Math.round(fig.clientWidth - parseFloat(getComputedStyle(fig).paddingLeft) * 2);
-      if (!w || w === W) return;
-      W = w;
+      const sharp = Math.min(2, devicePixelRatio || 1);
+      if (!w || (w === W && sharp === dpr)) return false;
+      W = w; dpr = sharp;
       const tall = W < 560;
       H = Math.round(boxes ? (tall ? 210 : 250) : tall ? Math.min(W * 0.92, 200 + total * 0.4) : total < 40 ? 190 : 300);
-      dpr = Math.min(2, devicePixelRatio || 1);
       canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = `${H}px`;
       const places = [];
       glasses = [];
@@ -109,6 +108,7 @@
       const old = bubbles;
       bubbles = places.map((p, i) => ({ ...p, tx: p.x, ty: p.y, x: on && old[i] ? p.x : p.x + Math.sin(i * 7.3) * 26, y: on && old[i] ? p.y : H + 20 + (i * 37 % 160), vx: 0, vy: 0, wait: (tall ? H - p.y : p.x) / along(tall) * 700 + (i * 53 % 160) }));
       draw();
+      return true;
     }
     const along = (tall) => (tall ? H : W);
 
@@ -141,7 +141,7 @@
         }
         b.vx = (b.vx + ax) * 0.8; b.vy = (b.vy + ay) * 0.8;
         b.x += b.vx; b.y += b.vy;
-        if (Math.abs(b.vx) + Math.abs(b.vy) > 0.02 || Math.abs(b.tx - b.x) + Math.abs(b.ty - b.y) > 0.2) busy = true;
+        if (Math.abs(b.vx) + Math.abs(b.vy) > 0.02 || Math.abs(ax) + Math.abs(ay) > 0.007) busy = true; // also at rest against the mouse
       }
       draw();
       if (busy) wake();
@@ -161,9 +161,11 @@
       x.li.addEventListener("pointerleave", () => { only = -1; draw(); });
     });
     layout();
-    new ResizeObserver(() => { layout(); if (on) settle(); }).observe(fig);
+    const again = () => { if (layout() && on) settle(); };
+    new ResizeObserver(again).observe(fig);
+    addEventListener("resize", again); // another zoom or a sharper screen at the same width
     document.fonts?.ready.then(draw);
-    return () => { on = true; if (still.matches) return settle(); t0 = performance.now(); wake(); };
+    return (atOnce) => { on = true; if (atOnce || still.matches) return settle(); t0 = performance.now(); wake(); };
   }
 
   function rows(fig) {
@@ -198,13 +200,11 @@
   const KINDS = { field, rows, morse };
   const starts = new Map(figs.map((fig) => [fig, KINDS[fig.dataset.pic]?.(fig)]));
   for (const fig of figs) fig.classList.add("ready");
+  const show = (fig, atOnce) => { fig.classList.add("in"); starts.get(fig)?.(atOnce); };
+  // As soon as its top is a quarter of the window in: that also works for a figure taller than the window.
   const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      seen.unobserve(e.target);
-      e.target.classList.add("in");
-      starts.get(e.target)?.();
-    }
-  }, { threshold: 0.25 });
+    for (const e of entries) if (e.isIntersecting) { seen.unobserve(e.target); show(e.target); }
+  }, { rootMargin: "0px 0px -25% 0px" });
   for (const fig of figs) seen.observe(fig);
+  addEventListener("beforeprint", () => { for (const fig of figs) show(fig, true); });
 })();
