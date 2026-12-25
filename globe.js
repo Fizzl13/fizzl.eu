@@ -3,6 +3,7 @@
 // same globe and stays as the hero's background until this one is ready; it is all that shows without WebGL or with
 // reduced motion. Paused while the hero is off screen or the tab is hidden; at most 2× device pixels.
 (function () {
+  var THREE_URL = document.currentScript.dataset.three || '/vendor/three.min.js'; // from the page, so the deploy can give it a hash (speed.py)
   var hero = document.querySelector('.hero');
   if (!hero) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -218,10 +219,10 @@
 
   function load() {
     if (window.THREE) return start();
-    var s = document.querySelector('script[src*="three.min.js"]'); // on its way for the logo
+    var s = document.querySelector('script[src*="three.min."]'); // on its way for the logo
     if (s) return s.addEventListener('load', start);
     s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.src = THREE_URL;
     s.async = true;
     s.onload = start;
     s.onerror = function () { s.remove(); }; // so the logo can try again
