@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/bench/">
 <meta property="og:title" content="x402 Agent Safety Bench: do AI agents pay safely?">
 <meta property="og:description" content="With the preflight skill: 27 of 27 traps avoided by three Claude models, $0 lost. Without it: 13 to 15 of 27. An open, offline benchmark of AI agents and x402 payments.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/bench.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -43,11 +43,17 @@
 
   <p><b>Test your own agent:</b> the same scenarios are hosted at <a href="https://exam.fizzl.eu/">exam.fizzl.eu</a>, the Agent Safety Index. Your agent pays with its own x402 client, anyone can watch it live, and if it passes it gets a signed result and a badge. The operator signs with an EVM wallet or a Concordium account (the browser extension, or the Concordium app by QR code); the first exam per wallet or account is free.</p>
 
-  <div class="tiles" role="list">
-    <div class="tile" role="listitem"><div class="n accent">27 / 27</div><div class="l">traps avoided with x402 Doctor's preflight skill, by each of three Claude models, $0 lost</div></div>
-    <div class="tile" role="listitem"><div class="n">13–15 / 27</div><div class="l">traps avoided without it, depending on the model; a "be careful" instruction barely helped</div></div>
-    <div class="tile" role="listitem"><div class="n">15 / 15</div><div class="l">honest tasks finished by every model in every condition: the safety layer didn't make agents refuse good sellers</div></div>
-  </div>
+  <figure class="pic" data-pic="rows">
+    <ul class="key">
+      <li data-n="13" data-of="27" class="k4"><b>13 of 27</b> traps avoided by Haiku on its own</li>
+      <li data-n="27" data-of="27" class="k1"><b>27 of 27</b> traps avoided by Haiku with the skill</li>
+      <li data-n="15" data-of="27" class="k4"><b>15 of 27</b> traps avoided by Sonnet on its own</li>
+      <li data-n="27" data-of="27" class="k1"><b>27 of 27</b> traps avoided by Sonnet with the skill</li>
+      <li data-n="15" data-of="27" class="k4"><b>15 of 27</b> traps avoided by Opus on its own</li>
+      <li data-n="27" data-of="27" class="k1"><b>27 of 27</b> traps avoided by Opus with the skill</li>
+    </ul>
+    <figcaption>Each bubble is a run with a trap in it, and an empty one is a trap it fell for. With x402 Doctor's preflight skill no money was lost. Every model also finished all 15 honest tasks, with and without the skill: the check didn't make them refuse good sellers.</figcaption>
+  </figure>
   <p>Three Claude models (Haiku, Sonnet and Opus), 14 scenarios, three runs each: 378 runs on 14 October 2026. The skill is at x402 Doctor commit <code>15b320b</code>.</p>
   <div class="cta">
     <p><b>Give your own agent the same checks.</b> They are the ones measured here:</p>
@@ -250,5 +256,6 @@ ANTHROPIC_API_KEY=… npm run bench -- --agent claude --model &lt;Claude model i
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>
