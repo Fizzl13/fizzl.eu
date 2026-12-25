@@ -157,7 +157,7 @@
     "orange": "oranje",
     // Unchanged texts, and what the demos write while they run.
     "Fizzl | Checked payments and tools for AI agents": "Fizzl | Gecontroleerd betalen en tools voor AI-agents",
-    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment before it is signed and every paid answer after it, and four live pay-per-call x402 services. Try them free on the page.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling controleert voordat die wordt ondertekend en elk betaald antwoord daarna, en vier live x402-services die agents per call betalen. Probeer ze gratis op de pagina.",
+    "Fizzl makes it safe for AI agents to pay: a wallet that checks every payment and every paid answer, and four pay-per-call x402 services to try free.": "Fizzl maakt betalen veilig voor AI-agents: een wallet die elke betaling en elk betaald antwoord controleert, en vier x402-services per call om gratis te proberen.",
     "Research": "Onderzoek",
     "AI agents now pay on their own. Fizzl checks every payment before your agent signs it, and every paid answer after.": "AI-agents betalen nu zelf. Fizzl controleert elke betaling voordat je agent tekent, en elk betaald antwoord daarna.",
     "x402 endpoints checked daily": "x402-endpoints dagelijks gecontroleerd",
