@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your agent paid and the answer got lost: ask again, don’t pay again | Fizzl</title>
+<meta name="description" content="What happens when an x402 payment goes wrong: the line drops, it is sent twice, or nobody knows if it landed. Try six cases, and see what your agent hears and does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fizzl.eu/lost-answer/">
+<meta property="og:site_name" content="FIZZL.EU">
+<meta property="og:title" content="Your agent paid. The answer got lost.">
+<meta property="og:description" content="Ask again, don’t pay again. Six ways a payment can go wrong, and what your agent hears each time.">
+<meta property="og:image" content="https://fizzl.eu/media/og-lost-answer.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/lost-answer/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="/style.css?v=30">
+<link rel="stylesheet" href="/page.css?v=1">
+<link rel="stylesheet" href="lost.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/consent.js" defer></script>
+<script src="lost.js?v=1" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body class="pg lost">
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://atlas.fizzl.eu/">Atlas</a><a href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://x402-doctor.fizzl.eu/payer-check">Payer check<small>Who filled this wallet? In 3D</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
+<main>
+<header class="lost-top">
+  <h1>Your agent paid. <span>The answer got lost.</span></h1>
+  <p class="lead">Lines drop, servers restart, and an agent that starts over may pay twice. With mine it can ask again: the same purchase, the same answer, paid once. All it needs is an id for each purchase, over plain HTTP.</p>
+</header>
+
+<section id="try" class="try" aria-label="Six ways a payment can go wrong">
+  <div class="stories">
+    <article class="story" id="line-drops">
+      <h3>The line drops</h3>
+      <ol class="steps">
+        <li data-go="agent shop" data-b="pay">Your agent asks for a check. Along go a signed payment of $0.01 and an id for this purchase.</li>
+        <li data-go="shop chain" data-b="pay" data-put="chain:pay shop:answer">The payment goes to the chain, and lands. The answer is ready.</li>
+        <li data-go="shop agent" data-b="answer" data-lost>The answer leaves, and the line drops.</li>
+        <li data-go="agent shop" data-b="again">Your agent sends the same request again, with the same id.</li>
+        <li data-go="shop agent" data-b="answer" data-put="agent:answer">It gets the answer that was kept.</li>
+      </ol>
+      <div class="end">
+        <div class="reply yes"><b>200, with the answer</b></div>
+        <p><b>Paid:</b> once</p>
+        <p><b>What your agent does:</b> repeat the request exactly, with the same id. Did it sign a new payment for that? That one isn’t sent.</p>
+        <p class="seen">Seen with real money on Base, 24 December 2026.</p>
+      </div>
+    </article>
+    <article class="story" id="sent-twice">
+      <h3>Sent twice</h3>
+      <ol class="steps">
+        <li data-go="agent shop" data-b="pay">Your agent sends a payment with an id.</li>
+        <li data-go="agent shop" data-b="again">A second copy of your agent sends the very same one at the same moment.</li>
+        <li data-go="shop chain" data-b="pay" data-put="chain:pay shop:answer">One of the two goes to the chain. The other waits.</li>
+        <li data-go="shop agent" data-b="answer" data-put="agent:answer">The first one gets the answer.</li>
+        <li data-go="shop agent" data-b="answer" data-put="agent:answer">So does the second: the same answer.</li>
+      </ol>
+      <div class="end">
+        <div class="reply yes"><b>200, twice the same answer</b></div>
+        <p><b>Paid:</b> once</p>
+        <p><b>What your agent does:</b> nothing.</p>
+        <p class="seen">Seen with real money on Base, 24 December 2026.</p>
+      </div>
+    </article>
+    <article class="story" id="used-payment">
+      <h3>A used payment</h3>
+      <ol class="steps">
+        <li data-go="agent shop" data-b="pay">Your agent pays for one check.</li>
+        <li data-go="shop chain" data-b="pay" data-put="chain:pay">The payment lands.</li>
+        <li data-go="shop agent" data-b="answer" data-put="agent:answer">The answer comes back.</li>
+        <li data-go="agent shop" data-b="again">Then it sends that same payment along with another question, with a new id or none.</li>
+        <li data-go="shop agent" data-b="no" data-put="agent:no">No answer this time, and the reason why.</li>
+      </ol>
+      <div class="end">
+        <div class="reply no"><b>409 Conflict</b><pre>{
+  &quot;code&quot;: &quot;payment_already_used&quot;
+}</pre></div>
+        <p><b>Paid:</b> once, for the first question</p>
+        <p><b>What your agent does:</b> send the new question without a payment, see its price, and sign for that.</p>
+        <p class="seen">Seen with real money on Base, 24 December 2026.</p>
+      </div>
+    </article>
+    <article class="story" id="used-id">
+      <h3>An old id</h3>
+      <ol class="steps">
+        <li data-go="agent shop" data-b="pay">Your agent buys one check, with an id.</li>
+        <li data-go="shop chain" data-b="pay" data-put="chain:pay">The payment lands.</li>
+        <li data-go="shop agent" data-b="answer" data-put="agent:answer">The answer comes back.</li>
+        <li data-go="agent shop" data-b="pay">It asks something else and signs a new payment, but forgets to change the id.</li>
+        <li data-go="shop agent" data-b="no" data-put="agent:no">The new payment is not sent. The id belongs to the first purchase.</li>
+      </ol>
+      <div class="end">
+        <div class="reply no"><b>409 Conflict</b><pre>{
+  &quot;code&quot;: &quot;request_mismatch&quot;
+}</pre></div>
+        <p><b>Paid:</b> once, for the first question</p>
+        <p><b>What your agent does:</b> use a new id for every purchase.</p>
+        <p class="seen">With real money I tried this with the same payment, on Base on 24 December 2026. With a new one, as here, only in my tests.</p>
+      </div>
+    </article>
+    <article class="story" id="nobody-knows">
+      <h3>Did it land?</h3>
+      <ol class="steps">
+        <li data-go="agent shop" data-b="pay">Your agent pays, with an id.</li>
+        <li data-go="shop chain" data-b="pay" data-put="shop:answer" data-lost>The payment is sent, and no word comes back.</li>
+        <li data-go="shop agent" data-b="no" data-put="agent:no">Your agent hears so, and gets no price to sign for.</li>
+        <li data-go="agent shop" data-b="again">It asks again, with the same id.</li>
+        <li data-go="shop chain" data-b="look">The chain is asked: not there yet, but it still can land.</li>
+        <li data-go="shop agent" data-b="no">So your agent hears: wait a moment, and don’t sign a new one.</li>
+        <li data-go="agent shop" data-b="again">Half a minute later it asks once more.</li>
+        <li data-go="shop chain" data-b="look" data-put="chain:pay">The chain is asked again: it landed.</li>
+        <li data-go="shop agent" data-b="answer" data-put="agent:answer">The answer that was made for it comes along.</li>
+      </ol>
+      <div class="end">
+        <div class="reply no"><b>402, with the reason and nothing to sign</b></div>
+        <div class="reply no"><b>then 409 Conflict, Retry-After: 30</b><pre>{
+  &quot;code&quot;: &quot;payment_open&quot;,
+  &quot;reason&quot;: &quot;still_valid&quot;
+}</pre></div>
+        <div class="reply yes"><b>then 200, with the answer</b></div>
+        <p><b>Paid:</b> once</p>
+        <p><b>What your agent does:</b> send the same request again, and wait as long as <code>Retry-After</code> says.</p>
+        <p class="seen">So far only seen in my tests, never with a real payment. This look at the chain works on Base and the other EVM networks.</p>
+      </div>
+    </article>
+    <article class="story" id="much-later">
+      <h3>A week later</h3>
+      <ol class="steps">
+        <li data-go="agent shop" data-b="pay">Your agent pays, with an id.</li>
+        <li data-go="shop chain" data-b="pay" data-put="chain:pay shop:answer">The payment lands, and the answer is kept.</li>
+        <li data-go="shop agent" data-b="answer" data-lost>The answer gets lost, and your agent stops for the weekend.</li>
+        <li data-go="agent shop" data-b="again" data-put="-shop:answer">Two days later it asks again. Answers are kept for one day.</li>
+        <li data-go="shop agent" data-b="no" data-put="agent:no">It did pay, but the answer is gone.</li>
+        <li data-go="agent shop" data-b="again">More than a week later it sends that old payment once more.</li>
+        <li data-go="shop agent" data-b="no" data-put="agent:no">That is too long ago to know. So it says that, and not “not paid”.</li>
+      </ol>
+      <div class="end">
+        <div class="reply no"><b>After a day: 409</b><pre>{
+  &quot;code&quot;: &quot;already_paid&quot;
+}</pre></div>
+        <div class="reply no"><b>After a week: 409</b><pre>{
+  &quot;code&quot;: &quot;payment_unknown&quot;,
+  &quot;reason&quot;: &quot;retention_expired&quot;
+}</pre></div>
+        <p><b>Paid:</b> once</p>
+        <p><b>What your agent does:</b> come back within a day. After a week, look at the chain before you sign again.</p>
+        <p class="seen">The second answer was seen on the live services, without a real payment. The first one so far only in my tests.</p>
+      </div>
+    </article>
+  </div>
+  <p class="key"><span><i class="drop" data-b="pay"></i>a request with a payment</span><span><i class="drop" data-b="again"></i>the same payment or id again</span><span><i class="drop" data-b="answer"></i>the answer</span><span><i class="drop" data-b="no"></i>no, and why</span><span><i class="drop" data-b="look"></i>a look at the chain</span></p>
+</section>
+
+<section id="words">
+  <h2>Three things an agent has to know</h2>
+  <p class="intro">An agent that sees a new price signs again. So a payment that may have paid already gets a 409 with a <code>code</code> here, not a price.</p>
+  <p class="intro">Over MCP and MPP your agent hears the same reasons, but there a lost answer can’t be fetched again, with or without an id. Don’t sign a new payment to get it back. Over MCP the seconds to wait are in the JSON, as <code>retry_after</code>.</p>
+  <div class="three">
+    <div class="word" data-b="again"><h3>Wait, and ask again</h3><p class="txt">Something is still going on. Send the same request again after <code>Retry-After</code> seconds. Still the same after ten minutes? Then look the payment up in your wallet.</p><ul><li><code>payment_in_use</code></li><li><code>payment_id_in_use</code></li><li><code>payment_open</code></li><li><code>payment_unknown</code> or <code>payment_landed</code> with a <code>Retry-After</code></li></ul></div>
+    <div class="word" data-b="pay"><h3>This one is done</h3><p class="txt">It paid for something already. For something new: a request without a payment, and a new id.</p><ul><li><code>payment_already_used</code></li><li><code>request_mismatch</code></li><li><code>already_paid</code></li></ul></div>
+    <div class="word" data-b="no"><h3>Look at the chain first</h3><p class="txt">It may have paid, or it did, and there is no answer here. Look the payment up before anything new is signed. Did it pay, and you got nothing? Write to me with the transaction.</p><ul><li><code>payment_unknown</code> without a <code>Retry-After</code></li><li><code>payment_already_used</code>, reason <code>used_on_chain</code></li><li><code>payment_landed</code> without a <code>Retry-After</code></li></ul></div>
+  </div>
+  <p class="intro">Not on the chain yet? That proves nothing at first: a payment to my services can still land up to five minutes after your agent signed it. Still not there after ten? Then it didn’t pay, and your agent can sign a new one, with a new id.</p>
+</section>
+
+<section id="use">
+  <h2>Give each purchase an id</h2>
+  <p class="intro">The id is x402’s own <code>payment-identifier</code>. With the x402 packages for JavaScript it looks like this, with an <code>account</code> from viem and the <code>url</code> to buy from:</p>
+  <pre class="panel code" tabindex="0">import { wrapFetchWithPayment, x402Client } from &quot;@x402/fetch&quot;;
+import { ExactEvmScheme } from &quot;@x402/evm/exact/client&quot;;
+import { appendPaymentIdentifierToExtensions } from &quot;@x402/extensions/payment-identifier&quot;;
+
+const id = crypto.randomUUID(); // one for each purchase; write it down before you pay
+const client = new x402Client().register(&quot;eip155:*&quot;, new ExactEvmScheme(account));
+let takesIds = false;
+client.onBeforePaymentCreation(async ({ paymentRequired }) =&gt; {
+  const taken = paymentRequired.extensions?.[&quot;payment-identifier&quot;];
+  if (takesIds &amp;&amp; !taken) return { abort: true, reason: &quot;no id this time&quot; };
+  appendPaymentIdentifierToExtensions(paymentRequired.extensions ?? {}, id);
+  takesIds = taken?.info?.id === id;
+});
+const buy = async () =&gt; {
+  const res = await wrapFetchWithPayment(fetch, client)(url);
+  // Read it here: the line can drop halfway.
+  // The headers say how long to wait, and which transaction paid.
+  return { status: res.status, headers: res.headers, body: await res.arrayBuffer() };
+};
+
+// The line dropped? The same request again, but only where the id is taken.
+const answer = await buy().catch((e) =&gt; { if (!takesIds) throw e; return buy(); });</pre>
+  <p class="intro">Don’t repeat a paid request where the id isn’t taken: there it can be a second payment. Of the 3,849 hosts in Coinbase’s list of paid APIs, 133 said on 24 December 2026 that they take one. Whether they keep to it, only a try can tell.</p>
+  <div class="two">
+    <div><h3>Where it works</h3><p class="txt">Over plain HTTP at <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, <a href="https://presign-guard.fizzl.eu/">Presign Guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a>, and <a href="https://buy.fizzl.eu/">Fizzl Buy</a> with Fizzl Pay. AgentFuel and x402 Forge don’t have it yet.</p></div>
+    <div><h3>At somebody else’s API</h3><p class="txt">Let <a href="https://buy.fizzl.eu/v1/pay">Fizzl Pay</a> buy there for you. It checks the seller, pays up to $1 a call, and keeps the answer under your id. You pay the seller’s price plus 2%, at least $0.002.</p></div>
+  </div>
+</section>
+
+<section id="real">
+  <h2>Tried with real money</h2>
+  <p class="intro">On 24 December 2026 I bought five times from my own services on Base and did everything wrong on purpose. Five purchases, five transfers, $0.034 together, and nothing charged twice.</p>
+  <ul class="real">
+      <li><i class="drop" data-b="pay" aria-hidden="true"></i><b>x402 Doctor</b><span>the same payment twice at once, once more, and for another request</span><a href="https://basescan.org/tx/0x009a1464bc11028b7d2d8295f74f3179508e9dd22beb733c6d761ec208cda89b" target="_blank" rel="noopener" aria-label="x402 Doctor: the transaction on BaseScan">0x009a14…a89b ↗</a></li>
+      <li><i class="drop" data-b="pay" aria-hidden="true"></i><b>x402 Doctor</b><span>the buyer hung up before the answer came, and asked again</span><a href="https://basescan.org/tx/0x6153ebe29076fdb52de6cb34b8cf22cef21b8b2e97d4d5235fcaa705c378a937" target="_blank" rel="noopener" aria-label="x402 Doctor: the transaction on BaseScan">0x6153eb…a937 ↗</a></li>
+      <li><i class="drop" data-b="pay" aria-hidden="true"></i><b>Presign Guard</b><span>as the first one</span><a href="https://basescan.org/tx/0x9bbb840a0576acc3456b7ace6d7d6b7949a8e75b6bc55b34dd108444f36bb0e7" target="_blank" rel="noopener" aria-label="Presign Guard: the transaction on BaseScan">0x9bbb84…b0e7 ↗</a></li>
+      <li><i class="drop" data-b="pay" aria-hidden="true"></i><b>Ichimoku Signal</b><span>as the first one</span><a href="https://basescan.org/tx/0xbcc631690d0a1b197abfbc134c2e5478dd306530197bf7bd7e4c50dd69bbabde" target="_blank" rel="noopener" aria-label="Ichimoku Signal: the transaction on BaseScan">0xbcc631…abde ↗</a></li>
+      <li><i class="drop" data-b="pay" aria-hidden="true"></i><b>Fizzl Pay</b><span>as the first one</span><a href="https://basescan.org/tx/0x2f32c3f63bebf1b4b1438865c644046e5f7e5fbf8e50e0524137a6124ff2b51c" target="_blank" rel="noopener" aria-label="Fizzl Pay: the transaction on BaseScan">0x2f32c3…b51c ↗</a></li>
+  </ul>
+</section>
+
+<section id="questions">
+  <h2>Good to know</h2>
+  <div class="qa">
+    <details><summary>How long is a purchase remembered?</summary><p>An answer for a day, unless it is too large to keep. The key of a credit pack isn’t kept either. The id and the used payment for a week. After that week the id is free, and the same request with a new payment is a new purchase.</p></details>
+    <details><summary>Do I get my money back when an answer is wrong?</summary><p>No. This is about getting the answer that you paid for, not about what is in it. Fizzl Buy and Fizzl Pay don’t charge when the seller delivers nothing; CCD that your wallet sent before that is sent back. Did a payment go through without an answer? Write to me with its transaction.</p></details>
+    <details><summary>On which networks?</summary><p>One payment for one answer holds on all of them. Asking the chain how a lost payment ended works on Base and the other EVM networks. Elsewhere your agent hears that it can’t be read, and looks in its own wallet. A Concordium payment that your wallet has already sent gets a plain 402 until it is final: repeat it, and sign nothing new. Still a 402 after three minutes? Stop, look it up on the chain, and write to me with the transaction.</p></details>
+    <details><summary>Who can read a kept answer?</summary><p>It is stored encrypted, with a key made from your payment id, and the id itself isn’t stored. Whoever knows the id can ask for the answer, so use a random one.</p></details>
+    <details><summary>Where are the exact rules?</summary><p>In the <a href="https://github.com/Fizzl13/x402-doctor#readme" target="_blank" rel="noopener">README of x402 Doctor</a>, with every code and header. The same cases are being discussed for the standard itself in <a href="https://github.com/x402-foundation/x402/issues/4774" target="_blank" rel="noopener">x402 issue 4774</a>.</p></details>
+  </div>
+</section>
+</main>
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Lost answer</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
+</div>
+<script src="/menu.js?v=30"></script>
+</body>
+</html>
