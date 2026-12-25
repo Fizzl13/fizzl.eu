@@ -61,7 +61,7 @@
 
   const middle = (bowl) => { const a = bowl.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: a.left - s.left - stage.clientLeft + a.width / 2, y: a.top - s.top - stage.clientTop + a.height / 2 }; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function fly(li) {
+  async function fly(li, mine) {
     const [from, to] = li.dataset.go.split(" "), a = middle(spots[from]), b = middle(spots[to]), lost = "lost" in li.dataset;
     const f = drop(li.dataset.b, "drop fly"), at = (t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t - Math.sin(Math.PI * t) * 46 });
     const end = lost ? 0.5 : 1, frames = [];
@@ -69,6 +69,7 @@
     stage.append(f);
     spots[from].classList.add("on");
     await f.animate(frames, { duration: lost ? 700 : 1000, easing: "cubic-bezier(.45,.05,.4,1)", fill: "forwards" }).finished.catch(() => {});
+    if (mine !== run) return f.remove(); // skipped, or another story was picked
     spots[from].classList.remove("on");
     if (lost) {
       const p = at(end);
@@ -91,7 +92,7 @@
       if (i) steps[i - 1].className = "past";
       li.className = "now";
       take(li);
-      await fly(li);
+      await fly(li, mine);
       if (mine !== run) return;
       put(li);
       await wait(1150);
@@ -103,8 +104,11 @@
   }
 
   // A link such as /lost-answer/#sent-twice opens that story.
-  show(stories.find((s) => `#${s.id}` === location.hash) || stories[0]);
-  addEventListener("hashchange", () => { const s = stories.find((x) => `#${x.id}` === location.hash); if (s) { show(s); play(s); } });
+  const linked = () => stories.find((s) => `#${s.id}` === location.hash);
+  const upTo = () => box.scrollIntoView(); // the browser goes to the text of the story, below the stage
+  show(linked() || stories[0]);
+  if (linked()) { upTo(); addEventListener("load", () => requestAnimationFrame(upTo)); }
+  addEventListener("hashchange", () => { const s = linked(); if (s) { show(s); play(s); upTo(); } });
   finish(now);
   if (!still.matches) new IntersectionObserver((seen, watch) => { if (seen.some((s) => s.isIntersecting)) { watch.disconnect(); play(now); } }, { threshold: 0.6 }).observe(stage);
 })();

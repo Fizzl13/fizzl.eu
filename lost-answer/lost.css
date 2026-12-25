@@ -27,6 +27,7 @@
 .story>h3{grid-column:1/-1}.live .story>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .live .story{position:relative;margin:0;border-top:0;border-radius:0 0 22px 22px}
 .story[hidden]{display:none}
+.stories{scroll-margin-top:90px}
 .js .stories:not(.live) .story:not(:first-child){display:none}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{position:relative;padding:9px 0 9px 42px;color:var(--soft-text);font-size:17px;line-height:1.45;counter-increment:s;transition:color .3s}

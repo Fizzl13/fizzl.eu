@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="lost.css?v=1">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/consent.js" defer></script>
-<script src="lost.js?v=1" defer></script>
+<script src="lost.js?v=1" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="pg lost">
 <div class="grid"></div><div class="page">
@@ -30,7 +30,7 @@
 <main>
 <header class="lost-top">
   <h1>Your agent paid. <span>The answer got lost.</span></h1>
-  <p class="lead">Lines drop, servers restart, and an agent that starts over may pay twice. With mine it can ask again: the same purchase, the same answer, paid once. All it needs is an id for each purchase.</p>
+  <p class="lead">Lines drop, servers restart, and an agent that starts over may pay twice. With mine it can ask again: the same purchase, the same answer, paid once. All it needs is an id for each purchase, over plain HTTP.</p>
 </header>
 
 <section id="try" class="try" aria-label="Six ways a payment can go wrong">
@@ -73,7 +73,7 @@
         <li data-go="agent shop" data-b="pay">Your agent pays for one check.</li>
         <li data-go="shop chain" data-b="pay" data-put="chain:pay">The payment lands.</li>
         <li data-go="shop agent" data-b="answer" data-put="agent:answer">The answer comes back.</li>
-        <li data-go="agent shop" data-b="again">Then it sends that same payment along with another question.</li>
+        <li data-go="agent shop" data-b="again">Then it sends that same payment along with another question, with a new id or none.</li>
         <li data-go="shop agent" data-b="no" data-put="agent:no">No answer this time, and the reason why.</li>
       </ol>
       <div class="end">
@@ -100,7 +100,7 @@
 }</pre></div>
         <p><b>Paid:</b> once, for the first question</p>
         <p><b>What your agent does:</b> use a new id for every purchase.</p>
-        <p class="seen">Seen with real money on Base, 24 December 2026.</p>
+        <p class="seen">With real money I tried this with the same payment, on Base on 24 December 2026. With a new one, as here, only in my tests.</p>
       </div>
     </article>
     <article class="story" id="nobody-knows">
@@ -108,21 +108,23 @@
       <ol class="steps">
         <li data-go="agent shop" data-b="pay">Your agent pays, with an id.</li>
         <li data-go="shop chain" data-b="pay" data-put="shop:answer" data-lost>The payment is sent, and no word comes back.</li>
-        <li data-go="agent shop" data-b="again">Your agent asks again.</li>
+        <li data-go="shop agent" data-b="no" data-put="agent:no">Your agent hears so, and gets no price to sign for.</li>
+        <li data-go="agent shop" data-b="again">It asks again, with the same id.</li>
         <li data-go="shop chain" data-b="look">The chain is asked: not there yet, but it still can land.</li>
-        <li data-go="shop agent" data-b="no" data-put="agent:no">So your agent hears: wait a moment, and don’t sign a new one.</li>
-        <li data-go="agent shop" data-b="again">Ten seconds later it asks once more.</li>
+        <li data-go="shop agent" data-b="no">So your agent hears: wait a moment, and don’t sign a new one.</li>
+        <li data-go="agent shop" data-b="again">Half a minute later it asks once more.</li>
         <li data-go="shop chain" data-b="look" data-put="chain:pay">The chain is asked again: it landed.</li>
         <li data-go="shop agent" data-b="answer" data-put="agent:answer">The answer that was made for it comes along.</li>
       </ol>
       <div class="end">
-        <div class="reply no"><b>409 Conflict, Retry-After: 10</b><pre>{
+        <div class="reply no"><b>402, with the reason and nothing to sign</b></div>
+        <div class="reply no"><b>then 409 Conflict, Retry-After: 30</b><pre>{
   &quot;code&quot;: &quot;payment_open&quot;,
   &quot;reason&quot;: &quot;still_valid&quot;
 }</pre></div>
         <div class="reply yes"><b>then 200, with the answer</b></div>
         <p><b>Paid:</b> once</p>
-        <p><b>What your agent does:</b> wait as long as <code>Retry-After</code> says, and send the same request again.</p>
+        <p><b>What your agent does:</b> send the same request again, and wait as long as <code>Retry-After</code> says.</p>
         <p class="seen">So far only seen in my tests, never with a real payment. This look at the chain works on Base and the other EVM networks.</p>
       </div>
     </article>
@@ -156,11 +158,12 @@
 
 <section id="words">
   <h2>Three things an agent has to know</h2>
-  <p class="intro">Every no above is a 409 with a <code>code</code>, and never a new price: an agent that sees a price signs again. The reason is the same over plain HTTP, over MCP and over MPP.</p>
+  <p class="intro">An agent that sees a new price signs again. So a payment that may have paid already gets a 409 with a <code>code</code> here, not a price.</p>
+  <p class="intro">Over MCP and MPP your agent hears the same reasons, but there a lost answer can’t be fetched again, with or without an id. Don’t sign a new payment to get it back.</p>
   <div class="three">
-    <div class="word" data-b="again"><h3>Wait, and ask again</h3><p class="txt">Something is still going on. Send the same request again after <code>Retry-After</code> seconds.</p><ul><li><code>payment_in_use</code></li><li><code>payment_id_in_use</code></li><li><code>payment_open</code></li><li><code>payment_unknown</code> or <code>payment_landed</code> with a <code>Retry-After</code></li></ul></div>
+    <div class="word" data-b="again"><h3>Wait, and ask again</h3><p class="txt">Something is still going on. Send the same request again after <code>Retry-After</code> seconds. Still the same after a few minutes? Then look the payment up in your wallet first.</p><ul><li><code>payment_in_use</code></li><li><code>payment_id_in_use</code></li><li><code>payment_open</code></li><li><code>payment_unknown</code> or <code>payment_landed</code> with a <code>Retry-After</code></li></ul></div>
     <div class="word" data-b="pay"><h3>This one is done</h3><p class="txt">It paid for something already. For something new: a request without a payment, and a new id.</p><ul><li><code>payment_already_used</code></li><li><code>request_mismatch</code></li><li><code>already_paid</code></li></ul></div>
-    <div class="word" data-b="no"><h3>Look at the chain first</h3><p class="txt">Nobody here can say how it ended. Look the payment up before anything new is signed.</p><ul><li><code>payment_unknown</code> without a <code>Retry-After</code></li><li><code>payment_already_used</code>, reason <code>used_on_chain</code></li><li><code>payment_landed</code> without a <code>Retry-After</code></li></ul></div>
+    <div class="word" data-b="no"><h3>Look at the chain first</h3><p class="txt">It may have paid, or it did, and there is no answer here. Look the payment up before anything new is signed. Did it pay, and you got nothing? Write to me with the transaction.</p><ul><li><code>payment_unknown</code> without a <code>Retry-After</code></li><li><code>payment_already_used</code>, reason <code>used_on_chain</code></li><li><code>payment_landed</code> without a <code>Retry-After</code></li></ul></div>
   </div>
 </section>
 
@@ -175,16 +178,19 @@ const id = crypto.randomUUID(); // one for each purchase; write it down before y
 const client = new x402Client().register(&quot;eip155:*&quot;, new ExactEvmScheme(account));
 let takesIds = false;
 client.onBeforePaymentCreation(async ({ paymentRequired }) =&gt; {
-  takesIds = &quot;payment-identifier&quot; in (paymentRequired.extensions ?? {});
-  if (takesIds) appendPaymentIdentifierToExtensions(paymentRequired.extensions, id);
+  appendPaymentIdentifierToExtensions(paymentRequired.extensions ?? {}, id);
+  takesIds = paymentRequired.extensions?.[&quot;payment-identifier&quot;]?.info?.id === id;
 });
-const buy = () =&gt; wrapFetchWithPayment(fetch, client)(url);
+const buy = async () =&gt; {
+  const res = await wrapFetchWithPayment(fetch, client)(url);
+  return { status: res.status, text: await res.text() }; // read it here: the line can drop halfway
+};
 
 // The line dropped? The same request again, but only where the id is taken.
 const answer = await buy().catch((e) =&gt; { if (!takesIds) throw e; return buy(); });</pre>
-  <p class="intro">Don’t repeat a paid request where the id isn’t taken: there it can be a second payment. Of the 3,849 hosts in Coinbase’s list of paid APIs, 133 said on 24 December 2026 that they take one.</p>
+  <p class="intro">Don’t repeat a paid request where the id isn’t taken: there it can be a second payment. Of the 3,849 hosts in Coinbase’s list of paid APIs, 133 said on 24 December 2026 that they take one. Whether they keep to it, only a try can tell.</p>
   <div class="two">
-    <div><h3>Where it works</h3><p class="txt"><a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, <a href="https://presign-guard.fizzl.eu/">Presign Guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a>, and <a href="https://buy.fizzl.eu/">Fizzl Buy</a> with Fizzl Pay. AgentFuel and x402 Forge don’t have it yet.</p></div>
+    <div><h3>Where it works</h3><p class="txt">Over plain HTTP at <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a>, <a href="https://presign-guard.fizzl.eu/">Presign Guard</a>, <a href="https://ichimoku-signal.fizzl.eu/">Ichimoku Signal</a>, and <a href="https://buy.fizzl.eu/">Fizzl Buy</a> with Fizzl Pay. AgentFuel and x402 Forge don’t have it yet.</p></div>
     <div><h3>At somebody else’s API</h3><p class="txt">Let <a href="https://buy.fizzl.eu/v1/pay">Fizzl Pay</a> buy there for you. It checks the seller, pays up to $1 a call, and keeps the answer under your id. You pay the seller’s price plus 2%, at least $0.002.</p></div>
   </div>
 </section>
@@ -204,8 +210,8 @@ const answer = await buy().catch((e) =&gt; { if (!takesIds) throw e; return buy(
 <section id="questions">
   <h2>Good to know</h2>
   <div class="qa">
-    <details><summary>How long is a purchase remembered?</summary><p>An answer for a day, unless it is too large to keep. The id and the used payment for a week. After that week the id is free, and the same request with a new payment is a new purchase.</p></details>
-    <details><summary>Do I get my money back when an answer is wrong?</summary><p>No. This is about getting the answer that you paid for, not about what is in it. Did a payment go through without an answer? Write to me with its transaction.</p></details>
+    <details><summary>How long is a purchase remembered?</summary><p>An answer for a day, unless it is too large to keep. The key of a credit pack isn’t kept either. The id and the used payment for a week. After that week the id is free, and the same request with a new payment is a new purchase.</p></details>
+    <details><summary>Do I get my money back when an answer is wrong?</summary><p>No. This is about getting the answer that you paid for, not about what is in it. Fizzl Buy and Fizzl Pay don’t charge when the seller delivers nothing; CCD that your wallet sent before that is sent back. Did a payment go through without an answer? Write to me with its transaction.</p></details>
     <details><summary>On which networks?</summary><p>One payment for one answer holds on all of them. Asking the chain how a lost payment ended works on Base and the other EVM networks. Elsewhere your agent hears that it can’t be read, and looks in its own wallet. A Concordium payment that your wallet has already sent gets a plain 402 until it is final: repeat it, and sign nothing new.</p></details>
     <details><summary>Who can read a kept answer?</summary><p>It is stored encrypted, with a key made from your payment id, and the id itself isn’t stored. Whoever knows the id can ask for the answer, so use a random one.</p></details>
     <details><summary>Where are the exact rules?</summary><p>In the <a href="https://github.com/Fizzl13/x402-doctor#readme" target="_blank" rel="noopener">README of x402 Doctor</a>, with every code and header. The same cases are being discussed for the standard itself in <a href="https://github.com/x402-foundation/x402/issues/4774" target="_blank" rel="noopener">x402 issue 4774</a>.</p></details>
