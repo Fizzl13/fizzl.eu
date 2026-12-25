@@ -11,6 +11,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 await page.setContent('<!doctype html><style>html,body{margin:0;background:#020708}.hero{position:relative;width:1920px;height:1080px}canvas{position:absolute;inset:0;width:100%;height:100%}</style><div class="hero"></div>');
 await page.evaluate((t) => { window.GLOBE_POSTER = (draw) => { draw(t); window.done = true; }; }, T);
+await page.addScriptTag({ content: readFileSync(here('../vendor/three.min.js'), 'utf8') }); // this page has no address to load it from
 await page.addScriptTag({ content: readFileSync(here('../globe.js'), 'utf8') });
 await page.waitForFunction('window.done', null, { timeout: 60000 });
 await page.screenshot({ path: here('poster.png') });

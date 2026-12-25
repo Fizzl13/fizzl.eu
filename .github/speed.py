@@ -10,7 +10,7 @@ The ?v= numbers in the repository are only for reading: forgetting to raise one 
     python3 .github/speed.py _hashed _site
 
 The copies go to _hashed/_site/, because the deploy uploads them first and only adds new ones. The same script as in
-fizzl-subsites (.github/scripts/speed.py), where data-three names a script that another script loads.
+fizzl-subsites (.github/scripts/speed.py), where data-three and data-bloom name a script that another script loads.
 """
 import gzip
 import hashlib
@@ -20,7 +20,7 @@ import sys
 
 TAG = re.compile(r"<(?:script|link)\b[^>]*>")
 # Addresses on other sites don't match a file here.
-REF = re.compile(r'(\s(?:src|href|data-three)=")([^"?#:]+)\.(js|css)(?:\?v=[^"&#]*)?(")')
+REF = re.compile(r'(\s(?:src|href|data-three|data-bloom)=")([^"?#:]+)\.(js|css)(?:\?v=[^"&#]*)?(")')
 
 
 def speed(root: pathlib.Path, out: pathlib.Path) -> tuple[int, int, int]:
