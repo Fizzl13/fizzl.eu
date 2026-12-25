@@ -4,8 +4,8 @@
 // without WebGL, in data-saver mode or with reduced motion. Three.js is the file globe.js loads; it is only fetched here
 // when the card comes near and it isn't there yet. Draws only while on screen, at most 2 device pixels a dot.
 (function () {
-  var THREE_URL = document.currentScript.dataset.three || '/vendor/three.min.js'; // from the page, so the deploy can give it a hash (speed.py)
   'use strict';
+  var THREE_URL = document.currentScript.dataset.three || '/vendor/three.min.js'; // from the page, so the deploy can give it a hash (speed.py)
   var root = document.getElementById('logo3d');
   if (!root || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
