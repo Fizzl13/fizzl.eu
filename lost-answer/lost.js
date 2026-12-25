@@ -107,7 +107,12 @@
   const linked = () => stories.find((s) => `#${s.id}` === location.hash);
   const upTo = () => box.scrollIntoView(); // the browser goes to the text of the story, below the stage
   show(linked() || stories[0]);
-  if (linked()) { upTo(); addEventListener("load", () => requestAnimationFrame(upTo)); }
+  if (linked()) {
+    let moved = false; // a visitor who is scrolling already stays where they are
+    for (const what of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(what, () => { moved = true; }, { once: true, passive: true });
+    upTo();
+    addEventListener("load", () => requestAnimationFrame(() => { if (!moved) upTo(); }));
+  }
   addEventListener("hashchange", () => { const s = linked(); if (s) { show(s); play(s); upTo(); } });
   finish(now);
   if (!still.matches) new IntersectionObserver((seen, watch) => { if (seen.some((s) => s.isIntersecting)) { watch.disconnect(); play(now); } }, { threshold: 0.6 }).observe(stage);

@@ -159,12 +159,13 @@
 <section id="words">
   <h2>Three things an agent has to know</h2>
   <p class="intro">An agent that sees a new price signs again. So a payment that may have paid already gets a 409 with a <code>code</code> here, not a price.</p>
-  <p class="intro">Over MCP and MPP your agent hears the same reasons, but there a lost answer can’t be fetched again, with or without an id. Don’t sign a new payment to get it back.</p>
+  <p class="intro">Over MCP and MPP your agent hears the same reasons, but there a lost answer can’t be fetched again, with or without an id. Don’t sign a new payment to get it back. Over MCP the seconds to wait are in the JSON, as <code>retry_after</code>.</p>
   <div class="three">
-    <div class="word" data-b="again"><h3>Wait, and ask again</h3><p class="txt">Something is still going on. Send the same request again after <code>Retry-After</code> seconds. Still the same after a few minutes? Then look the payment up in your wallet first.</p><ul><li><code>payment_in_use</code></li><li><code>payment_id_in_use</code></li><li><code>payment_open</code></li><li><code>payment_unknown</code> or <code>payment_landed</code> with a <code>Retry-After</code></li></ul></div>
+    <div class="word" data-b="again"><h3>Wait, and ask again</h3><p class="txt">Something is still going on. Send the same request again after <code>Retry-After</code> seconds. Still the same after ten minutes? Then look the payment up in your wallet.</p><ul><li><code>payment_in_use</code></li><li><code>payment_id_in_use</code></li><li><code>payment_open</code></li><li><code>payment_unknown</code> or <code>payment_landed</code> with a <code>Retry-After</code></li></ul></div>
     <div class="word" data-b="pay"><h3>This one is done</h3><p class="txt">It paid for something already. For something new: a request without a payment, and a new id.</p><ul><li><code>payment_already_used</code></li><li><code>request_mismatch</code></li><li><code>already_paid</code></li></ul></div>
     <div class="word" data-b="no"><h3>Look at the chain first</h3><p class="txt">It may have paid, or it did, and there is no answer here. Look the payment up before anything new is signed. Did it pay, and you got nothing? Write to me with the transaction.</p><ul><li><code>payment_unknown</code> without a <code>Retry-After</code></li><li><code>payment_already_used</code>, reason <code>used_on_chain</code></li><li><code>payment_landed</code> without a <code>Retry-After</code></li></ul></div>
   </div>
+  <p class="intro">Not on the chain yet? That proves nothing at first: a payment to my services can still land up to five minutes after your agent signed it. Still not there after ten? Then it didn’t pay, and your agent can sign a new one, with a new id.</p>
 </section>
 
 <section id="use">
@@ -178,12 +179,16 @@ const id = crypto.randomUUID(); // one for each purchase; write it down before y
 const client = new x402Client().register(&quot;eip155:*&quot;, new ExactEvmScheme(account));
 let takesIds = false;
 client.onBeforePaymentCreation(async ({ paymentRequired }) =&gt; {
+  const taken = paymentRequired.extensions?.[&quot;payment-identifier&quot;];
+  if (takesIds &amp;&amp; !taken) return { abort: true, reason: &quot;no id this time&quot; };
   appendPaymentIdentifierToExtensions(paymentRequired.extensions ?? {}, id);
-  takesIds = paymentRequired.extensions?.[&quot;payment-identifier&quot;]?.info?.id === id;
+  takesIds = taken?.info?.id === id;
 });
 const buy = async () =&gt; {
   const res = await wrapFetchWithPayment(fetch, client)(url);
-  return { status: res.status, text: await res.text() }; // read it here: the line can drop halfway
+  // Read it here: the line can drop halfway.
+  // The headers say how long to wait, and which transaction paid.
+  return { status: res.status, headers: res.headers, body: await res.arrayBuffer() };
 };
 
 // The line dropped? The same request again, but only where the id is taken.
@@ -212,7 +217,7 @@ const answer = await buy().catch((e) =&gt; { if (!takesIds) throw e; return buy(
   <div class="qa">
     <details><summary>How long is a purchase remembered?</summary><p>An answer for a day, unless it is too large to keep. The key of a credit pack isn’t kept either. The id and the used payment for a week. After that week the id is free, and the same request with a new payment is a new purchase.</p></details>
     <details><summary>Do I get my money back when an answer is wrong?</summary><p>No. This is about getting the answer that you paid for, not about what is in it. Fizzl Buy and Fizzl Pay don’t charge when the seller delivers nothing; CCD that your wallet sent before that is sent back. Did a payment go through without an answer? Write to me with its transaction.</p></details>
-    <details><summary>On which networks?</summary><p>One payment for one answer holds on all of them. Asking the chain how a lost payment ended works on Base and the other EVM networks. Elsewhere your agent hears that it can’t be read, and looks in its own wallet. A Concordium payment that your wallet has already sent gets a plain 402 until it is final: repeat it, and sign nothing new.</p></details>
+    <details><summary>On which networks?</summary><p>One payment for one answer holds on all of them. Asking the chain how a lost payment ended works on Base and the other EVM networks. Elsewhere your agent hears that it can’t be read, and looks in its own wallet. A Concordium payment that your wallet has already sent gets a plain 402 until it is final: repeat it, and sign nothing new. Still a 402 after three minutes? Stop, look it up on the chain, and write to me with the transaction.</p></details>
     <details><summary>Who can read a kept answer?</summary><p>It is stored encrypted, with a key made from your payment id, and the id itself isn’t stored. Whoever knows the id can ask for the answer, so use a random one.</p></details>
     <details><summary>Where are the exact rules?</summary><p>In the <a href="https://github.com/Fizzl13/x402-doctor#readme" target="_blank" rel="noopener">README of x402 Doctor</a>, with every code and header. The same cases are being discussed for the standard itself in <a href="https://github.com/x402-foundation/x402/issues/4774" target="_blank" rel="noopener">x402 issue 4774</a>.</p></details>
   </div>
