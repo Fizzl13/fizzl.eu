@@ -1,6 +1,6 @@
 # fizzl.eu
 
-Source of [fizzl.eu](https://fizzl.eu): Fizzl, checked payments and tools for AI agents (the Agent Wallet, the four live x402 services, the page for sellers), with Frits' live AI demos. The CV and experience live on [cv.fizzl.eu](https://cv.fizzl.eu).
+Source of [fizzl.eu](https://fizzl.eu): Fizzl, checked payments and tools for AI agents (the Agent Wallet, the four live x402 services, the page for sellers). The CV and experience live on [cv.fizzl.eu](https://cv.fizzl.eu), the AI workflow demos on [projects.fizzl.eu](https://projects.fizzl.eu).
 
 Plain static files, no build step:
 
@@ -10,13 +10,11 @@ Plain static files, no build step:
 | `style.css` | the styles of every page, and `home.css` those of the front page alone (design tokens in `:root`: `--bg`, `--mint`, `--text`, `--muted`, `--line`) |
 | `page.css` | the look of the inner pages agents, reviews, listed and checkout (after `style.css`, body class `pg`) |
 | `script.js` | the customer-service draft demo |
-| `digital-twin.js` | the Digital Twin chat (ai.fizzl.eu) |
-| `process-agent.js` | the AI Process Agent demo |
+| `digital-twin.js`, `process-agent.js`, `replydesk-demo.js`, `wake.js` | the old demos that needed a server on Render; no page loads them any more |
 | `tools.js` | the live demos of the four x402 services (Tools for AI agents) |
 | `menu.js` | the menu: the "More" group on a wide screen; at 960px and below all links (marked `data-menu`) fold into a menu button |
 | `swarm-tab.js` | the tab on the right edge of the front page and the seller, wallet, start and sanctions pages that leads to x402 Doctor's payer check: a small swarm of wallets that opens under the mouse; where the margin is too narrow it takes a spot that covers no text or button (look: `.swarm-slot` and `.swarm-tab` in `style.css`) |
 | `consent.js` | Google Analytics only after the visitor says yes; the choice holds on every fizzl.eu site for a year |
-| `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
 | `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
 | `figures.js` | the picture a research article, a guide, the bench or a setup page under /agents/ opens with, drawn from the numbers, steps or names in its own HTML (`<figure class="pic">`, right after the `.meta` line; the kinds are in the comment on top). Its share picture (1200×630) and the small one in the list on /research/ (672×420) are in `media/research/` and `media/guides/`, both made from that same figure; those of the bench and the setup pages are `media/bench.jpg` and `media/agents/` (`agent-fix-red-verdict` keeps the still of its video as share picture) |
 | `lost-answer/` | the page about payments that go wrong: `lost.js` plays the six stories that are in the page's own text (each step says from where to where it flies), `lost.css` is its look; without the script they are six lists |

@@ -2,7 +2,7 @@
 //  1. Reactive visuals: a network of light points in the hero that follows the pointer,
 //     cards that tilt with a glow under the cursor, blocks that slide in on scroll and
 //     numbers that count up.
-//  2. Command bar: press / or Ctrl+K (or tap >_) to jump anywhere or ask the Digital Twin.
+//  2. Command bar: press / or Ctrl+K (or tap >_) to jump anywhere.
 //  3. Live numbers: today's API requests from AI agents to the four x402 services and
 //     the daily BTC trend, from x402-doctor.fizzl.eu/api/stats (totals only).
 // Everything respects "reduce motion", and the page works the same without it.
@@ -202,9 +202,9 @@
     { k: "cv resume experience ervaring", en: "CV and experience", nl: "Cv en ervaring", run: go("https://cv.fizzl.eu/") },
     { k: "lab experiments experimenten", en: "AI Lab", nl: "AI Lab", run: go("https://lab.fizzl.eu/") },
     { k: "atlas x402 map kaart galaxy sterren stars market markt", en: "x402 Atlas: the market as a galaxy", nl: "x402 Atlas: de markt als sterrenstelsel", hint: "live", run: go("https://atlas.fizzl.eu/") },
-    { k: "demo twin digital code", en: "Code: Digital Twin", nl: "Code: Digital Twin", hint: "↗", run: go("https://github.com/Fizzl13/digital-twin") },
-    { k: "demo replydesk mail email customer service klantenservice code", en: "Code: ReplyDesk", nl: "Code: ReplyDesk", hint: "↗", run: go("https://github.com/Fizzl13/replydesk") },
-    { k: "demo process agent automation code", en: "Code: AI Process Agent", nl: "Code: AI Process Agent", hint: "↗", run: go("https://github.com/Fizzl13/process-agent") },
+    { k: "demo twin digital code", en: "Demo: Digital Twin", nl: "Demo: Digital Twin", hint: "↗", run: go("https://projects.fizzl.eu/digital-twin/") },
+    { k: "demo replydesk mail email customer service klantenservice code", en: "Demo: ReplyDesk", nl: "Demo: ReplyDesk", hint: "↗", run: go("https://projects.fizzl.eu/replydesk/") },
+    { k: "demo process agent automation code", en: "Demo: AI Process Agent", nl: "Demo: AI Process Agent", hint: "↗", run: go("https://projects.fizzl.eu/process-agent/") },
     { k: "ichimoku signal trading btc crypto", en: "Ichimoku Signal", nl: "Ichimoku Signal", hint: "x402", run: go("https://ichimoku-signal.fizzl.eu/") },
     { k: "doctor x402 check endpoint", en: "x402 Doctor", nl: "x402 Doctor", hint: "x402", run: go("https://x402-doctor.fizzl.eu/") },
     { k: "presign guard wallet safety token", en: "presign-guard", nl: "presign-guard", hint: "x402", run: go("https://presign-guard.fizzl.eu/") },
@@ -217,23 +217,6 @@
   ];
   if (document.getElementById("volumeToggle")) COMMANDS.push({ k: "sound geluid audio music muziek", en: "Sound on / off", nl: "Geluid aan / uit", run: click("#volumeToggle") });
 
-  const askTwin = (q) => {
-    const input = document.getElementById("dt-input"), form = document.getElementById("dt-form");
-    if (input && form) {
-      document.getElementById("digital-twin")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-      input.value = q;
-      form.requestSubmit();
-    } else {
-      location.href = HOME + "?ask=" + encodeURIComponent(q) + "#digital-twin";
-    }
-  };
-  // Arriving from another site with a question: ask it here.
-  const asked = new URLSearchParams(location.search).get("ask");
-  if (asked && document.getElementById("dt-form")) {
-    history.replaceState(null, "", location.pathname + location.hash);
-    setTimeout(() => askTwin(asked.slice(0, 300)), 400);
-  }
-
   let pal = null, lastFocus = null;
   function openPalette() {
     if (pal) return;
@@ -241,7 +224,7 @@
     pal = document.createElement("div");
     pal.className = "fx-pal-wrap";
     pal.innerHTML = `<div class="fx-pal" role="dialog" aria-modal="true" aria-label="${T("Command bar", "Commandobalk")}">
-      <div class="fx-pal-in"><span>&gt;_</span><input type="text" role="combobox" aria-expanded="true" aria-controls="fx-pal-list" autocomplete="off" spellcheck="false" placeholder="${T("Go to… or ask Frits' AI anything", "Ga naar… of vraag Frits' AI iets")}"></div>
+      <div class="fx-pal-in"><span>&gt;_</span><input type="text" role="combobox" aria-expanded="true" aria-controls="fx-pal-list" autocomplete="off" spellcheck="false" placeholder="${T("Go to…", "Ga naar…")}"></div>
       <ul id="fx-pal-list" role="listbox"></ul>
       <div class="fx-pal-foot"><span>↑↓ ${T("choose", "kies")}</span><span>↵ ${T("open", "open")}</span><span>esc ${T("close", "sluit")}</span></div></div>`;
     document.body.append(pal);
@@ -251,7 +234,6 @@
       const q = input.value.trim().toLowerCase();
       const words = q.split(/\s+/).filter(Boolean);
       items = COMMANDS.filter((c) => !words.length || words.every((w) => (c.k + " " + c.en + " " + c.nl).toLowerCase().includes(w)));
-      if (q && items.length > 1 && words.length > 2) items.unshift(items.pop()); // a sentence: asking comes first
       sel = Math.min(sel, items.length - 1);
       list.replaceChildren(...items.map((c, i) => {
         const li = document.createElement("li");
