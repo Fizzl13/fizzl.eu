@@ -241,7 +241,7 @@
     pal = document.createElement("div");
     pal.className = "fx-pal-wrap";
     pal.innerHTML = `<div class="fx-pal" role="dialog" aria-modal="true" aria-label="${T("Command bar", "Commandobalk")}">
-      <div class="fx-pal-in"><span>&gt;_</span><input type="text" role="combobox" aria-expanded="true" aria-controls="fx-pal-list" autocomplete="off" spellcheck="false" placeholder="${T("Go to… or ask Frits' AI anything", "Ga naar… of vraag Frits' AI iets")}"></div>
+      <div class="fx-pal-in"><span>&gt;_</span><input type="text" role="combobox" aria-expanded="true" aria-controls="fx-pal-list" autocomplete="off" spellcheck="false" placeholder="${T("Go to…", "Ga naar…")}"></div>
       <ul id="fx-pal-list" role="listbox"></ul>
       <div class="fx-pal-foot"><span>↑↓ ${T("choose", "kies")}</span><span>↵ ${T("open", "open")}</span><span>esc ${T("close", "sluit")}</span></div></div>`;
     document.body.append(pal);

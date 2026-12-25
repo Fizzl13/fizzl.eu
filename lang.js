@@ -141,7 +141,7 @@
     "Before Fizzl": "Voor Fizzl",
     "AI workflows around customer service, back as demos in your browser, each in a world of its own.": "AI-workflows rond klantenservice, terug als demo's in je browser, elk in een eigen wereld.",
     "An answering machine with my CV on tape: it answers questions about my work and names its source.": "Een antwoordapparaat met mijn cv op de band: het beantwoordt vragen over mijn werk en noemt de bron.",
-    "Turns a customer message into a draft reply, with a list of things to check before sending.": "Maakt van een klantbericht een conceptantwoord, met een lijst om te controleren voor het verzenden.",
+    "A customer's letter with the reply AI drafted, and a list of things to check before sending.": "Een klantbrief met het antwoord dat AI schreef, en een lijst om na te kijken voor het verzenden.",
     "Proposes the next actions for a request; fixed rules decide what runs and what waits for a person.": "Stelt de volgende stappen voor bij een verzoek; vaste regels bepalen wat doorgaat en wat op een mens wacht.",
     "Build something together?": "Samen iets bouwen?",
     "Email me": "Mail me",
