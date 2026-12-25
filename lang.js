@@ -63,6 +63,7 @@
     "Agent payment, x402 on Base": "Agentbetaling, x402 op Base",
     "Agent log": "Agent-log",
     "Take a payment apart in 3D →": "Haal een betaling uit elkaar in 3D →",
+    "What if the answer gets lost? →": "Wat als het antwoord kwijtraakt? →",
     "Try four of them here": "Probeer er hier vier",
     "Live demos without an account. Each tool gives you at least 10 free checks an hour.": "Live demo's zonder account. Elke tool geeft je minstens 10 gratis checks per uur.",
     "A green, orange or red verdict before your agent signs a transaction, an approval or a signature, or buys a token. On EVM chains, Solana, the XRP Ledger, Algorand, Stellar and NEAR. The paid answer adds the reasons, what to change to get green, and a signed receipt.": "Een groen, oranje of rood oordeel voordat je agent een transactie, een toestemming of een handtekening tekent, of een token koopt. Op EVM-chains, Solana, de XRP Ledger, Algorand, Stellar en NEAR. Het betaalde antwoord geeft ook de redenen, wat je moet veranderen voor groen, en een getekend bonnetje.",

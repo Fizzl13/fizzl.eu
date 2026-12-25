@@ -88,7 +88,7 @@ Done when: the answer has a temperature and the source is logged in spend/</code
   <div class="tbl"><table>
     <tr><th>What happened</th><th>What the agent does</th></tr>
     <tr><td>The 402 couldn't be read, or the preflight said <code>no_go</code></td><td>Don't pay. Tell the owner why.</td></tr>
-    <tr><td>Paid, and the answer was lost (timeout, connection reset)</td><td>Retry once with the <b>same payment identifier</b> (x402's payment-identifier extension), so the seller treats it as the same purchase.</td></tr>
+    <tr><td>Paid, and the answer was lost (timeout, connection reset)</td><td>Retry once with the <b>same payment identifier</b> (x402's payment-identifier extension), so the seller treats it as the same purchase. Only where the seller says that it takes one. <a href="/lost-answer/">What your agent hears then, in six cases</a>.</td></tr>
     <tr><td>Paid, and the seller answered with an error or nothing</td><td>Don't pay again for the same thing. Log "charged, no answer" and tell the owner.</td></tr>
     <tr><td>Refused: over the limit, denied, red verdict</td><td>Stop. Never look for another way around the rule.</td></tr>
   </table></div>

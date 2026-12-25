@@ -19,6 +19,7 @@ Plain static files, no build step:
 | `wake.js` | wakes the Render demos as their links come into view, so the first click doesn't wait a minute |
 | `doc.css` | the articles (research, guides, agent toolkits), the other text pages and the research index (after `style.css`); a new article copies an existing one: `.toc` lists its `h2` ids |
 | `figures.js` | the picture a research article, a guide, the bench or a setup page under /agents/ opens with, drawn from the numbers, steps or names in its own HTML (`<figure class="pic">`, right after the `.meta` line; the kinds are in the comment on top). Its share picture (1200×630) and the small one in the list on /research/ (672×420) are in `media/research/` and `media/guides/`, both made from that same figure; those of the bench and the setup pages are `media/bench.jpg` and `media/agents/` (`agent-fix-red-verdict` keeps the still of its video as share picture) |
+| `lost-answer/` | the page about payments that go wrong: `lost.js` plays the six stories that are in the page's own text (each step says from where to where it flies), `lost.css` is its look; without the script they are six lists |
 | `fonts/` | IBM Plex Sans (text), IBM Plex Sans Condensed (headings) and IBM Plex Mono (labels), served from fizzl.eu itself (fonts/README.md) |
 
 The hero uses `bg-video.mp4` (a looping mint globe) and `globe-poster.webp`; both are rendered from `video/` (see its README).
