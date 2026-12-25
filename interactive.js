@@ -2,7 +2,7 @@
 //  1. Reactive visuals: a network of light points in the hero that follows the pointer,
 //     cards that tilt with a glow under the cursor, blocks that slide in on scroll and
 //     numbers that count up.
-//  2. Command bar: press / or Ctrl+K (or tap >_) to jump anywhere or ask the Digital Twin.
+//  2. Command bar: press / or Ctrl+K (or tap >_) to jump anywhere.
 //  3. Live numbers: today's API requests from AI agents to the four x402 services and
 //     the daily BTC trend, from x402-doctor.fizzl.eu/api/stats (totals only).
 // Everything respects "reduce motion", and the page works the same without it.
@@ -217,23 +217,6 @@
   ];
   if (document.getElementById("volumeToggle")) COMMANDS.push({ k: "sound geluid audio music muziek", en: "Sound on / off", nl: "Geluid aan / uit", run: click("#volumeToggle") });
 
-  const askTwin = (q) => {
-    const input = document.getElementById("dt-input"), form = document.getElementById("dt-form");
-    if (input && form) {
-      document.getElementById("digital-twin")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-      input.value = q;
-      form.requestSubmit();
-    } else {
-      location.href = HOME + "?ask=" + encodeURIComponent(q) + "#digital-twin";
-    }
-  };
-  // Arriving from another site with a question: ask it here.
-  const asked = new URLSearchParams(location.search).get("ask");
-  if (asked && document.getElementById("dt-form")) {
-    history.replaceState(null, "", location.pathname + location.hash);
-    setTimeout(() => askTwin(asked.slice(0, 300)), 400);
-  }
-
   let pal = null, lastFocus = null;
   function openPalette() {
     if (pal) return;
@@ -251,7 +234,6 @@
       const q = input.value.trim().toLowerCase();
       const words = q.split(/\s+/).filter(Boolean);
       items = COMMANDS.filter((c) => !words.length || words.every((w) => (c.k + " " + c.en + " " + c.nl).toLowerCase().includes(w)));
-      if (q && items.length > 1 && words.length > 2) items.unshift(items.pop()); // a sentence: asking comes first
       sel = Math.min(sel, items.length - 1);
       list.replaceChildren(...items.map((c, i) => {
         const li = document.createElement("li");
