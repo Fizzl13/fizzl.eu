@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/agents/python/">
 <meta property="og:title" content="Fizzl for Python and LangChain">
 <meta property="og:description" content="Safety checks for Python and LangChain agents that pay. Try them without a wallet.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/agents/python.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -30,6 +30,16 @@
   <h1>Safety checks for <span>Python agents</span> that pay</h1>
   <p><code>fizzl</code> gives a Python agent nine checks to run before it signs or pays, as plain functions and as LangChain tools and as OpenAI Agents SDK tools (<code>StructuredTool</code> works in LangGraph, CrewAI and other frameworks that take LangChain tools too). The checks only check: they never sign, pay or move anything themselves. Two opt-in tools spend: one buys live data through Fizzl Buy (<a href="#buy">below</a>), and <code>pay_api</code> pays any x402 API with code deciding (<a href="#pay">below</a>).</p>
   <p><a href="https://docs.langchain.com/oss/python/integrations/tools#security" target="_blank" rel="noopener">In LangChain's Security tools ↗</a> — Fizzl is listed in the LangChain docs among the security tools.</p>
+
+  <figure class="pic" data-pic="classes">
+    <ul class="fams">
+      <li><span class="say"><b>Before it signs</b> five kinds of things to sign</span><span class="set"><a class="ball k1" style="--i:0" href="#the-tools" title="check_before_signing">EVM<span class="hid"> check_before_signing</span></a> <a class="ball k1" style="--i:1" href="#the-tools" title="check_solana_transaction">SOL<span class="hid"> check_solana_transaction</span></a> <a class="ball k1" style="--i:2" href="#the-tools" title="check_xrpl_transaction">XRP<span class="hid"> check_xrpl_transaction</span></a> <a class="ball k1" style="--i:3" href="#the-tools" title="check_algorand_transaction">ALGO<span class="hid"> check_algorand_transaction</span></a> <a class="ball k1" style="--i:4" href="#the-tools" title="check_message">MSG<span class="hid"> check_message</span></a></span></li>
+      <li><span class="say"><b>Before it pays</b> the shop, and who gets the money</span><span class="set"><a class="ball k3" style="--i:5" href="#the-tools" title="check_endpoint_before_paying">API<span class="hid"> check_endpoint_before_paying</span></a> <a class="ball k3" style="--i:6" href="#the-tools" title="screen_wallet">WHO<span class="hid"> screen_wallet</span></a></span></li>
+      <li><span class="say"><b>Before it buys a token</b> or accepts one</span><span class="set"><a class="ball k2" style="--i:7" href="#the-tools" title="check_token">COIN<span class="hid"> check_token</span></a></span></li>
+      <li><span class="say"><b>Any time</b> which open approvals to revoke</span><span class="set"><a class="ball k5" style="--i:8" href="#the-tools" title="check_wallet_approvals">OPEN<span class="hid"> check_wallet_approvals</span></a></span></li>
+    </ul>
+    <figcaption>The nine checks, by the moment your agent needs them. Pick a bubble to go to the table.</figcaption>
+  </figure>
 
   <h2 id="install">Install</h2>
 <pre><code>pip install "fizzl[langchain]"         # LangChain tools
@@ -154,5 +164,6 @@ tools = fizzl_tools(session=session)</code></pre>
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

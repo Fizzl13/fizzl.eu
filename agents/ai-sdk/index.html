@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/agents/ai-sdk/">
 <meta property="og:title" content="Fizzl tools for the Vercel AI SDK">
 <meta property="og:description" content="Safety checks for AI SDK agents that pay. Try them without a wallet.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/agents/ai-sdk.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -29,6 +29,22 @@
   <div class="ag-pill">Vercel AI SDK</div>
   <h1>Safety checks for <span>AI SDK agents</span> that pay</h1>
   <p><code>presign-guard-ai-sdk</code> gives an AI SDK agent nine tools to call before it signs or pays. The tools only check: they never sign, pay or move anything themselves. They work with AI SDK 5, 6 and 7. Two opt-in tools spend: one buys live data through Fizzl Buy (<a href="#buy">below</a>), and <code>pay_api</code> pays any x402 API with code deciding (<a href="#pay">below</a>).</p>
+
+  <figure class="pic" data-pic="grid">
+    <table class="marks" style="--cols:2">
+      <tr><th>What it checks</th><th>Free, without a wallet</th><th>The full check, paid</th></tr>
+      <tr><th>A transaction or signature</th><td><i class="ball k2" style="--i:0"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:1"><span class="hid">yes</span></i></td></tr>
+      <tr><th>A Solana transaction</th><td><i class="ball k2" style="--i:2"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:3"><span class="hid">yes</span></i></td></tr>
+      <tr><th>An Algorand transaction</th><td><i class="ball k2" style="--i:4"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:5"><span class="hid">yes</span></i></td></tr>
+      <tr><th>A plain message</th><td><i class="ball k2" style="--i:6"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:7"><span class="hid">yes</span></i></td></tr>
+      <tr><th>A token</th><td><i class="ball k2" style="--i:8"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:9"><span class="hid">yes</span></i></td></tr>
+      <tr><th>A paid API</th><td><i class="ball k2" style="--i:10"><span class="hid">yes</span></i></td><td><i class="ball k1" style="--i:11"><span class="hid">yes</span></i></td></tr>
+      <tr><th>An XRP Ledger transaction</th><td><i class="ball k2 no" style="--i:12"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:13"><span class="hid">yes</span></i></td></tr>
+      <tr><th>A wallet's open approvals</th><td><i class="ball k2 no" style="--i:14"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:15"><span class="hid">yes</span></i></td></tr>
+      <tr><th>A sanctioned wallet</th><td><i class="ball k2 no" style="--i:16"><span class="hid">no</span></i></td><td><i class="ball k1" style="--i:17"><span class="hid">yes</span></i></td></tr>
+    </table>
+    <figcaption>The nine checks. The free ones tell little more than the verdict, a few per hour. The full ones give the reasons and cost $0.001 to $0.02 each.</figcaption>
+  </figure>
 
   <h2 id="install">Install</h2>
 <pre><code>npm install presign-guard-ai-sdk ai zod</code></pre>
@@ -146,5 +162,6 @@ const { text } = await generateText({
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

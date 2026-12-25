@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/agents/langchain-js/">
 <meta property="og:title" content="Fizzl for LangChain.js">
 <meta property="og:description" content="Safety checks for LangChain.js and LangGraph.js agents that pay. Try them without a wallet.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/agents/langchain-js.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -29,6 +29,17 @@
   <div class="ag-pill">LangChain.js · LangGraph.js</div>
   <h1>Safety checks for <span>LangChain.js agents</span> that pay</h1>
   <p><code>fizzl-langchain</code> gives a LangChain or LangGraph agent in JavaScript nine checks to run before it signs or pays, as LangChain tools. The checks only check: they never sign, pay or move anything themselves; two opt-in tools spend: one buys live data through Fizzl Buy (<a href="#buy">below</a>), and <code>pay_api</code> pays any x402 API with code deciding (<a href="#pay">below</a>). An official LangChain integration, <a href="https://docs.langchain.com/oss/javascript/integrations/providers/all_providers" target="_blank" rel="noopener">listed in LangChain's JavaScript integrations ↗</a>, and the JavaScript twin of <a href="https://fizzl.eu/agents/python/">fizzl for Python</a>, which is in <a href="https://docs.langchain.com/oss/python/integrations/tools#security" target="_blank" rel="noopener">LangChain's Security tools ↗</a>.</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>The model asks for an API</li><li>x402 Doctor checks seller and price</li><li>Paid</li><li>The answer</li></ol>
+    <ul class="lanes">
+      <li class="k1" data-to="4"><span class="say"><b>Go, and within your budget</b> code pays, and the agent gets the answer<span class="hid end"> (gets to the end: The answer)</span></span></li>
+      <li class="k4" data-to="2"><span class="say"><b>Over your budget</b> isn't paid, and the model can't raise it<span class="hid end"> (ends at step 2: x402 Doctor checks seller and price)</span></span></li>
+      <li class="k3" data-to="2"><span class="say"><b>Caution</b> stops, unless you decided otherwise<span class="hid end"> (ends at step 2: x402 Doctor checks seller and price)</span></span></li>
+      <li class="k4" data-to="2"><span class="say"><b>No go</b> is never paid<span class="hid end"> (ends at step 2: x402 Doctor checks seller and price)</span></span></li>
+    </ul>
+    <figcaption>What <code>pay_api</code> does. The model only says what to call; code decides whether it is paid. When it isn't, the model hears why.</figcaption>
+  </figure>
 
   <h2 id="install">Install</h2>
 <pre><code>npm install fizzl-langchain @langchain/core zod
@@ -138,5 +149,6 @@ const tools = fizzlTools({ fetch: wrapFetchWithPayment(fetch, payer) });</code><
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://fizzl.eu/agents/solana/">
 <meta property="og:title" content="presign-guard for Solana agents">
 <meta property="og:description" content="Check every Solana transaction before your agent signs it.">
-<meta property="og:image" content="https://fizzl.eu/agents/og.jpg?v=2">
+<meta property="og:image" content="https://fizzl.eu/media/agents/solana.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@x402fizzl">
 <meta name="theme-color" content="#020708">
@@ -29,6 +29,17 @@
   <div class="ag-pill">Solana</div>
   <h1>Solana agents that <span>check before they sign</span></h1>
   <p>An agent with a Solana wallet signs whatever its tools hand it: a swap from a plugin, a token launch, a transfer a prompt talked it into. presign-guard reads every instruction of the transaction and simulates it before the wallet signs. Red is never signed, and what leaves the wallet counts toward limits you set.</p>
+
+  <figure class="pic" data-pic="route">
+    <ol class="stops"><li>A tool hands over a transaction</li><li>Every instruction read</li><li>Simulated</li><li>Your limits</li><li>Signed</li></ol>
+    <ul class="lanes">
+      <li class="k1" data-to="5"><span class="say"><b>A SOL payment within your limits</b> is signed<span class="hid end"> (gets to the end: Signed)</span></span></li>
+      <li class="k3" data-to="4"><span class="say"><b>More than your limit</b> isn't signed on its own<span class="hid end"> (ends at step 4: Your limits)</span></span></li>
+      <li class="k4" data-to="3"><span class="say"><b>A takeover hidden in another program</b> shows in the simulation: red<span class="hid end"> (ends at step 3: Simulated)</span></span></li>
+      <li class="k4" data-to="2"><span class="say"><b>Your token account handed to someone else</b> is red at once<span class="hid end"> (ends at step 2: Every instruction read)</span></span></li>
+    </ul>
+    <figcaption>How far a transaction gets before the wallet signs it. Red is never signed.</figcaption>
+  </figure>
 
   <h2 id="what-gets-caught">What gets caught</h2>
   <ul>
@@ -109,5 +120,6 @@ const { verdict, reasons } = await res.json();
 </div>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
 </body>
 </html>
