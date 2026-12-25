@@ -11,7 +11,10 @@
 <meta property="og:site_name" content="FIZZL.EU">
 <meta property="og:title" content="Fizzl Brain | The memory my agent starts every session with">
 <meta property="og:description" content="The live shape of the private memory every Fizzl agent session starts with: every neuron a file, every line a link. In 3D, names and contents left out.">
-<meta property="og:image" content="https://fizzl.eu/og-image.jpg?v=5">
+<meta property="og:image" content="https://fizzl.eu/media/og-brain.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The memory my agent starts with: a glowing brain in which every point is a file and the lines are links.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#020708">
 <meta name="author" content="Frits">
@@ -20,9 +23,9 @@
 <link rel="stylesheet" href="/style.css?v=30">
 <script src="/consent.js" defer></script>
 <style>
+:root{--side:max(20px,min(5vw,calc((100vw - 1240px)/2)));--l:max(var(--side),env(safe-area-inset-left,0px));--r:max(var(--side),env(safe-area-inset-right,0px))}
 html,body{height:100%;background:#020708}
 body{overflow:hidden}
-.navlinks a:first-child{color:inherit}.navlinks a:first-child:after{display:none}
 .navlinks a.on{color:var(--mint)}
 .navlinks a.on:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--mint);box-shadow:0 0 12px rgba(97,245,195,.55)}
 @media(max-width:800px){.navlinks a[href="https://fizzl.eu/"]{display:inline}}
@@ -33,21 +36,18 @@ body{overflow:hidden}
 #stage canvas.over{cursor:pointer}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 60% 50%,transparent 55%,rgba(2,7,8,.85) 100%)}
 
-.intro{position:fixed;z-index:3;top:clamp(98px,13vh,118px);left:max(5vw,env(safe-area-inset-left,0px));width:min(500px,90vw);pointer-events:none}
-.intro .eyebrow{margin-bottom:16px}
-.intro h1{font-size:clamp(26px,min(3.4vw,5.4vh),50px);letter-spacing:-1.5px;line-height:.98}
+.intro{position:fixed;z-index:3;top:clamp(104px,20vh,240px);left:var(--l);width:min(440px,36vw);padding:0;pointer-events:none}
+.intro h1{font-size:clamp(34px,min(4vw,7.2vh),66px);letter-spacing:-.02em;line-height:1;text-wrap:balance}
 .intro h1 span{color:var(--mint);-webkit-text-stroke:0}
-.intro p{color:#c3cfcc;font-size:15px;line-height:1.65;margin-top:20px;max-width:440px;text-wrap:pretty}
+.intro p{color:#c3cfcc;font-size:17px;line-height:1.55;margin-top:20px;text-wrap:pretty}
 .intro p b{color:var(--text);font-weight:500}
-.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:12px;box-shadow:0 0 14px rgba(97,245,195,.8);animation:beat 1.6s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.55}}
 
-.stats-bar{position:fixed;z-index:3;left:max(5vw,env(safe-area-inset-left,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;gap:0;border:1px solid var(--line);border-radius:14px;background:rgba(3,14,15,.62);backdrop-filter:blur(12px);overflow:hidden}
+.stats-bar{position:fixed;z-index:3;left:var(--l);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;gap:0;border:1px solid var(--line);border-radius:14px;background:rgba(3,14,15,.62);backdrop-filter:blur(12px);overflow:hidden}
 .stats-bar div{padding:12px 18px;border-right:1px solid var(--line)}.stats-bar div:last-child{border:0}
 .stats-bar strong{display:block;font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .stats-bar small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 
-.legend{position:fixed;z-index:3;right:max(5vw,env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.legend{position:fixed;z-index:3;right:var(--r);bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .legend .hint{color:var(--muted);font-size:15px;margin-bottom:4px}
 .chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(3,14,15,.6);backdrop-filter:blur(10px);color:#d6e0de;font:500 15px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
@@ -60,7 +60,7 @@ body{overflow:hidden}
 .tip.show{opacity:1}
 .tip b{color:var(--c,var(--mint));font-weight:600;letter-spacing:.4px}
 
-.card{position:fixed;z-index:4;top:118px;right:max(5vw,env(safe-area-inset-right,0px));width:min(300px,90vw);padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(3,14,15,.78);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card{position:fixed;z-index:4;top:118px;right:var(--r);width:min(300px,90vw);padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(3,14,15,.78);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .card .kind{display:flex;align-items:center;gap:10px;color:var(--c);font-size:15px}
 .card .kind i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
 .card h2{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.4px;margin:12px 0 14px}
@@ -75,9 +75,9 @@ body{overflow:hidden}
 
 .fallback{position:fixed;inset:auto 5vw 120px;z-index:3;color:var(--muted);font-size:14px}
 
-.intro .more{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:42px;padding:0 18px;border:1px solid var(--mint);border-radius:999px;background:rgba(0,0,0,.3);color:var(--text);font:800 15px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer}
+.intro .more{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:42px;padding:0 18px;border:1px solid var(--mint);border-radius:999px;background:rgba(0,0,0,.3);color:var(--text);font:600 16px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer}
 .intro .more:hover{box-shadow:0 0 24px rgba(97,245,195,.25)}
-.snd{position:fixed;z-index:6;top:104px;right:max(5vw,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(3,14,15,.62);backdrop-filter:blur(10px);color:#cfd9d7;font:600 15px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
+.snd{position:fixed;z-index:6;top:104px;right:var(--r);display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(3,14,15,.62);backdrop-filter:blur(10px);color:#cfd9d7;font:600 15px/1 "IBM Plex Sans",Arial,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
 .snd:hover{border-color:var(--mint)}
 .snd svg{width:18px;height:18px;flex:none}
 .snd .wave{opacity:0;transition:opacity .3s}.snd .x{transition:opacity .3s}
@@ -89,7 +89,7 @@ body{overflow:hidden}
 .card{top:160px}
 [hidden]{display:none!important}
 .bab{position:fixed;z-index:30;top:86px;right:0;bottom:0;width:min(520px,100vw);overflow-y:auto;padding:34px max(32px,env(safe-area-inset-right,0px)) 48px 36px;background:rgba(2,9,10,.94);backdrop-filter:blur(18px);border-left:1px solid var(--line);box-shadow:-30px 0 80px rgba(0,0,0,.5)}
-.bab h2{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin:10px 0 18px;text-wrap:balance}
+.bab h2{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin:10px 0 18px;padding-right:48px;text-wrap:balance}
 .bab h3{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.2px;color:var(--mint);margin:28px 0 10px}
 .bab p,.bab li{color:#c6d1cf;font-size:14.5px;line-height:1.7}
 .bab p+p{margin-top:12px}
@@ -104,38 +104,37 @@ body{overflow:hidden}
 .bab .flow div{padding:10px 8px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.35;color:#d6e0de;text-align:center}
 .bab .flow div b{display:block;font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:15px;color:var(--mint);margin-bottom:4px}
 
-@media(min-width:801px) and (max-height:820px){.intro .eyebrow{margin-bottom:12px}.intro p{font-size:14px;line-height:1.55;margin-top:14px}.intro .more{margin-top:14px;min-height:38px}}
+@media(min-width:801px) and (max-height:820px){.intro p{font-size:16px;margin-top:14px}.intro .more{margin-top:14px;min-height:38px}}
 @media(min-width:801px){
-  .fit-1 .intro h1{font-size:clamp(24px,min(2.9vw,4.6vh),44px)}
+  .fit-1 .intro h1{font-size:clamp(30px,min(3.4vw,6vh),50px)}
   .fit-2 .intro p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .fit-3 .intro p{display:none}
-  .fit-3 .intro .eyebrow{margin-bottom:8px}
   .fit-4 .stats-bar{display:none}
 }
-@media(min-width:1600px){.intro{width:580px}.intro p{max-width:480px}
-}
+@media(min-width:1600px){.intro{width:520px}.intro p{font-size:19px}}
 
-@media(max-width:1000px){.intro{width:min(400px,90vw)}.intro p{font-size:14px}}
+@media(max-width:1100px){.intro{width:30vw}.intro p{font-size:15px}}
+@media(max-width:900px){.intro{top:104px;width:min(520px,calc(100vw - 360px))}}
+@media(max-width:900px) and (max-height:760px){.intro p{display:none}}
 @media(max-width:800px){
   /* On a phone the brain has the middle of the screen to itself: a short title on top, the numbers and the regions in two
      slim rows at the bottom. brain.js places it between --intro-b and the numbers, and moves it up when a card opens. */
-  .intro{top:88px;left:16px;right:16px;width:auto;padding:0;transition:opacity .25s}
-  .intro .eyebrow{margin-bottom:9px;justify-content:flex-start}
+  .intro{top:92px;left:var(--l);right:var(--r);width:auto;padding:0;transition:opacity .25s}
   .vignette{background:linear-gradient(180deg,rgba(2,7,8,.9) 0,rgba(2,7,8,.6) 150px,transparent 210px),linear-gradient(0deg,rgba(2,7,8,.8) 60px,transparent 130px)}
-  .intro h1{font-size:clamp(16px,5.3vw,30px);letter-spacing:-.6px;line-height:1.05}
+  .intro h1{font-size:clamp(18px,6.6vw,34px);line-height:1.05}
   .intro p{display:none}
   .intro .more{margin-top:10px;min-height:38px;padding:0 15px}
-  .snd{top:calc(var(--intro-b,170px) - 38px);right:16px;min-height:38px;min-width:44px;justify-content:center;padding:0 12px 0 10px}.snd>span:not(.bars){display:none}
-  .stats-bar{left:16px;right:16px;bottom:calc(62px + env(safe-area-inset-bottom,0px));border-radius:10px}
+  .snd{top:calc(var(--intro-b,170px) - 38px);right:var(--r);min-height:38px;min-width:44px;justify-content:center;padding:0 12px 0 10px}.snd>span:not(.bars){display:none}
+  .stats-bar{left:var(--l);right:var(--r);bottom:calc(62px + env(safe-area-inset-bottom,0px));border-radius:10px}
   .stats-bar div{flex:1 1 auto;padding:7px 4px;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:5px}
   .stats-bar strong{font-size:14px;letter-spacing:-.2px}.stats-bar small{font-size:15px;margin:0}
   .stats-bar div:nth-child(4){display:none}
   .stats-bar div:nth-child(5){flex-direction:row-reverse}
-  .legend{left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));flex-direction:row;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none;align-items:center}
+  .legend{left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));flex-direction:row;gap:8px;overflow-x:auto;padding:0 var(--r) 0 var(--l);scrollbar-width:none;align-items:center}
   .legend::-webkit-scrollbar{display:none}
   .legend .hint{display:none}
   .chip{flex:none;min-height:40px;padding:0 15px 0 13px}
-  .card{top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px));left:16px;right:16px;width:auto;padding:14px 16px;border-radius:14px;background:rgba(3,14,15,.9)}
+  .card{top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px));left:var(--l);right:var(--r);width:auto;padding:14px 16px;border-radius:14px;background:rgba(3,14,15,.9)}
   .card h2{font-size:18px;margin:7px 40px 8px 0}
   .card dl{gap:4px 16px}
   .card p{margin-top:9px;padding-top:9px;line-height:1.5}
@@ -145,12 +144,13 @@ body{overflow:hidden}
   .bab{top:72px;width:100vw;padding:28px 20px 40px}
   .bab .flow{grid-template-columns:1fr 1fr}
 }
+@media(max-width:340px){:root{--side:14px}.intro .more{padding:0 12px;gap:6px;font-size:15px}.stats-bar small{font-size:14px}.stats-bar strong{white-space:nowrap}}
 /* A phone on its side: a narrow title on the left, the regions on the right, the brain between them (brain.js: low). */
 @media(min-width:560px) and (max-height:500px) and (pointer:coarse){ /* the same query as LOW in brain.js */
   .intro{top:98px;left:max(16px,env(safe-area-inset-left,0px));right:auto;width:clamp(160px,25vw,230px);padding:0}
-  .intro .eyebrow,.intro p{display:none}
+  .intro p{display:none}
   .intro h1{font-size:clamp(20px,2.9vw,26px)!important;letter-spacing:-.6px;line-height:1.05}
-  .intro .more{margin-top:12px;min-height:40px;padding:0 13px;letter-spacing:.4px;font-size:14px}
+  .intro .more{margin-top:12px;min-height:40px;padding:0 13px;gap:7px;white-space:nowrap;font-size:14px}
   .stats-bar{display:none}
   .snd{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px));right:auto}
   .legend{left:auto;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:flex-end;gap:4px;padding:0;overflow:hidden auto;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}
@@ -161,7 +161,7 @@ body{overflow:hidden}
   .card button{top:6px;right:6px;width:44px;height:44px;font-size:24px}
   .picked .intro,.picked .snd{opacity:1;visibility:visible}.picked .legend{visibility:hidden}
 }
-@media(prefers-reduced-motion:reduce){.live{animation:none}}
+@media(min-width:560px) and (max-width:740px) and (max-height:500px) and (pointer:coarse){.intro .more{white-space:normal;text-align:left}}
 </style>
 </head>
 <body>
@@ -171,9 +171,8 @@ body{overflow:hidden}
 <div class="vignette"></div>
 
 <section class="intro">
-  <div class="eyebrow"><span class="live"></span>Fizzl brain · live shape</div>
   <h1>The memory my agent <span>starts with</span></h1>
-  <p id="lead">Every Claude session and scheduled task at Fizzl begins by reading one private repository of notes: <b>the agent's long-term memory</b>. Each neuron here is one of its files, each bright line a file that points to another. You see the shape, never the words.</p>
+  <p id="lead">Every Claude session and scheduled task of mine begins by reading one private repository of notes: <b>the agent's long-term memory</b>. Each neuron here is one of its files, each bright line a file that points to another. You see the shape, never the words.</p>
   <button class="more" id="about-open" type="button" aria-controls="about" aria-expanded="false">What is the Fizzl brain? <span aria-hidden="true">→</span></button>
 </section>
 
@@ -191,12 +190,11 @@ body{overflow:hidden}
 
 <aside class="bab" id="about" hidden aria-label="About the Fizzl brain">
   <button class="about-close" type="button" aria-label="Close">×</button>
-  <div class="eyebrow"><span class="dot"></span>About</div>
   <h2>An AI agent forgets. This is how mine remembers.</h2>
-  <p>Fizzl is one founder working with an AI agent (Claude) that builds, checks, writes and keeps watch over the services. Every conversation with an agent starts empty: it knows nothing of yesterday's decisions, last week's lessons or who said what. <b>The Fizzl brain is the agent's long-term memory</b>: a private Git repository of plain text (Markdown) files that it reads, follows and keeps up to date itself.</p>
+  <p>I run Fizzl on my own, with an AI agent (Claude) that builds, checks, writes and keeps watch over the services. Every conversation with an agent starts empty: it knows nothing of yesterday's decisions, last week's lessons or who said what. <b>The Fizzl brain is my agent's long-term memory</b>: a private Git repository of plain text (Markdown) files that it reads, follows and keeps up to date itself.</p>
 
   <h3>Every session starts with the map</h3>
-  <p>The first thing any session or scheduled task does is read one file, the map: who Fizzl is, how the work is done, every standing rule, the live services, the projects, the contacts and the routines. From there it opens only the files the task needs. The founder put it in one line: everything has to start with the map.</p>
+  <p>The first thing any session or scheduled task does is read one file, the map: who I am, how I work, every standing rule, the live services, the projects, the contacts and the routines. From there it opens only the files the task needs. My one-line version: everything has to start with the map.</p>
   <div class="flow"><div><b>1</b>Read the map</div><div><b>2</b>Open what the task needs</div><div><b>3</b>Do the work</div><div><b>4</b>Write back what changed</div></div>
 
   <h3>What is inside</h3>
@@ -211,7 +209,7 @@ body{overflow:hidden}
   </ul>
 
   <h3>It keeps itself current</h3>
-  <p>In the same session as a change, the agent writes it down: a new project or contact gets its file, a decision goes on top of the decisions, a mistake becomes a lesson so it is not repeated. Every edit is a Git commit, so the memory has a full history that can be read back and corrected. Only the founder sets or changes rules; the agent follows them, such as never paying for anything or touching a key without a yes.</p>
+  <p>In the same session as a change, the agent writes it down: a new project or contact gets its file, a decision goes on top of the decisions, a mistake becomes a lesson so it is not repeated. Every edit is a Git commit, so the memory has a full history that can be read back and corrected. Only I set or change the rules; the agent follows them, such as never paying for anything or touching a key without a yes.</p>
 
   <h3>How to read this view</h3>
   <p>Each neuron is one file, placed in its region. <b>Size</b> is its length, <b>glow</b> how recently it changed: files touched today pulse. A <b>bright line</b> means one file names another; a faint line ties a file to its region. The signals running along the lines are decoration, but they only travel where real links are. Tap a neuron or a region to see its numbers; drag to turn, pinch or scroll to zoom.</p>

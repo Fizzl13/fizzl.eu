@@ -532,7 +532,7 @@
   var introEl = document.querySelector('.intro'), statsEl = document.getElementById('stats');
   function fitIntro() {
     var root = document.documentElement;
-    root.classList.remove('fit-1', 'fit-2', 'fit-3');
+    root.classList.remove('fit-1', 'fit-2', 'fit-3', 'fit-4');
     if (innerWidth <= 800 || LOW.matches || statsEl.hidden) return;
     for (var s = 1; s <= 4 && introEl.getBoundingClientRect().bottom > statsEl.getBoundingClientRect().top - 16; s++) root.classList.add('fit-' + s);
   }
