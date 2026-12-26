@@ -88,9 +88,10 @@
   <h2>Free to start</h2>
   <div class="three">
     <div><h3>The buyer</h3><p class="txt">Pays only the price. My facilitator’s sponsor pays the network fee.</p></div>
-    <div><h3>You, the seller</h3><p class="txt">3 sponsored payments a day are free. After that the fee, about 6 CCD a payment, comes from CCD you deposit with the sponsor.</p></div>
+    <div><h3>You, the seller</h3><p class="txt">3 sponsored payments a day are free. After that the fee, about 8 CCD a payment, comes from CCD you deposit with the sponsor.</p></div>
     <div><h3>An AI agent</h3><p class="txt">Can pay the same link. Asked for JSON, it is a plain x402 endpoint: the price in CCD, and the facts to prove in <code>extra.buyerProof</code>. The agent pays with its owner’s proof or mandate.</p></div>
   </div>
+  <div class="facts"><h3>Selling from your own site? Ask for a list of countries</h3><p class="txt">Some goods and prizes may only go to certain countries. A shop, a game or an API with its own x402 endpoint can name them: <code>"buyerProof": ["adult", { "residenceIn": ["AT", "CZ"] }]</code>. The buyer proves they live in one of them; with more than one country on the list, you don’t learn which. My facilitator checks the proof before it pays the fee, and again when you settle with the same list. A remembered proof doesn’t count here: the buyer sends one with every payment. Pay links made in the app don’t have the list yet. <a href="https://github.com/Fizzl13/x402-examples/blob/main/concordium-facilitator/SPEC.md" target="_blank" rel="noopener">How it works, in the spec</a></p></div>
   <p class="intro" style="margin-top:44px">The code is open source (MIT): <a href="https://github.com/Fizzl13/x402-examples/tree/main/concordium-facilitator/checkout" target="_blank" rel="noopener">concordium-facilitator/checkout</a>. Run your own facilitator, or use mine. This is part of <a href="/concordium/">Fizzl on Concordium</a>; every claim there is <a href="/concordium/proof/">checked live</a>.</p>
 </section>
 </main>
