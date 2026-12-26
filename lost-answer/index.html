@@ -47,7 +47,7 @@
       <div class="end">
         <div class="reply yes"><b>200, with the answer</b></div>
         <p><b>Paid:</b> once</p>
-        <p><b>What your agent does:</b> repeat the request exactly, with the same id. Did it sign a new payment for that? That one isn’t sent. It does have to be for the same coin, on the same network.</p>
+        <p><b>What your agent does:</b> repeat the request exactly, with the same id and the payment it already sent. Did it sign a new one? That one isn’t sent, if it comes from the same wallet, for the same amount of the same coin, on the same network. Another wallet or another network can be a second purchase.</p>
         <p class="seen">Seen with real money on Base, 24 December 2026.</p>
       </div>
     </article>
@@ -162,7 +162,7 @@
   <p class="intro">Over MCP and MPP your agent hears the same reasons, but there a lost answer can’t be fetched again, with or without an id. Don’t sign a new payment to get it back. Over MCP the seconds to wait are in the JSON, as <code>retry_after</code>.</p>
   <div class="three">
     <div class="word" data-b="again"><h3>Wait, and ask again</h3><p class="txt">Something is still going on. Send the same request again after <code>Retry-After</code> seconds. Still the same after ten minutes? Then look the payment up in your wallet.</p><ul><li><code>payment_in_use</code></li><li><code>payment_id_in_use</code></li><li><code>payment_open</code></li><li><code>payment_unknown</code> or <code>payment_landed</code> with a <code>Retry-After</code></li></ul></div>
-    <div class="word" data-b="pay"><h3>This one is done</h3><p class="txt">It paid for something already. For something new: a request without a payment, and a new id.</p><ul><li><code>payment_already_used</code></li><li><code>request_mismatch</code></li><li><code>already_paid</code></li></ul></div>
+    <div class="word" data-b="pay"><h3>This one is done</h3><p class="txt">It paid for something already. For something new: a request without a payment, and a new id. Lost the answer, and the reason is <code>payment_terms</code>? Repeat the first request with the payment it sent then.</p><ul><li><code>payment_already_used</code></li><li><code>request_mismatch</code></li><li><code>already_paid</code></li></ul></div>
     <div class="word" data-b="no"><h3>Look at the chain first</h3><p class="txt">It may have paid, or it did, and there is no answer here. Look the payment up before anything new is signed. Did it pay, and you got nothing? Write to me with the transaction.</p><ul><li><code>payment_unknown</code> without a <code>Retry-After</code></li><li><code>payment_already_used</code>, reason <code>used_on_chain</code></li><li><code>payment_landed</code> without a <code>Retry-After</code></li></ul></div>
   </div>
   <p class="intro">Not on the chain yet? That proves nothing at first: a payment to my services can still land up to five minutes after your agent signed it. Still not there after ten? Then it didn’t pay, and your agent can sign a new one, with a new id.</p>
