@@ -317,7 +317,8 @@
       method: 'POST', headers: { 'content-type': 'application/json' }, referrerPolicy: 'no-referrer', credentials: 'omit', signal: AbortSignal.timeout(15000),
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: XLAYER_ML_DSA, data: `0x${bytesToHex(pub)}${bytesToHex(sig)}${bytesToHex(message)}` }, 'latest'] }),
     });
-    const { result } = await res.json();
+    const { result, error } = await res.json();
+    if (!res.ok || error || typeof result !== 'string') return null;
     if (/^0x0{63}1$/.test(result)) return true;
     if (/^0x0{64}$/.test(result)) return false;
     return null;
@@ -327,16 +328,19 @@
     const row = el('li'), box = el('div'), b = el('button', 'more-btn', 'Ask X Layer too');
     b.type = 'button'; b.style.marginTop = '4px';
     row.append(el('span', 'm wait', '?'), box);
-    box.append(b, el('p', 'muted', "X Layer, OKX's blockchain, can check this signature as well. Pressing the button sends the signature to its public node, which then sees your IP address, as any website does."));
+    box.append(b, el('p', 'muted', "X Layer, OKX's blockchain, can check this signature as well. Pressing the button sends the signature, its public key and the signed text to its public node, which then sees your IP address, as any website does."));
     b.addEventListener('click', async () => {
       row.remove();
       const s6 = step('Asking X Layer to check the same signature…');
+      // The pressed button is gone: the keyboard goes on from the new row, and a screen reader hears its answer.
+      const li = steps.lastElementChild;
+      li.tabIndex = -1; li.lastElementChild.setAttribute('role', 'status'); li.focus({ preventScroll: true });
       let ok = null;
       try { ok = await askXLayer(pub, sig, message); } catch { /* no answer: no verdict */ }
       s6.done(ok, ok ? 'X Layer accepts it too: its built-in ML-DSA-65 check says the signature over this root is valid. Nothing was written to X Layer.'
         : ok === false ? 'X Layer does not accept this signature, although your browser did. The two should agree: don\'t rely on it until they do.'
           : 'X Layer gave no usable answer right now. That says nothing about the signature: your browser\'s own check above stands.');
-    });
+    }, { once: true });
     steps.append(row);
   }
 
