@@ -305,6 +305,41 @@
     return mlDsa;
   }
   const b64uToBytes = (s) => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(s).length + 3) % 4)), (c) => c.charCodeAt(0));
+  // ---- A second opinion: X Layer checks the same signature ----------------------------------------------------------
+  // X Layer (OKX's chain, id 196) has a contract built into its nodes that verifies ML-DSA-65: input public key (1952
+  // bytes) || signature (3309) || message, output one 32-byte word, 1 or 0. eth_call only reads: nothing is sent to the
+  // chain, paid or stored. It shows the visitor's IP address to that node, so it runs only when they press the button.
+  // No answer is no verdict: the browser's own check above stands on its own.
+  const XLAYER_RPC = 'https://rpc.xlayer.tech';
+  const XLAYER_ML_DSA = '0x786c617965720000000000000000000000000100';
+  async function askXLayer(pub, sig, message) {
+    const res = await fetch(XLAYER_RPC, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, referrerPolicy: 'no-referrer', credentials: 'omit', signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: XLAYER_ML_DSA, data: `0x${bytesToHex(pub)}${bytesToHex(sig)}${bytesToHex(message)}` }, 'latest'] }),
+    });
+    const { result } = await res.json();
+    if (/^0x0{63}1$/.test(result)) return true;
+    if (/^0x0{64}$/.test(result)) return false;
+    return null;
+  }
+  function offerXLayer(pub, sig, message) {
+    // The last row of the steps: the answer takes the button's place.
+    const row = el('li'), box = el('div'), b = el('button', 'more-btn', 'Ask X Layer too');
+    b.type = 'button'; b.style.marginTop = '4px';
+    row.append(el('span', 'm wait', '?'), box);
+    box.append(b, el('p', 'muted', "X Layer, OKX's blockchain, can check this signature as well. Pressing the button sends the signature to its public node, which then sees your IP address, as any website does."));
+    b.addEventListener('click', async () => {
+      row.remove();
+      const s6 = step('Asking X Layer to check the same signature…');
+      let ok = null;
+      try { ok = await askXLayer(pub, sig, message); } catch { /* no answer: no verdict */ }
+      s6.done(ok, ok ? 'X Layer accepts it too: its built-in ML-DSA-65 check says the signature over this root is valid. Nothing was written to X Layer.'
+        : ok === false ? 'X Layer does not accept this signature, although your browser did. The two should agree: don\'t rely on it until they do.'
+          : 'X Layer gave no usable answer right now. That says nothing about the signature: your browser\'s own check above stands.');
+    });
+    steps.append(row);
+  }
+
   async function checkPq(day, onChain) {
     const s5 = step('Checking the post-quantum cosignature (ML-DSA-65, NIST FIPS 204), in your browser…');
     try {
@@ -316,7 +351,8 @@
       const pub = b64uToBytes(env.publicKeyBase64Url), sig = b64uToBytes(env.signatureBase64Url);
       if (bytesToHex(await sha256(pub)) !== PQ_ANCHOR_KEY_ID) { s5.done(false, "Signed by a key that is not Fizzl's anchor key: don't rely on it."); return; }
       const lib = await loadMlDsa();
-      const ok = lib.verify(sig, new TextEncoder().encode(PQ_PREFIX + onChain.root), pub);
+      const message = new TextEncoder().encode(PQ_PREFIX + onChain.root);
+      const ok = lib.verify(sig, message, pub);
       if (!ok) { s5.done(false, 'The ML-DSA-65 signature does not verify over the root on chain.'); return; }
       const keyNote = `Fizzl's anchor key ${PQ_ANCHOR_KEY_ID.slice(0, 8)}…`;
       if (onChain.pq) {
@@ -324,8 +360,10 @@
         s5.done(binds, binds
           ? `The ML-DSA-65 signature over this root verifies with ${keyNote}, and the line on chain commits to exactly this signature.`
           : 'The signature verifies, but the line on chain commits to a different signature.');
+        if (binds) offerXLayer(pub, sig, message);
       } else {
         s5.done(true, `The ML-DSA-65 signature over this root verifies with ${keyNote}. (This day's line on chain predates the on-chain commitment to the signature.)`);
+        offerXLayer(pub, sig, message);
       }
     } catch (err) {
       s5.done(false, `Could not check the post-quantum cosignature: ${err.message}.`);
