@@ -138,6 +138,10 @@
       <summary>The same line on Algorand, signed with a post-quantum key</summary>
       <p>Since 19 Dec 2026 the day's line also goes, byte for byte, into the note of a transaction on Algorand mainnet. The sending account is a native Falcon-1024 account: its only key is post-quantum, with no Ed25519 key at all, and Algorand itself checks the Falcon signature. <a href="https://lora.algokit.io/mainnet/account/2U3EALOHKQR4EYSTCP2LV35LPCM2ETYPPXJWXLONICXSEZJC3BCMNJ6P4Y" rel="noopener">The anchor account on Lora</a> lists them all, among its other transactions; <a href="https://lora.algokit.io/mainnet/transaction/WNZ6SLLSAEHPBZJTM6N6WGTKLRTL4TKPR7T5QPWOOJOYUJIQEXCQ" rel="noopener">the first one</a> carries the 19 Dec line (133,830 records).</p>
     </details>
+    <details class="fold" id="xlayer-h" style="margin-top:-1px">
+      <summary>The day's ML-DSA-65 signature, checked by X Layer</summary>
+      <p>Since 23 Dec 2026 X Layer, OKX's blockchain, can check ML-DSA-65 signatures itself. The check above can ask it for a second opinion on the day's signature, with a free call that only reads: nothing is stored on X Layer, the record stays on Concordium. To do it yourself: <code>eth_call</code> on X Layer (chain 196) to <code>0x786c617965720000000000000000000000000100</code>, with the public key (1,952 bytes), the signature (3,309 bytes) and the text <code>agent-os-pq-attestation-v1:&lt;root&gt;</code> one after another, in hex. The answer is 1 for valid and 0 for not valid. x402 Doctor gives the key and the signature of a day, in base64url: <a href="https://x402-doctor.fizzl.eu/api/v1/anchor-pq?day=2026-12-29">those of 29 December</a>. Which services your browser asks on this page is in the <a href="/privacy/#5-who-helps-us-processors-and-services">privacy statement</a>.</p>
+    </details>
   </section>
 
   <section id="exam" class="rv">
@@ -217,7 +221,7 @@
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
 <script src="ccd-motion.js?v=32"></script>
-<script src="ccd-live.js?v=31"></script>
+<script src="ccd-live.js?v=32"></script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
 </body>
