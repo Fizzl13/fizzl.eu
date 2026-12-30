@@ -78,6 +78,7 @@
   };
 
   // ---- The anchors: the live strip in the hero, the counter, and the table ----------------------------------------
+  let anchorRows = []; // the lines read from Concordium, newest first: the XRP Ledger's line is held against them
   async function loadAnchors() {
     const tbody = $('anchors');
     try {
@@ -94,6 +95,7 @@
         rows.push({ ...a, tx: t.transactionHash, height: t.blockHeight, time: typeof t.blockTime === 'number' ? new Date(t.blockTime * 1000).toISOString() : null });
       }
       if (!rows.length) throw new Error('none');
+      anchorRows = rows;
       const top = rows[0];
       const live = $('live');
       if (live) {
@@ -475,6 +477,54 @@
       for (const o of document.querySelectorAll('#v-chips button')) o.classList.toggle('active', o === b);
       $('v-url').value = b.dataset.url;
       verify(b.dataset.url);
+    });
+  }
+
+  // ---- The same line on the XRP Ledger -----------------------------------------------------------------------------
+  // The anchor account's newest transaction whose memo (type "fizzl/fzti") holds a line, read from a public server and
+  // held against the line Concordium has for that day, letter by letter. The server sees the visitor's IP address, so it
+  // is asked only when they press the button. No answer is no verdict.
+  const XRPL_RPC = 'https://xrplcluster.com';
+  const XRPL_ACCOUNT = 'rwgo2hdRXMbd8aXBimpcFVUzQ1nn15J8y5';
+  const XRPL_MEMO = '66697A7A6C2F667A7469'; // "fizzl/fzti"
+  async function newestXrplLine() {
+    const res = await fetch(XRPL_RPC, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, referrerPolicy: 'no-referrer', credentials: 'omit', signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ method: 'account_tx', params: [{ account: XRPL_ACCOUNT, limit: 200, api_version: 2 }] }),
+    });
+    const { result } = await res.json();
+    if (!res.ok || !result || !Array.isArray(result.transactions)) return null;
+    for (const t of result.transactions) {
+      const tx = t.tx_json || {};
+      // Anyone can send this account a transaction with a memo: only what the account itself sent, and only once final.
+      if (t.validated !== true || tx.Account !== XRPL_ACCOUNT || !t.meta || t.meta.TransactionResult !== 'tesSUCCESS' || !/^[0-9A-F]{64}$/.test(t.hash)) continue;
+      for (const { Memo: m } of tx.Memos || []) {
+        if (!m || m.MemoType !== XRPL_MEMO || !/^([0-9A-F]{2})+$/.test(m.MemoData || '')) continue;
+        let text, line;
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(hexToBytes(m.MemoData)); line = JSON.parse(text); } catch { continue; }
+        if (line && /^\d{4}-\d{2}-\d{2}$/.test(line.day)) return { text, day: line.day, hash: t.hash, ledger: t.ledger_index };
+      }
+    }
+    return null;
+  }
+  const xrplGo = $('xrpl-go');
+  if (xrplGo) {
+    $('xrpl-ask').hidden = false;
+    xrplGo.addEventListener('click', async () => {
+      const said = $('xrpl-out');
+      xrplGo.disabled = true;
+      said.textContent = 'Reading the XRP Ledger…';
+      let x = null;
+      try { x = await newestXrplLine(); } catch { /* no answer: no verdict */ }
+      if (x && !anchorRows.length) await loadAnchors();
+      const c = x && anchorRows.find((r) => r.day === x.day);
+      said.textContent = !x ? 'The XRP Ledger server gave no usable answer right now. That says nothing about the line: try again later.'
+        : !c ? `The line of ${x.day} is on the XRP Ledger, in ledger ${n(x.ledger)}. Concordium's line of that day could not be read just now, so they are not compared. `
+          : c.text === x.text ? `✓ The same line. The memo in ledger ${n(x.ledger)} and Concordium's line of ${x.day} (${n(c.count)} records) are equal, letter for letter. `
+            : `✗ Not the same line. The memo in ledger ${n(x.ledger)} differs from what Concordium has for ${x.day}. Don't rely on either until I have explained it. `;
+      if (x) { const a = el('a', '', 'See the transaction ↗'); Object.assign(a, { href: `https://livenet.xrpl.org/transactions/${x.hash}`, target: '_blank', rel: 'noopener' }); said.append(a); }
+      xrplGo.disabled = false;
+      xrplGo.focus({ preventScroll: true });
     });
   }
 
