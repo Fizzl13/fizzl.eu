@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/logo-512.png">
 <link rel="stylesheet" href="../style.css?v=30">
 <link rel="stylesheet" href="../page.css?v=1">
-<link rel="stylesheet" href="ccd.css?v=31">
+<link rel="stylesheet" href="ccd.css?v=32">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "name": "Trusted payments for AI agents on Concordium", "url": "https://fizzl.eu/concordium/", "description": "Check the seller's Verified by Concordium badge before an AI agent pays, pay without holding CCD for the fee, and check any x402 seller's daily record against the root registered on Concordium mainnet.", "image": "https://fizzl.eu/media/og-concordium.jpg?v=1", "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/"}}
 </script>
@@ -138,6 +138,14 @@
       <summary>The same line on Algorand, signed with a post-quantum key</summary>
       <p>Since 19 Dec 2026 the day's line also goes, byte for byte, into the note of a transaction on Algorand mainnet. The sending account is a native Falcon-1024 account: its only key is post-quantum, with no Ed25519 key at all, and Algorand itself checks the Falcon signature. <a href="https://lora.algokit.io/mainnet/account/2U3EALOHKQR4EYSTCP2LV35LPCM2ETYPPXJWXLONICXSEZJC3BCMNJ6P4Y" rel="noopener">The anchor account on Lora</a> lists them all, among its other transactions; <a href="https://lora.algokit.io/mainnet/transaction/WNZ6SLLSAEHPBZJTM6N6WGTKLRTL4TKPR7T5QPWOOJOYUJIQEXCQ" rel="noopener">the first one</a> carries the 19 Dec line (133,830 records).</p>
     </details>
+    <details class="fold" id="xrpl-h" style="margin-top:-1px">
+      <summary>The same line on the XRP Ledger, in the memo of a transaction</summary>
+      <p>The day's line is also written, byte for byte, in the memo of a transaction on XRP Ledger mainnet. <a href="https://livenet.xrpl.org/transactions/EDA6E0A46FA5F6A4D74A3DF87003FDA6359547C33D928148D32D8885A5AC511D" rel="noopener">The first one</a> is of 30 Dec 2026 (141,843 records). It is an AccountSet that changes nothing on the account, sent by <a href="https://livenet.xrpl.org/accounts/rwgo2hdRXMbd8aXBimpcFVUzQ1nn15J8y5" rel="noopener">the anchor account</a>, and costs 0.00001 XRP. The transaction itself is signed with Ed25519; the post-quantum part is <code>pq</code> in the line, the fingerprint of the day's ML-DSA-65 signature.</p>
+      <div class="ask" id="xrpl-ask" hidden>
+        <button type="button" class="more-btn" id="xrpl-go">Read the newest line from the XRP Ledger</button>
+        <p class="muted" id="xrpl-out" role="status">Pressing the button asks a public XRP Ledger server (xrplcluster.com), which then sees your IP address, as any website does.</p>
+      </div>
+    </details>
     <details class="fold" id="xlayer-h" style="margin-top:-1px">
       <summary>The day's ML-DSA-65 signature, checked by X Layer</summary>
       <p>Since 23 Dec 2026 X Layer, OKX's blockchain, can check ML-DSA-65 signatures itself. The check above can ask it for a second opinion on the day's signature, with a free call that only reads: nothing is stored on X Layer, the record stays on Concordium. To do it yourself: <code>eth_call</code> on X Layer (chain 196) to <code>0x786c617965720000000000000000000000000100</code>, with the public key (1,952 bytes), the signature (3,309 bytes) and the text <code>agent-os-pq-attestation-v1:&lt;root&gt;</code> one after another, in hex. The answer is 1 for valid and 0 for not valid. x402 Doctor gives the key and the signature of a day, in base64url: <a href="https://x402-doctor.fizzl.eu/api/v1/anchor-pq?day=2026-12-29">those of 29 December</a>. Which services your browser asks on this page is in the <a href="/privacy/#5-who-helps-us-processors-and-services">privacy statement</a>.</p>
@@ -221,7 +229,7 @@
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
 <script src="ccd-motion.js?v=32"></script>
-<script src="ccd-live.js?v=32"></script>
+<script src="ccd-live.js?v=33"></script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
 </body>
