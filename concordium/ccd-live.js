@@ -64,7 +64,7 @@
     return new Uint8Array(await crypto.subtle.digest('SHA-256', all));
   }
   async function getJson(url) {
-    const res = await fetch(url, { headers: { accept: 'application/json' } });
+    const res = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(20000) }); // a server that never answers must not keep a button waiting
     let body = null;
     try { body = await res.json(); } catch { /* not JSON */ }
     return { status: res.status, ok: res.ok, body };
@@ -78,9 +78,10 @@
   };
 
   // ---- The anchors: the live strip in the hero, the counter, and the table ----------------------------------------
-  let anchorRows = []; // the lines read from Concordium, newest first: the XRP Ledger's line is held against them
+  let anchorRows = [], anchorsRead = false; // the lines read from Concordium, newest first: the XRP Ledger's line is held against them
   async function loadAnchors() {
     const tbody = $('anchors');
+    anchorsRead = false;
     try {
       const { ok, body } = await getJson(`${PROXY}/v1/accTransactions/${ACCOUNT}?order=d&limit=1000`);
       if (!ok) throw new Error('wallet proxy');
@@ -96,6 +97,7 @@
       }
       if (!rows.length) throw new Error('none');
       anchorRows = rows;
+      anchorsRead = true;
       const top = rows[0];
       const live = $('live');
       if (live) {
@@ -119,7 +121,7 @@
         const SHOWN = 3, more = $('anchors-more');
         for (const [i, r] of rows.entries()) {
           const tr = el('tr');
-          if (i >= SHOWN) { tr.className = 'more'; tr.hidden = true; }
+          if (i >= SHOWN) { tr.className = 'more'; tr.hidden = !more || more.getAttribute('aria-expanded') !== 'true'; }
           tr.append(el('td', '', r.day), el('td', 'n', n(r.count)));
           const root = el('td'); root.append(el('code', '', short(r.root)));
           const tx = el('td'); const a = el('a', '', `${r.tx.slice(0, 10)}… ↗`); Object.assign(a, { href: explorer(r.tx), target: '_blank', rel: 'noopener' }); tx.append(a);
@@ -139,7 +141,7 @@
         }
       }
     } catch {
-      if (tbody) { tbody.textContent = ''; const tr = el('tr'); const td = el('td', 'wait', 'Concordium\'s wallet proxy could not be reached; try again later.'); td.colSpan = 4; tr.append(td); tbody.append(tr); }
+      if (tbody && !anchorRows.length) { tbody.textContent = ''; const tr = el('tr'); const td = el('td', 'wait', 'Concordium\'s wallet proxy could not be reached; try again later.'); td.colSpan = 4; tr.append(td); tbody.append(tr); }
     }
   }
 
@@ -516,15 +518,17 @@
       said.textContent = 'Reading the XRP Ledger…';
       let x = null;
       try { x = await newestXrplLine(); } catch { /* no answer: no verdict */ }
-      if (x && !anchorRows.length) await loadAnchors();
-      const c = x && anchorRows.find((r) => r.day === x.day);
+      let c = x && anchorRows.find((r) => r.day === x.day);
+      // Not read yet, or this page was opened before that day's line: ask Concordium once more.
+      if (x && !c) { await loadAnchors(); c = anchorRows.find((r) => r.day === x.day); }
       said.textContent = !x ? 'The XRP Ledger server gave no usable answer right now. That says nothing about the line: try again later.'
-        : !c ? `The line of ${x.day} is on the XRP Ledger, in ledger ${n(x.ledger)}. Concordium's line of that day could not be read just now, so they are not compared. `
+        : !c ? `The line of ${x.day} is on the XRP Ledger, in ledger ${n(x.ledger)}. ${anchorsRead ? 'Concordium has no line of that day yet' : "Concordium's line of that day could not be read just now"}, so they are not compared. `
           : c.text === x.text ? `✓ The same line. The memo in ledger ${n(x.ledger)} and Concordium's line of ${x.day} (${n(c.count)} records) are equal, letter for letter. `
             : `✗ Not the same line. The memo in ledger ${n(x.ledger)} differs from what Concordium has for ${x.day}. Don't rely on either until I have explained it. `;
       if (x) { const a = el('a', '', 'See the transaction ↗'); Object.assign(a, { href: `https://livenet.xrpl.org/transactions/${x.hash}`, target: '_blank', rel: 'noopener' }); said.append(a); }
       xrplGo.disabled = false;
-      xrplGo.focus({ preventScroll: true });
+      // The pressed button was switched off meanwhile: give the keyboard its place back, unless the visitor moved on.
+      if (document.activeElement === document.body) xrplGo.focus({ preventScroll: true });
     });
   }
 
