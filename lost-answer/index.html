@@ -117,7 +117,10 @@
         <li data-go="shop agent" data-b="answer" data-put="agent:answer">The answer that was made for it comes along.</li>
       </ol>
       <div class="end">
-        <div class="reply no"><b>402, with the reason and nothing to sign</b></div>
+        <div class="reply no"><b>409 Conflict, Retry-After: 10</b><pre>{
+  &quot;code&quot;: &quot;payment_unknown&quot;,
+  &quot;reason&quot;: &quot;settlement_unclear&quot;
+}</pre></div>
         <div class="reply no"><b>then 409 Conflict, Retry-After: 30</b><pre>{
   &quot;code&quot;: &quot;payment_open&quot;,
   &quot;reason&quot;: &quot;still_valid&quot;
@@ -218,7 +221,8 @@ const answer = await buy().catch((e) =&gt; { if (!takesIds) throw e; return buy(
     <details><summary>How long is a purchase remembered?</summary><p>An answer for a day, unless it is too large to keep. The key of a credit pack isn’t kept either. The id and the used payment for a week. After that week the id is free, and the same request with a new payment is a new purchase.</p></details>
     <details><summary>Do I get my money back when an answer is wrong?</summary><p>No. This is about getting the answer that you paid for, not about what is in it. Fizzl Buy and Fizzl Pay don’t charge when the seller delivers nothing; CCD that your wallet sent before that is sent back. Did a payment go through without an answer? Write to me with its transaction.</p></details>
     <details><summary>On which networks?</summary><p>One payment for one answer holds on all of them. Asking the chain how a lost payment ended works on Base and the other EVM networks. Elsewhere your agent hears that it can’t be read, and looks in its own wallet. A Concordium payment that your wallet has already sent gets a plain 402 until it is final: repeat it, and sign nothing new. Still a 402 after three minutes? Stop, look it up on the chain, and write to me with the transaction.</p></details>
-    <details><summary>Who can read a kept answer?</summary><p>It is stored encrypted, with a key made from your payment id, and the id itself isn’t stored. Whoever knows the id can ask for the answer, so use a random one.</p></details>
+    <details><summary>Who can read a kept answer?</summary><p>It is stored encrypted, with a key made from your payment id, and the id itself isn’t stored. Whoever knows the id can ask for the answer, so use a random one. Without an id the key is made from your payment and the whole request, and whoever has both can ask for that answer.</p></details>
+    <details><summary>And without a payment id?</summary><p>One case works then too: your payment was sent, and nobody could say whether it went through. You get a 409 <code>payment_unknown</code> with a <code>Retry-After</code>. Send the same request with the same payment again, and sign nothing new. On Base and the other EVM networks I look at the chain: if your payment landed, you get the answer that was made for it, for a day. On the other networks I can't look: the payment is sent once more, and you get your answer when it settles; if it doesn't, look it up in your wallet before you sign a new one. If only your connection broke off after the payment settled, there is no way back without an id.</p></details>
     <details><summary>Where are the exact rules?</summary><p>In the <a href="https://github.com/Fizzl13/x402-doctor#readme" target="_blank" rel="noopener">README of x402 Doctor</a>, with every code and header. The same cases are being discussed for the standard itself in <a href="https://github.com/x402-foundation/x402/issues/4774" target="_blank" rel="noopener">x402 issue 4774</a>.</p></details>
   </div>
 </section>
