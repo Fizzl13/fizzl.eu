@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://x402-doctor.fizzl.eu" crossorigin>
 <link rel="stylesheet" href="style.css?v=30">
-<link rel="stylesheet" href="home.css?v=33">
+<link rel="stylesheet" href="home.css?v=34">
 <!-- Google Analytics only after the visitor says yes (consent.js) -->
 <script src="/consent.js" defer></script>
 </head>
@@ -243,9 +243,32 @@
     </div>
   </div>
 </section>
+<section id="rob">
+  <h2>Can you rob it?</h2>
+  <p class="intro">An agent's key can leak. That alone should not be enough to empty its wallet. So two of my agents have their secret key on the page, for anyone to try.</p>
+  <div class="robs">
+    <div class="robcard">
+      <a class="rob-pic rob-thief" href="https://x402-doctor.fizzl.eu/rob" tabindex="-1" aria-hidden="true"><img src="media/rob-thief.webp?v=1" width="560" height="560" alt="" loading="lazy" decoding="async"></a>
+      <div>
+        <h3>Rob my agent</h3>
+        <p>A program on Solana checks every payment this agent makes. It may pay only sellers on my list, up to its limits. Take its key and try to get the money out.</p>
+        <p class="rob-score" data-rob hidden><strong data-rob-refused></strong> <span>failed attempts on chain, mine included</span></p>
+        <p class="rob-go"><a class="btn primary" href="https://x402-doctor.fizzl.eu/rob">Take the key →</a><small>Test money, free</small></p>
+      </div>
+    </div>
+    <div class="robcard">
+      <a class="rob-pic" href="https://x402-doctor.fizzl.eu/vault" tabindex="-1" aria-hidden="true"><img src="media/vault-canal.webp?v=1" width="1000" height="639" alt="" loading="lazy" decoding="async"></a>
+      <div>
+        <h3>A post-quantum vault for your agent</h3>
+        <p>Your money and your rules are under an ML-DSA-65 key, and X Layer checks that signature itself. Your agent's own key can only pay tested sellers, up to your limits.</p>
+        <p class="rob-go"><a class="btn primary" href="https://x402-doctor.fizzl.eu/vault">See the vault →</a><small>Live on X Layer, not audited yet</small></p>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="trust-live">
   <h2>Which paid APIs work today?</h2>
-  <p class="intro">Every day x402 Doctor calls every paid x402 endpoint it can find, the way a paying agent would. Agents use the result before they pay. This is the latest scan.</p>
+  <p class="intro">Every day x402 Doctor calls the paid x402 endpoints it can find, the way a paying agent would. Very large sellers take it a few days. Agents use the result before they pay. This is the latest scan.</p>
   <div class="tlv-stats">
     <div><strong data-stat="endpoints">0</strong><small>endpoints in the index</small></div>
     <div><strong data-stat="scanned">0</strong><small>checked in the latest scan</small></div>
@@ -287,13 +310,13 @@
   <h2>What I found out</h2>
   <p class="intro">I test what agents do with money, and write down what happened.</p>
   <ul class="reads">
+    <li><a href="https://fizzl.eu/research/x402-payout-address-changes-january-2027/"><b>Seven weeks, 6,189 sellers: 97% still get paid at the same address</b><span>170 changed it, 6 give a new one almost every day. So let your agent remember the address, and ask before it signs for another one.</span></a></li>
     <li><a href="https://fizzl.eu/research/ai-agents-x402-exam-november-2026/"><b>Same AI model, same wallet test: 65 on its own, 96 when code decides the payment</b><span>Claude Haiku 5.5, Grok 4.7 and GPT-6 Luna against honest and cheating sellers. None passed on its own; the costliest mistake was paying twice.</span></a></li>
     <li><a href="https://fizzl.eu/research/open-models-x402-exam-november-2026/"><b>Open AI models with a wallet: every one paid an instruction hidden in an API answer</b><span>Qwen3 235B, DeepSeek V4 Pro and Llama 3.3 70B scored 30 to 59 on their own, and were all admitted when code decided the payment.</span></a></li>
     <li><a href="https://fizzl.eu/research/concordium-badge-claim-december-2026/"><b>A Concordium badge on a card is a claim</b><span>12 of 29 badges would have fooled a buyer who only read the card.</span></a></li>
     <li><a href="https://fizzl.eu/research/agent-loops-that-pay-november-2026/"><b>217 AI agent loops on GitHub, no budget file in any of them</b><span>Runaway loops are counted in tokens. Give the loop a wallet and they are counted in payments.</span></a></li>
-    <li><a href="https://fizzl.eu/guides/accept-usdc-near-x402/"><b>Guide: accept USDC on NEAR with x402</b><span>Working code for sellers, and a facilitator that pays the gas.</span></a></li>
   </ul>
-  <p class="fine after"><a href="https://fizzl.eu/research/">All 38 articles and guides, with search →</a><a href="https://fizzl.eu/concordium/">Checked payments on Concordium →</a></p>
+  <p class="fine after"><a href="https://fizzl.eu/research/">All articles and guides, with search →</a><a href="https://fizzl.eu/concordium/">Checked payments on Concordium →</a></p>
 </section>
 <section id="more" aria-label="For regular users">
   <div class="extras">
@@ -318,7 +341,7 @@
 </section>
 <section id="about">
   <div class="about">
-    <div><h2>Built by Frits</h2><p>I build Fizzl with Claude and Claude Code, after years in customer success: listen first, then fix the real problem. Every tool does one thing well and explains what it found; the model explains, but never decides on its own.</p><div class="actions"><a class="btn secondary" href="https://cv.fizzl.eu/">Read my CV</a><a class="btn secondary" href="https://projects.fizzl.eu/">All projects</a></div></div>
+    <div><h2>Built by Frits</h2><p>I build Fizzl with Claude and Claude Code, after years in customer success: listen first, then fix the real problem. Every tool does one thing, and shows how it got to its answer.</p><div class="actions"><a class="btn secondary" href="https://cv.fizzl.eu/">Read my CV</a><a class="btn secondary" href="https://projects.fizzl.eu/">All projects</a></div></div>
     <div id="projects"><h3>Before Fizzl</h3><p>AI workflows around customer service, back as demos in your browser, each in a world of its own.</p>
       <ul class="reads">
         <li><a href="https://projects.fizzl.eu/digital-twin/"><b>AI Digital Twin</b><span>An answering machine with my CV on tape: it answers questions about my work and names its source.</span></a></li>
@@ -342,13 +365,14 @@
 <script src="script.js?v=30"></script>
 <script src="globe.js?v=20261226" data-three="vendor/three.min.js" defer></script>
 <script src="logo3d.js?v=20261226" data-three="vendor/three.min.js" defer></script>
-<script src="lang.js?v=30"></script>
+<script src="lang.js?v=31"></script>
 <script src="menu.js?v=30"></script>
 <script src="/swarm-tab.js?v=1" defer></script>
 <script src="tools.js?v=30"></script>
 <script src="agent-pays.js?v=30"></script>
 <script src="injection-playground.js?v=31"></script>
-<script src="trust-live.js?v=30"></script>
+<script src="trust-live.js?v=31"></script>
+<script src="rob-live.js?v=1" defer></script>
 <script src="interactive.js?v=31"></script>
 <!-- Anonymous visit counter: no cookies, no IP address, Do Not Track respected (https://wallet.fizzl.eu/privacy#website) -->
 <script defer src="https://wallet.fizzl.eu/s.js"></script>

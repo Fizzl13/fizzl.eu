@@ -22,17 +22,22 @@
     const start = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - start) / 1200);
-      node.textContent = fmt(Math.round(to * (1 - (1 - p) ** 3))) + suffix;
+      node.textContent = fmt(p < 1 ? Math.round(to * (1 - (1 - p) ** 3)) : to) + suffix;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
 
+  const onNet = (s) => net < 0 || (data.sellers[s][5] & (1 << net)) !== 0;
+  // The map carries at most 1,000 endpoints of one seller, as a sample. The true counts of those sellers are beside it (seller_days).
+  const exact = () => new Map(data.seller_days || []);
+
   // Per day: go, caution, no-go, unreachable, counted over the endpoints of sellers that accept the network.
   function daily() {
-    const days = data.days.map(() => ({ g: 0, c: 0, n: 0, x: 0 }));
+    const days = data.days.map(() => ({ g: 0, c: 0, n: 0, x: 0 })), whole = exact();
+    for (const [s, counts] of whole) if (onNet(s)) counts.forEach(([g, c, n, x], i) => { const d = days[i]; d.g += g; d.c += c; d.n += n; d.x += x; });
     for (const e of data.endpoints) {
-      if (net >= 0 && !(data.sellers[e[0]][5] & (1 << net))) continue;
+      if (whole.has(e[0]) || !onNet(e[0])) continue;
       const h = e[1];
       for (let i = 0; i < h.length; i++) { const k = h[i]; if (k !== '-') days[i][k]++; }
     }
@@ -51,17 +56,20 @@
       const map = (prev === 'n' || prev === 'x') && (now === 'g' || now === 'c') ? fixed : (prev === 'g' || prev === 'c') && (now === 'n' || now === 'x') ? broke : null;
       if (map) map.set(e[0], (map.get(e[0]) || 0) + 1);
     }
-    const list = (map, up) => [...map].map(([s, n]) => ({ site: data.sellers[s][0], n, up }));
+    // Of a sampled seller the change is an estimate: as large a share of all its endpoints.
+    const whole = exact(), sampled = new Map();
+    for (const e of data.endpoints) if (whole.has(e[0])) sampled.set(e[0], (sampled.get(e[0]) || 0) + 1);
+    const list = (map, up) => [...map].map(([s, n]) => ({ site: data.sellers[s][0], n: sampled.has(s) ? Math.round((n * data.sellers[s][2]) / sampled.get(s)) : n, about: sampled.has(s), up }));
     return [...list(fixed, true), ...list(broke, false)].sort((a, b) => b.n - a.n).slice(0, 24);
   }
 
   function renderStats() {
     const days = daily(), today = days[days.length - 1];
     const scanned = today.g + today.c + today.n + today.x;
-    const sellers = net < 0 ? data.sellers.length : data.sellers.filter((s) => s[5] & (1 << net)).length;
-    countUp($('[data-stat="endpoints"]'), data.endpoints.length);
+    const sellers = data.sellers.filter((_, i) => onNet(i));
+    countUp($('[data-stat="endpoints"]'), sellers.reduce((sum, s) => sum + s[2], 0));
     countUp($('[data-stat="payable"]'), scanned ? Math.round(((today.g + today.c) / scanned) * 1000) / 10 : 0, '%');
-    countUp($('[data-stat="sellers"]'), sellers);
+    countUp($('[data-stat="sellers"]'), sellers.length);
     countUp($('[data-stat="scanned"]'), scanned);
   }
 
@@ -71,7 +79,7 @@
     if (!items.length) { track.replaceChildren(el('span', 'tlv-item', t('No changes since the previous scan.', 'Geen veranderingen sinds de vorige scan.'))); return; }
     const make = () => items.map((c) => {
       const s = el('span', `tlv-item ${c.up ? 'tlv-up' : 'tlv-down'}`);
-      s.append(el('b', '', c.up ? '▲' : '▼'), el('span', '', c.site), el('em', '', c.up ? t(`${fmt(c.n)} payable again`, `${fmt(c.n)} weer betaalbaar`) : t(`${fmt(c.n)} stopped answering`, `${fmt(c.n)} gestopt met antwoorden`)));
+      s.append(el('b', '', c.up ? '▲' : '▼'), el('span', '', c.site), el('em', '', `${c.about ? t('about ', 'ongeveer ') : ''}${c.up ? t(`${fmt(c.n)} payable again`, `${fmt(c.n)} weer betaalbaar`) : t(`${fmt(c.n)} stopped answering`, `${fmt(c.n)} gestopt met antwoorden`)}`));
       return s;
     });
     track.replaceChildren(...make(), ...make()); // twice, for a seamless loop
@@ -131,7 +139,9 @@
     const s = data.sellers[idx];
     const strip = el('div', 'tlv-strip');
     const perDay = data.days.map(() => ({ ok: 0, all: 0 }));
-    for (const e of data.endpoints) if (e[0] === idx) for (let i = 0; i < e[1].length; i++) { const k = e[1][i]; if (k !== '-') { perDay[i].all++; if (k === 'g' || k === 'c') perDay[i].ok++; } }
+    const whole = exact().get(idx);
+    if (whole) whole.forEach(([g, c, n, x], i) => { perDay[i].ok = g + c; perDay[i].all = g + c + n + x; });
+    else for (const e of data.endpoints) if (e[0] === idx) for (let i = 0; i < e[1].length; i++) { const k = e[1][i]; if (k !== '-') { perDay[i].all++; if (k === 'g' || k === 'c') perDay[i].ok++; } }
     perDay.forEach((d, i) => {
       const cell = el('i', d.all === 0 ? 'tlv-none' : d.ok === d.all ? 'tlv-all' : d.ok === 0 ? 'tlv-zero' : 'tlv-some');
       cell.title = `${data.days[i]}: ${d.all ? `${d.ok}/${d.all} ${t('payable', 'betaalbaar')}` : t('not scanned', 'niet gescand')}`;

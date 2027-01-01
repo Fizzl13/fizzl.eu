@@ -89,6 +89,10 @@
 .home .tl-city{margin:18px 0 0}.home .tl-city-media{aspect-ratio:21/9;object-fit:cover;object-position:50% 62%;border-radius:0;border:0}.home .tl-city-link{border-radius:24px;border:1px solid rgba(97,245,195,.2)}
 .home .tl-city-cta{left:20px;bottom:20px;padding:12px 20px;font-size:16px}
 .home .tl-game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:0 38px;margin-top:34px;border:1px solid rgba(97,245,195,.15);border-radius:24px;background:var(--panel);overflow:hidden}.home .tl-game-pic{display:block;height:100%}.home .tl-game img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover;object-position:62% 50%}.home .tl-game>div{padding:32px 34px 32px 0}.home .tl-game h3{font-size:34px;line-height:1.1}.home .tl-game p{margin-top:12px;color:var(--soft-text);font-size:17px;line-height:1.6}.home .tl-game p:last-child{margin-top:20px}
+/* Two agents whose key is public. */
+.robs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
+.robcard{display:flex;flex-direction:column;border:1px solid rgba(97,245,195,.15);border-radius:24px;background:var(--panel);overflow:hidden}.rob-pic{display:block;height:300px;background:#020708}.rob-pic img{display:block;width:100%;height:100%;object-fit:cover}.rob-thief{background:radial-gradient(90% 90% at 50% 60%,#0d2f2a,#020708 78%)}.rob-thief img{object-fit:contain;padding:14px 0 0}
+.robcard>div{display:flex;flex-direction:column;flex:1;padding:26px 30px 30px}.robcard h3{font-size:30px;line-height:1.1}.robcard p{margin-top:12px;color:var(--soft-text);font-size:17px;line-height:1.6}.rob-score strong{color:var(--mint);font:600 30px/1 "IBM Plex Sans Condensed",Arial,sans-serif;font-variant-numeric:tabular-nums}.robcard .rob-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:auto;padding-top:22px}.rob-go small{color:var(--soft-text);font-size:15px}
 .home .tl-city figcaption{max-width:78ch;margin-top:14px;color:var(--soft-text);font-size:15px;line-height:1.6}
 .home .tlv-stats{margin:34px 0 0;border:0;border-radius:0;background:none;border-top:1px solid var(--line)}.home .tlv-stats div{padding:22px 24px;border-color:rgba(97,245,195,.15)}.home .tlv-stats div:first-child{padding-left:0}
 .home .tlv-stats strong{font-size:38px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.home .tlv-stats small{font-size:15px;letter-spacing:0}
@@ -128,7 +132,9 @@
 .home .tl-panel{grid-template-columns:minmax(0,1fr)}.home .demo-window{max-width:none}
 .home .about{grid-template-columns:1fr}
 }
-@media(max-width:900px){.home .ap-stage{margin-top:28px}}
+@media(max-width:900px){.home .ap-stage{margin-top:28px}
+/* Before the first run a narrow screen shows the six steps only, not six times "waiting" and an empty log. */
+.home .ap-step:not([class*=" is-"]) .ap-detail{display:none}.home .ap-log:has(.ap-log-lines:empty){display:none}}
 @media(max-width:800px){
 .home .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:96px;padding-bottom:28px;min-height:0;background-image:none}
 .home h1{font-size:clamp(40px,11.4vw,64px)}
@@ -147,6 +153,10 @@
 .home .tlv-stats div{padding:18px 14px 18px 0}.home .tlv-stats div:nth-child(even){padding-left:18px}.home .tlv-stats strong{font-size:30px}
 .home .tlv-search{flex-wrap:wrap}.home .tlv-search input{flex-basis:100%}.home .tlv-search .demo-button{width:100%}
 .foot-cols{grid-template-columns:1fr 1fr}
+.robs{grid-template-columns:minmax(0,1fr);gap:16px}.rob-pic{height:170px}.robcard>div{padding:20px 22px 24px}.robcard h3{font-size:27px}
+/* What a tool does stands on its card above, and its page tells the rest; here a narrow screen gets the demo itself. */
+.home .tl-copy .tl-icon,.home .tl-copy h3~p:not(:has(a)){display:none}
+.home section,.home #agent-pays,.home #inj-play,.home #trust-live{padding-top:60px}
 }
 @media(max-width:560px){
 .toolset{grid-template-columns:1fr;gap:12px}
