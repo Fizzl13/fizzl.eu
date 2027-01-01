@@ -144,7 +144,8 @@
   const shortDay = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const longDay = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const FIRST = '2026-12-31'; // older days are on GitHub, where a browser may not fetch them from another site
-  const able = typeof DecompressionStream === 'function' && typeof Worker === 'function' && window.isSecureContext;
+  const able = typeof DecompressionStream === 'function' && typeof Worker === 'function' && typeof AbortSignal.timeout === 'function' && window.isSecureContext;
+  const OLD = 'This browser is too old to unpack the file. The script below does the same count.';
 
   let days = [], run = 0, hand = null, shown = null; // shown: what the picture shows now, to draw it again at another width
 
@@ -219,20 +220,20 @@
     for (let i = 0, s = 7; i < tint.length; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; tint[i] = s >>> 16; }
     draw({ tint, dim: 0.34 });
     cap.textContent = `One dot for each of the ${num(d.count)} records of ${longDay(d.day)}. Not counted yet.`;
+    if (!able) cap.textContent = OLD;
   }
 
   function offer() {
     const all = (window.ccdAnchors || []).filter((a) => a.day >= FIRST);
-    if (!all.length || days.length) return;
+    if (days.length) return;
+    if (!all.length) { if (able) cap.textContent = "Concordium's wallet proxy could not be read, so there is nothing to compare with right now. Reload the page to try again, or use the script below."; return; }
     days = all;
     const today = new Date().toISOString().slice(0, 10);
-    for (const d of days) pick.append(Object.assign(el('option', '', `${shortDay(d.day)} · ${num(d.count)} records`), { value: d.day }));
+    for (const d of days) pick.append(Object.assign(el('option', '', `${shortDay(d.day)} · ${num(d.count)}${innerWidth < 350 ? '' : ' records'}`), { value: d.day }));
     pick.value = (days.find((d) => d.day < today) || days[0]).day; // today's file can still be on its way
     pick.disabled = false;
     go.disabled = !able;
-    if (!able) cap.textContent = "This browser is too old to unpack the file. The script below does the same count.";
     rest();
-    if (!able) cap.textContent = "This browser is too old to unpack the file. The script below does the same count.";
   }
 
   function clear() { roots.hidden = true; roots.textContent = ''; out.textContent = ''; change.hidden = true; }
@@ -245,11 +246,15 @@
   }
 
   function start(message, d) {
-    const mine = ++run, levels = [];
+    const mine = ++run, levels = [], had = [go, change].includes(document.activeElement);
     clear();
     go.disabled = pick.disabled = change.disabled = true;
-    const end = () => { go.disabled = pick.disabled = change.disabled = false; };
-    hand.onerror = () => { if (mine === run) { end(); say(false, 'The count could not start in this browser. The script below does the same.'); } };
+    const end = () => {
+      go.disabled = pick.disabled = change.disabled = false;
+      // A button that is switched off loses the keyboard's place: give it back, to the next thing to press.
+      if (had && (!document.activeElement || document.activeElement === document.body)) (change.hidden ? go : change).focus({ preventScroll: true });
+    };
+    hand.onerror = () => { if (mine === run) { end(); rest(); say(false, 'The count could not start in this browser. The script below does the same.'); } };
     hand.onmessage = async ({ data: m }) => {
       if (mine !== run) return;
       if (m.t === 'down') { cap.textContent = `Downloading the day's file: ${(m.got / 1e6).toFixed(1)}${m.total ? ` of ${(m.total / 1e6).toFixed(1)}` : ''} MB`; return; }
@@ -307,6 +312,7 @@
     cap.textContent = "Asking Hugging Face for the day's file…";
     start({ url: `${FILES}/trust-records-${d.day}.ndjson.gz` }, d);
   });
+  if (!able) cap.textContent = OLD;
   document.addEventListener('ccd-anchors', offer);
-  offer();
+  if (window.ccdAnchors) offer();
 })();

@@ -169,3 +169,4 @@
 .ccd main .roots dd a{color:inherit}
 .cmd{max-width:100%;margin:0 0 18px;padding:16px 18px;overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:#020708;color:#cfe;font:400 15px/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace}
 @media(max-width:700px){#r-map{height:380px}.roots{grid-template-columns:minmax(0,1fr);gap:2px}.roots dd{margin-bottom:10px}}
+@media(max-width:350px){.ccd .recount select.field{padding:0 32px 0 14px;background-position:right 12px center;font-size:15px}}

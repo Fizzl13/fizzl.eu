@@ -98,8 +98,6 @@
       if (!rows.length) throw new Error('none');
       anchorRows = rows;
       anchorsRead = true;
-      window.ccdAnchors = rows; // for recount.js
-      document.dispatchEvent(new Event('ccd-anchors'));
       const top = rows[0];
       const live = $('live');
       if (live) {
@@ -145,6 +143,8 @@
     } catch {
       if (tbody && !anchorRows.length) { tbody.textContent = ''; const tr = el('tr'); const td = el('td', 'wait', 'Concordium\'s wallet proxy could not be reached; try again later.'); td.colSpan = 4; tr.append(td); tbody.append(tr); }
     }
+    window.ccdAnchors = anchorRows; // for recount.js, also when nothing could be read
+    document.dispatchEvent(new Event('ccd-anchors'));
   }
 
   // ---- Concordium's own check of a badge, line by line -------------------------------------------------------------
