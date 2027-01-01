@@ -154,7 +154,7 @@
 .home .tlv-search{flex-wrap:wrap}.home .tlv-search input{flex-basis:100%}.home .tlv-search .demo-button{width:100%}
 .foot-cols{grid-template-columns:1fr 1fr}
 .robs{grid-template-columns:minmax(0,1fr);gap:16px}.rob-pic{height:170px}.robcard>div{padding:20px 22px 24px}.robcard h3{font-size:27px}
-/* What a tool does stands on its card above; here a narrow screen gets the demo itself. */
+/* What a tool does stands on its card above, and its page tells the rest; here a narrow screen gets the demo itself. */
 .home .tl-copy .tl-icon,.home .tl-copy h3~p:not(:has(a)){display:none}
 .home section,.home #agent-pays,.home #inj-play,.home #trust-live{padding-top:60px}
 }

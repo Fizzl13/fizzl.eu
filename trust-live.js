@@ -22,7 +22,7 @@
     const start = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - start) / 1200);
-      node.textContent = fmt(Math.round(to * (1 - (1 - p) ** 3))) + suffix;
+      node.textContent = fmt(p < 1 ? Math.round(to * (1 - (1 - p) ** 3)) : to) + suffix;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
