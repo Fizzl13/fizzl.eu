@@ -51,16 +51,16 @@
 
   <h2 id="nine">The nine, one by one</h2>
   <div class="tbl"><table>
-    <tr><th>What the paper names</th><th>My vault</th><th>How</th></tr>
-    <tr><td>1. Only certain channels, products or accounts</td><td><b>Yes</b></td><td>One token, one chain, and only sellers on a list. On 1 January that list had 15 sellers.</td></tr>
-    <tr><td>2. Strong authentication of each instruction</td><td><b>Yes</b></td><td>The agent signs this very transfer: recipient, amount, number and time. Change one of them and the vault refuses.</td></tr>
-    <tr><td>3. The agent is linked to a verified customer</td><td><b>No</b></td><td>The owner is a key. Nobody checked who holds it.</td></tr>
-    <tr><td>4. Each instruction is checked against a mandate and its limits</td><td><b>Yes</b></td><td>The rules are in the contract, which checks them while the money moves.</td></tr>
-    <tr><td>5. A person confirms certain actions</td><td><b>No</b></td><td>The vault pays or refuses. It never asks.</td></tr>
-    <tr><td>6. Limits on value, frequency or speed</td><td><b>Yes</b></td><td>A maximum per payment and a number of payments per day. Nothing spreads them over the day, and around midnight UTC two days&#x27; worth can go within minutes.</td></tr>
-    <tr><td>7. Odd or fraudulent instructions are noticed</td><td><b>No</b></td><td>Ten useless payments within the rules look fine to the vault.</td></tr>
-    <tr><td>8. A clear record</td><td><b>Partly</b></td><td>Payments and rule changes are on the chain. Refused attempts, and why the agent bought something, are not.</td></tr>
-    <tr><td>9. The agent can be suspended quickly</td><td><b>Yes</b></td><td>One signature of the owner, sent to X Layer. From then on a signed payment that hasn&#x27;t moved yet is refused too. Without the owner&#x27;s key there is no stop.</td></tr>
+    <tr><th>What the paper names</th><th>My vault</th></tr>
+    <tr><td>1. Only certain channels, products or accounts</td><td><b>Yes.</b> One token, one chain, and only sellers on a list. On 1 January that list had 15 sellers.</td></tr>
+    <tr><td>2. Strong authentication of each instruction</td><td><b>Yes.</b> The agent signs this very transfer: recipient, amount, number and time. Change one of them and the vault refuses.</td></tr>
+    <tr><td>3. The agent is linked to a verified customer</td><td><b>No.</b> The owner is a key. Nobody checked who holds it.</td></tr>
+    <tr><td>4. Each instruction is checked against a mandate and its limits</td><td><b>Yes.</b> The rules are in the contract, which checks them while the money moves.</td></tr>
+    <tr><td>5. A person confirms certain actions</td><td><b>No.</b> The vault pays or refuses. It never asks.</td></tr>
+    <tr><td>6. Limits on value, frequency or speed</td><td><b>Yes.</b> A maximum per payment and a number of payments per day. Nothing spreads them over the day, and around midnight UTC two days&#x27; worth can go within minutes.</td></tr>
+    <tr><td>7. Odd or fraudulent instructions are noticed</td><td><b>No.</b> Ten useless payments within the rules look fine to the vault.</td></tr>
+    <tr><td>8. A clear record</td><td><b>Partly.</b> Payments and rule changes are on the chain. Refused attempts, and why the agent bought something, are not.</td></tr>
+    <tr><td>9. The agent can be suspended quickly</td><td><b>Yes.</b> One signature of the owner, sent to X Layer. From then on a signed payment that hasn&#x27;t moved yet is refused too. Without the owner&#x27;s key there is no stop.</td></tr>
   </table></div>
   <p>The wording in the first column is mine, shortened. None of the five that are there needs any judgement. A program can do them without understanding what the agent is up to. Is the amount below the maximum? Is the recipient on the list? Section 7.1 of the paper, about a bank&#x27;s own agents, says it like this: &ldquo;Critical controls should therefore not depend solely on a model&#x27;s ability to interpret and follow instructions.&rdquo; A sentence in a prompt saying that the agent may spend ten cents is a request. A limit the agent can&#x27;t reach is a limit.</p>
   <p>You can try that part. The key of one agent is <a href="https://x402-doctor.fizzl.eu/vault#rob">public on purpose</a>: with it you can spend one cent a day, at listed sellers, and nothing else.</p>
