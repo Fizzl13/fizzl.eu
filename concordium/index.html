@@ -146,6 +146,10 @@
         <p class="muted" id="xrpl-out" role="status">Pressing the button asks a public XRP Ledger server (xrplcluster.com), which then sees your IP address, as any website does.</p>
       </div>
     </details>
+    <details class="fold" id="xdc-h" style="margin-top:-1px">
+      <summary>The same line on the XDC Network, as the data of a transaction</summary>
+      <p>Since 30 Dec 2026 the day's line is also written, byte for byte, in the data of a transaction on XDC Network mainnet. <a href="https://xdcscan.com/tx/0xfe654147288432ca5a6a3c44b94eb749b58acbd84dc4f9cc709704dbfe38ce28" rel="noopener">The first one</a> is of 30 Dec 2026 (141,843 records). <a href="https://xdcscan.com/address/0x14F6cff78cA81592e0aEfc91b8c4cc02Ce1C0a48" rel="noopener">The anchor account</a> sends 0 XDC to itself, and the network fee of the first one was 0.00095 XDC. To read the line, open a transaction there and show its input data as UTF-8 text. The transaction itself is signed with ECDSA; the post-quantum part is <code>pq</code> in the line, the fingerprint of the day's ML-DSA-65 signature.</p>
+    </details>
     <details class="fold" id="xlayer-h" style="margin-top:-1px">
       <summary>The day's ML-DSA-65 signature, checked by X Layer</summary>
       <p>Since 23 Dec 2026 X Layer, OKX's blockchain, can check ML-DSA-65 signatures itself. The check above can ask it for a second opinion on the day's signature, with a free call that only reads: nothing is stored on X Layer, the record stays on Concordium. To do it yourself: <code>eth_call</code> on X Layer (chain 196) to <code>0x786c617965720000000000000000000000000100</code>, with the public key (1,952 bytes), the signature (3,309 bytes) and the text <code>agent-os-pq-attestation-v1:&lt;root&gt;</code> one after another, in hex. The answer is 1 for valid and 0 for not valid. x402 Doctor gives the key and the signature of a day, in base64url: <a href="https://x402-doctor.fizzl.eu/api/v1/anchor-pq?day=2026-12-29">those of 29 December</a>. Which services your browser asks on this page is in the <a href="/privacy/#5-who-helps-us-processors-and-services">privacy statement</a>.</p>
@@ -229,7 +233,7 @@
 <footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © 2026 Fizzl</div></footer>
 </div>
 <script src="ccd-motion.js?v=32"></script>
-<script src="ccd-live.js?v=33"></script>
+<script src="ccd-live.js?v=34"></script>
 <script defer src="https://wallet.fizzl.eu/s.js"></script>
 <script src="/menu.js?v=30"></script>
 </body>

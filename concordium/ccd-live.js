@@ -353,7 +353,7 @@
     try {
       const r = await getJson(`${DOCTOR}/api/v1/anchor-pq?day=${encodeURIComponent(day)}`);
       const env = r.body && r.body.pq_cosignature;
-      if (r.status === 404 || (r.ok && !env)) { s5.done(null, 'This day was anchored before the post-quantum cosignature (they start on 18 Dec 2026).'); return; }
+      if (r.status === 404 || (r.ok && !env)) { s5.done(null, day < '2026-12-18' ? 'This day was anchored before the post-quantum cosignature (they start on 18 Dec 2026).' : 'x402 Doctor has no cosignature for this day yet. That says nothing about the record: try again later.'); return; }
       if (!r.ok || !env || typeof env.publicKeyBase64Url !== 'string' || typeof env.signatureBase64Url !== 'string') { s5.done(false, 'x402 Doctor did not send the cosignature right now; try again later.'); return; }
       if (env.algorithm !== 'ML-DSA-65' || env.domainPrefix !== PQ_PREFIX) { s5.done(false, 'The cosignature is not an ML-DSA-65 attestation in the expected format.'); return; }
       const pub = b64uToBytes(env.publicKeyBase64Url), sig = b64uToBytes(env.signatureBase64Url);
