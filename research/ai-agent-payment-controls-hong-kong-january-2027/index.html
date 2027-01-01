@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKMA's 9 controls for AI agents that pay: my vault has 5</title>
+<meta name="description" content="Hong Kong's banking supervisor names nine controls for banks that take orders from AI agents. I held my own agent vault next to all nine: 5 yes, 1 partly, 3 no.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/ai-agent-payment-controls-hong-kong-january-2027/">
+<meta property="og:title" content="Hong Kong lists nine controls for AI agents that pay. My vault has five.">
+<meta property="og:description" content="Five yes, one partly, three no. What two supervisors ask of an AI agent that moves money, held next to a wallet I built myself.">
+<meta property="og:image" content="https://fizzl.eu/media/research/ai-agent-payment-controls-hong-kong-january-2027.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/ai-agent-payment-controls-hong-kong-january-2027/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Hong Kong lists nine controls for AI agents that pay. My vault has five.", "description": "The nine example controls in the HKMA's discussion paper on agentic AI (November 2026), section 9.4, compared one by one with Fizzl's agent vault on X Layer: five are in the contract, one is there in part, three are missing (a verified owner, a question to a person, and an eye for odd behaviour). With the four outcomes of Singapore's SAFR white paper and five questions for any agent wallet.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/ai-agent-payment-controls-hong-kong-january-2027/", "about": ["AI agent payments", "agentic AI governance", "HKMA", "MAS SAFR", "x402"], "citation": ["https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/safeguards-for-agentic-finance-at-runtime"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these rules?", "acceptedAnswer": {"@type": "Answer", "text": "No. The HKMA's paper of November 2026 is a discussion paper: it says itself that it creates no new obligations. SAFR from Singapore is an industry white paper, and says it is not regulatory guidance. Both are written for banks and other financial institutions, not for the maker of a wallet."}}, {"@type": "Question", "name": "What does the HKMA say about AI agents that pay?", "acceptedAnswer": {"@type": "Answer", "text": "That a bank which takes instructions from a customer's AI agent can use controls such as limits per payment and per period, a check against a fixed mandate, strong authentication, a human approval for some actions, a clear record, and a quick way to suspend the agent. It asks for hard checks next to the ones a model does."}}, {"@type": "Question", "name": "Is a limit in the agent's prompt enough?", "acceptedAnswer": {"@type": "Answer", "text": "Not according to the HKMA: important controls should not rest only on how well a model follows its instructions. A limit that counts sits outside the agent, where a tricked agent can't change it."}}, {"@type": "Question", "name": "Does a smart contract solve this?", "acceptedAnswer": {"@type": "Answer", "text": "Only part of it. A contract can hold a limit and a list of recipients. The HKMA notes that a blockchain does not show whether an action is appropriate or authorised, and calls it one possible part of a wider set of controls."}}]}
+</script>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://x402-doctor.fizzl.eu/trust/city">Trust City</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://x402-doctor.fizzl.eu/payer-check">Payer check<small>Who filled this wallet? In 3D</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://x402-doctor.fizzl.eu/quantum-check">Quantum check<small>Has your wallet shown its public key?</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
+
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#nine">The nine, one by one</a></li><li><a href="#missing">The three that are missing</a></li><li><a href="#four">Singapore&#x27;s paper has four answers, I have two</a></li><li><a href="#chain">What a blockchain doesn&#x27;t prove</a></li><li><a href="#your-wallet">Five questions for your own agent wallet</a></li><li><a href="#how">How I compared</a></li><li><a href="#questions">Questions</a></li></ol></div>
+<main class="doc">
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">Agent wallets · January 2027</div>
+  <h1>Hong Kong lists nine controls for AI agents that pay. My vault has <span>five.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · compared on 1 January 2027 · <a href="https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf">the HKMA's paper (PDF)</a></p>
+
+  <figure class="pic" data-pic="field">
+    <ul class="key">
+      <li data-n="5" class="k1"><b>5</b> in the vault</li>
+      <li data-n="1" class="k3"><b>1</b> partly</li>
+      <li data-n="3" class="k4"><b>3</b> missing</li>
+    </ul>
+    <figcaption>One bubble is one of the nine example controls in section 9.4 of the HKMA&#x27;s discussion paper, held next to my agent vault.</figcaption>
+  </figure>
+
+  <p>An AI agent that can pay raises a simple question: who said it could, and how far? In November 2026 the Hong Kong Monetary Authority, which supervises the banks there, published a <a href="https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf">discussion paper</a> about it. One part is about banks that take orders from a customer&#x27;s agent, and names nine controls a bank could use.</p>
+  <p>I built a wallet for agents myself, the <a href="https://x402-doctor.fizzl.eu/vault">agent vault</a>. So I have an interest here, and a good reason to go through the list honestly. The vault is a contract on X Layer. The owner signs the rules, and the agent has a key of its own that can only pay within them. It is not audited, and meant for small amounts.</p>
+
+  <h2 id="nine">The nine, one by one</h2>
+  <div class="tbl"><table>
+    <tr><th>What the paper names</th><th>My vault</th><th>How</th></tr>
+    <tr><td>1. Only certain channels, products or accounts</td><td><b>Yes</b></td><td>One token, one chain, and only sellers on a list. On 1 January that list had 15 sellers.</td></tr>
+    <tr><td>2. Strong authentication of each instruction</td><td><b>Yes</b></td><td>The agent signs this very transfer: recipient, amount, number and time. Change one of them and the vault refuses.</td></tr>
+    <tr><td>3. The agent is linked to a verified customer</td><td><b>No</b></td><td>The owner is a key. Nobody checked who holds it.</td></tr>
+    <tr><td>4. Each instruction is checked against a mandate and its limits</td><td><b>Yes</b></td><td>The rules are in the contract, which checks them while the money moves.</td></tr>
+    <tr><td>5. A person confirms certain actions</td><td><b>No</b></td><td>The vault pays or refuses. It never asks.</td></tr>
+    <tr><td>6. Limits on value, frequency and speed</td><td><b>Yes</b></td><td>A maximum per payment and a number of payments per day. Around midnight UTC two days&#x27; worth can go shortly after each other.</td></tr>
+    <tr><td>7. Odd or fraudulent instructions are noticed</td><td><b>No</b></td><td>Ten useless payments within the rules look fine to the vault.</td></tr>
+    <tr><td>8. A clear record</td><td><b>Partly</b></td><td>Payments and rule changes are on the chain. Refused attempts, and why the agent bought something, are not.</td></tr>
+    <tr><td>9. The agent can be suspended quickly</td><td><b>Yes</b></td><td>One signature of the owner. A payment that was signed but hasn&#x27;t moved yet is refused too.</td></tr>
+  </table></div>
+  <p>The wording in the first column is mine, shortened. None of the five that are there needs any judgement. A program can do them without understanding what the agent is up to. Is the amount below the maximum? Is the recipient on the list? That is also where the paper is firmest: &ldquo;Critical controls should therefore not depend solely on a model&#x27;s ability to interpret and follow instructions.&rdquo; A sentence in a prompt saying that the agent may spend ten cents is a request. A limit the agent can&#x27;t reach is a limit.</p>
+  <p>You can try that part. The key of one agent is <a href="https://x402-doctor.fizzl.eu/vault#rob">public on purpose</a>: with it you can spend one cent a day, at listed sellers, and nothing else.</p>
+
+  <h2 id="missing">The three that are missing</h2>
+  <p><b>Who is the owner?</b> The vault knows a key, not a person. For a bank that is where it starts. The paper calls it Know Your Agent: who is the agent, for whom does it act, and who gave it that permission. I do check people elsewhere, when somebody pays on <a href="/concordium/">Concordium</a>, but that isn&#x27;t tied to the vault.</p>
+  <p><b>Ask a person.</b> A vault with a maximum of five cents refuses six cents, also when six is right. My <a href="https://wallet.fizzl.eu/">Agent Wallet</a> does ask its owner above a limit. The vault has nobody to ask. Asking isn&#x27;t enough by itself either: the paper warns about approval fatigue, where somebody has to approve so much that nobody looks any more.</p>
+  <p><b>Notice something odd.</b> An agent can stay within every rule and still do something silly. The paper has a name for that too: an action that &ldquo;complies with defined rules, but is inappropriate in the circumstances&rdquo;. The daily limit keeps that cheap. It doesn&#x27;t see it.</p>
+
+  <h2 id="four">Singapore&#x27;s paper has four answers, I have two</h2>
+  <p>Singapore has a paper about the same moment, between the decision of an agent and the payment: <a href="https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/safeguards-for-agentic-finance-at-runtime">SAFR</a>, first published in July 2026 and updated in October. Banks and payment companies, among them Visa, Mastercard, Circle and J.P. Morgan, wrote it under an initiative of the Monetary Authority of Singapore. In it, every proposed action gets one of four answers:</p>
+  <div class="tbl"><table>
+    <tr><th>Answer</th><th>What happens</th><th>My vault</th></tr>
+    <tr><td>Deny</td><td>It breaks a rule, so it doesn&#x27;t happen</td><td><b>Yes</b></td></tr>
+    <tr><td>Auto-execute</td><td>It is within the rules, so it happens</td><td><b>Yes</b></td></tr>
+    <tr><td>Escalate</td><td>It waits for a person</td><td><b>No</b></td></tr>
+    <tr><td>Observe</td><td>It happens, and is marked for somebody to look at later</td><td><b>No</b></td></tr>
+  </table></div>
+  <p>One detail I find useful: a request that nobody answers in time ends as a no, or goes to someone higher up. Silence is never a yes. SAFR also wants the refusals in the log, with the reason. That is exactly the part my vault doesn&#x27;t keep.</p>
+  <p>x402 is in there as well. SAFR points to a <a href="https://arxiv.org/abs/2605.00071">paper</a> on payments with x402-style signatures and limits that are checked on the chain, and one of its examples, by Circle, is an agent that pays per call for API services, with a maximum and a list of recipients.</p>
+
+  <h2 id="chain">What a blockchain doesn&#x27;t prove</h2>
+  <p>It would be easy to end with: put it in a contract and you are done. The HKMA doesn&#x27;t think so, and I agree. A blockchain, it writes, &ldquo;does not in itself establish whether an action is appropriate, authorised or in a customer&#x27;s interest&rdquo;. It can be one part of the whole.</p>
+  <p>My vault shows both sides. The chain proves that the payment was within the rules and went to a listed seller. It doesn&#x27;t prove that the purchase made sense, or that the seller delivered. The list is mine, and it says that a seller passes my daily test, not more than that.</p>
+  <p>Stopping is another example. The paper wants a stop that is tried out regularly, with a look at payments that are still on their way. My stop passes its tests, and I had X Layer itself work out a change of rules without sending it. I haven&#x27;t used it on a live vault yet. That counts as homework.</p>
+
+  <h2 id="your-wallet">Five questions for your own agent wallet</h2>
+  <ol>
+    <li><b>Where is the limit?</b> In the instructions of the agent, or somewhere the agent can&#x27;t reach?</li>
+    <li><b>Whom can it pay?</b> Anyone, or a list? And who keeps that list?</li>
+    <li><b>Can the agent give itself more room?</b> A new key, a new tool, a higher limit?</li>
+    <li><b>How long does a stop take?</b> Did you ever try it, also with a payment on its way?</li>
+    <li><b>What can you show afterwards?</b> Who gave permission, what was refused, and why something was bought?</li>
+  </ol>
+  <p>If you can answer all five, you are further than my vault.</p>
+
+  <h2 id="how">How I compared</h2>
+  <p>I compared section 9.4 of the HKMA&#x27;s paper with the code of the vault, which is <a href="https://github.com/Fizzl13/x402-doctor/tree/master/contracts/agent-vault">public</a>, threat model included. &ldquo;Yes&rdquo; means that the contract enforces it, not that a supervisor would be satisfied. Nobody at the HKMA or in Singapore has looked at my vault, and a bank needs a lot more than these nine: the paper has whole chapters about owners, testing and a register of agents.</p>
+  <p>The HKMA takes comments until 1 February 2027, also from technology companies, and says that experience from practice helps most. The address is in section 10.2. In Britain the FCA says it will <a href="https://www.fca.org.uk/news/speeches/building-future-finance-age-ai">work on a framework</a> for agents in finance too, with identity and delegated authority in it.</p>
+
+  <h2 id="questions">Questions</h2>
+  <h3 class="q">Are these rules?</h3>
+  <p>No. The HKMA&#x27;s paper of November 2026 is a discussion paper: it says itself that it creates no new obligations. SAFR from Singapore is an industry white paper, and says it is not regulatory guidance. Both are written for banks and other financial institutions, not for the maker of a wallet.</p>
+  <h3 class="q">What does the HKMA say about AI agents that pay?</h3>
+  <p>That a bank which takes instructions from a customer&#x27;s AI agent can use controls such as limits per payment and per period, a check against a fixed mandate, strong authentication, a human approval for some actions, a clear record, and a quick way to suspend the agent. It asks for hard checks next to the ones a model does.</p>
+  <h3 class="q">Is a limit in the agent&#x27;s prompt enough?</h3>
+  <p>Not according to the HKMA: important controls should not rest only on how well a model follows its instructions. A limit that counts sits outside the agent, where a tricked agent can&#x27;t change it.</p>
+  <h3 class="q">Does a smart contract solve this?</h3>
+  <p>Only part of it. A contract can hold a limit and a list of recipients. The HKMA notes that a blockchain does not show whether an action is appropriate or authorised, and calls it one possible part of a wider set of controls.</p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+</main>
+</div>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
+</body>
+</html>
