@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>97% of x402 sellers kept the same payout address</title>
+<meta name="description" content="I followed the payout address of 6,324 x402 sellers for 52 days. 97% never changed it, so an agent that remembers the address is rarely wrong to stop.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fizzl.eu/research/x402-payout-address-changes-january-2027/">
+<meta property="og:title" content="97% of x402 sellers still get paid at the same address">
+<meta property="og:description" content="52 days, 6,324 sellers: 170 changed the address they get paid on, 6 give a new one almost every day. Count it again from the public files.">
+<meta property="og:image" content="https://fizzl.eu/media/research/x402-payout-address-changes-january-2027.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@x402fizzl">
+<meta name="theme-color" content="#020708">
+<link rel="canonical" href="https://fizzl.eu/research/x402-payout-address-changes-january-2027/">
+<link rel="icon" type="image/png" href="/logo-512.png">
+<link rel="apple-touch-icon" href="/logo-512.png">
+<link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../doc.css?v=1">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Seven weeks, 6,324 sellers: 97% still get paid at the same address", "description": "The payout addresses of 6,324 x402 sellers, compared day by day from 11 November 2026 to 1 January 2027. 6,148 never changed, 170 did (243 times together), and six give a new address almost every day. An agent that remembers the address of ten sellers would be stopped about once in 13 weeks.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Person", "name": "Frits Zwager", "url": "https://fizzl.eu/"}, "publisher": {"@type": "Organization", "name": "Fizzl", "url": "https://fizzl.eu/", "logo": {"@type": "ImageObject", "url": "https://fizzl.eu/logo-512.png"}}, "mainEntityOfPage": "https://fizzl.eu/research/x402-payout-address-changes-january-2027/", "about": ["x402", "AI agent payments", "payout address", "payTo"], "isBasedOn": ["https://github.com/Fizzl13/x402-doctor/releases"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often do x402 sellers change their payout address?", "acceptedAnswer": {"@type": "Answer", "text": "Rarely. From 11 November 2026 to 1 January 2027 I saw 6,324 sellers, and 6,148 of them (97%) kept the same payout address on every network. 170 changed it, most of them once. Six more give a new address almost every day, as payment processors do."}}, {"@type": "Question", "name": "Is a changed payout address a sign of fraud?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. Sellers move to a new wallet for good reasons, and often they move many endpoints on the same day. But a changed address is also what you would see when somebody else has taken over a seller, and from outside the two look the same. So it is a reason to stop and ask, not a verdict."}}, {"@type": "Question", "name": "What should an AI agent do when the payout address changed?", "acceptedAnswer": {"@type": "Answer", "text": "Don't sign yet. Look whether the seller's other endpoints moved too, ask the seller or your user, and only then remember the new address. In x402-safe-fetch the option payees names the addresses an endpoint may be paid at; x402 Doctor's check before paying says careful for seven days after a change."}}, {"@type": "Question", "name": "Where is the data?", "acceptedAnswer": {"@type": "Answer", "text": "In the public day files of the x402 Trust Index: one file per day with every record, on github.com/Fizzl13/x402-doctor/releases. The script scripts/payout-moves.js in the same repository counts every number on this page again."}}]}
+</script>
+</head>
+<body>
+<div class="grid"></div><div class="page">
+<nav><a class="logo" href="https://fizzl.eu/">FIZZL<span>.EU</span></a><div class="navlinks" data-menu><a href="https://fizzl.eu/#tools">Tools</a><a href="https://wallet.fizzl.eu/">Wallet</a><a href="https://forge.fizzl.eu/">Forge</a><a href="https://x402-doctor.fizzl.eu/trust/city">Trust City</a><a class="on" aria-current="page" href="https://fizzl.eu/research/">Research</a><a href="https://projects.fizzl.eu/">Projects</a><div class="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-group">More</button><div class="nav-group" id="nav-group"><a href="https://fizzl.eu/concordium/">Concordium<small>Checked payments on Concordium</small></a><a href="https://exam.fizzl.eu/">Safety exam<small>Which AI agents can hold a wallet</small></a><a href="https://fizzl.eu/gateway/">For sellers<small>Get paid by AI agents</small></a><a href="https://x402-doctor.fizzl.eu/payer-check">Payer check<small>Who filled this wallet? In 3D</small></a><a href="https://lab.fizzl.eu/">Lab<small>Live charts and experiments</small></a><a href="https://ai.fizzl.eu/">AI<small>A payment in 3D, and more</small></a><a href="https://fizzl.eu/brain/">Brain<small>The memory my agents start with</small></a><a href="https://cv.fizzl.eu/">CV<small>Who builds this</small></a><a href="https://x402-doctor.fizzl.eu/quantum-check">Quantum check<small>Has your wallet shown its public key?</small></a><a href="https://fizzl.eu/#contact">Contact<small>Write to me</small></a></div></div></div><a class="nav-cta" href="https://fizzl.eu/start/">Start</a></nav>
+
+<div class="art">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#how-often">How often an address changes</a></li><li><a href="#all-at-once">All at once, or one alone</a></li><li><a href="#new-sellers">New sellers move more</a></li><li><a href="#agents">What your agent can do with it</a></li><li><a href="#sellers">If you are the seller</a></li><li><a href="#how-i-measure">How I measure</a></li><li><a href="#questions">Questions</a></li></ol></div>
+<main class="doc">
+  <p class="back"><a href="/research/">← All research and guides</a></p>
+  <div class="ag-pill">x402 data · January 2027</div>
+  <h1>Seven weeks, 6,324 sellers: 97% still get paid at <span>the same address.</span></h1>
+  <p class="meta">Frits Zwager, Fizzl · daily records of 11 November 2026 to 1 January 2027 · <a href="https://github.com/Fizzl13/x402-doctor/releases">the files</a></p>
+
+  <figure class="pic" data-pic="field" data-unit="10">
+    <ul class="key">
+      <li data-n="6148" class="k1"><b>6,148</b> the same address all the time</li>
+      <li data-n="170" class="k3"><b>170</b> changed it</li>
+      <li data-n="6" class="k4"><b>6</b> a new one almost every day</li>
+    </ul>
+    <figcaption>One bubble is ten x402 sellers, seen between 11 November 2026 and 1 January 2027. The six sellers get a bubble of their own.</figcaption>
+  </figure>
+
+  <p>An x402 seller names the address it wants to be paid on in every price it quotes. An AI agent that pays just uses it. If somebody takes over the seller and puts in another address, the API may keep working and the price may stay the same. Only the address is different, and nobody looks.</p>
+  <p>Remembering the address is the obvious answer: this is where I paid last time. That only works if honest sellers rarely change it. I test every endpoint in the <a href="https://x402-doctor.fizzl.eu/trust">Trust Index</a> once a day and keep a fingerprint of its payout address, so I can count.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>97%</b><span>of 6,324 sellers never changed a payout address in 52 days</span></div>
+    <div class="kpi"><b>170</b><span>sellers did, 128 of them only once</span></div>
+    <div class="kpi"><b>13 weeks</b><span>between two alarms for an agent that remembers ten sellers, on average</span></div>
+    <div class="kpi"><b>6</b><span>sellers give a new address almost every day</span></div>
+  </div>
+
+  <h2 id="how-often">How often an address changes</h2>
+  <p>A seller is a site here: all endpoints under one domain count once. Of the 6,324 sellers I saw, 6,148 had the same address on every network each time I looked. New sellers came in along the way, and 99 I saw on one day only, so I can say less about those. Here is the same count for the 2,776 sellers I saw on at least 50 of the 52 days: 2,690 kept their address. That is 97% again.</p>
+  <p>The 170 sellers that changed did it 243 times together. Six sellers are a case of their own. They had another address on at least 36 of the 51 days on which I could compare. That is how payment processors work that open a deposit address per payment: there is no address to remember, and a check on it only gets in the way.</p>
+  <p>Leave those six out, and you get 7.9 changes per 1,000 seller-weeks. An agent that buys from ten sellers would be stopped about once every 13 weeks.</p>
+
+  <h2 id="all-at-once">All at once, or one alone</h2>
+  <p>When a seller moves to a new wallet, you would expect all its endpoints to move together. 186 of the 243 changes were at sellers with more than one endpoint:</p>
+  <div class="tbl"><table>
+    <tr><th>What moved that day</th><th class="n">Changes</th></tr>
+    <tr><td>Every endpoint of the seller</td><td class="n">81</td></tr>
+    <tr><td>Two or more, but not all</td><td class="n">74</td></tr>
+    <tr><td>One endpoint, the others stayed</td><td class="n">31</td></tr>
+  </table></div>
+  <p>The biggest change was one seller that moved 6,640 endpoints in a day. Of the 31 single ones, 20 were at sellers where three or more other endpoints kept their address. That is the pattern I would look at twice: in seven weeks it happened 20 times among 6,324 sellers. One of those 20 was me, when I changed the address of a single service on one network.</p>
+  <p>I can't see why an address changed. None of these sellers is accused of anything here, and I know of no fraud among them.</p>
+
+  <h2 id="new-sellers">New sellers move more</h2>
+  <p>In the first week after I first saw a seller's address, I counted 32 changes per 1,000 seller-weeks. For the sellers that were there from the first day on, it was 5.7. A seller that has just started is still setting things up. An address that has been the same for a week says more than one from yesterday.</p>
+
+  <h2 id="agents">What your agent can do with it</h2>
+  <ul>
+    <li><b>Remember the whole address</b>, per seller and per network, when a payment went well.</li>
+    <li><b>Another address? Don't sign yet.</b> It will rarely happen, so it is worth asking your user or the seller.</li>
+    <li><b>Look at the seller's other endpoints.</b> Did they all move, or only this one?</li>
+    <li><b>Keep a short list of exceptions</b> for sellers that give a new address per payment.</li>
+  </ul>
+  <p>In <a href="https://www.npmjs.com/package/x402-safe-fetch">x402-safe-fetch</a> the option <code>payees</code> does the first part: you name the addresses an endpoint may be paid at, and a price that asks for another one isn't paid. The check before paying of <a href="https://x402-doctor.fizzl.eu/">x402 Doctor</a> does the comparing for you: for seven days after a change it says "careful", and it says so separately when one endpoint moved alone. safe-fetch doesn't pay on a "careful", unless you tell it to.</p>
+
+  <h2 id="sellers">If you are the seller</h2>
+  <p>Move everything on the same day, and say so where buyers can read it. Keep the old wallet for a while: a buyer may still hold a price with the old address. You can also tie the new address to an identity that buyers already know, so that they can see it was you: <a href="/guides/concordium-badge-x402/">prove your x402 payTo is yours</a>. And expect careful agents to wait a week.</p>
+
+  <h2 id="how-i-measure">How I measure</h2>
+  <p>Once a day I ask every endpoint for its price without paying, and keep a fingerprint of the payout address per network, not the address itself. A change is: the same endpoint, on the same network, with another fingerprint than in the last record that had one. A network that is new or gone doesn't count as a change. 184,449 endpoints had at least one fingerprint in these 52 days.</p>
+  <p>What this can't see: an address that changed and changed back between two tests, why it changed, and who owns it. If an endpoint couldn't be paid that day, its last known address stays in the record, so a change can show up later than it happened. Some domains are marketplaces with many owners; there, one owner can move alone.</p>
+  <p>Every record is public: <a href="https://github.com/Fizzl13/x402-doctor/releases">one file per day</a>, and the fingerprint of each day's whole list is on Concordium, so you can check that I didn't change a day afterwards (<a href="/concordium/#recount">do that in your browser</a>). To count the numbers on this page again, download the files and run <code>node scripts/payout-moves.js &lt;folder&gt;</code> from <a href="https://github.com/Fizzl13/x402-doctor">x402 Doctor's repository</a>.</p>
+
+  <h2 id="questions">Questions</h2>
+  <h3 class="q">How often do x402 sellers change their payout address?</h3>
+  <p>Rarely. From 11 November 2026 to 1 January 2027 I saw 6,324 sellers, and 6,148 of them (97%) kept the same payout address on every network. 170 changed it, most of them once. Six more give a new address almost every day, as payment processors do.</p>
+  <h3 class="q">Is a changed payout address a sign of fraud?</h3>
+  <p>Not by itself. Sellers move to a new wallet for good reasons, and often they move many endpoints on the same day. But a changed address is also what you would see when somebody else has taken over a seller, and from outside the two look the same. So it is a reason to stop and ask, not a verdict.</p>
+  <h3 class="q">What should an AI agent do when the payout address changed?</h3>
+  <p>Don&#x27;t sign yet. Look whether the seller&#x27;s other endpoints moved too, ask the seller or your user, and only then remember the new address. In x402-safe-fetch the option payees names the addresses an endpoint may be paid at; x402 Doctor&#x27;s check before paying says careful for seven days after a change.</p>
+  <h3 class="q">Where is the data?</h3>
+  <p>In the public day files of the x402 Trust Index: one file per day with every record, on github.com/Fizzl13/x402-doctor/releases. The script scripts/payout-moves.js in the same repository counts every number on this page again.</p>
+  <p class="more"><a href="/research/">More research and guides: the full list, newest first →</a></p>
+</main>
+</div>
+
+
+<footer><div><strong>FIZZL.EU</strong> &nbsp; Checked payments for AI agents</div><div><a href="https://github.com/Fizzl13" target="_blank" rel="noopener">GitHub</a> &nbsp; <a href="https://x.com/x402fizzl" target="_blank" rel="noopener">X</a> &nbsp; <a href="mailto:frits@fizzl.eu">Email</a> &nbsp; <a href="https://wallet.fizzl.eu/privacy#website">Privacy</a> &nbsp; © Fizzl</div></footer>
+</div>
+<script defer src="https://wallet.fizzl.eu/s.js"></script>
+<script src="/menu.js?v=30"></script>
+<script defer src="/figures.js?v=1"></script>
+</body>
+</html>
