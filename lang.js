@@ -80,6 +80,7 @@
     "GitHub Action: check on every push ↗": "GitHub Action: check bij elke push ↗",
     "Facilitator for sellers ↗": "Facilitator voor verkopers ↗",
     "Payer check: who funded this wallet? ↗": "Payer check: wie heeft deze wallet gevuld? ↗",
+    "Forge tools, payable on every network ↗": "Forge-tools, te betalen op elk netwerk ↗",
     "verified ✓ agent #5120": "geverifieerd ✓ agent #5120",
     "Endpoint check": "Endpointcheck",
     "x402 endpoint URL": "URL van het x402-endpoint",
