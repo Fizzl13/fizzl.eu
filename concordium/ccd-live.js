@@ -98,6 +98,8 @@
       if (!rows.length) throw new Error('none');
       anchorRows = rows;
       anchorsRead = true;
+      window.ccdAnchors = rows; // for recount.js
+      document.dispatchEvent(new Event('ccd-anchors'));
       const top = rows[0];
       const live = $('live');
       if (live) {
